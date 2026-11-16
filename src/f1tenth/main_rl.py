@@ -173,9 +173,14 @@ def train(args):
 
             for env_idx in range(args.n_envs):
                 reward_history[env_idx].append(rewards[env_idx])
-                fail = (not truncates[env_idx]) and terminates[env_idx]
+                fail = bool(terminates[env_idx])
                 done = terminates[env_idx] or truncates[env_idx]
-                temp_observations.append(observations[env_idx])
+                # Gymnasium 0.29 autoresets done environments; bootstrap from
+                # the final observation, never the next episode's reset state.
+                next_observation = observations[env_idx]
+                if done:
+                    next_observation = infos['final_observation'][env_idx]
+                temp_observations.append(next_observation)
                 temp_fails.append(fail)
                 temp_dones.append(done)
 

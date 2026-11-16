@@ -40,89 +40,58 @@ class Agent(AgentBase):
 
         # for buffer
         self.replay_buffer = RolloutBuffer(
-            self.device, self.obs_dim, self.action_dim, self.discount_factor, 
+            self.device, self.discount_factor,
             self.gae_coeff, self.n_envs, self.n_steps, self.minibatch_size)
 
     
     def step(self, rewards, dones, fails, next_states):
         self.replay_buffer.addTransition(self.state, self.action, self.log_prob, rewards, dones, fails, next_states)
 
-        # update statistics
-        if self.norm_obs:
-            self.obs_rms.update(self.state)
-        if self.norm_reward:
-            self.reward_rms.update(rewards)
+        # Keep preprocessing fixed throughout collection and all PPO epochs.
 
     def train(self, steps):
-        # logs
-        epochs = 0
-
-        # backup old policy
+        minibatches, total_states = self.replay_buffer.getBatches(
+            self.obs_rms, self.reward_rms, self.critic)
+        # Freeze targets and behavior-policy inputs across optimization epochs.
+        tensors = [torch.cat([batch[i] for batch in minibatches]) for i in range(5)]
         with torch.no_grad():
-            _, total_states_tensor = self.replay_buffer.getBatches(self.obs_rms, self.reward_rms, self.critic)
-            total_old_action_dists = self.actor(total_states_tensor)
-
-        # ============================ implement here ============================ #
+            old = self.actor(total_states)
+        raw_states = np.concatenate([[row[0] for row in env] for env in self.replay_buffer.storage])
+        raw_rewards = np.asarray([row[3] for env in self.replay_buffer.storage for row in env])
+        epochs = 0
         for _ in range(self.train_epochs):
             epochs += 1
-
-            # get batches
-            with torch.no_grad():
-                minibatches, _ = self.replay_buffer.getBatches(self.obs_rms, self.reward_rms, self.critic)
-
-            for i, minibatch in enumerate(minibatches):
-                states_tensor, actions_tensor, old_log_probs_tensor, reward_targets_tensor, reward_gaes_tensor = minibatch
-
-                # critic loss
-                ##############
-                ##   eq.3   ##
-                ##############
-                critic_loss = 
-
-                # actor loss
-                ##############
-                ##  eq.5-6  ##
-                ##############
-                prob_ratios_tensor =
-                clipped_ratios_tensor =
-
-                ##############
-                ##   eq.7   ##
-                ##############
-                actor_objective = 
-                actor_loss = -actor_objective
-                entropy = 
-
-                # total loss
-                total_loss = actor_loss + self.critic_coeff*critic_loss - self.ent_coeff*entropy
-
-                # update
-                self.optimizer.zero_grad()
-                total_loss.backward()
-                clip_grad_norm_(self.critic.parameters(), self.max_grad_norm)
-                clip_grad_norm_(self.actor.parameters(), self.max_grad_norm)
+            for batch in self.replay_buffer.getMiniBatches(*tensors):
+                states, actions, old_log_probs, targets, advantages = batch
+                distribution = self.actor(states)
+                critic_loss = (self.critic(states).squeeze(-1) - targets).square().mean()
+                ratios = (distribution.log_prob(actions).sum(-1) - old_log_probs).exp()
+                clipped = ratios.clamp(1. - self.clip_ratio, 1. + self.clip_ratio)
+                actor_loss = -torch.minimum(ratios * advantages, clipped * advantages).mean()
+                entropy = distribution.entropy().sum(-1).mean()
+                loss = actor_loss + self.critic_coeff * critic_loss - self.ent_coeff * entropy
+                self.optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                clip_grad_norm_(list(self.actor.parameters()) + list(self.critic.parameters()), self.max_grad_norm)
                 self.optimizer.step()
-
             with torch.no_grad():
-                kl = kl_divergence(...)
-                entropy = 
-        # ======================================================================== #
-
-            if kl > self.max_kl*self.kl_tolerance: break
-
-        # reset buffer
+                current = self.actor(total_states)
+                kl = kl_divergence(old, current).sum(-1).mean()
+                entropy = current.entropy().sum(-1).mean()
+            if kl > self.max_kl * self.kl_tolerance:
+                break
         self.replay_buffer.initialize()
+        if self.norm_obs:
+            self.obs_rms.update(raw_states)
+        if self.norm_reward:
+            self.reward_rms.update(raw_rewards)
+        if kl > self.max_kl * self.kl_tolerance:
+            self.lr = max(1e-6, self.lr / self.adaptive_lr_ratio)
+        elif kl < self.max_kl / self.kl_tolerance:
+            self.lr = min(1e-3, self.lr * self.adaptive_lr_ratio)
+        for group in self.optimizer.param_groups:
+            group['lr'] = self.lr
 
-        # adjust learning rate based on KL divergence
-        if kl > self.max_kl*self.kl_tolerance:
-            self.lr /= self.adaptive_lr_ratio
-            for param_group in self.optimizer.param_groups:
-                param_group['lr'] = self.lr
-        elif kl < self.max_kl/self.kl_tolerance:
-            self.lr *= self.adaptive_lr_ratio
-            for param_group in self.optimizer.param_groups:
-                param_group['lr'] = self.lr
-        
         train_results = {
             'critic_loss':critic_loss.item(),
             'actor_loss':actor_loss.item(),
@@ -152,6 +121,7 @@ class Agent(AgentBase):
             'actor': self.actor.state_dict(),
             'critic': self.critic.state_dict(),
             'optim': self.optimizer.state_dict(),
+            'lr': self.lr,
             }, checkpoint_file)
         if log: cprint(f'[{self.name}] save success.', bold=True, color="blue")
 
@@ -173,6 +143,7 @@ class Agent(AgentBase):
             self.actor.load_state_dict(checkpoint['actor'])
             self.critic.load_state_dict(checkpoint['critic'])
             self.optimizer.load_state_dict(checkpoint['optim'])
+            self.lr = checkpoint.get('lr', self.optimizer.param_groups[0]['lr'])
             cprint(f'[{self.name}_{self.algo_idx}] load success.', bold=True, color="blue")
         else:
             self.actor.initialize()

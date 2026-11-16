@@ -85,53 +85,39 @@ class Agent(AgentBase):
             states_tensor, actions_tensor, rewards_tensor, \
                 next_states_tensor, _, fails_tensor = self.replay_buffer.getBatches(self.batch_size, self.obs_rms, self.reward_rms)
             
-            # ============================ implement here ============================ #
+            entropy_alpha = self.log_entropy_alpha.exp().detach()
             with torch.no_grad():
-                entropy_alpha = 
-
-            # critic update
-            with torch.no_grad():
-                ##############
-                ##  eq.1~2  ##
-                ##############
-                target_v = 
-                target_q = 
-
-            self.critic_optim.zero_grad()
+                next_dist = self.actor(next_states_tensor)
+                next_actions = next_dist.rsample()
+                next_log_prob = next_dist.log_prob(next_actions).sum(-1, keepdim=True)
+                target_v = self.target_critic.minimum(next_states_tensor, next_actions) - entropy_alpha * next_log_prob
+                target_q = rewards_tensor + self.discount_factor * (1. - fails_tensor) * target_v
             critic1, critic2 = self.critic(states_tensor, actions_tensor)
-            critic_loss = 
+            critic_loss = F.mse_loss(critic1, target_q) + F.mse_loss(critic2, target_q)
+            self.critic_optim.zero_grad(set_to_none=True)
             critic_loss.backward()
             clip_grad_norm_(self.critic.parameters(), self.max_grad_norm)
             self.critic_optim.step()
-            
-            # target critic update
             softTargetUpdate(self.critic, self.target_critic, self.polyak_tau)
 
-            # alpha update
-            ##############
-            ##   eq.4   ##
-            ##############
-            with torch.no_grad():
-                entropy = 
-                    
-            self.alpha_optim.zero_grad()
-            entropy_loss = 
+            distribution = self.actor(states_tensor)
+            actions = distribution.rsample()
+            log_prob = distribution.log_prob(actions).sum(-1, keepdim=True)
+            entropy = -log_prob.detach().mean()
+            entropy_loss = -(self.log_entropy_alpha * (log_prob.detach() + self.target_entropy)).mean()
+            self.alpha_optim.zero_grad(set_to_none=True)
             entropy_loss.backward()
             self.alpha_optim.step()
-                
-            # actor update
-            ##############
-            ##  eq.5~6  ##
-            ##############
-            self.critic.eval()
-            q = 
-            self.actor_optim.zero_grad()
-            actor_loss = 
+
+            # Freeze Q weights, retaining gradients through actions into the actor.
+            self.critic.requires_grad_(False)
+            q = self.critic.minimum(states_tensor, actions)
+            actor_loss = (entropy_alpha * log_prob - q).mean()
+            self.actor_optim.zero_grad(set_to_none=True)
             actor_loss.backward()
             clip_grad_norm_(self.actor.parameters(), self.max_grad_norm)
             self.actor_optim.step()
-            self.critic.train()
-            # ======================================================================== #
+            self.critic.requires_grad_(True)
     
         train_results = {
             'critic_loss':critic_loss.item(),
@@ -163,6 +149,7 @@ class Agent(AgentBase):
         torch.save({
             'actor': self.actor.state_dict(),
             'critic': self.critic.state_dict(),
+            'target_critic': self.target_critic.state_dict(),
             'log_entropy_alpha': self.log_entropy_alpha,
             'actor_optim': self.actor_optim.state_dict(),
             'critic_optim': self.critic_optim.state_dict(),
@@ -187,7 +174,9 @@ class Agent(AgentBase):
             checkpoint = torch.load(checkpoint_file)
             self.actor.load_state_dict(checkpoint['actor'])
             self.critic.load_state_dict(checkpoint['critic'])
-            self.log_entropy_alpha = checkpoint['log_entropy_alpha']
+            self.target_critic.load_state_dict(checkpoint.get('target_critic', checkpoint['critic']))
+            with torch.no_grad():
+                self.log_entropy_alpha.copy_(checkpoint['log_entropy_alpha'])
             self.actor_optim.load_state_dict(checkpoint['actor_optim'])
             self.critic_optim.load_state_dict(checkpoint['critic_optim'])
             self.alpha_optim.load_state_dict(checkpoint['alpha_optim'])
@@ -195,5 +184,6 @@ class Agent(AgentBase):
         else:
             self.actor.initialize()
             self.critic.initialize()
+            syncTargetNet(self.critic, self.target_critic)
             cprint(f'[{self.name}] load fail.', bold=True, color="red")
             

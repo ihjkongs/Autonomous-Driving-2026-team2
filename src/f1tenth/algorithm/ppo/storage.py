@@ -16,6 +16,8 @@ class RolloutBuffer:
             n_envs:int,
             n_steps:int,
             minibatch_size:int) -> None:
+        if n_steps <= 0 or n_steps % n_envs:
+            raise ValueError("n_steps must be positive and divisible by n_envs")
         self.device = device
         self.discount_factor = discount_factor
         self.gae_coeff = gae_coeff
@@ -90,27 +92,15 @@ class RolloutBuffer:
             next_reward_values = reward_critic(next_states_tensor).squeeze(-1).detach().cpu().numpy()
             reward_values = reward_critic(states_tensor).squeeze(-1).detach().cpu().numpy()
 
-            # get targets & advantages
-            # Option 1. Monte Carlo estimate of returns
-            discounted_reward = 0.0
-            reward_targets = np.zeros_like(rewards)
-            for t in reversed(range(len(reward_targets))):
-                discounted_reward = rewards[t] + self.discount_factor*(1.0 - fails[t])*discounted_reward
-                reward_targets[t] = discounted_reward
-            advantages = reward_targets - reward_values
-
-            # # Option 2. 1-step TD
-            # reward_targets = rewards + self.discount_factor*(1.0 - fails)*next_reward_values
-            # advantages = reward_targets - reward_values
-
-            # # Option 3. GAE
-            # reward_delta = 0.0
-            # reward_targets = np.zeros_like(rewards)
-            # for t in reversed(range(len(reward_targets))):
-            #     reward_targets[t] = rewards[t] + self.discount_factor*(1.0 - fails[t])*next_reward_values[t] \
-            #                     + self.discount_factor*(1.0 - dones[t])*reward_delta
-            #     reward_delta = self.gae_coeff*(reward_targets[t] - reward_values[t])
-            # advantages = reward_targets - reward_values
+            # Terminal states do not bootstrap. Time limits and rollout cuts do;
+            # the GAE recursion stops at every episode boundary, including timeouts.
+            deltas = rewards + self.discount_factor * (1. - fails) * next_reward_values - reward_values
+            advantages = np.zeros_like(rewards, dtype=np.float32)
+            gae = 0.
+            for t in reversed(range(len(rewards))):
+                gae = deltas[t] + self.discount_factor * self.gae_coeff * (1. - dones[t]) * gae
+                advantages[t] = gae
+            reward_targets = advantages + reward_values
 
             # append
             states_list.append(states)
@@ -127,7 +117,7 @@ class RolloutBuffer:
         advantages_tensor = torch.tensor(np.concatenate(advantages_list, axis=0), device=self.device, dtype=torch.float32)
 
         # normalize GAE
-        advantages_tensor = (advantages_tensor - advantages_tensor.mean())/(advantages_tensor.std() + EPS)
+        advantages_tensor = (advantages_tensor - advantages_tensor.mean())/(advantages_tensor.std(unbiased=False) + EPS)
 
         # convert to minibatches
         minibatches = self.getMiniBatches(states_tensor, actions_tensor, log_probs_tensor, reward_targets_tensor, advantages_tensor)
