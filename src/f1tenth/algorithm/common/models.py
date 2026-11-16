@@ -91,7 +91,7 @@ class Actor(nn.Module):
             [self.log_std_init]*self.action_dim, dtype=torch.float32, 
             requires_grad=args.log_std_grad, device=args.device
         )
-        self.log_std = nn.Parameter(self.log_std)
+        self.log_std = nn.Parameter(self.log_std, requires_grad=args.log_std_grad)
         self.register_parameter(name="my_log_std", param=self.log_std)
 
     def forward(self, x):

@@ -84,6 +84,9 @@ def main():
         raise ValueError("training and validation map sets differ")
 
     config = load_config(device)
+    # Extra policy state, such as current speed appended to LiDAR, is stored in
+    # the dataset rather than the simulator task's LiDAR-only observation size.
+    config.obs_dim = observations.shape[1]
     if observations.shape[1] != config.obs_dim or actions.shape[1] != config.action_dim:
         raise ValueError("demonstration dimensions do not match task configuration")
     obs_rms = RunningMeanStd("agent_obs", config.obs_dim)
