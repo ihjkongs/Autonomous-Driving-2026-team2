@@ -8,7 +8,7 @@ from .lidar_policy import TemporalLidarPolicy
 
 
 class HighSpeedLidarPolicy(nn.Module):
-    def __init__(self, frames=4, speed_input=False, max_speed=8.):
+    def __init__(self, frames=4, speed_input=False, max_speed=8., fusion='linear'):
         super().__init__()
         self.frames = frames
         self.speed_input = speed_input
@@ -16,7 +16,13 @@ class HighSpeedLidarPolicy(nn.Module):
         self.obs_dim = frames * 1080 + int(speed_input)
         # Preserve model 5's spatial encoder and fixed physical preprocessing.
         self.encoder = TemporalLidarPolicy(frames).encoder[:-1]
-        self.head = nn.Linear(128 + int(speed_input), 2)
+        if fusion not in ('linear', 'nonlinear'):
+            raise ValueError('fusion must be linear or nonlinear')
+        self.fusion = fusion
+        width = 128 + int(speed_input)
+        self.head = (nn.Linear(width, 2) if fusion == 'linear' else
+                     nn.Sequential(nn.Linear(width, 128), nn.SiLU(),
+                                   nn.Linear(128, 64), nn.SiLU(), nn.Linear(64, 2)))
 
     def action_mean(self, raw):
         scans = raw[..., :self.frames*1080].reshape(-1, self.frames, 1080).clamp(0., 30.)

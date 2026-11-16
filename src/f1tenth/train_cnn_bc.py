@@ -17,6 +17,7 @@ def main():
     p.add_argument('--epochs', type=int, default=20)
     p.add_argument('--batch-size', type=int, default=256)
     p.add_argument('--speed-input', action='store_true')
+    p.add_argument('--fusion', choices=['linear', 'nonlinear'], default='linear')
     p.add_argument('--seed', type=int, default=41)
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--device', choices=['cuda', 'cpu'], default='cuda',
@@ -50,14 +51,14 @@ def main():
     if args.pilot_samples:
         train, val = train[:args.pilot_samples], val[:args.pilot_samples]
     args.output.mkdir(parents=True, exist_ok=False)
-    actor = HighSpeedLidarPolicy(speed_input=args.speed_input).to(device)
+    actor = HighSpeedLidarPolicy(speed_input=args.speed_input, fusion=args.fusion).to(device)
     optimizer = torch.optim.AdamW(actor.parameters(), lr=3e-4, weight_decay=1e-5)
     digest = hashlib.sha256()
     with args.dataset.open('rb') as stream:
         for block in iter(lambda: stream.read(1024*1024), b''): digest.update(block)
     manifest = dict(dataset=str(args.dataset.resolve()), dataset_sha256=digest.hexdigest(),
         device=str(device), device_name=torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU',
-        speed_input=args.speed_input, frames=4, max_speed=8.,
+        speed_input=args.speed_input, fusion=args.fusion, frames=4, max_speed=8.,
         samples_train=len(train), samples_validation=len(val), seed=args.seed,
         epochs=args.epochs, batch_size=args.batch_size, threads=args.threads,
         learning_rate=3e-4, steering_loss_weight=6.,

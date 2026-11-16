@@ -11,9 +11,10 @@ def test_histories_replicate_reset_and_never_mix_episodes():
 
 
 @pytest.mark.parametrize('speed',[False,True])
-def test_batch_and_single_frame_contract(speed):
+@pytest.mark.parametrize('fusion',['linear','nonlinear'])
+def test_batch_and_single_frame_contract(speed, fusion):
     torch.set_num_threads(1)
-    actor=HighSpeedLidarPolicy(speed_input=speed)
+    actor=HighSpeedLidarPolicy(speed_input=speed, fusion=fusion)
     x=torch.rand(2,actor.obs_dim)*8
     assert torch.allclose(actor(x).loc[0],actor(x[0]).loc,atol=1e-6)
     actor(x).loc.square().mean().backward()
