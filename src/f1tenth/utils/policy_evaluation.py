@@ -8,6 +8,7 @@ import pickle
 import random
 import subprocess
 import traceback
+import time
 
 import numpy as np
 import torch
@@ -21,7 +22,7 @@ _SCALE = None
 _PHYSICAL_CONTRACT = None
 
 
-def initialize_policy(actor_path, scale_path):
+def initialize_policy(actor_path, scale_path=None):
     global _ACTOR, _MEAN, _SCALE, _PHYSICAL_CONTRACT
     torch.set_num_threads(1)
     _PHYSICAL_CONTRACT = None
@@ -34,13 +35,19 @@ def initialize_policy(actor_path, scale_path):
         _MEAN, _SCALE = 0., 1.
         return
     _ACTOR = torch.load(actor_path, map_location='cpu').eval()
+    if scale_path is None:
+        from algorithm.imitation.highspeed_lidar import HighSpeedLidarPolicy
+        if not isinstance(_ACTOR, HighSpeedLidarPolicy):
+            raise ValueError('External normalization required for this policy')
+        _MEAN, _SCALE = 0., 1.
+        return
     with open(scale_path, 'rb') as stream:
         _MEAN, variance, _ = pickle.load(stream)
     _SCALE = np.sqrt(variance + 1e-8)
 
 
 def policy_action(scan):
-    # No position, track identity, waypoints, velocity or expert command enters.
+    # Input contract is configured by the caller; never add map/pose information.
     state = np.asarray((np.asarray(scan) - _MEAN) / _SCALE, dtype=np.float32)
     with torch.inference_mode():
         if _PHYSICAL_CONTRACT is not None:
@@ -50,6 +57,25 @@ def policy_action(scan):
                 2.*(physical[1]-contract['min_speed'])/(contract['max_speed']-contract['min_speed'])-1.])
             return np.clip(normalized, -1., 1.)
         return np.clip(_ACTOR(torch.from_numpy(state)).loc.numpy(), -1., 1.)
+
+
+
+def perturb_scan(raw, config, step):
+    """Corrupt observed ranges only; preserve simulator collision and scoring state."""
+    mode = config.get('lidar_anomaly', 'none')
+    active = mode == 'spatial' or (mode == 'temporal' and
+        config.get('anomaly_frame', 1000) <= step < config.get('anomaly_frame', 1000) + config.get('anomaly_duration', 1))
+    if not active:
+        return raw
+    result = dict(raw)
+    scans = np.asarray(raw['scans']).copy()
+    width = int(config.get('anomaly_beams', 21))
+    if not 1 <= width <= scans.shape[-1]:
+        raise ValueError('Anomaly beam count outside scan size')
+    start = (scans.shape[-1] - width) // 2
+    scans[..., start:start+width] = config.get('anomaly_value', .1)
+    result['scans'] = scans
+    return result
 
 
 def episode(job):
@@ -63,9 +89,12 @@ def episode(job):
     result = dict(map=name, reset=mode, seed=seed, outcome='error', steps=0,
                   required_laps=required_laps)
     env, writer, frames = None, None, 0
+    trajectory, inference_ms = [], []
     try:
         env = F1Wrapper(config, [name], render_mode='rgb_array' if video_path else None)
         observation, info = env.reset(options={'map': name})
+        if config.get('lidar_anomaly', 'none') != 'none':
+            observation = env.getObs(perturb_scan(info['obs_dict'], config, 0), reset=True)
         result['initial_pose'] = env.unwrapped.sim.agent_poses[0].tolist()
         result['longitudinal_response'] = env.unwrapped.sim.agents[0].response_parameters
         max_actual_speed, fast_steps = 0., 0
@@ -79,14 +108,25 @@ def episode(job):
                 np.array([raw['poses_x'][0], raw['poses_y'][0]], dtype=np.float64), center)
             return float(arc[index] + fraction * (arc[index + 1] - arc[index]))
         previous, progress = progress_at(info['obs_dict']), 0.
+        raw_observation = info['obs_dict']
         for step in range(1, config.max_episode_steps + 1):
-            action = policy_action(observation)
+            policy_input = observation
+            if config.get('policy_speed_input', False):
+                speed = np.hypot(raw_observation['linear_vels_x'][0], raw_observation['linear_vels_y'][0])
+                policy_input = np.r_[observation, speed].astype(np.float32)
+            started = time.perf_counter()
+            action = policy_action(policy_input)
+            inference_ms.append((time.perf_counter() - started) * 1000.)
             if action.shape != (2,) or not np.isfinite(action).all():
                 raise ValueError('Invalid learned action')
             physical = np.array([action[0]*config.max_steer,
                                  unnormalize_speed(action[1], config.min_speed, config.max_speed)])
             raw, _, terminated, truncated, info = env.unwrapped.step(physical)
-            observation = env.getObs(raw)
+            observation = env.getObs(perturb_scan(raw, config, step))
+            raw_observation = raw
+            if config.get('trajectory_dir'):
+                trajectory.append([env.unwrapped.current_time, raw['poses_x'][0], raw['poses_y'][0],
+                    np.hypot(raw['linear_vels_x'][0], raw['linear_vels_y'][0]), *physical])
             actual_speed = float(env.unwrapped.sim.agents[0].state[3])
             max_actual_speed = max(max_actual_speed, actual_speed)
             fast_steps += int(actual_speed >= 5.5)
@@ -119,6 +159,8 @@ def episode(job):
                 break
         else:
             result['outcome'] = 'timeout'
+        result['inference_ms'] = dict(p50=float(np.percentile(inference_ms,50)),
+            p95=float(np.percentile(inference_ms,95)), p99=float(np.percentile(inference_ms,99)))
         result.update(elapsed_s=float(env.unwrapped.current_time), forward_progress_m=progress,
                       track_length_m=length, progress_fraction=progress/(required_laps*length),
                       completed_laps=max(0, int((progress+.5)/length)),
@@ -127,6 +169,12 @@ def episode(job):
     except Exception:
         result['error'] = traceback.format_exc()
     finally:
+        if config.get('trajectory_dir'):
+            target = Path(config.trajectory_dir) / f"{config.artifact_prefix}_{name}_{mode}_{seed}.npz"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(target, samples=np.asarray(trajectory, dtype=np.float32).reshape(-1,6),
+                columns=['time_s','x','y','actual_speed_mps','steering_rad','target_speed_mps'])
+            result['trajectory'] = str(target)
         if writer:
             writer.stdin.close()
             if writer.wait() != 0:
@@ -164,13 +212,14 @@ def evaluate_policy(args, actor_path, scale_path, maps, seeds, modes,
                 video = str(output/'video'/(name+'.mp4')) if seed==video_seed and mode=='cl_grid_static' else None
                 jobs.append((args,name,mode,seed,video))
     records=[]
-    with (output/'episodes.jsonl').open('w') as stream:
+    prefix = (str(args.artifact_prefix) + '_') if args.get('artifact_prefix') else ''
+    with (output/(prefix + 'episodes.jsonl')).open('w') as stream:
         with ProcessPoolExecutor(max_workers=workers, mp_context=get_context('spawn'),
-                initializer=initialize_policy,initargs=(str(actor_path),str(scale_path))) as pool:
+                initializer=initialize_policy,initargs=(str(actor_path),None if scale_path is None else str(scale_path))) as pool:
             for result in pool.map(episode,jobs):
                 records.append(result);stream.write(json.dumps(result)+'\n');stream.flush()
                 print(f"[Policy {len(records)}/{len(jobs)}] {result['map']} {result['reset']} "
                       f"seed={result['seed']} {result['outcome']} steps={result['steps']}",flush=True)
     summary=summarize(records)
-    (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    (output/(prefix + 'summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
     return summary, records
