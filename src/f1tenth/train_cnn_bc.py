@@ -19,6 +19,8 @@ def main():
     p.add_argument('--speed-input', action='store_true')
     p.add_argument('--seed', type=int, default=41)
     p.add_argument('--threads', type=int, default=4)
+    p.add_argument('--device', choices=['cuda', 'cpu'], default='cuda',
+                   help='Explicit training device; CUDA failure must not silently fall back to CPU')
     p.add_argument('--pilot-samples', type=int, default=0,
                    help='Limit both splits for integration only; not a final training run')
     args = p.parse_args()
@@ -29,7 +31,9 @@ def main():
         p.error('Output directory must begin with execution date YYYYMMDD_')
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if args.device == 'cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable. Check host GPU access; CPU requires --device cpu.')
+    device = torch.device(args.device)
     with np.load(args.dataset) as data:
         x, y = data['observations'], data['actions']
         split, episodes = data['is_validation'].astype(bool), data['episode_indices']
@@ -52,7 +56,8 @@ def main():
     with args.dataset.open('rb') as stream:
         for block in iter(lambda: stream.read(1024*1024), b''): digest.update(block)
     manifest = dict(dataset=str(args.dataset.resolve()), dataset_sha256=digest.hexdigest(),
-        device=str(device), speed_input=args.speed_input, frames=4, max_speed=8.,
+        device=str(device), device_name=torch.cuda.get_device_name(device) if device.type == 'cuda' else 'CPU',
+        speed_input=args.speed_input, frames=4, max_speed=8.,
         samples_train=len(train), samples_validation=len(val), seed=args.seed,
         epochs=args.epochs, batch_size=args.batch_size, threads=args.threads,
         learning_rate=3e-4, steering_loss_weight=6.,

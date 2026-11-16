@@ -20,6 +20,8 @@ def main():
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--max-steps',type=int,default=20000)
     p.add_argument('--laps',type=int,default=1)
+    p.add_argument('--diagnostic-tail-steps',type=int,default=0,
+                   help='Persist last N pre-action states, clean scans and exact policy inputs')
     p.add_argument('--experiment',type=Path)
     p.add_argument('--anomaly',choices=['none','spatial','temporal'],default='none')
     p.add_argument('--anomaly-beams',type=int,default=21)
@@ -27,6 +29,8 @@ def main():
     p.add_argument('--anomaly-duration',type=int,default=1)
     p.add_argument('--anomaly-value',type=float,default=.1)
     cli=p.parse_args()
+    if cli.diagnostic_tail_steps < 0:
+        p.error('Diagnostic tail must be nonnegative')
     if min(cli.laps,cli.max_steps,cli.workers,cli.anomaly_duration) < 1 or not 1 <= cli.anomaly_beams <= 1080:
         p.error('Positive limits and anomaly beam count in [1,1080] required')
     import torch
@@ -41,7 +45,8 @@ def main():
     if cli.experiment:
         from utils.experiment import apply_experiment
         apply_experiment(config,cli.experiment)
-    config.update(evaluation_laps=cli.laps,lidar_anomaly=cli.anomaly,
+    config.update(diagnostic_tail_steps=cli.diagnostic_tail_steps,
+        evaluation_laps=cli.laps,lidar_anomaly=cli.anomaly,
         anomaly_beams=cli.anomaly_beams,anomaly_value=cli.anomaly_value,
         anomaly_frame=cli.anomaly_frame,anomaly_duration=cli.anomaly_duration)
     config.update(lidar_frames=actor.frames,obs_dim=actor.frames*1080,max_speed=actor.max_speed,

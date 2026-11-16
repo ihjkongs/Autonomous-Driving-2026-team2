@@ -425,7 +425,7 @@ class F110Env(gym.Env):
         self.sim.reset(poses)
 
         # get no input observations
-        action = np.zeros(2)
+        action = np.zeros((self.num_agents, 2))
         obs, _, _, _, info = self.step(action)
 
         return obs, info

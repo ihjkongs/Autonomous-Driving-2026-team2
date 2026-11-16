@@ -1,5 +1,6 @@
 """Pure LiDAR policy rollouts. Pose/map are used ONLY to score progress."""
 from concurrent.futures import ProcessPoolExecutor
+from collections import deque
 from copy import deepcopy
 import json
 from multiprocessing import get_context
@@ -90,6 +91,7 @@ def episode(job):
                   required_laps=required_laps)
     env, writer, frames = None, None, 0
     trajectory, inference_ms = [], []
+    diagnostic = deque(maxlen=int(config.get('diagnostic_tail_steps', 0)))
     try:
         env = F1Wrapper(config, [name], render_mode='rgb_array' if video_path else None)
         observation, info = env.reset(options={'map': name})
@@ -121,6 +123,13 @@ def episode(job):
                 raise ValueError('Invalid learned action')
             physical = np.array([action[0]*config.max_steer,
                                  unnormalize_speed(action[1], config.min_speed, config.max_speed)])
+            if diagnostic.maxlen:
+                diagnostic.append((np.asarray(policy_input, dtype=np.float32).copy(),
+                    np.asarray(raw_observation['scans'][0], dtype=np.float32).copy(),
+                    [env.unwrapped.current_time, raw_observation['poses_x'][0],
+                     raw_observation['poses_y'][0], raw_observation['poses_theta'][0],
+                     np.hypot(raw_observation['linear_vels_x'][0], raw_observation['linear_vels_y'][0]),
+                     progress, *physical]))
             raw, _, terminated, truncated, info = env.unwrapped.step(physical)
             observation = env.getObs(perturb_scan(raw, config, step))
             raw_observation = raw
@@ -175,6 +184,14 @@ def episode(job):
             np.savez_compressed(target, samples=np.asarray(trajectory, dtype=np.float32).reshape(-1,6),
                 columns=['time_s','x','y','actual_speed_mps','steering_rad','target_speed_mps'])
             result['trajectory'] = str(target)
+            if diagnostic:
+                diagnostic_target = target.with_name(target.stem + '_diagnostic.npz')
+                inputs, scans, states = zip(*diagnostic)
+                np.savez_compressed(diagnostic_target, policy_inputs=np.asarray(inputs),
+                    clean_scans=np.asarray(scans), states=np.asarray(states),
+                    columns=['pre_time_s','pre_x','pre_y','pre_yaw','pre_speed_mps',
+                             'pre_progress_m','steering_rad','target_speed_mps'])
+                result['diagnostic'] = str(diagnostic_target)
         if writer:
             writer.stdin.close()
             if writer.wait() != 0:
