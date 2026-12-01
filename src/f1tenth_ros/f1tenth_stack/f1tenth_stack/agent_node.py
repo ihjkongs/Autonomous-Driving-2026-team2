@@ -12,6 +12,7 @@ from rclpy.qos import qos_profile_sensor_data
 import torch
 import yaml
 from sensor_msgs.msg import LaserScan
+from std_msgs.msg import String
 from ackermann_msgs.msg import AckermannDriveStamped
 
 from f1tenth_stack.policy_input import (
@@ -42,6 +43,8 @@ class AgentNode(Node):
             'speed_limit': 1.0, 'scan_timeout': 0.2,
             'max_acceleration': 2.0, 'max_deceleration': 3.0,
             'enable_speed_limiter': True,
+            'keyboard_control': True, 'keyboard_timeout': 0.5,
+            'control_topic': '/agent/control',
             'policy_file': '',
         }
         for key, value in defaults.items():
@@ -49,8 +52,10 @@ class AgentNode(Node):
         self.params = {key: self.get_parameter(key).value for key in defaults}
         self.dry_run = self.params['dry_run']
         if not all(np.isfinite(self.params[k]) and self.params[k] > 0
-                   for k in ('speed_limit', 'scan_timeout')):
-            raise ValueError('speed_limit and scan_timeout must be finite and positive')
+                   for k in ('speed_limit', 'scan_timeout', 'keyboard_timeout')):
+            raise ValueError('speed_limit and timeouts must be finite and positive')
+        self.keyboard_enabled = False
+        self.last_keyboard = None
         topics = [self.params[k] for k in (
             'drive_topic', 'prediction_topic', 'command_preview_topic')]
         if len({t.strip('/') for t in topics}) != 3:
@@ -109,6 +114,8 @@ class AgentNode(Node):
         self.create_subscription(
             LaserScan, self.params['scan_topic'], self.scan_callback, qos_profile_sensor_data)
         self.create_timer(0.05, self.watchdog)
+        self.create_subscription(
+            String, self.params['control_topic'], self.control_callback, 1)
         self.get_logger().info(
             'Model loaded on %s; dry_run=%s; waiting for %s. Predictions: %s; '
             'speed_limit=%.2f m/s, acceleration=%.2f, deceleration=%.2f m/s^2, '
@@ -117,6 +124,43 @@ class AgentNode(Node):
                 self.params['prediction_topic'], self.params['speed_limit'],
                 self.params['max_acceleration'], self.params['max_deceleration'],
                 self.params['enable_speed_limiter']))
+        if self.params['keyboard_control']:
+            self.get_logger().info(
+                'Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; '
+                'l=start, s=stop. Keyboard heartbeat loss also stops autonomous drive.')
+
+    def control_callback(self, msg):
+        if not self.params['keyboard_control']:
+            return
+        now = time.monotonic()
+        # Expire before accepting a heartbeat, so reconnection cannot rearm drive.
+        self.keyboard_ready(now)
+        if msg.data == 'start':
+            self.last_keyboard = now
+            if not self.keyboard_enabled:
+                self.stop()
+                self.keyboard_enabled = True
+                self.get_logger().info('Autonomous drive enabled by l')
+        elif msg.data == 'stop':
+            was_enabled = self.keyboard_enabled
+            self.keyboard_enabled = False
+            self.last_keyboard = now
+            self.stop()
+            if was_enabled:
+                self.get_logger().info('Autonomous drive stopped by s')
+        elif msg.data == 'heartbeat':
+            self.last_keyboard = now
+
+    def keyboard_ready(self, now):
+        if not self.params['keyboard_control']:
+            return True
+        if (self.keyboard_enabled and
+                (self.last_keyboard is None or
+                 now - self.last_keyboard > self.params['keyboard_timeout'])):
+            self.keyboard_enabled = False
+            self.stop()
+            self.get_logger().info('Keyboard heartbeat lost; stopped. Press l to restart.')
+        return self.keyboard_enabled
 
     def stop(self):
         # Stops bypass ordinary deceleration limiting, including in dry-run.
@@ -131,11 +175,17 @@ class AgentNode(Node):
             self.drive_pub.publish(msg)
 
     def watchdog(self):
+        if not self.keyboard_ready(time.monotonic()):
+            self.stop()
+            return
         if (self.last_valid_scan is None or
                 time.monotonic() - self.last_valid_scan > self.params['scan_timeout']):
             self.stop()
 
     def scan_callback(self, scan):
+        if not self.keyboard_ready(time.monotonic()):
+            self.stop()
+            return
         try:
             if scan.header.stamp.sec or scan.header.stamp.nanosec:
                 age = (self.get_clock().now().nanoseconds -

@@ -601,3 +601,34 @@ After finish your model, you can check success ratio and laptimes using your bes
 ```bash
 python3 leaderboard.py --algo_name MYPPO --algo_idx 1 # --save_video or --live_video
 ```
+
+## Jetson SSH 자율주행 시작·정지 키 (2026-12-01)
+
+`f1tenth_stack`의 자율주행은 이제 기본적으로 키 입력을 기다린다.
+기존 bringup 명령에서 모델·속도·게인 설정은 그대로 사용하며,
+`keyboard_control:=true`로 이 동작을 명시할 수 있다.
+모델 로딩이 끝나면 런치 로그에 `Waiting for keyboard`가 표시된다.
+
+다른 Jetson SSH 터미널에서 아래 프로그램을 실행하고, 해당 창에 포커스를 둔다.
+
+```bash
+cd ~/Autonomous-Driving-2026-team2
+source install/setup.bash
+ros2 run f1tenth_stack agent_keyboard
+```
+
+- `l`: 자율주행 시작/재시작. Enter를 누를 필요가 없다.
+- `s`: 자율주행 정지. 일반 감속 제한을 우회해 속도 0 명령을 보낸다.
+- `Ctrl+C`: 키 입력 프로그램 종료. 종료/연결 단절로 heartbeat가 끊겨도
+  자율주행 노드는 기본 0.5초 timeout 이후 정지한다. 재연결만으로 재출발하지 않는다.
+
+런치 터미널의 `Autonomous drive enabled by l` 로그로 시작 수신을 확인한다.
+노드가 준비되기 전에 누른 `l`은 예약되지 않으므로, 로딩 후 다시 누른다.
+모델·학습 파일과 VESC 캘리브레이션 값은 이 기능으로 변경되지 않는다.
+`dry_run:=true`에서는 키 입력을 받아도 차량 명령을 발행하지 않는다.
+이 기능은 자율주행 `/drive` 출력을 제어한다. 더 높은 우선순위의 수동
+`/teleop` 명령은 기존 mux 설정을 따르며, 속도 0 명령이 물리적 즉시 정지를 뜻하지는 않는다.
+로스백에는 `/agent/control`을 추가하면 시작·정지와 heartbeat를 함께 기록할 수 있다.
+
+키 입력 없이 자동 출발하는 이전 동작이 필요한 경우에만
+`keyboard_control:=false`를 명시한다.

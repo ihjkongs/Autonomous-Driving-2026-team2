@@ -13,4 +13,7 @@ agent_node:
     max_acceleration: 2.0
     max_deceleration: 3.0
     enable_speed_limiter: true
+    keyboard_control: true
+    keyboard_timeout: 0.5
+    control_topic: /agent/control
     scan_timeout: 0.2

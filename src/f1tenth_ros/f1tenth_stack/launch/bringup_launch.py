@@ -34,6 +34,11 @@ def _launch_agent(context):
         if limiter not in ('true', 'false'):
             raise ValueError('enable_speed_limiter must be true or false')
         parameters['enable_speed_limiter'] = limiter == 'true'
+    keyboard = LaunchConfiguration('keyboard_control').perform(context).strip().lower()
+    if keyboard:
+        if keyboard not in ('true', 'false'):
+            raise ValueError('keyboard_control must be true or false')
+        parameters['keyboard_control'] = keyboard == 'true'
     for key in ('speed_limit', 'max_acceleration', 'max_deceleration'):
         override = LaunchConfiguration(key).perform(context).strip()
         if override:
@@ -106,10 +111,14 @@ def generate_launch_description():
     limiter_la = DeclareLaunchArgument(
         'enable_speed_limiter', default_value='',
         description='Override command slew limiting: true or false')
+    keyboard_la = DeclareLaunchArgument(
+        'keyboard_control', default_value='',
+        description='Require l/s keyboard start/stop with heartbeat (default true)')
     ld = LaunchDescription([
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
         dry_run_la, project_root_la, agent_python_la,
-        speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la])
+        speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
+        keyboard_la])
 
     agent_node = OpaqueFunction(
         function=_launch_agent,

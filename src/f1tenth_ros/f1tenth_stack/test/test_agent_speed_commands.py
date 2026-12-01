@@ -20,7 +20,8 @@ def runner(monkeypatch, tmp_path):
     clock = [0.0]
     dry_run = [False]
     for name in ('rclpy', 'rclpy.node', 'rclpy.qos', 'sensor_msgs',
-                 'sensor_msgs.msg', 'ackermann_msgs', 'ackermann_msgs.msg'):
+                 'sensor_msgs.msg', 'ackermann_msgs', 'ackermann_msgs.msg',
+                 'std_msgs', 'std_msgs.msg'):
         monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
 
     class Publisher:
@@ -48,6 +49,8 @@ def runner(monkeypatch, tmp_path):
                 value = str(tmp_path)
             elif key == 'dry_run':
                 value = dry_run[0]
+            elif key == 'keyboard_control':
+                value = False  # Existing command tests explicitly exercise automatic mode.
             return NS(value=value)
 
         def create_publisher(self, kind, topic, depth):
@@ -76,6 +79,7 @@ def runner(monkeypatch, tmp_path):
     sys.modules['rclpy.qos'].qos_profile_sensor_data = None
     sys.modules['sensor_msgs.msg'].LaserScan = object
     sys.modules['ackermann_msgs.msg'].AckermannDriveStamped = Message
+    sys.modules['std_msgs.msg'].String = lambda: NS(data='')
     # Install a local package for the relative helper imports, isolated per test.
     package = types.ModuleType('f1tenth_stack')
     package.__path__ = [str(PACKAGE)]
@@ -267,3 +271,79 @@ def test_number_automatically_selects_standalone_export(runner, monkeypatch):
     monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
     selected = AgentNode()
     assert selected.obs_dim == 4320 and selected.policy_runtime is not None
+
+
+@pytest.mark.parametrize('limiter', [True, False])
+@pytest.mark.parametrize('preview_only', [True, False])
+def test_keyboard_wait_start_stop_heartbeat_and_rearming(
+        runner, limiter, preview_only):
+    AgentNode, clock, dry_run, scan = runner
+    dry_run[0] = preview_only
+    node = AgentNode()
+    node.params['keyboard_control'] = True
+    node.params['enable_speed_limiter'] = limiter
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    assert not node.pred_pub.messages
+    # Heartbeat alone never starts a vehicle.
+    node.control_callback(NS(data='heartbeat'))
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    node.control_callback(NS(data='start'))
+    node.scan_callback(scan)
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed > 0
+    node.control_callback(NS(data='stop'))
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    assert node.keyboard_enabled is False
+    node.control_callback(NS(data='start'))
+    node.scan_callback(scan)
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed > 0
+    # Continued scans cannot keep drive enabled after keyboard loss.
+    clock[0] += .6
+    node.watchdog()
+    assert not node.keyboard_enabled
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    node.control_callback(NS(data='heartbeat'))
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    # Expire even if the next heartbeat beats the watchdog callback to the queue.
+    node.control_callback(NS(data='start'))
+    clock[0] += .6
+    node.control_callback(NS(data='heartbeat'))
+    assert not node.keyboard_enabled
+    node.control_callback(NS(data='start'))
+    node.scan_callback(scan)
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed > 0
+    if preview_only:
+        assert node.drive_pub is None
+    else:
+        assert node.drive_pub.messages[-1].drive.speed > 0
+
+
+def test_keyboard_client_does_not_queue_start_before_agent_subscribes(runner, monkeypatch):
+    runner  # ROS stubs installed by the fixture.
+    spec = importlib.util.spec_from_file_location('agent_keyboard_test', PACKAGE/'agent_keyboard.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    node = object.__new__(module.AgentKeyboard)
+    node.requested_running = False
+    sent, subscribers = [], [0]
+    node.publisher = NS(get_subscription_count=lambda: subscribers[0],
+                        publish=lambda msg: sent.append(msg.data))
+    node.key('l')
+    assert sent == []
+    subscribers[0] = 1
+    node.key('L')
+    node.heartbeat()
+    node.key('s')
+    node.heartbeat()
+    assert sent == ['start', 'heartbeat', 'stop', 'stop']
