@@ -27,6 +27,7 @@ class LeftTurnAssist:
         self.clear_frames = 0
         self.closed_frames = 0
         self.started = None
+        self.candidate_started = None
 
     @property
     def blocked(self):
@@ -45,7 +46,7 @@ class LeftTurnAssist:
         # Check before idle/cooldown early returns: a missed turn trigger must
         # never disable this last-resort frontal stop. It stays latched until
         # reset by the operator; it is not a stopping-distance guarantee.
-        if front_near < .4:
+        if front_near < .5:
             self.state = 'blocked_front'
             return 0., 0.
         if self.state == 'cooldown':
@@ -54,15 +55,36 @@ class LeftTurnAssist:
             if self.closed_frames >= 10:
                 self.reset()
             return steer, speed
+        if self.state == 'approaching':
+            # Remember a real opening briefly while the vehicle advances or
+            # the model increases its steering. Do not require the original
+            # narrow distance/steering window for three consecutive scans.
+            if now - self.candidate_started > .25:
+                self.state = 'idle'
+                self.candidate_frames = 0
+                self.candidate_started = None
+            elif left_clear >= 2.5 and front_far <= self.front_distance + .4:
+                self.candidate_frames += 1
+                self.started = now
+                self.state = 'turning'
+            else:
+                return steer, min(speed, self.speed)
         if self.state == 'idle':
             candidate = (front_clear >= self.front_min_distance and
                          front_far <= self.front_distance and left_clear >= self.left_distance
                          and steer <= self.model_steer_max)
-            self.candidate_frames = self.candidate_frames + 1 if candidate else 0
-            if self.candidate_frames < 3:
-                return steer, speed
-            self.started = now
-            self.state = 'turning'
+            if candidate:
+                self.candidate_frames = 1
+                self.candidate_started = now
+                self.state = 'approaching'
+                return steer, min(speed, self.speed)
+            # Slow before the precise opening appears, independently of a
+            # single 90-degree ray sector. This target still goes through the
+            # existing command acceleration/deceleration limiter.
+            if (front_far <= self.front_distance + 1.4 and
+                    steer <= self.model_steer_max):
+                speed = min(speed, math.sqrt(2. * 1.5 * max(front_near - .5, 0.)))
+            return steer, speed
         if now - self.started >= 3.:
             self.state = 'blocked_timeout'
             return 0., 0.

@@ -23,15 +23,19 @@ def activate(rule):
 def test_straight_and_no_left_opening_preserve_model(front, left):
     rule = LeftTurnAssist()
     for i in range(20):
-        assert rule.update(scene(front, left), -.2, 1.5, i*.025) == (-.2, 1.5)
+        steer, speed = rule.update(scene(front, left), -.2, 1.5, i*.025)
+        assert steer == -.2 and 0. <= speed <= 1.5
     assert rule.state == 'idle'
 
 
 def test_one_frame_opening_does_not_trigger_and_turn_overrides_model_reversal():
     rule = LeftTurnAssist()
-    assert rule.update(scene(), -.2, 1.5, 0.) == (-.2, 1.5)
+    assert rule.update(scene(), -.2, 1.5, 0.) == (-.2, .8)
     rule.update(scene(left=1.), -.2, 1.5, .025)
+    assert rule.state == 'approaching'
+    rule.update(scene(left=1.), -.2, 1.5, .3)
     assert rule.candidate_frames == 0
+    rule.reset()
     assert activate(rule) == (.45, .8)
     assert rule.update(scene(left=1.), -.4, 1.5, .1) == (.45, .8)
     assert rule.update(scene(), -.4, .5, .2) == (.45, .5)
@@ -51,6 +55,40 @@ def test_moderate_left_steering_still_needs_persistent_assistance():
     assert result == (.45, .8)
     assert rule.state == 'turning'
     assert rule.update(scene(left=1.3), .06, 1.4, .2) == (.45, .8)
+
+
+def test_opening_is_confirmed_after_crossing_old_distance_and_steering_gates():
+    rule = LeftTurnAssist()
+    assert rule.update(scene(front=1.521, left=3.316), .318, 1.12, 0.) == (.318, .8)
+    assert rule.state == 'approaching'
+    assert rule.update(scene(front=1.431, left=3.314), .369, 1.08, .027) == (.45, .8)
+    assert rule.state == 'turning'
+
+
+def test_transient_opening_loss_is_remembered_but_stale_candidate_expires():
+    rule = LeftTurnAssist()
+    rule.update(scene(), .3, 2., 0.)
+    rule.update(scene(left=1.), .3, 2., .025)
+    assert rule.update(scene(front=1.4), .4, 2., .1) == (.45, .8)
+    rule.reset()
+    rule.update(scene(), .3, 2., 0.)
+    rule.update(scene(left=1.), .3, 2., .3)
+    assert rule.state == 'idle'
+    assert rule.update(scene(front=1.4), .4, 2., .325) == (.4, 2.)
+
+
+def test_frontal_approach_slows_before_left_opening_is_visible():
+    rule = LeftTurnAssist()
+    steer, speed = rule.update(scene(front=3., left=1.), .05, 5., 0.)
+    assert steer == .05
+    assert speed == pytest.approx(np.sqrt(3. * (3. - .5)))
+    assert rule.state == 'idle'
+
+
+def test_front_stop_has_more_clearance_than_previous_point_four_metres():
+    rule = LeftTurnAssist()
+    assert rule.update(scene(front=.49, left=1.), .05, 2., 0.) == (0., 0.)
+    assert rule.state == 'blocked_front'
 
 
 @pytest.mark.parametrize('state', ['idle', 'cooldown'])
