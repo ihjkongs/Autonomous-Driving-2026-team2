@@ -632,3 +632,35 @@ ros2 run f1tenth_stack agent_keyboard
 
 키 입력 없이 자동 출발하는 이전 동작이 필요한 경우에만
 `keyboard_control:=false`를 명시한다.
+
+### 예선 통로용 왼쪽 회전 보정 (옵션, 2026-12-01)
+
+모델을 재학습하지 않고 현재 라이다와 모델 출력에 조건부 보정을 적용한다.
+기본값은 `left_turn_assist: false`이며, 시험할 때만 기존 bringup 명령에
+`left_turn_assist:=true`를 추가한다. 모델 파일과 VESC 게인은 바뀌지 않는다.
+
+다음 조건이 3프레임 연속 관측되면 보정을 시작한다.
+
+- 정면 ±10도 거리의 25백분위가 1.5m 이상, 75백분위가 2.6m 이하.
+- 왼쪽 85~95도 거리의 25백분위가 3m 이상.
+- 모델의 왼쪽 조향이 0.2rad 이하. 이미 강하게 좌회전 중이면 개입하지 않는다.
+
+보정 중에는 조향을 왼쪽 **0.45rad**, 목표 속도를 **최대 0.8m/s**로 한다.
+정면이 넓게 열리는 상태가 연속 관측되고 최소 유지 시간 0.4초가 지나면
+모델로 제어를 돌려준다. 같은 통로에서 바로 재개입하지 않도록 이탈 확인을 거친다.
+보정 중 정면이 매우 가까워지거나(10백분위 0.4m 미만) 3초 안에 회전을
+완료하지 못하면 속도 0 명령을 보낸다. `s` 후 `l`로 보정 상태를 초기화할 수 있다.
+
+주요 실행 옵션은 `left_assist_steer`, `left_assist_speed`,
+`left_assist_front_min_distance`, `left_assist_front_distance`,
+`left_assist_left_distance`, `left_assist_model_steer_max`이며 단위는 rad, m/s, m이다.
+일반 가감속 제한은 계속 적용되고, 보정 실패 정지는 제한을 우회한다.
+원래 모델 출력은 `/agent/prediction`, 보정 및 제한 후 출력은
+`/agent/command_preview`와 `/drive`에 기록된다. 로스백에
+`/agent/assist_status`를 추가하면 `idle`, `turning`, `cooldown`, `blocked_*`
+전환도 확인할 수 있다. 키보드 정지와 dry-run 동작은 유지된다.
+
+이번 예선 실패 로스백에 맞춘 국소 규칙이다. 다른 왼쪽 개방 공간에서도
+동작할 수 있으며, 통로의 전역 연결이나 차량의 통과 가능성을 계산하지 않는다.
+기록 재생은 감지 시점과 출력만 검증한다. 보정 후 실제 경로와 완주는
+별도의 저속 실차 확인이 필요하다.

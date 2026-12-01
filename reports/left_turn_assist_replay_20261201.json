@@ -1,0 +1,130 @@
+{
+  "bag": "qualifying_mapping_model5_20261201_212510",
+  "protocol": "Open-loop replay of header-matched recorded scans and raw predictions. Same original scan trajectory; new commands do NOT alter future scans. This validates trigger timing and bounded command overrides only, not successful driving.",
+  "settings": {
+    "steer_rad": 0.45,
+    "turn_speed_cap_mps": 0.8,
+    "front_75percentile_trigger_m": 2.6,
+    "front_25percentile_min_m": 1.5,
+    "model_steer_max_rad": 0.2,
+    "left_85to95deg_25percentile_trigger_m": 3.0,
+    "consecutive_frames": 3,
+    "release_front25percentile_m": 3.0,
+    "minimum_hold_s": 0.4,
+    "max_hold_s": 3.0,
+    "blocked_front10percentile_m": 0.4,
+    "cooldown": "left opening below2m for10frames"
+  },
+  "processed_predictions": 1603,
+  "missing_scan_headers": 0,
+  "state_transitions": [
+    {
+      "t": 66.287113976,
+      "state": "idle",
+      "time_kst": "2026-12-01T21:26:41.579575+09:00"
+    },
+    {
+      "t": 97.940469926,
+      "state": "turning",
+      "time_kst": "2026-12-01T21:27:13.232931+09:00"
+    },
+    {
+      "t": 99.510032638,
+      "state": "blocked_front",
+      "time_kst": "2026-12-01T21:27:14.802494+09:00"
+    }
+  ],
+  "source_sha256": "99e127a2afbb42c01c7cfc86d02dd7f71e0acb8a4e674d5ff7e03aa51957871e",
+  "bag_sha256": "82f8dd3f6a15e79c67de0f9fa55f41d08d931bb1fb373c570cc93b4211be8440",
+  "default_enabled": false,
+  "figure": "figures/left_turn_assist_replay_20261201.png",
+  "scope": "Map-specific experimental post-processing. No training/model/ERPM gain changes.",
+  "tuning_history": [
+    "Initial geometry-only rule also triggered earlier at79.96s.",
+    "Adding minimum front clearance excluded that close corner, but another normally handled left corner at85.23s still triggered.",
+    "Final rule also checks model steer <=0.2rad; original already-strong left corner is preserved. It triggers only at97.94s in this one recorded episode. This episode was used for tuning and is not independent validation."
+  ],
+  "validation_limits": [
+    "Open-loop replay does not establish collision avoidance or successful handover after a changed vehicle path.",
+    "On unchanged original scans, rule remains turning until99.51s then requests immediate stop for near-front boundary. This is fallback behavior on the OLD path, not a prediction of a newly assisted drive.",
+    "No localization or global route matching: similar geometry elsewhere can trigger.",
+    "Actuator angle, tire slip and swept vehicle footprint are not estimated.",
+    "Synthetic unit/integration tests use ROS stubs locally; Jetson and physical behavior remain untested."
+  ],
+  "test_count": 58,
+  "analysis_script": "/home/jiwon/projects/qualifying_mapping_model5_20261201_212510_analysis/replay_left_assist.py",
+  "preview_rows_near_decision": [
+    {
+      "t": 97.809224131,
+      "model_steer": 0.26794710755348206,
+      "model_speed": 1.9793269634246826,
+      "assist_steer": 0.26794710755348206,
+      "assist_target": 1.5,
+      "limited_command": 1.5,
+      "state": "idle"
+    },
+    {
+      "t": 97.910673623,
+      "model_steer": 0.1691705286502838,
+      "model_speed": 2.0920069217681885,
+      "assist_steer": 0.1691705286502838,
+      "assist_target": 1.5,
+      "limited_command": 1.5,
+      "state": "idle"
+    },
+    {
+      "t": 98.009606479,
+      "model_steer": 0.15510933101177216,
+      "model_speed": 1.662733793258667,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 1.203201431999986,
+      "state": "turning"
+    },
+    {
+      "t": 98.111245157,
+      "model_steer": 0.10453322529792786,
+      "model_speed": 1.4435635805130005,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 0.8982853979999845,
+      "state": "turning"
+    },
+    {
+      "t": 98.209552726,
+      "model_steer": 0.0628281906247139,
+      "model_speed": 1.3190395832061768,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 0.8,
+      "state": "turning"
+    },
+    {
+      "t": 98.309424248,
+      "model_steer": -0.0547209307551384,
+      "model_speed": 1.3679978847503662,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 0.8,
+      "state": "turning"
+    },
+    {
+      "t": 98.410212965,
+      "model_steer": -0.16223903000354767,
+      "model_speed": 1.3481780290603638,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 0.8,
+      "state": "turning"
+    },
+    {
+      "t": 98.51065515,
+      "model_steer": -0.024313127622008324,
+      "model_speed": 1.3804924488067627,
+      "assist_steer": 0.45,
+      "assist_target": 0.8,
+      "limited_command": 0.8,
+      "state": "turning"
+    }
+  ]
+}

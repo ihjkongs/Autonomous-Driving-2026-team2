@@ -39,7 +39,15 @@ def _launch_agent(context):
         if keyboard not in ('true', 'false'):
             raise ValueError('keyboard_control must be true or false')
         parameters['keyboard_control'] = keyboard == 'true'
-    for key in ('speed_limit', 'max_acceleration', 'max_deceleration'):
+    assist = LaunchConfiguration('left_turn_assist').perform(context).strip().lower()
+    if assist:
+        if assist not in ('true', 'false'):
+            raise ValueError('left_turn_assist must be true or false')
+        parameters['left_turn_assist'] = assist == 'true'
+    for key in ('speed_limit', 'max_acceleration', 'max_deceleration',
+                'left_assist_steer', 'left_assist_speed',
+                'left_assist_front_distance', 'left_assist_left_distance',
+                'left_assist_front_min_distance', 'left_assist_model_steer_max'):
         override = LaunchConfiguration(key).perform(context).strip()
         if override:
             parameters[key] = float(override)
@@ -114,11 +122,18 @@ def generate_launch_description():
     keyboard_la = DeclareLaunchArgument(
         'keyboard_control', default_value='',
         description='Require l/s keyboard start/stop with heartbeat (default true)')
+    assist_la = DeclareLaunchArgument(
+        'left_turn_assist', default_value='',
+        description='Opt-in local left-corridor rule; default false')
+    assist_settings = [DeclareLaunchArgument(key, default_value='') for key in (
+        'left_assist_steer', 'left_assist_speed',
+        'left_assist_front_distance', 'left_assist_left_distance',
+        'left_assist_front_min_distance', 'left_assist_model_steer_max')]
     ld = LaunchDescription([
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
         dry_run_la, project_root_la, agent_python_la,
         speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
-        keyboard_la])
+        keyboard_la, assist_la] + assist_settings)
 
     agent_node = OpaqueFunction(
         function=_launch_agent,

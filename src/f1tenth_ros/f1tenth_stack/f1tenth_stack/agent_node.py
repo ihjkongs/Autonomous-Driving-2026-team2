@@ -20,6 +20,7 @@ from f1tenth_stack.policy_input import (
 )
 from f1tenth_stack.speed_limiter import SpeedLimiter
 from f1tenth_stack.standalone_policy import StandalonePolicy
+from f1tenth_stack.left_turn_assist import LeftTurnAssist
 
 
 def experiment_run(sim_path, name, index):
@@ -45,6 +46,11 @@ class AgentNode(Node):
             'enable_speed_limiter': True,
             'keyboard_control': True, 'keyboard_timeout': 0.5,
             'control_topic': '/agent/control',
+            'left_turn_assist': False, 'left_assist_steer': .45,
+            'left_assist_speed': .8, 'left_assist_front_distance': 2.6,
+            'left_assist_left_distance': 3.,
+            'left_assist_front_min_distance': 1.5,
+            'left_assist_model_steer_max': .2,
             'policy_file': '',
         }
         for key, value in defaults.items():
@@ -63,6 +69,12 @@ class AgentNode(Node):
         self.speed_limiter = SpeedLimiter(
             self.params['max_acceleration'], self.params['max_deceleration'],
             max_dt=min(0.1, self.params['scan_timeout']))
+        self.left_assist = (LeftTurnAssist(
+            self.params['left_assist_steer'], self.params['left_assist_speed'],
+            self.params['left_assist_front_distance'], self.params['left_assist_left_distance'],
+            self.params['left_assist_front_min_distance'], self.params['left_assist_model_steer_max'])
+            if self.params['left_turn_assist'] else None)
+        self.last_assist_state = None
         sim_path = Path(self.params['project_root']).expanduser().resolve() / 'src/f1tenth'
         if not self.params['policy_file'] and not sim_path.is_dir():
             raise ValueError('Set project_root to the repository containing src/f1tenth')
@@ -103,6 +115,7 @@ class AgentNode(Node):
             AckermannDriveStamped, self.params['prediction_topic'], 1)
         self.preview_pub = self.create_publisher(
             AckermannDriveStamped, self.params['command_preview_topic'], 1)
+        self.assist_status_pub = self.create_publisher(String, '/agent/assist_status', 1)
         self.drive_pub = None
         if not self.dry_run:
             self.drive_pub = self.create_publisher(
@@ -124,6 +137,10 @@ class AgentNode(Node):
                 self.params['prediction_topic'], self.params['speed_limit'],
                 self.params['max_acceleration'], self.params['max_deceleration'],
                 self.params['enable_speed_limiter']))
+        if self.left_assist is not None:
+            self.get_logger().info(
+                'Left-turn assist enabled: steer=%.3f rad, speed cap=%.2f m/s' % (
+                    self.left_assist.steer, self.left_assist.speed))
         if self.params['keyboard_control']:
             self.get_logger().info(
                 'Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; '
@@ -162,9 +179,20 @@ class AgentNode(Node):
             self.get_logger().info('Keyboard heartbeat lost; stopped. Press l to restart.')
         return self.keyboard_enabled
 
+    def report_assist_state(self):
+        if self.left_assist is not None and self.left_assist.state != self.last_assist_state:
+            status = String()
+            status.data = self.left_assist.state
+            self.assist_status_pub.publish(status)
+            self.get_logger().info('Left-turn assist: %s' % status.data)
+            self.last_assist_state = status.data
+
     def stop(self):
         # Stops bypass ordinary deceleration limiting, including in dry-run.
         self.speed_limiter.reset()
+        if self.left_assist is not None:
+            self.left_assist.reset()
+            self.report_assist_state()
         if self.policy_runtime is not None:
             self.policy_runtime.reset()
         self.last_valid_scan = None
@@ -210,8 +238,17 @@ class AgentNode(Node):
                 raise ValueError('Policy inference exceeded scan_timeout')
             now = time.monotonic()
             target_speed = min(speed, self.params['speed_limit'])
-            command_speed = (self.speed_limiter.update(target_speed, now)
-                             if self.params['enable_speed_limiter'] else target_speed)
+            command_steer = steer
+            if self.left_assist is not None:
+                command_steer, target_speed = self.left_assist.update(
+                    obs, steer, target_speed, now)
+                self.report_assist_state()
+            if self.left_assist is not None and self.left_assist.blocked:
+                self.speed_limiter.reset()
+                command_speed = 0.
+            else:
+                command_speed = (self.speed_limiter.update(target_speed, now)
+                                 if self.params['enable_speed_limiter'] else target_speed)
             self.last_valid_scan = now
             self.scan_count += 1
             msg = AckermannDriveStamped()
@@ -221,7 +258,7 @@ class AgentNode(Node):
             self.pred_pub.publish(msg)
             command = AckermannDriveStamped()
             command.header = scan.header
-            command.drive.steering_angle = steer
+            command.drive.steering_angle = command_steer
             command.drive.speed = command_speed
             self.preview_pub.publish(command)
             if self.drive_pub is not None:
@@ -230,9 +267,11 @@ class AgentNode(Node):
                 self.last_log = time.monotonic()
                 self.get_logger().info(
                     'scan=%d rays=%d frame=%s steer=%.3f rad speed=%.3f m/s '
-                    'target_speed=%.3f command_speed=%.3f m/s dry_run=%s' % (
+                    'target_speed=%.3f command_speed=%.3f m/s dry_run=%s '
+                    'command_steer=%.3f assist=%s' % (
                         self.scan_count, len(scan.ranges), scan.header.frame_id,
-                        steer, speed, target_speed, command_speed, self.dry_run))
+                        steer, speed, target_speed, command_speed, self.dry_run,
+                        command_steer, self.left_assist.state if self.left_assist else 'off'))
         except Exception as exc:
             self.last_valid_scan = None
             self.stop()

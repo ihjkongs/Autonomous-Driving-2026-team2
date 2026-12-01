@@ -16,4 +16,11 @@ agent_node:
     keyboard_control: true
     keyboard_timeout: 0.5
     control_topic: /agent/control
+    left_turn_assist: false
+    left_assist_steer: 0.45
+    left_assist_speed: 0.8
+    left_assist_front_distance: 2.6
+    left_assist_left_distance: 3.0
+    left_assist_front_min_distance: 1.5
+    left_assist_model_steer_max: 0.2
     scan_timeout: 0.2

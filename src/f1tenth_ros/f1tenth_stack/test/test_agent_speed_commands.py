@@ -347,3 +347,38 @@ def test_keyboard_client_does_not_queue_start_before_agent_subscribes(runner, mo
     node.key('s')
     node.heartbeat()
     assert sent == ['start', 'heartbeat', 'stop', 'stop']
+
+
+@pytest.mark.parametrize('preview_only', [True, False])
+def test_left_assist_preserves_raw_predictions_and_bypasses_slew_on_block(runner, preview_only):
+    AgentNode, clock, dry_run, scan = runner
+    dry_run[0] = preview_only
+    node = AgentNode()
+    module = sys.modules[AgentNode.__module__]
+    node.left_assist = module.LeftTurnAssist()
+    node.actor = lambda observation: NS(loc=torch.tensor([[.2, 1.]]))
+    angles = np.linspace(-2.35, 2.35, 1080)
+    values = np.ones(1080)
+    values[np.abs(angles) <= np.deg2rad(10)] = 2.
+    values[(angles >= np.deg2rad(85)) & (angles <= np.deg2rad(95))] = 6.
+    scan.ranges = values.tolist()
+    for t in [0., .025, .05, .075]:
+        clock[0] = t
+        node.scan_callback(scan)
+    assert node.pred_pub.messages[-1].drive.steering_angle == pytest.approx(.096)
+    assert node.pred_pub.messages[-1].drive.speed == 4.
+    assert node.preview_pub.messages[-1].drive.steering_angle == .45
+    assert node.preview_pub.messages[-1].drive.speed > 0
+    values[np.abs(angles) <= np.deg2rad(10)] = .3
+    scan.ranges = values.tolist()
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.left_assist.blocked
+    assert node.preview_pub.messages[-1].drive.speed == 0
+    assert node.speed_limiter.speed == 0
+    if preview_only:
+        assert node.drive_pub is None
+    else:
+        assert node.drive_pub.messages[-1].drive.speed == 0
+    node.stop()
+    assert node.left_assist.state == 'idle'
