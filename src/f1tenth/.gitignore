@@ -49,3 +49,11 @@ __pycache__
 /results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/*
 !/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts
 !/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/deployment.json
+
+# Experiment 8: qualifying-only frozen LiDAR policy and deployment provenance.
+!/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/
+/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/*
+!/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/
+/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/*
+!/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+!/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/deployment.json

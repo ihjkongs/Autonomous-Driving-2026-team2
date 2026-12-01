@@ -1,0 +1,96 @@
+lat3.0_look0.35:
+  lateral_acceleration: 3.0
+  tlad: 0.35
+  lookahead_time: 0.02
+  max_lookahead: 0.55
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat3p0
+lat3.0_look0.45:
+  lateral_acceleration: 3.0
+  tlad: 0.45
+  lookahead_time: 0.02
+  max_lookahead: 0.65
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat3p0
+lat3.0_look0.55:
+  lateral_acceleration: 3.0
+  tlad: 0.55
+  lookahead_time: 0.02
+  max_lookahead: 0.75
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat3p0
+lat3.0_look0.65:
+  lateral_acceleration: 3.0
+  tlad: 0.65
+  lookahead_time: 0.02
+  max_lookahead: 0.8500000000000001
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat3p0
+lat4.0_look0.35:
+  lateral_acceleration: 4.0
+  tlad: 0.35
+  lookahead_time: 0.02
+  max_lookahead: 0.55
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat4p0
+lat4.0_look0.45:
+  lateral_acceleration: 4.0
+  tlad: 0.45
+  lookahead_time: 0.02
+  max_lookahead: 0.65
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat4p0
+lat4.0_look0.55:
+  lateral_acceleration: 4.0
+  tlad: 0.55
+  lookahead_time: 0.02
+  max_lookahead: 0.75
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat4p0
+lat4.0_look0.65:
+  lateral_acceleration: 4.0
+  tlad: 0.65
+  lookahead_time: 0.02
+  max_lookahead: 0.8500000000000001
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat4p0
+lat5.0_look0.35:
+  lateral_acceleration: 5.0
+  tlad: 0.35
+  lookahead_time: 0.02
+  max_lookahead: 0.55
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat5p0
+lat5.0_look0.45:
+  lateral_acceleration: 5.0
+  tlad: 0.45
+  lookahead_time: 0.02
+  max_lookahead: 0.65
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat5p0
+lat5.0_look0.55:
+  lateral_acceleration: 5.0
+  tlad: 0.55
+  lookahead_time: 0.02
+  max_lookahead: 0.75
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat5p0
+lat5.0_look0.65:
+  lateral_acceleration: 5.0
+  tlad: 0.65
+  lookahead_time: 0.02
+  max_lookahead: 0.8500000000000001
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat5p0
+lat6.0_look0.35:
+  lateral_acceleration: 6.0
+  tlad: 0.35
+  lookahead_time: 0.02
+  max_lookahead: 0.55
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat6p0
+lat6.0_look0.45:
+  lateral_acceleration: 6.0
+  tlad: 0.45
+  lookahead_time: 0.02
+  max_lookahead: 0.65
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat6p0
+lat6.0_look0.55:
+  lateral_acceleration: 6.0
+  tlad: 0.55
+  lookahead_time: 0.02
+  max_lookahead: 0.75
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat6p0
+lat6.0_look0.65:
+  lateral_acceleration: 6.0
+  tlad: 0.65
+  lookahead_time: 0.02
+  max_lookahead: 0.8500000000000001
+  raceline_directory: map_datasets/qualifying_20261201/racelines/lat6p0

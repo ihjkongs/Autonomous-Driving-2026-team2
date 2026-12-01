@@ -1,0 +1,9 @@
+lat3_look05: {lateral_acceleration: 3.0, tlad: 0.5, max_lookahead: 0.8}
+lat3_look07: {lateral_acceleration: 3.0, tlad: 0.7, max_lookahead: 1.0}
+lat3_look09: {lateral_acceleration: 3.0, tlad: 0.9, max_lookahead: 1.2}
+lat4_look05: {lateral_acceleration: 4.0, tlad: 0.5, max_lookahead: 0.8}
+lat4_look07: {lateral_acceleration: 4.0, tlad: 0.7, max_lookahead: 1.0}
+lat4_look09: {lateral_acceleration: 4.0, tlad: 0.9, max_lookahead: 1.2}
+lat5_look05: {lateral_acceleration: 5.0, tlad: 0.5, max_lookahead: 0.8}
+lat5_look07: {lateral_acceleration: 5.0, tlad: 0.7, max_lookahead: 1.0}
+lat5_look09: {lateral_acceleration: 5.0, tlad: 0.9, max_lookahead: 1.2}

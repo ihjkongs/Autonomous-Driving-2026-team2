@@ -1,0 +1,70 @@
+{
+  "name": "Qualifying_20261201",
+  "source": "maps/qualifying_20261201",
+  "source_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+  "base_link_not_laser": true,
+  "loops_aggregated": 13,
+  "loop_time_ranges_s": [
+    [
+      85.014080498,
+      124.083939743
+    ],
+    [
+      124.083939743,
+      162.444755223
+    ],
+    [
+      162.444755223,
+      200.205961748
+    ],
+    [
+      200.205961748,
+      237.576123802
+    ],
+    [
+      237.576123802,
+      274.63491709
+    ],
+    [
+      274.63491709,
+      311.526934811
+    ],
+    [
+      311.526934811,
+      348.197321053
+    ],
+    [
+      348.197321053,
+      384.857506689
+    ],
+    [
+      384.857506689,
+      421.318949933
+    ],
+    [
+      421.318949933,
+      457.788112968
+    ],
+    [
+      457.788112968,
+      494.168680478
+    ],
+    [
+      494.168680478,
+      530.528597917
+    ],
+    [
+      530.528597917,
+      566.888693845
+    ]
+  ],
+  "reference_length_m": 57.813247684276206,
+  "reference_points": 386,
+  "minimum_reference_clearance_m": 0.3395956071297605,
+  "route": "Median chronological successful base_link loops; no topology inferred from nearest branches.",
+  "source_sha256": {
+    "trajectory.csv": "9da89b606be37cf6c46f439a1d07af378be3fa5ab170aab42a529971a018a363",
+    "map_sim.png": "210b2ca67c34fb943730e8e5553fea7805438480c058daea49d5b192f97ceafa",
+    "map_sim.yaml": "192f8b2c5f2b0173e3fe9fb40d563917e45f0dfa9b27413cddc5b8e48367a836"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "maps": [
+    {
+      "name": "Qualifying_20261201",
+      "split": "train",
+      "group": "qualifying_real",
+      "files": {
+        "Qualifying_20261201_map.yaml": "687136b94a90b65a7c49604ad8e7ff4007db2391e5530b79e806a7feb9d5b9a9",
+        "Qualifying_20261201_map.png": "210b2ca67c34fb943730e8e5553fea7805438480c058daea49d5b192f97ceafa",
+        "Qualifying_20261201_centerline.csv": "235d48070b832ae363ef43daadbf0aff864de3ae4f966574440d49eae5465f6b"
+      }
+    }
+  ]
+}

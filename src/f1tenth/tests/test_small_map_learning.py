@@ -40,6 +40,43 @@ def test_heldout_collection_rejected_before_writing(tmp_path):
     assert not (tmp_path/'data').exists()
 
 
+def test_collection_uses_all_explicit_episode_seeds(monkeypatch, tmp_path):
+    from concurrent.futures import Future
+    from pathlib import Path
+    import utils.small_map_learning as module
+    import utils.expert_data as expert_data
+    jobs = []
+
+    class Pool:
+        def __init__(self, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def submit(self, function, job):
+            jobs.append(job)
+            directory = Path(job[5])
+            for name, array in [('scans', np.ones((1, 1080), np.float32)),
+                                ('actions', np.zeros((1, 2), np.float32)),
+                                ('mask', np.ones(1, bool))]:
+                np.save(directory/(name+'.npy'), array)
+            future = Future()
+            future.set_result(dict(directory=str(directory), map=job[1],
+                                   steps=1, label_examples=1, outcome='complete'))
+            return future
+
+    monkeypatch.setattr(module, 'ProcessPoolExecutor', Pool)
+    monkeypatch.setattr(expert_data, 'signature', lambda config: 'test')
+    result = collect(None, ['track'], [], tmp_path/'data', seeds=(11, 12, 13, 14))
+    assert [job[3] for job in jobs] == [11, 12, 13, 14]
+    assert [job[2] for job in jobs] == ['cl_grid_static', 'cl_random_static']*2
+    assert result['rows'] == 4 and len(result['episodes']) == 4
+
+
 def test_disk_sampler_excludes_masked_labels_and_pads_history(tmp_path):
     np.save(tmp_path/'scans.npy',np.repeat(np.arange(5,dtype=np.float32)[:,None],1080,axis=1))
     np.save(tmp_path/'actions.npy',np.column_stack([np.arange(5),np.zeros(5)]).astype(np.float32))

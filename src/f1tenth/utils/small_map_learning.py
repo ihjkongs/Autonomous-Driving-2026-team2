@@ -123,11 +123,13 @@ def _collect(job):
 def collect(args,maps,forbidden,output,workers=8,recovery_actor=None,recovery_scale=None,
             beta=.15,laps=2,seeds=(124,2026)):
     if set(maps)&set(forbidden):raise ValueError('Validation maps cannot enter label collection')
+    if not seeds:raise ValueError('At least one collection seed is required')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     recovery=recovery_actor is not None
     jobs=[]
     for name in maps:
-        for mode,seed in [('cl_grid_static',seeds[0]),('cl_random_static',seeds[1])]:
+        for index,seed in enumerate(seeds):
+            mode = 'cl_grid_static' if index % 2 == 0 else 'cl_random_static'
             directory=output/f'episode{len(jobs):05d}';directory.mkdir()
             jobs.append((args,name,mode,seed,laps,str(directory),recovery,beta))
     kwargs=dict(max_workers=workers,mp_context=get_context('spawn'))
