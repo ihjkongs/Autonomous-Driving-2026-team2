@@ -5,7 +5,7 @@ import numpy as np
 
 class LeftTurnAssist:
     def __init__(self, steer=.45, speed=.8, front_distance=2.6, left_distance=3.,
-                 front_min_distance=1.5, model_steer_max=.2):
+                 front_min_distance=1.5, model_steer_max=.35):
         values = (steer, speed, front_distance, left_distance, front_min_distance)
         if (not all(math.isfinite(x) and x > 0 for x in values) or steer > .48 or
                 front_min_distance >= front_distance):
@@ -42,6 +42,12 @@ class LeftTurnAssist:
         left_clear = float(np.quantile(scan[self.left_mask], .25))
         if self.blocked:
             return 0., 0.
+        # Check before idle/cooldown early returns: a missed turn trigger must
+        # never disable this last-resort frontal stop. It stays latched until
+        # reset by the operator; it is not a stopping-distance guarantee.
+        if front_near < .4:
+            self.state = 'blocked_front'
+            return 0., 0.
         if self.state == 'cooldown':
             # Re-arm only after leaving this opening, avoiding immediate retrigger.
             self.closed_frames = self.closed_frames + 1 if left_clear < 2. else 0
@@ -57,10 +63,6 @@ class LeftTurnAssist:
                 return steer, speed
             self.started = now
             self.state = 'turning'
-        # Do not continue an uncompleted turn into a very near frontal boundary.
-        if front_near < .4:
-            self.state = 'blocked_front'
-            return 0., 0.
         if now - self.started >= 3.:
             self.state = 'blocked_timeout'
             return 0., 0.

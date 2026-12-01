@@ -44,6 +44,27 @@ def test_model_already_turning_strongly_left_does_not_trigger():
     assert rule.state == 'idle'
 
 
+def test_moderate_left_steering_still_needs_persistent_assistance():
+    rule = LeftTurnAssist()
+    for i, steer in enumerate([.31, .29, .28]):
+        result = rule.update(scene(), steer, 1.4, i*.025)
+    assert result == (.45, .8)
+    assert rule.state == 'turning'
+    assert rule.update(scene(left=1.3), .06, 1.4, .2) == (.45, .8)
+
+
+@pytest.mark.parametrize('state', ['idle', 'cooldown'])
+def test_front_stop_also_applies_without_an_active_turn(state):
+    rule = LeftTurnAssist()
+    rule.state = state
+    # Even no left opening or a strong model turn must not bypass the stop.
+    assert rule.update(scene(front=.3, left=1.), .4, 3., 0.) == (0., 0.)
+    assert rule.state == 'blocked_front'
+    assert rule.update(scene(front=5.), -.1, 3., .1) == (0., 0.)
+    rule.reset()
+    assert rule.update(scene(front=5.), -.1, 3., .2) == (-.1, 3.)
+
+
 def test_front_handover_requires_hold_and_cooldown_requires_leaving_opening():
     rule = LeftTurnAssist()
     activate(rule)

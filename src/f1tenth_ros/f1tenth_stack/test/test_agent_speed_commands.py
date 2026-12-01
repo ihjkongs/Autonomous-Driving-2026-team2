@@ -382,3 +382,25 @@ def test_left_assist_preserves_raw_predictions_and_bypasses_slew_on_block(runner
         assert node.drive_pub.messages[-1].drive.speed == 0
     node.stop()
     assert node.left_assist.state == 'idle'
+
+
+@pytest.mark.parametrize('state', ['idle', 'cooldown'])
+def test_front_stop_bypasses_deceleration_even_without_turn_trigger(runner, state):
+    AgentNode, clock, dry_run, scan = runner
+    dry_run[0] = False
+    node = AgentNode()
+    module = sys.modules[AgentNode.__module__]
+    node.left_assist = module.LeftTurnAssist()
+    node.left_assist.state = state
+    node.actor = lambda observation: NS(loc=torch.tensor([[.8, 1.]]))
+    node.speed_limiter.speed = 3.
+    node.speed_limiter.last_time = 0.
+    values = np.ones(1080)
+    values[np.abs(np.linspace(-2.35, 2.35, 1080)) <= np.deg2rad(10)] = .3
+    scan.ranges = values.tolist()
+    clock[0] = .025
+    node.scan_callback(scan)
+    assert node.left_assist.state == 'blocked_front'
+    assert node.pred_pub.messages[-1].drive.speed == 4.
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    assert node.speed_limiter.speed == 0.

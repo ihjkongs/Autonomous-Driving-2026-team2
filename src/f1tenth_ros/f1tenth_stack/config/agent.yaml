@@ -22,5 +22,6 @@ agent_node:
     left_assist_front_distance: 2.6
     left_assist_left_distance: 3.0
     left_assist_front_min_distance: 1.5
-    left_assist_model_steer_max: 0.2
+    # Moderate model steering does not prove that the left turn will complete.
+    left_assist_model_steer_max: 0.35
     scan_timeout: 0.2

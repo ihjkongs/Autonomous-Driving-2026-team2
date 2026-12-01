@@ -50,7 +50,7 @@ class AgentNode(Node):
             'left_assist_speed': .8, 'left_assist_front_distance': 2.6,
             'left_assist_left_distance': 3.,
             'left_assist_front_min_distance': 1.5,
-            'left_assist_model_steer_max': .2,
+            'left_assist_model_steer_max': .35,
             'policy_file': '',
         }
         for key, value in defaults.items():
