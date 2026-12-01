@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-01",
+  "source_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+  "source_bag_duration_s": 604.370021689,
+  "source_scan_count": 23256,
+  "mapping_time_window_bag_s": [
+    56.045795757,
+    592.028708182
+  ],
+  "mapping_time_window_kst": [
+    "2026-12-01T21:49:48.821125+09:00",
+    "2026-12-01T21:58:44.804037+09:00"
+  ],
+  "resolution_m_per_pixel": 0.05,
+  "image_size_pixels": [
+    465,
+    193
+  ],
+  "map_extent_m": [
+    23.25,
+    9.65
+  ],
+  "origin": [
+    -3.275,
+    -6.674999999999999,
+    0.0
+  ],
+  "coordinate_frame": "First selected LiDAR scan at x=0,y=0,yaw=0. ROS right-handed x forward, y left. Laser is0.13m ahead of base_link. Image top is positive map y.",
+  "estimated_travel_m": 835.5017908917887,
+  "trajectory_bounds_m": [
+    [
+      -0.30494617761026854,
+      -5.332218449542519
+    ],
+    [
+      18.12468989867549,
+      1.612888888498723
+    ]
+  ],
+  "method": [
+    "Read ROS2 CDR messages from SQLite without ROS installation.",
+    "Reject invalid returns, use range <=8m for geometry, deskew approximately to scan midpoint from short-time odometry speed/yaw.",
+    "Point-to-line scan registration with odometry prior;5,351 keyframes at roughly10Hz.",
+    "Nominate repeated locations using assist events, accept only geometrically matched scans;13 accepted anchor loop closures.",
+    "Optimize SE(2) pose graph with analytic sparse Jacobian; add590 cross-pass geometric constraints.",
+    "Use corrected poses and CoreSLAM occupancy integration for5cm grid.",
+    "Crop observed bounds plus0.5m margin; preserve unknown in ROS map and mark unknown blocked only in separate simulator raster."
+  ],
+  "quality": {
+    "graph": {
+      "cost": 9.843917796151413,
+      "nfev": 43,
+      "success": true,
+      "message": "`ftol` termination condition is satisfied.",
+      "max_loop_translation_residual_m": 0.015498329597811973
+    },
+    "accepted_anchor_closures": 13,
+    "additional_cross_pass_closures": 590,
+    "lidar_keyframe_count": 5351,
+    "trajectory_on_occupied_fraction": 0.0,
+    "trajectory_on_observed_free_fraction": 1.0,
+    "trajectory_free_component_ids": [
+      1
+    ],
+    "intermediate_scan_endpoint_error_m": {
+      "scans": 268,
+      "points": 283749,
+      "median": 0.0,
+      "p90": 0.15000000000000002,
+      "p95": 0.29154759474226505,
+      "within_0p10m_fraction": 0.8673898410214661,
+      "note": "Nearest occupied pixel distance on intermediate scans, without survey truth; measures internal consistency only."
+    }
+  },
+  "assist_turn_entries": 14,
+  "assist_block_entries": 0,
+  "user_observation": "Approximately10 laps without issues; exact lap count not independently established.",
+  "fault_counts": {
+    "0": 19983
+  },
+  "artifacts": {
+    "ros_map_yaml": "map.yaml",
+    "ros_map_image": "map.pgm",
+    "viewable_image": "map.png",
+    "simulator_yaml": "map_sim.yaml",
+    "simulator_image": "map_sim.png",
+    "probability_image": "map_probability.png",
+    "preview": "preview.png",
+    "trajectory": "trajectory.csv"
+  },
+  "limitations": [
+    "No surveyed dimensions or ground-truth poses: this is a SLAM estimate, not a certified geometric survey.",
+    "Unseen areas remain unknown. map_sim.png conservatively blocks unknown; it has no centreline CSV and is not yet a complete F1TENTH track package.",
+    "Observed objects and boundaries are retained; no manual track editing or fabricated free space.",
+    "Only moving autonomous intervals used; startup, pauses and post-stop handling excluded.",
+    "Loop alignment residuals and endpoint scores are internal consistency measures, not absolute centimetre accuracy."
+  ],
+  "dependencies": {
+    "breezyslam_url": "https://github.com/simondlevy/BreezySLAM",
+    "breezyslam_commit": "1170285cd42a88300eddd275fc3df36e642e3a2e",
+    "numpy": "1.24.4"
+  },
+  "analysis_directory": "/home/jiwon/projects/Autonomous-Driving-2026-team2/../qualifying_mapping_model5_leftassist_20261201_214851_analysis",
+  "sha256": {
+    "map.pgm": "d41ad1f070ad36a7930f5033b3e6f11cde0359c3f12a392d78e1281ddfb5ecb9",
+    "map.png": "5927faeb64bd59a18fc4726c3e53e673e0b1fe86fa769423532c9a4d02eb7762",
+    "map.yaml": "105c44c99fc5ba5135bdd427ae4cb80fe4a7186b05f1b8fc81dcc785772ef04f",
+    "map_sim.png": "210b2ca67c34fb943730e8e5553fea7805438480c058daea49d5b192f97ceafa",
+    "map_sim.yaml": "192f8b2c5f2b0173e3fe9fb40d563917e45f0dfa9b27413cddc5b8e48367a836",
+    "trajectory.csv": "9da89b606be37cf6c46f439a1d07af378be3fa5ab170aab42a529971a018a363"
+  }
+}
