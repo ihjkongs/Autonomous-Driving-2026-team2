@@ -1,6 +1,7 @@
 """Verify command routing and stop bypass using ROS stubs and a fixed actor."""
 import copy
 import importlib.util
+import json
 import pickle
 import sys
 import types
@@ -445,3 +446,59 @@ def test_response_correction_preserves_nominal_and_prediction_and_stop(runner, p
     scan.ranges[0] = float('nan')
     node.scan_callback(scan)
     assert node.preview_pub.messages[-1].drive.speed == 0.
+
+
+def test_six_mps_profile_requires_explicit_experiment_and_keyboard_still_stops(
+        runner, monkeypatch, tmp_path):
+    AgentNode, clock, _, scan = runner
+    module = sys.modules[AgentNode.__module__]
+    profile = tmp_path/'response.json'
+    profile.write_text(json.dumps(dict(
+        schema='f1tenth-response-compensation-v1', max_input_speed_mps=3.,
+        closed_loop_gate_passed=False,
+        steering=dict(gain=1.1, offset_rad=.01, lead_s=.05,
+                      derivative_filter_s=.03, max_correction_rad=.12, max_output_rad=.48),
+        speed=dict(gain=.93, offset_mps=.1))))
+    overrides = dict(policy_file='/model/driving_policy.ts', speed_limit=6.,
+                     response_compensation_file=str(profile),
+                     response_compensation_mode='active', keyboard_control=True)
+    base = AgentNode.__bases__[0]
+    original = base.get_parameter
+    monkeypatch.setattr(base, 'get_parameter', lambda self, key:
+                        NS(value=overrides[key]) if key in overrides else original(self, key))
+
+    class Runtime:
+        metadata = dict(obs_dim=4320)
+        def __init__(self, *args):
+            pass
+        def predict(self, *args):
+            return .25, 6.
+        def reset(self):
+            pass
+
+    monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
+    with pytest.raises(ValueError, match='data range'):
+        AgentNode()
+    overrides['response_compensation_experimental_max_speed'] = 6.
+    node = AgentNode()
+    assert node.response_compensator.extrapolating
+    node.scan_callback(scan)
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    node.control_callback(NS(data='start'))
+    for t in np.arange(0., 4., .025):
+        clock[0] = float(t)
+        node.control_callback(NS(data='heartbeat'))
+        node.scan_callback(scan)
+    assert node.pred_pub.messages[-1].drive.speed == 6.
+    assert node.nominal_pub.messages[-1].drive.speed == 6.
+    assert node.drive_pub.messages[-1].drive.speed == pytest.approx(5.68)
+    node.control_callback(NS(data='stop'))
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    node.control_callback(NS(data='start'))
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    clock[0] += .6
+    node.watchdog()
+    assert not node.keyboard_enabled
+    assert node.drive_pub.messages[-1].drive.speed == 0.

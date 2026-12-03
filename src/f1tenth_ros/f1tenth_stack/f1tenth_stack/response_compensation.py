@@ -15,7 +15,8 @@ def clip(value, lower, upper):
 
 
 class ResponseCompensator:
-    def __init__(self, profile, speed_limit, acceleration, deceleration):
+    def __init__(self, profile, speed_limit, acceleration, deceleration,
+                 experimental_max_speed=0.):
         if profile.get('schema') != 'f1tenth-response-compensation-v1':
             raise ValueError('Unsupported response compensation profile')
         if profile.get('offline_gate_passed', True) is not True:
@@ -23,8 +24,16 @@ class ResponseCompensator:
         self.closed_loop_gate_passed = profile.get('closed_loop_gate_passed')
         self.speed_limit = float(speed_limit)
         self.validated_max = float(profile['max_input_speed_mps'])
-        if not 0 < self.speed_limit <= self.validated_max:
+        self.experimental_max_speed = float(experimental_max_speed)
+        if (not math.isfinite(self.experimental_max_speed) or
+                not 0 <= self.experimental_max_speed <= 6.):
+            raise ValueError('Experimental response speed must be between 0 and 6m/s')
+        if not math.isfinite(self.validated_max) or self.validated_max <= 0:
+            raise ValueError('Invalid response-profile data range')
+        allowed_max = max(self.validated_max, self.experimental_max_speed)
+        if not 0 < self.speed_limit <= allowed_max:
             raise ValueError('Speed limit exceeds response-profile data range')
+        self.extrapolating = self.speed_limit > self.validated_max
         steering, speed = profile['steering'], profile['speed']
         self.gain = float(steering['gain'])
         self.offset = float(steering['offset_rad'])
@@ -50,10 +59,12 @@ class ResponseCompensator:
         self.reset()
 
     @classmethod
-    def from_file(cls, path, speed_limit, acceleration, deceleration):
+    def from_file(cls, path, speed_limit, acceleration, deceleration,
+                  experimental_max_speed=0.):
         with Path(path).expanduser().open() as stream:
             profile = json.load(stream)
-        return cls(profile, speed_limit, acceleration, deceleration)
+        return cls(profile, speed_limit, acceleration, deceleration,
+                   experimental_max_speed=experimental_max_speed)
 
     def reset(self):
         self.previous = None

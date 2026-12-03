@@ -790,6 +790,26 @@ python src/f1tenth/evaluate_response_compensation.py \
 원본 결과를 덮어쓸 때만 --overwrite를 사용한다. 폐루프 검증은 별도 실행하며
 프로필의 closed_loop_gate_passed와 recommended_mode에 결과를 기록한다.
 
+상한 3 실차 기록 drive_model8_response_active_limit3_20261203_165314에서는
+사용자가 충돌 없이 반복 주행 후 정지했다고 보고했다. 약167초의 유효 주행에서
+보정 후보와 /drive 및 mux 출력이 일치했고, 기록된 VESC 오류는 없었다.
+이는 이 트랙의 상한3 조건에서 얻은 실험 결과이며 고속 검증을 뜻하지 않는다.
+
+사용자가 요청한 상한6 직접 시험은 다음 두 인자를 **함께** 지정한다.
+
+~~~bash
+speed_limit:=6.0 \
+response_compensation_experimental_max_speed:=6.0
+~~~
+
+프로필 파일과 active 인자는 위와 동일하다. 실험 인자의 기본값은0(범위 확대 없음)이며,
+현재 지원하는 실험 상한은6이다. 프로필의 원래 데이터 범위3과 계수를 변경하지 않고
+기존 계수를 고속으로 외삽한다. 시작 로그에 데이터 범위와 요청 상한을 따로 출력한다.
+가감속 제한2/3, 조향 보정 폭·출력 한계, 키보드 정지·heartbeat·scan watchdog는 유지된다.
+현재 속도 보정식은 입력6을 약5.66m/s의 최종 명령으로 바꾸며, 지면 속도6을 보장하지 않는다.
+단계별 시험을 거치지 않은 고속 실험으로, 주행 안정성이 검증된 설정은 아니다.
+설정 변경은 정지 후 런치를 재시작해야 적용된다.
+
 상세 근거: [응답 비교/보정 보고서](../../reports/model8_response_compensation_20261203.json),
 [궤적·명령·응답 그림](../../reports/model8_response_compensation_20261203_artifacts/comparison.png),
 [폐루프 검증](../../reports/model8_response_closed_loop_20261203.json).

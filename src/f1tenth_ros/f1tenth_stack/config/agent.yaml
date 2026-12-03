@@ -9,6 +9,7 @@ agent_node:
     nominal_command_topic: /agent/nominal_command
     response_compensation_file: ''  # opt-in; raw model predictions remain unchanged
     response_compensation_mode: shadow  # compute/log candidate without applying it
+    response_compensation_experimental_max_speed: 0.0  # 0 disables speed extrapolation; explicit experiment up to 6
     compensated_candidate_topic: /agent/compensated_candidate
     dry_run: true
     device: auto

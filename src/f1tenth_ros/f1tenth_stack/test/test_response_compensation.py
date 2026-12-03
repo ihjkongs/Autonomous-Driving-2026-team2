@@ -77,3 +77,28 @@ def test_profile_is_required_and_cannot_be_extrapolated_silently(tmp_path):
     bad['offline_gate_passed'] = False
     with pytest.raises(ValueError):
         ResponseCompensator(bad, 3., 2., 3.)
+
+
+def test_explicit_six_mps_experiment_keeps_limits_and_data_provenance(tmp_path):
+    p = tmp_path/'profile.json'
+    p.write_text(json.dumps(profile()))
+    c = ResponseCompensator.from_file(p, 6., 2., 3., experimental_max_speed=6.)
+    assert c.extrapolating and c.validated_max == 3.
+    assert json.loads(p.read_text())['max_input_speed_mps'] == 3.
+    previous = 0.
+    for i, t in enumerate(np.arange(0, 5., .025)):
+        steering = .45 if i % 10 < 5 else -.45
+        st, sp = c.update(steering, 6., float(t))
+        assert abs(st) <= .48 and abs(st-steering) <= .12+1e-10
+        assert 0 <= sp <= 6.
+        assert -3.*.025-1e-10 <= sp-previous <= 2.*.025+1e-10
+        previous = sp
+    assert sp == pytest.approx(.93*6.+.1)
+    assert c.update(.45, 0., 5.)[1] == 0.
+    c.reset()
+    assert c.update(.45, 6., 6.)[1] == 0.
+    with pytest.raises(ValueError):
+        ResponseCompensator(profile(), 6., 2., 3., experimental_max_speed=5.)
+    for invalid in [-1., 6.01, float('nan'), float('inf')]:
+        with pytest.raises(ValueError):
+            ResponseCompensator(profile(), 6., 2., 3., experimental_max_speed=invalid)

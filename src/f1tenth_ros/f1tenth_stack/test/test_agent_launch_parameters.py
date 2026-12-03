@@ -21,7 +21,9 @@ ROOT = Path(__file__).parents[1]
                                       'response_compensation_file': '/project/config/response.json',
                                       'response_compensation_mode': 'shadow'},
                                      {'response_compensation_file': '/project/config/response.json',
-                                      'response_compensation_mode': 'active'}])
+                                      'response_compensation_mode': 'active',
+                                      'speed_limit': '6.0',
+                                      'response_compensation_experimental_max_speed': '6.0'}])
 def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path):
     source = ast.parse((ROOT / 'launch/bringup_launch.py').read_text())
     function = next(n for n in source.body
@@ -66,3 +68,5 @@ def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path)
         assert parameters['response_compensation_file'] == overrides['response_compensation_file']
     if 'response_compensation_mode' in overrides:
         assert parameters['response_compensation_mode'] == overrides['response_compensation_mode']
+    if 'response_compensation_experimental_max_speed' in overrides:
+        assert parameters['response_compensation_experimental_max_speed'] == 6.

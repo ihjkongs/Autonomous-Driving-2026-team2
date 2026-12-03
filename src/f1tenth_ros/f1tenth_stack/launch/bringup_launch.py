@@ -53,6 +53,7 @@ def _launch_agent(context):
             raise ValueError('left_turn_assist must be true or false')
         parameters['left_turn_assist'] = assist == 'true'
     for key in ('speed_limit', 'max_acceleration', 'max_deceleration',
+                'response_compensation_experimental_max_speed',
                 'left_assist_steer', 'left_assist_speed',
                 'left_assist_front_distance', 'left_assist_left_distance',
                 'left_assist_front_min_distance', 'left_assist_model_steer_max'):
@@ -126,6 +127,9 @@ def generate_launch_description():
     response_mode_la = DeclareLaunchArgument(
         'response_compensation_mode', default_value='',
         description='shadow logs candidate only (default); active applies experimental correction')
+    response_experimental_la = DeclareLaunchArgument(
+        'response_compensation_experimental_max_speed', default_value='',
+        description='Explicit response speed extrapolation maximum (0 disables; up to 6m/s)')
     acceleration_la = DeclareLaunchArgument(
         'max_acceleration', default_value='', description='Override command acceleration in m/s^2')
     deceleration_la = DeclareLaunchArgument(
@@ -147,7 +151,8 @@ def generate_launch_description():
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
         dry_run_la, project_root_la, agent_python_la,
         speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
-        keyboard_la, assist_la, response_la, response_mode_la] + assist_settings)
+        keyboard_la, assist_la, response_la, response_mode_la,
+        response_experimental_la] + assist_settings)
 
     agent_node = OpaqueFunction(
         function=_launch_agent,

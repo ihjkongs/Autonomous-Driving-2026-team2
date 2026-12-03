@@ -44,6 +44,7 @@ class AgentNode(Node):
             'nominal_command_topic': '/agent/nominal_command',
             'response_compensation_file': '',
             'response_compensation_mode': 'shadow',
+            'response_compensation_experimental_max_speed': 0.0,
             'compensated_candidate_topic': '/agent/compensated_candidate',
             'dry_run': True, 'device': 'auto', 'laser_yaw_offset': 0.0,
             'speed_limit': 1.0, 'scan_timeout': 0.2,
@@ -84,7 +85,8 @@ class AgentNode(Node):
                 profile_path = Path(self.params['project_root']).expanduser() / profile_path
             self.response_compensator = ResponseCompensator.from_file(
                 profile_path, self.params['speed_limit'],
-                self.params['max_acceleration'], self.params['max_deceleration'])
+                self.params['max_acceleration'], self.params['max_deceleration'],
+                experimental_max_speed=self.params['response_compensation_experimental_max_speed'])
         self.left_assist = (LeftTurnAssist(
             self.params['left_assist_steer'], self.params['left_assist_speed'],
             self.params['left_assist_front_distance'], self.params['left_assist_left_distance'],
@@ -161,6 +163,14 @@ class AgentNode(Node):
             self.get_logger().info('Response compensation profile: %s; mode=%s' %
                                    (self.params['response_compensation_file'],
                                     self.params['response_compensation_mode']))
+            if self.response_compensator.extrapolating:
+                self.get_logger().info(
+                    'EXPERIMENTAL response extrapolation: data range <=%.2f m/s; '
+                    'requested cap=%.2f m/s; explicit experimental maximum=%.2f m/s. '
+                    'Coefficients are unchanged; high-speed performance is unverified.' % (
+                        self.response_compensator.validated_max,
+                        self.params['speed_limit'],
+                        self.response_compensator.experimental_max_speed))
             if (self.params['response_compensation_mode'] == 'active' and
                     self.response_compensator.closed_loop_gate_passed is False):
                 self.get_logger().error(
