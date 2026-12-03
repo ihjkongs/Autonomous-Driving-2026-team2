@@ -29,6 +29,14 @@ def _launch_agent(context):
     policy_file = LaunchConfiguration('policy_file').perform(context).strip()
     if policy_file:
         parameters['policy_file'] = policy_file
+    compensation_file = LaunchConfiguration('response_compensation_file').perform(context).strip()
+    if compensation_file:
+        parameters['response_compensation_file'] = compensation_file
+    compensation_mode = LaunchConfiguration('response_compensation_mode').perform(context).strip()
+    if compensation_mode:
+        if compensation_mode not in ('shadow', 'active'):
+            raise ValueError('response_compensation_mode must be shadow or active')
+        parameters['response_compensation_mode'] = compensation_mode
     limiter = LaunchConfiguration('enable_speed_limiter').perform(context).strip().lower()
     if limiter:
         if limiter not in ('true', 'false'):
@@ -112,6 +120,12 @@ def generate_launch_description():
         'speed_limit', default_value='', description='Override speed cap in m/s')
     policy_file_la = DeclareLaunchArgument(
         'policy_file', default_value='', description='Optional one-file TorchScript LiDAR policy')
+    response_la = DeclareLaunchArgument(
+        'response_compensation_file', default_value='',
+        description='Optional identified response-correction JSON; empty disables correction')
+    response_mode_la = DeclareLaunchArgument(
+        'response_compensation_mode', default_value='',
+        description='shadow logs candidate only (default); active applies experimental correction')
     acceleration_la = DeclareLaunchArgument(
         'max_acceleration', default_value='', description='Override command acceleration in m/s^2')
     deceleration_la = DeclareLaunchArgument(
@@ -133,7 +147,7 @@ def generate_launch_description():
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
         dry_run_la, project_root_la, agent_python_la,
         speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
-        keyboard_la, assist_la] + assist_settings)
+        keyboard_la, assist_la, response_la, response_mode_la] + assist_settings)
 
     agent_node = OpaqueFunction(
         function=_launch_agent,

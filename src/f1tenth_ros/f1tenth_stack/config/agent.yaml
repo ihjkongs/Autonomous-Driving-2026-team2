@@ -6,6 +6,10 @@ agent_node:
     drive_topic: /drive
     prediction_topic: /agent/prediction
     command_preview_topic: /agent/command_preview
+    nominal_command_topic: /agent/nominal_command
+    response_compensation_file: ''  # opt-in; raw model predictions remain unchanged
+    response_compensation_mode: shadow  # compute/log candidate without applying it
+    compensated_candidate_topic: /agent/compensated_candidate
     dry_run: true
     device: auto
     laser_yaw_offset: 0.0

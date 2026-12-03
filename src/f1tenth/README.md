@@ -690,3 +690,106 @@ ros2 run f1tenth_stack agent_keyboard
 동작할 수 있으며, 통로의 전역 연결이나 차량의 통과 가능성을 계산하지 않는다.
 기록 재생은 감지 시점과 출력만 검증한다. 보정 후 실제 경로와 완주는
 별도의 저속 실차 확인이 필요하다.
+
+### 2026-12-03: 모델 8의 실측 응답 비교와 보정 후보
+
+두 정면 충돌 기록 drive_model8_limit3_20261203_154245,
+drive_model8_limit3_retry_20261203_154744의 명령과 라이다 상대 이동을 비교했다.
+/odom 방향은 명령에서 계산될 수 있으므로 실측 조향 피드백으로 사용하지 않았다.
+라이다 정합 궤적은 최초 위치에 정렬한 국소 추정이며, 측량으로 검증한 절대 궤적이 아니다.
+
+실차에서 기록된 **동일한 명령**을 기본 ST 시뮬레이터와 식별한 응답 모델에 입력했다.
+첫 기록만 계수 선택에 사용하고, 두 번째 기록은 별도 검증에 썼다.
+두 번째 기록의 회전속도 RMSE는 기본 시뮬레이터 0.3335rad/s,
+식별 응답 모델 0.1736rad/s였다. 속도 RMSE는 각각 0.2416m/s, 0.1986m/s였다.
+이는 응답 **재현 모델**의 개선이며 보정 후 실차 성능이 아니다.
+국소 회전속도가 근접해도 전체 궤적에는 오차가 누적되므로 보고서에 위치·방향 오차도 기록한다.
+
+f1tenth_stack/response_compensation.py에 보정 후보를 추가했다.
+조향 크기·중심·제한된 미분 선행 보상과 속도 선형 보상을 사용한다.
+조향 출력은 ±0.48rad, 추가 보정 폭은 ±0.12rad로 제한한다.
+최종 속도 상한과 가감속 제한도 유지한다. 정지·watchdog는 보정을 우회하고 상태를 초기화한다.
+물리적인 순수 지연을 완전히 없애는 제어기는 아니다. vesc.yaml과 모델 가중치는 수정하지 않았다.
+
+새로 생성되는 라이다로 모델 8을 다시 실행한 폐루프 검증 결과는 다음과 같다.
+각 조건은 출발 위치 4개에서 2바퀴 완주를 요구한다.
+
+| 차량 응답 가정 | 보정 | 상한 | 2바퀴 완주 |
+|---|---|---:|---:|
+| 기존 시뮬레이터 | 끔 | 3m/s | 4/4 |
+| 기존 시뮬레이터 | 끔 | 6m/s | 4/4 |
+| 첫 기록에서 식별한 응답 | 끔 / 켬 | 3m/s | 각각 0/4 |
+| 두 번째 기록에서 별도 식별한 응답 | 끔 / 켬 | 3m/s | 각각 0/4 |
+
+보정은 동일 명령 응답 오차와 일부 시나리오의 진행 거리를 개선했지만,
+완주 안정화에는 실패했다. 현재 프로필은 검증된 실차용 보정이 아니다.
+식별 응답도 짧은 기록과 가정한 차량 치수에 의존한다.
+회전반경·실제 조향각·조향 응답 측정이 필요하고, 지도·라이다 차이와 전방 정지도 별도 문제다.
+
+기본값은 **보정 파일 없음 + shadow 모드**다.
+다음 인자를 기존 런치에 추가하면 후보 명령만 별도 토픽에 계산한다.
+차량 명령을 내보내지 않는 검사는 반드시 dry_run:=true를 사용한다.
+
+~~~bash
+response_compensation_file:=src/f1tenth_ros/f1tenth_stack/config/response_compensation_model8_20261203.json \
+response_compensation_mode:=shadow \
+speed_limit:=3.0 \
+dry_run:=true
+~~~
+
+shadow는 보정 후보를 차량에 적용하지 않는다. dry_run:=false라면 **기존 보정 전 명령**은
+차량으로 전달되므로 shadow를 정지 모드로 혼동하면 안 된다.
+active는 후보를 실제 명령에 적용하는 실험 옵션이지만, 현재 후보는 폐루프 검증에서 충돌하여
+사용을 권장하지 않는다. 프로필은 ERPM gain3350/offset0, servo gain1/offset0.512,
+상한3 조건에서 만들었다. 캘리브레이션 변경이나 6m/s에 그대로 확대해서는 안 된다.
+
+실차에서 이 후보를 시험할 경우 모델 8의 driving_policy.ts를 그대로 지정하고,
+위 인자 중 response_compensation_mode:=active, dry_run:=false로 실행한다.
+speed_limit:=3.0, enable_speed_limiter:=true, max_acceleration:=2.0,
+max_deceleration:=3.0, left_turn_assist:=false, keyboard_control:=true를 함께 지정한다.
+모델 가중치에 보정이 저장되는 것은 아니므로 다음 실행에도 프로필과 active 인자가 필요하다.
+agent_keyboard의 l로 출발하고 s로 정지한다. 출발 전에 별도 SSH 창에서
+ros2 bag record -a -o "$HOME/drive_model8_response_active_limit3_$(date +%Y%m%d_%H%M%S)"를
+실행하면 원본·보정 전·보정 후 명령과 센서 기록을 함께 비교할 수 있다.
+보정을 끄려면 런치를 종료하고 response_compensation_mode:=shadow로 다시 실행한다.
+shadow에서도 dry_run:=false이면 기존 보정 전 명령으로 차량이 움직인다.
+
+| 토픽 | 의미 |
+|---|---|
+| /agent/prediction | 원본 모델 출력 |
+| /agent/nominal_command | 기존 보정·속도 제한 후, 응답 보상 전 명령 |
+| /agent/compensated_candidate | 응답 보상 후보, shadow에서는 미적용 |
+| /agent/command_preview | 현재 모드에서 실제 전달할 명령 |
+| /drive, /ackermann_cmd | 주행 입력과 mux 통과 후 명령 |
+
+프로젝트 루트에서, 시뮬레이터·NumPy·SciPy·PyTorch가 설치된 Python으로 재현한다.
+원시 로스백에서 소형 측정 기록을 다시 추출하는 명령은 다음과 같다.
+
+~~~bash
+python src/f1tenth/extract_response_record.py \
+  --bag /path/to/drive_model8_limit3_20261203_154245 \
+  --registration-start 38.6 --output /tmp/response_train.npz
+python src/f1tenth/extract_response_record.py \
+  --bag /path/to/drive_model8_limit3_retry_20261203_154744 \
+  --registration-start 86.1 --output /tmp/response_validation.npz
+~~~
+
+저장된 소형 측정 자료만으로 계수 선택과 비교를 재현할 수도 있다.
+
+~~~bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python src/f1tenth/fit_response_compensation.py \
+  --train-record reports/data/model8_response_20261203/train.npz \
+  --validation-record reports/data/model8_response_20261203/validation.npz \
+  --output /tmp/response_report.json \
+  --profile-output /tmp/response_profile.json
+python src/f1tenth/evaluate_response_compensation.py \
+  --report /tmp/response_report.json --profile /tmp/response_profile.json \
+  --output /tmp/response_closed_loop.json
+~~~
+
+원본 결과를 덮어쓸 때만 --overwrite를 사용한다. 폐루프 검증은 별도 실행하며
+프로필의 closed_loop_gate_passed와 recommended_mode에 결과를 기록한다.
+
+상세 근거: [응답 비교/보정 보고서](../../reports/model8_response_compensation_20261203.json),
+[궤적·명령·응답 그림](../../reports/model8_response_compensation_20261203_artifacts/comparison.png),
+[폐루프 검증](../../reports/model8_response_closed_loop_20261203.json).

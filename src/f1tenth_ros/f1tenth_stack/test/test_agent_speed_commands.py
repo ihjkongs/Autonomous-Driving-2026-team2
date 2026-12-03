@@ -117,6 +117,7 @@ def test_predictions_preserved_commands_limited_and_invalid_scan_stops_immediate
     assert node.drive_pub.messages[-1].drive.speed == pytest.approx(1.)
     assert node.preview_pub.messages[-1].drive.speed == pytest.approx(1.)
     assert node.drive_pub.messages[-1].drive.steering_angle == pytest.approx(.24)
+    assert node.nominal_pub.messages[-1].drive.steering_angle == pytest.approx(.24)
     scan.ranges[0] = float('nan')
     clock[0] += .025
     node.scan_callback(scan)
@@ -404,3 +405,43 @@ def test_front_stop_bypasses_deceleration_even_without_turn_trigger(runner, stat
     assert node.pred_pub.messages[-1].drive.speed == 4.
     assert node.drive_pub.messages[-1].drive.speed == 0.
     assert node.speed_limiter.speed == 0.
+
+
+@pytest.mark.parametrize('preview_only', [True, False])
+@pytest.mark.parametrize('mode', ['shadow', 'active'])
+def test_response_correction_preserves_nominal_and_prediction_and_stop(runner, preview_only, mode):
+    AgentNode, clock, dry_run, scan = runner
+    dry_run[0] = preview_only
+    node = AgentNode()
+    node.params['response_compensation_mode'] = mode
+    module = sys.modules[AgentNode.__module__]
+    profile = dict(
+        schema='f1tenth-response-compensation-v1', max_input_speed_mps=3.,
+        steering=dict(gain=1.1, offset_rad=.01, lead_s=.05,
+                      derivative_filter_s=.03, max_correction_rad=.12,
+                      max_output_rad=.48),
+        speed=dict(gain=.93, offset_mps=.1))
+    node.response_compensator = module.ResponseCompensator(profile, 1., 2., 3.)
+    for t in np.arange(0., 1., .025):
+        clock[0] = float(t)
+        node.scan_callback(scan)
+    assert node.pred_pub.messages[-1].drive.steering_angle == pytest.approx(.24)
+    assert node.pred_pub.messages[-1].drive.speed == 4.
+    assert node.nominal_pub.messages[-1].drive.steering_angle == pytest.approx(.24)
+    assert node.nominal_pub.messages[-1].drive.speed == 1.
+    assert node.candidate_pub.messages[-1].drive.steering_angle == pytest.approx(.274)
+    expected = .274 if mode == 'active' else .24
+    assert node.preview_pub.messages[-1].drive.steering_angle == pytest.approx(expected)
+    assert node.preview_pub.messages[-1].drive.speed <= 1.
+    assert (node.drive_pub is None) == preview_only
+    node.stop()
+    assert node.preview_pub.messages[-1].drive.speed == 0.
+    assert node.preview_pub.messages[-1].drive.steering_angle == 0.
+    assert node.nominal_pub.messages[-1].drive.speed == 0.
+    assert node.candidate_pub.messages[-1].drive.speed == 0.
+    assert node.response_compensator.previous is None
+    # A stale/invalid scan still bypasses the correction and its slew guard.
+    clock[0] += .025
+    scan.ranges[0] = float('nan')
+    node.scan_callback(scan)
+    assert node.preview_pub.messages[-1].drive.speed == 0.

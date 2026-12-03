@@ -17,7 +17,11 @@ ROOT = Path(__file__).parents[1]
                                            'left_assist_speed': '0.7'},
                                      {'enable_speed_limiter': 'true',
                                       'keyboard_control': 'true',
-                                      'left_turn_assist': 'false'}])
+                                      'left_turn_assist': 'false',
+                                      'response_compensation_file': '/project/config/response.json',
+                                      'response_compensation_mode': 'shadow'},
+                                     {'response_compensation_file': '/project/config/response.json',
+                                      'response_compensation_mode': 'active'}])
 def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path):
     source = ast.parse((ROOT / 'launch/bringup_launch.py').read_text())
     function = next(n for n in source.body
@@ -58,3 +62,7 @@ def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path)
     assert parameters['keyboard_control'] is (overrides.get('keyboard_control', 'true') == 'true')
     assert parameters['left_turn_assist'] is (overrides.get('left_turn_assist', 'false') == 'true')
     assert parameters['left_assist_speed'] == float(overrides.get('left_assist_speed', .8))
+    if 'response_compensation_file' in overrides:
+        assert parameters['response_compensation_file'] == overrides['response_compensation_file']
+    if 'response_compensation_mode' in overrides:
+        assert parameters['response_compensation_mode'] == overrides['response_compensation_mode']

@@ -1,0 +1,31 @@
+{
+  "schema": "f1tenth-response-compensation-v1",
+  "max_input_speed_mps": 3.0,
+  "steering": {
+    "gain": 1.1110080989599023,
+    "offset_rad": 0.025469051857294648,
+    "lead_s": 0.06889337769905056,
+    "derivative_filter_s": 0.020000000146017948,
+    "max_correction_rad": 0.12,
+    "max_output_rad": 0.48
+  },
+  "speed": {
+    "gain": 0.9262546236733744,
+    "offset_mps": 0.09999999976519824
+  },
+  "physical_vehicle_validated": false,
+  "train_bag": "drive_model8_limit3_20261203_154245",
+  "validation_bag": "drive_model8_limit3_retry_20261203_154744",
+  "calibration_reference": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512
+  },
+  "fit_note": "Train run only; validation run held out. Same-command surrogate prediction, not actual corrected vehicle data.",
+  "offline_gate_passed": true,
+  "scope": "Only observed <=3m/s commands, current calibration. No physical corrected run or closed-loop lap validation.",
+  "closed_loop_gate_passed": false,
+  "recommended_mode": "shadow",
+  "closed_loop_note": "Identified surrogates only, not physical validation. See model8_response_closed_loop_20261203.json."
+}

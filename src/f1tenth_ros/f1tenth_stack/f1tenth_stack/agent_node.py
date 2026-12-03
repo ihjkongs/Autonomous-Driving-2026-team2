@@ -21,6 +21,7 @@ from f1tenth_stack.policy_input import (
 from f1tenth_stack.speed_limiter import SpeedLimiter
 from f1tenth_stack.standalone_policy import StandalonePolicy
 from f1tenth_stack.left_turn_assist import LeftTurnAssist
+from f1tenth_stack.response_compensation import ResponseCompensator
 
 
 def experiment_run(sim_path, name, index):
@@ -40,6 +41,10 @@ class AgentNode(Node):
             'name': 'imitation', 'algo_idx': 2, 'scan_topic': '/scan',
             'drive_topic': '/drive', 'prediction_topic': '/agent/prediction',
             'command_preview_topic': '/agent/command_preview',
+            'nominal_command_topic': '/agent/nominal_command',
+            'response_compensation_file': '',
+            'response_compensation_mode': 'shadow',
+            'compensated_candidate_topic': '/agent/compensated_candidate',
             'dry_run': True, 'device': 'auto', 'laser_yaw_offset': 0.0,
             'speed_limit': 1.0, 'scan_timeout': 0.2,
             'max_acceleration': 2.0, 'max_deceleration': 3.0,
@@ -57,18 +62,29 @@ class AgentNode(Node):
             self.declare_parameter(key, value)
         self.params = {key: self.get_parameter(key).value for key in defaults}
         self.dry_run = self.params['dry_run']
+        if self.params['response_compensation_mode'] not in ('shadow', 'active'):
+            raise ValueError('response_compensation_mode must be shadow or active')
         if not all(np.isfinite(self.params[k]) and self.params[k] > 0
                    for k in ('speed_limit', 'scan_timeout', 'keyboard_timeout')):
             raise ValueError('speed_limit and timeouts must be finite and positive')
         self.keyboard_enabled = False
         self.last_keyboard = None
         topics = [self.params[k] for k in (
-            'drive_topic', 'prediction_topic', 'command_preview_topic')]
-        if len({t.strip('/') for t in topics}) != 3:
+            'drive_topic', 'prediction_topic', 'command_preview_topic',
+            'nominal_command_topic', 'compensated_candidate_topic')]
+        if len({t.strip('/') for t in topics}) != 5:
             raise ValueError('Drive and diagnostic topics must be distinct')
         self.speed_limiter = SpeedLimiter(
             self.params['max_acceleration'], self.params['max_deceleration'],
             max_dt=min(0.1, self.params['scan_timeout']))
+        self.response_compensator = None
+        if self.params['response_compensation_file']:
+            profile_path = Path(self.params['response_compensation_file']).expanduser()
+            if not profile_path.is_absolute():
+                profile_path = Path(self.params['project_root']).expanduser() / profile_path
+            self.response_compensator = ResponseCompensator.from_file(
+                profile_path, self.params['speed_limit'],
+                self.params['max_acceleration'], self.params['max_deceleration'])
         self.left_assist = (LeftTurnAssist(
             self.params['left_assist_steer'], self.params['left_assist_speed'],
             self.params['left_assist_front_distance'], self.params['left_assist_left_distance'],
@@ -115,6 +131,10 @@ class AgentNode(Node):
             AckermannDriveStamped, self.params['prediction_topic'], 1)
         self.preview_pub = self.create_publisher(
             AckermannDriveStamped, self.params['command_preview_topic'], 1)
+        self.nominal_pub = self.create_publisher(
+            AckermannDriveStamped, self.params['nominal_command_topic'], 1)
+        self.candidate_pub = self.create_publisher(
+            AckermannDriveStamped, self.params['compensated_candidate_topic'], 1)
         self.assist_status_pub = self.create_publisher(String, '/agent/assist_status', 1)
         self.drive_pub = None
         if not self.dry_run:
@@ -137,6 +157,15 @@ class AgentNode(Node):
                 self.params['prediction_topic'], self.params['speed_limit'],
                 self.params['max_acceleration'], self.params['max_deceleration'],
                 self.params['enable_speed_limiter']))
+        if self.response_compensator is not None:
+            self.get_logger().info('Response compensation profile: %s; mode=%s' %
+                                   (self.params['response_compensation_file'],
+                                    self.params['response_compensation_mode']))
+            if (self.params['response_compensation_mode'] == 'active' and
+                    self.response_compensator.closed_loop_gate_passed is False):
+                self.get_logger().error(
+                    'Experimental active profile failed surrogate closed-loop tests. '
+                    'Use shadow mode for comparison; collision avoidance is not established.')
         if self.left_assist is not None:
             self.get_logger().info(
                 'Left-turn assist enabled: steer=%.3f rad, speed cap=%.2f m/s' % (
@@ -190,6 +219,8 @@ class AgentNode(Node):
     def stop(self):
         # Stops bypass ordinary deceleration limiting, including in dry-run.
         self.speed_limiter.reset()
+        if self.response_compensator is not None:
+            self.response_compensator.reset()
         if self.left_assist is not None:
             self.left_assist.reset()
             self.report_assist_state()
@@ -199,6 +230,8 @@ class AgentNode(Node):
         msg = AckermannDriveStamped()
         msg.header.stamp = self.get_clock().now().to_msg()
         self.preview_pub.publish(msg)
+        self.nominal_pub.publish(msg)
+        self.candidate_pub.publish(msg)
         if self.drive_pub is not None:
             self.drive_pub.publish(msg)
 
@@ -245,10 +278,29 @@ class AgentNode(Node):
                 self.report_assist_state()
             if self.left_assist is not None and self.left_assist.blocked:
                 self.speed_limiter.reset()
+                if self.response_compensator is not None:
+                    self.response_compensator.reset()
                 command_speed = 0.
             else:
                 command_speed = (self.speed_limiter.update(target_speed, now)
                                  if self.params['enable_speed_limiter'] else target_speed)
+            nominal = AckermannDriveStamped()
+            nominal.header = scan.header
+            nominal.drive.steering_angle = command_steer
+            nominal.drive.speed = command_speed
+            self.nominal_pub.publish(nominal)
+            candidate_steer, candidate_speed = command_steer, command_speed
+            if (self.response_compensator is not None and
+                    not (self.left_assist is not None and self.left_assist.blocked)):
+                candidate_steer, candidate_speed = self.response_compensator.update(
+                    command_steer, command_speed, now)
+            candidate = AckermannDriveStamped()
+            candidate.header = scan.header
+            candidate.drive.steering_angle = candidate_steer
+            candidate.drive.speed = candidate_speed
+            self.candidate_pub.publish(candidate)
+            if self.params['response_compensation_mode'] == 'active':
+                command_steer, command_speed = candidate_steer, candidate_speed
             self.last_valid_scan = now
             self.scan_count += 1
             msg = AckermannDriveStamped()
