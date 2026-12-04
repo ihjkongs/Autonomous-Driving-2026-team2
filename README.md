@@ -1,6 +1,12 @@
 # Autonomous Driving Student
 - Code for Autonomous Driving(M3621.000500) class
 - 별표(*) 표시된 폴더에 학생들이 채워야 할 코드가 있음.
+
+## 실시간 지도 모니터
+
+지도 위 차량 추정 위치·라이다·궤적을 브라우저 또는 RViz2로 확인할 수 있다.
+[설치 및 전체 사용 안내](docs/TRACK_MONITOR_GUIDE.md) · [모니터 패키지](src/f1tenth_ros/f1tenth_monitor/README.md)
+
 ```bash
  ros2_ws
     ├── build

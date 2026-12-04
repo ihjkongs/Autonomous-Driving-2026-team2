@@ -1,0 +1,14 @@
+{
+  "browser": "154.0.8037.97",
+  "javascript_errors": [],
+  "desktop_and_mobile": true,
+  "replay_controls": true,
+  "disconnect_and_reconnect": true,
+  "initial_pose_ui": true,
+  "initial_pose_callback": [
+    -0.1299999439810211,
+    1.5619233040276015e-07,
+    0.0
+  ],
+  "real_ros_amcl_runtime_validated": false
+}

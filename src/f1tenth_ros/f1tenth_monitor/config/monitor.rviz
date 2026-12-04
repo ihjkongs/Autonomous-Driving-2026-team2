@@ -1,0 +1,77 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Tool Properties
+    Name: Tool Properties
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 24; 29; 39
+    Fixed Frame: map
+    Frame Rate: 20
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Track map
+      Enabled: true
+      Topic:
+        Value: /track_monitor/map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Alpha: 0.8
+    - Class: rviz_default_plugins/LaserScan
+      Name: Live lidar
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+      Size (m): 0.04
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 244; 119; 92
+    - Class: rviz_default_plugins/Marker
+      Name: Estimated car pose
+      Enabled: true
+      Topic:
+        Value: /track_monitor/vehicle_marker
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/Path
+      Name: Recent trajectory
+      Enabled: true
+      Topic:
+        Value: /track_monitor/path
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+      Color: 66; 210; 185
+      Line Style: Lines
+      Line Width: 0.03
+    - Class: rviz_default_plugins/TF
+      Name: Frames
+      Enabled: false
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /track_monitor/initialpose
+      X std deviation: 0.3
+      Y std deviation: 0.3
+      Theta std deviation: 0.26
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 40
+      X: 8
+      Y: -2
+Window Geometry:
+  Width: 1280
+  Height: 800

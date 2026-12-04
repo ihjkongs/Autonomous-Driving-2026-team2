@@ -1,0 +1,48 @@
+# ROS2 Foxy-compatible defaults; the launch adapts robot_model_type on Humble+.
+# Dedicated names prevent collisions with other navigation stacks.
+track_amcl:
+  ros__parameters:
+    use_sim_time: false
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    tf_broadcast: true
+    transform_tolerance: 0.25
+    robot_model_type: differential
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+    laser_model_type: likelihood_field
+    laser_min_range: 0.10
+    laser_max_range: 12.0
+    laser_likelihood_max_dist: 2.0
+    max_beams: 80
+    sigma_hit: 0.15
+    z_hit: 0.90
+    z_rand: 0.10
+    z_short: 0.0
+    z_max: 0.0
+    lambda_short: 0.1
+    min_particles: 300
+    max_particles: 1500
+    pf_err: 0.05
+    pf_z: 0.99
+    update_min_d: 0.03
+    update_min_a: 0.03
+    resample_interval: 1
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    do_beamskip: false
+    save_pose_rate: 0.5
+    set_initial_pose: false
+    scan_topic: /track_monitor/localization_scan
+    map_topic: /track_monitor/map
+track_monitor:
+  ros__parameters:
+    map_frame: map
+    base_frame: base_link
+    update_hz: 10.0
+    max_path_points: 4000
+    port: 8765
