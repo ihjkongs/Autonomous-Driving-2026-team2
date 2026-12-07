@@ -26,9 +26,10 @@ def check(cap=6.0, variant='original'):
     policy = POLICY
     expected_sha = EXPECTED_SHA256
     deceleration = 4.0
-    if variant == 'decel6':
-        policy = POLICY.with_name('driving_policy_decel6.ts')
-        manifest = json.loads(POLICY.with_name('deployment_decel6.json').read_text())
+    if variant in ('decel6', 'straight'):
+        suffix = 'decel6_straight' if variant == 'straight' else 'decel6'
+        policy = POLICY.with_name('driving_policy_'+suffix+'.ts')
+        manifest = json.loads(POLICY.with_name('deployment_'+suffix+'.json').read_text())
         if manifest['original_policy_sha256'] != EXPECTED_SHA256:
             raise ValueError('Wrong experiment parent')
         expected_sha = manifest['policy_sha256']
@@ -48,6 +49,8 @@ def check(cap=6.0, variant='original'):
         raise ValueError('Model24 refinement differs from the frozen selection')
     if variant == 'decel6' and meta.get('experiment') != 'model24_decel6':
         raise ValueError('Wrong experiment metadata')
+    if variant == 'straight' and meta.get('experiment') != 'model24_decel6_straight':
+        raise ValueError('Wrong straight experiment metadata')
     expected_rates = dict(steering_radps=3.5, acceleration_mps2=3.0, deceleration_mps2=deceleration)
     if meta.get('internal_command_rates') != expected_rates:
         raise ValueError('Unexpected embedded command limits')
@@ -110,7 +113,7 @@ def check(cap=6.0, variant='original'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--speed-cap', type=float, default=6.0)
-    parser.add_argument('--variant', choices=['original', 'decel6'], default='original')
+    parser.add_argument('--variant', choices=['original', 'decel6', 'straight'], default='original')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     report = check(args.speed_cap, args.variant)

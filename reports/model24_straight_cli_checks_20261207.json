@@ -1,0 +1,39 @@
+{
+  "mock_ros_cli_only": true,
+  "no_motor_commands_sent": true,
+  "cases": [
+    {
+      "case": "original_drive",
+      "passed": true
+    },
+    {
+      "case": "decel6_drive",
+      "passed": true
+    },
+    {
+      "case": "decel6_dry",
+      "passed": true
+    },
+    {
+      "case": "keyboard",
+      "passed": true
+    },
+    {
+      "case": "record_variant_label_and_manifest",
+      "passed": true
+    },
+    {
+      "case": "record_rejects_wrong_cap",
+      "passed": true
+    },
+    {
+      "case": "record_rejects_original_artifact",
+      "passed": true
+    },
+    {
+      "case": "rejects_duplicate_stack",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -20,6 +20,14 @@ case "$TASK_VARIANT" in
         TASK_DECELERATION=6.0
         TASK_LABEL=model24_decel6
         ;;
+    straight)
+        TASK_POLICY="${TASK_POLICY%.ts}_decel6_straight.ts"
+        TASK_AGENT_CONFIG="${TASK_AGENT_CONFIG%.yaml}_decel6_straight.yaml"
+        TASK_MANIFEST="$(dirname "$TASK_POLICY")/deployment_decel6_straight.json"
+        TASK_EXPECTED_SHA=bcc64c6a1fa90816b88ac681226eb2f83aa076343a79ca75e955dd916407a580
+        TASK_DECELERATION=6.0
+        TASK_LABEL=model24_decel6_straight
+        ;;
     *) printf 'Unknown Model24 variant: %s\n' "$TASK_VARIANT" >&2; exit 2 ;;
 esac
 TASK_VESC_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml"
@@ -128,8 +136,17 @@ case "$TASK_ACTION" in
         git rev-parse HEAD > "$TASK_SNAPSHOT/git_commit.txt"
         git diff -- src/f1tenth_ros/f1tenth_stack/config/vesc.yaml > "$TASK_SNAPSHOT/vesc_local_changes.diff"
         sha256sum "$TASK_POLICY" > "$TASK_SNAPSHOT/policy_sha256.txt"
-        if [[ "$TASK_VARIANT" == decel6 ]]; then
-            cp "$TASK_MANIFEST" "$TASK_SNAPSHOT/deployment_decel6.json"
+        ros2 node list > "$TASK_SNAPSHOT/nodes.actual.txt"
+        printf '%s\n' "${ROS_DOMAIN_ID:-0}" > "$TASK_SNAPSHOT/ros_domain_id.txt"
+        # Decel6 trial contained interleaved repeated VESC states. Preserve the
+        # next run's endpoint identities to distinguish duplicate publishers.
+        if ros2 topic info --help | grep -q -- '--verbose'; then
+            ros2 topic info /sensors/core --verbose > "$TASK_SNAPSHOT/sensors_core_publishers.txt"
+        else
+            ros2 topic info /sensors/core > "$TASK_SNAPSHOT/sensors_core_publishers.txt"
+        fi
+        if [[ -n ${TASK_MANIFEST:-} ]]; then
+            cp "$TASK_MANIFEST" "$TASK_SNAPSHOT/$(basename "$TASK_MANIFEST")"
         fi
         # ROS dump failure must be visible; do not record under an unverified label.
         # Foxy needs --print; newer CLI versions print YAML by default.

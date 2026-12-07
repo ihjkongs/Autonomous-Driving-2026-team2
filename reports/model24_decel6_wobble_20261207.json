@@ -1,0 +1,1056 @@
+{
+  "date": "2026-12-07",
+  "bag": "drive_model24_decel6_limit6_20261207_125412",
+  "database_sha256": "53ce9ada2dbefa9ed91f93239900d1ee06da0f266bce54b8e88bae422a8eb60c",
+  "policy_sha256": "197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56",
+  "user_observation": {
+    "approximate_laps": 6,
+    "minor_contacts": true,
+    "ended_by_s": true,
+    "longest_straight_entry_wobble": true,
+    "contact_location": "unknown"
+  },
+  "active_duration_s": 333.391269533,
+  "actual_settings_snapshots": {
+    "agent_node.actual.yaml": "/agent_node:\n  ros__parameters:\n    algo_idx: 2\n    command_preview_topic: /agent/command_preview\n    compensated_candidate_topic: /agent/compensated_candidate\n    control_topic: /agent/control\n    device: auto\n    drive_topic: /drive\n    dry_run: false\n    enable_speed_limiter: false\n    keyboard_control: true\n    keyboard_timeout: 0.5\n    laser_yaw_offset: 0.0\n    left_assist_front_distance: 2.6\n    left_assist_front_min_distance: 1.5\n    left_assist_left_distance: 3.0\n    left_assist_model_steer_max: 0.35\n    left_assist_speed: 0.8\n    left_assist_steer: 0.45\n    left_turn_assist: false\n    max_acceleration: 3.0\n    max_deceleration: 6.0\n    name: imitation\n    nominal_command_topic: /agent/nominal_command\n    policy_file: /home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6.ts\n    prediction_topic: /agent/prediction\n    project_root: /home/team2/Autonomous-Driving-2026-team2\n    response_compensation_experimental_max_speed: 0.0\n    response_compensation_file: ''\n    response_compensation_mode: shadow\n    scan_timeout: 0.2\n    scan_topic: /scan\n    speed_limit: 6.0\n    use_sim_time: false\n\n",
+    "vesc.yaml": "/**:\n  # general parameters shared by all vesc-related nodes\n  ros__parameters:\n    # erpm (electrical rpm) = speed_to_erpm_gain * speed (meters / second) + speed_to_erpm_offset\n    speed_to_erpm_gain: 3350.0\n    speed_to_erpm_offset: 0.0\n\n    # servo value (0 to 1) =  steering_angle_to_servo_gain * steering angle (radians) + steering_angle_to_servo_offset\n    steering_angle_to_servo_gain: 1.0\n    steering_angle_to_servo_offset: 0.512\n\n    port: /dev/sensors/vesc\n    duty_cycle_min: 0.0\n    duty_cycle_max: 0.0\n    current_min: 0.0\n    current_max: 100.0\n    brake_min: -20000.0\n    brake_max: 20000.0\n    speed_min: -30000.0\n    speed_max: 30000.0\n    position_min: 0.0\n    position_max: 0.0\n    servo_min: 0.0\n    servo_max: 1.0\n\n# No longer needed, all parameters are shared\n# ackermann_to_vesc_node:\n#   ros__parameters:\n\nvesc_to_odom_node:\n  ros__parameters:\n    odom_frame: odom\n    base_frame: base_link\n    # publish odom to base link tf\n    publish_tf: true\n    use_servo_cmd_to_calc_angular_velocity: false\n    # car wheelbase is about 25cm\n    wheelbase: .35\n\n# No longer needed, all parameters are shared\n# vesc_driver:\n#   ros__parameters:\n\nthrottle_interpolator:\n  ros__parameters:\n    rpm_input_topic: commands/motor/unsmoothed_speed\n    rpm_output_topic: commands/motor/speed\n    servo_input_topic: commands/servo/unsmoothed_position\n    servo_output_topic: commands/servo/position\n\n    # servo smoother - limits acceleration and smooths anything above limit\n    max_acceleration: 2.5 # meters/second^2\n    throttle_smoother_rate: 75.0 # messages/sec\n    # servo smoother - limits rotation speed and smooths anything above limit\n    max_servo_speed: 3.2 # radians/second\n    servo_smoother_rate: 75.0 # messages/sec\n",
+    "policy_sha256.txt": "197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56  /home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6.ts\n"
+  },
+  "command_chain": {
+    "candidate_vs_drive": {
+      "samples": 13290,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    },
+    "drive_vs_mux": {
+      "samples": 13290,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    }
+  },
+  "faults_received": {
+    "0": 19956
+  },
+  "clean_telemetry_window_s": [
+    39.420153102,
+    290.150231694
+  ],
+  "clean_peak_erpm3350_mps": 5.600597014925373,
+  "repeated_telemetry": {
+    "identical_full_state_count": 6822,
+    "first_bag_s": 290.150231694,
+    "last_bag_s": 378.872672874,
+    "repeated_erpm": 16075.0,
+    "repeated_motor_current_a": -4.95,
+    "cause_unidentified": true,
+    "note": "Nonzero full-state tuple repeatedly interleaves with changing telemetry. Do not interpret unfiltered late ERPM/current averages as vehicle truth."
+  },
+  "recurring_open_front_windows": [
+    {
+      "window_bag_s": [
+        65.11,
+        67.31
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.10449618101119995,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 9,
+        "steering_variation_radps": 0.9884010980426821,
+        "speed_min_mps": 2.7413673400878906,
+        "speed_max_mps": 5.417903423309326
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.744880380238824,
+        2.3233567075342587
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.10449616611003876,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 9,
+          "steering_variation_radps": 0.9886586293197831,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.09539452708127101,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 9,
+          "steering_variation_radps": 0.9073250788048988,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.08977858808541228,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 7,
+          "steering_variation_radps": 0.8442146476894684,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.09020140806359668,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 7,
+          "steering_variation_radps": 0.7945945133330938,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.08079266852724122,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 7,
+          "steering_variation_radps": 0.7387736871579506,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.0834789252116072,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 7,
+          "steering_variation_radps": 0.7388583495440135,
+          "speed_min_mps": 2.7413673400878906,
+          "speed_max_mps": 5.420358545223145,
+          "gate_fraction": 0.8636363636363636
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        84.14,
+        86.34
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09010032564401627,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 6,
+        "steering_variation_radps": 0.9762229344601937,
+        "speed_min_mps": 2.6628258228302,
+        "speed_max_mps": 5.640484809875488
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.7933458102885957,
+        2.1322915108260116
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09010040014982224,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.9760924851975429,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.08307291635810353,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.9053375908470794,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.08254367232961735,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.8522714200842317,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.08103247090434688,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.7420501501116775,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.07976934570530866,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6879249251828039,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.080344458261736,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6999620540942283,
+          "speed_min_mps": 2.6642416108476565,
+          "speed_max_mps": 5.6479130411809075,
+          "gate_fraction": 0.8636363636363636
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        103.10000000000001,
+        105.30000000000001
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09680633991956711,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 8,
+        "steering_variation_radps": 1.0231547952810378,
+        "speed_min_mps": 2.012171983718872,
+        "speed_max_mps": 5.937560081481934
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.7421373146769447,
+        2.464555251583833
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09680632501840591,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 1.0220136173821195,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.09635505315761403,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.947546153475944,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.0960165992620201,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.8916243956754476,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.09653393370845822,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.8177519070572111,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.09638662503055986,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.7694473600368017,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.0960915188950515,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.7694206122959626,
+          "speed_min_mps": 2.0201661006817617,
+          "speed_max_mps": 5.936468451037598,
+          "gate_fraction": 0.8522727272727273
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        122.78,
+        124.98
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.10018500685691833,
+        "steering_max_rad": 0.41099879145622253,
+        "reversals_over_0p02rad": 10,
+        "steering_variation_radps": 1.0658237226780793,
+        "speed_min_mps": 2.5531482696533203,
+        "speed_max_mps": 5.401304244995117
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.9417202744969703,
+        2.298051244627515
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.10018505156040192,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 1.0664325326748878,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.09107152877080438,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 0.9754328328117523,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.08423638667860622,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.9215180675480944,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.08012033253908157,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.8142849064571522,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.08012033253908157,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.7694316210891422,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.08012033253908157,
+          "steering_max_rad": 0.41099897027015686,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.7714218231652328,
+          "speed_min_mps": 2.551754915432007,
+          "speed_max_mps": 5.401704773432008,
+          "gate_fraction": 0.8977272727272727
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        142.31,
+        144.51000000000002
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09206297993659973,
+        "steering_max_rad": 0.4420750141143799,
+        "reversals_over_0p02rad": 10,
+        "steering_variation_radps": 0.9427815299881693,
+        "speed_min_mps": 2.8157742023468018,
+        "speed_max_mps": 5.4728264808654785
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.8416243489385853,
+        2.3934261245012656
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09206307679414749,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 0.9437113243847892,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.08396536650174369,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 0.8664478425967201,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.07863878283250969,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 0.8162014016385716,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07774003717934844,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.7533390194090913,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.07083889476757999,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6982276357646596,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07131311781435662,
+          "steering_max_rad": 0.4420749843120575,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6999928234127121,
+          "speed_min_mps": 2.8157737255096436,
+          "speed_max_mps": 5.472826957702637,
+          "gate_fraction": 0.9204545454545454
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        161.44,
+        163.64000000000001
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.10282362997531891,
+        "steering_max_rad": 0.4699283242225647,
+        "reversals_over_0p02rad": 6,
+        "steering_variation_radps": 0.950546579835026,
+        "speed_min_mps": 2.5349020957946777,
+        "speed_max_mps": 6.089694023132324
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.7884139026747837,
+        2.2474396801949705
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.10282368212938309,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.9505595416814282,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.08225894570350648,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.8883116560062733,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.07533038624454212,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.8419179939617119,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07730559584090924,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.7985937790656745,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.07475475013894133,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.7585297080442849,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.074592327636607,
+          "steering_max_rad": 0.46992820501327515,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.7541739867689125,
+          "speed_min_mps": 2.533386006755737,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        181.51999999999998,
+        183.72
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.08428200334310532,
+        "steering_max_rad": 0.47242486476898193,
+        "reversals_over_0p02rad": 12,
+        "steering_variation_radps": 1.0612948566281128,
+        "speed_min_mps": 2.916942834854126,
+        "speed_max_mps": 5.613210678100586
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.8873642086625372,
+        2.2643372093796215
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.08428195863962173,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 12,
+          "steering_variation_radps": 1.061573091986658,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.08147051891486742,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 10,
+          "steering_variation_radps": 0.952775002693361,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.08090076713662916,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.8711764357233887,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07683589539153016,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.7257007917591328,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.07432938927956298,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6627166127968275,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07611955177873508,
+          "steering_max_rad": 0.47242486476898193,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 0.6730563287892926,
+          "speed_min_mps": 2.9157474865296633,
+          "speed_max_mps": 5.613211154937744,
+          "gate_fraction": 0.8863636363636364
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        200.7,
+        202.9
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09739992022514343,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 4,
+        "steering_variation_radps": 1.161421348733695,
+        "speed_min_mps": 2.3284590244293213,
+        "speed_max_mps": 5.7644195556640625
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.7843154112915984,
+        2.473097839293454
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09739996492862701,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.1615148659861523,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.09587210968679256,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.1042787903414684,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.09472621825541672,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.061351733607955,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.09304307216329274,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.0025858021572063,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.09096309663641572,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.969550609932712,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.0915731676693901,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 0.9669364541704137,
+          "speed_min_mps": 2.3284592628479004,
+          "speed_max_mps": 5.764677253965332,
+          "gate_fraction": 0.7386363636363636
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        219.69,
+        221.89000000000001
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.1336258053779602,
+        "steering_max_rad": 0.44606703519821167,
+        "reversals_over_0p02rad": 6,
+        "steering_variation_radps": 1.1204064995927157,
+        "speed_min_mps": 2.5338594913482666,
+        "speed_max_mps": 6.048715114593506
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.7642062293438897,
+        2.2451594961163863
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.13362573087215424,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 6,
+          "steering_variation_radps": 1.1209077984737312,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.1303506197024678,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.0565028943362247,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.127894286325203,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 4,
+          "steering_variation_radps": 1.008365152689934,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.12910009344637546,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.950663572116525,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.1262009176799249,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.9132507818065181,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.1259779543474381,
+          "steering_max_rad": 0.44606712460517883,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.9072144733265282,
+          "speed_min_mps": 2.533905032358887,
+          "speed_max_mps": 6.0,
+          "gate_fraction": 0.7840909090909091
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        238.36999999999998,
+        240.57
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09962302446365356,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 3,
+        "steering_variation_radps": 1.1209398422735237,
+        "speed_min_mps": 1.7819409370422363,
+        "speed_max_mps": 5.726420879364014
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.6997372629817256,
+        2.8432690834194525
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09962301701307297,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.1214812776842604,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.08487024850872751,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.0681159080068763,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.07805024570047818,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.0280918807488386,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.08829242705852047,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.9612134958322319,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.08382778704547895,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.9288333469692203,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.07480509328484683,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 0.9328241824542551,
+          "speed_min_mps": 1.7819397449493408,
+          "speed_max_mps": 5.7246374773324,
+          "gate_fraction": 0.6363636363636364
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        257.7,
+        259.9
+      ],
+      "recorded": {
+        "samples": 88,
+        "steering_min_rad": -0.09944748878479004,
+        "steering_max_rad": 0.47999998927116394,
+        "reversals_over_0p02rad": 3,
+        "steering_variation_radps": 1.2696000477375995,
+        "speed_min_mps": 1.7072430849075317,
+        "speed_max_mps": 5.7030792236328125
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.5414480172555225,
+        2.9228173605699426
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 88,
+          "steering_min_rad": -0.09944745898246765,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.2701842503614313,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        },
+        "gain20": {
+          "samples": 88,
+          "steering_min_rad": -0.09832410713104928,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.2174416974751139,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        },
+        "gain35": {
+          "samples": 88,
+          "steering_min_rad": -0.0974815932424855,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.1782726951942062,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        },
+        "ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.09373331946840685,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.1099397305122192,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        },
+        "ema60": {
+          "samples": 88,
+          "steering_min_rad": -0.09103547406691911,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.0756473429825755,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        },
+        "gain20_ema40": {
+          "samples": 88,
+          "steering_min_rad": -0.09267237541981246,
+          "steering_max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "steering_variation_radps": 1.0810301931486017,
+          "speed_min_mps": 1.7050621185668948,
+          "speed_max_mps": 5.703147232021973,
+          "gate_fraction": 0.5795454545454546
+        }
+      }
+    },
+    {
+      "window_bag_s": [
+        277.86,
+        280.06
+      ],
+      "recorded": {
+        "samples": 87,
+        "steering_min_rad": -0.09802432358264923,
+        "steering_max_rad": 0.30849483609199524,
+        "reversals_over_0p02rad": 8,
+        "steering_variation_radps": 0.9967668987855683,
+        "speed_min_mps": 2.4150643348693848,
+        "speed_max_mps": 5.26243257522583
+      },
+      "lidar_motion_yaw_minmax_radps": [
+        -0.8929474693199573,
+        2.177927838412488
+      ],
+      "fixed_scan_replays": {
+        "baseline": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.9968722028187881,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        },
+        "gain20": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.9172950669898005,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        },
+        "gain35": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 8,
+          "steering_variation_radps": 0.8499864306819452,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        },
+        "ema40": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.7861745414165612,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        },
+        "ema60": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.7322386500107754,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        },
+        "gain20_ema40": {
+          "samples": 87,
+          "steering_min_rad": -0.09802431613206863,
+          "steering_max_rad": 0.308456689119339,
+          "reversals_over_0p02rad": 5,
+          "steering_variation_radps": 0.7277720830157703,
+          "speed_min_mps": 2.4130413905419923,
+          "speed_max_mps": 5.261549662525391,
+          "gate_fraction": 0.7931034482758621
+        }
+      }
+    }
+  ],
+  "baseline_fixed_scan_replay": {
+    "mean_abs_error": [
+      0.0002033943820417906,
+      0.0029083082478154215
+    ],
+    "p95_abs_error": [
+      0.0009757893882636898,
+      0.007272531477966249
+    ],
+    "timing": "scan header dt is a proxy for unrecorded inference monotonic dt"
+  },
+  "limitations": [
+    "Open-front windows are selected diagnostic examples, not accepted global localization of the longest straight.",
+    "User lap count is approximate; no lap timing is inferred by dividing duration by six.",
+    "No independent wheel-angle/ground-speed measurement; local ICP is undeskewed and has registration errors.",
+    "Fixed recorded scans can compare arithmetic, not changed trajectories, contact risk or lap time.",
+    "A later no-contact physical comparison is required; observed minor contacts are not a collision-free pass."
+  ],
+  "figure": "reports/figures/model24_decel6_wobble_20261207.png",
+  "selected_correction": {
+    "policy": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6_straight.ts",
+    "policy_sha256": "bcc64c6a1fa90816b88ac681226eb2f83aa076343a79ca75e955dd916407a580",
+    "attenuation": 0.2,
+    "max_filter_time_constant_s": 0.04,
+    "neural_retraining": false,
+    "physical_improvement_verified": false,
+    "fixed_scan_mean_steering_variation_reduction": 0.23628593921179739
+  },
+  "findings": [
+    "CNN steering targets already reverse in the selected open-front examples; the command chain does not introduce the reversals.",
+    "Local LiDAR yaw also reverses; measurement errors and remaining physical response gap preclude unique root-cause attribution.",
+    "Gated small-steering damping is a symptom-focused experiment. It does not prove all speed loss is caused by steering wobble.",
+    "Minor contacts were reported at unknown locations; this real run is not a collision-free validation."
+  ]
+}

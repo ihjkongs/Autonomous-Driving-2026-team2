@@ -1,0 +1,49 @@
+{
+  "experiment": "model24_decel6_straight",
+  "model_number": 24,
+  "policy_file": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6_straight.ts",
+  "policy_sha256": "bcc64c6a1fa90816b88ac681226eb2f83aa076343a79ca75e955dd916407a580",
+  "original_policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "parent_policy_sha256": "197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56",
+  "neural_weights_changed": false,
+  "retrained": false,
+  "straight_steering": {
+    "attenuation": 0.2,
+    "time_constant_s": 0.04,
+    "activation": "small requested/previous steering, open front, side clearance, previous command speed above1.5m/s",
+    "gate_is_not_a_safety_certificate": true
+  },
+  "internal_command_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 6.0
+  },
+  "software_checks": [
+    {
+      "device": "cpu",
+      "samples": 512,
+      "changed_small_steering_cases": 178,
+      "gate_off_exact_matches": 329,
+      "all_neural_weights_equal": true,
+      "speed_and_hidden_exactly_equal": true,
+      "steering_rate_and_range_passed": true,
+      "zero_damping_reproduces_parent": true
+    },
+    {
+      "device": "cuda:0",
+      "samples": 512,
+      "changed_small_steering_cases": 178,
+      "gate_off_exact_matches": 329,
+      "all_neural_weights_equal": true,
+      "speed_and_hidden_exactly_equal": true,
+      "steering_rate_and_range_passed": true,
+      "zero_damping_reproduces_parent": true
+    }
+  ],
+  "physical_vehicle_validated": false,
+  "simulation_validation_pending": false,
+  "simulation_report": "reports/model24_straight_validation_20261207.json",
+  "simulation_cap_mps": 6.0,
+  "simulation_cases_completed": 12,
+  "simulation_continuous_laps_per_case": 10
+}
