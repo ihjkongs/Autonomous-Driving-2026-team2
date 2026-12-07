@@ -1,0 +1,35 @@
+{
+  "model_number": 24,
+  "variant": "decel6",
+  "policy_sha256": "197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56",
+  "torch": "2.1.0+cu118",
+  "machine": "x86_64",
+  "host": "jiwon-16Z90SP-ED7BK",
+  "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "cuda_available": true,
+  "tested_devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "speed_cap_mps": 6.0,
+  "frames": 4,
+  "raw_rays_per_frame": 1080,
+  "spatial_branches": [
+    1080,
+    270
+  ],
+  "embedded_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 6.0
+  },
+  "cpu_cuda_max_abs_error": 9.799003601074219e-05,
+  "inference_p95_ms": {
+    "cpu": 1.3235489000180667,
+    "cuda:0": 1.7986823000683212
+  },
+  "synthetic_input_only": true,
+  "physical_vehicle_validated": false,
+  "scope": "artifact/interface/timing smoke test; not a collision-avoidance test",
+  "passed": true
+}

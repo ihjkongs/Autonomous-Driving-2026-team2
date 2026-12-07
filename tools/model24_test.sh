@@ -4,8 +4,24 @@ set -eo pipefail
 TASK_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 TASK_ACTION=${1:-help}
 TASK_CAP=${2:-6.0}
+TASK_VARIANT=${3:-original}
 TASK_POLICY="$TASK_ROOT/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts"
 TASK_AGENT_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/agent_model24.yaml"
+TASK_EXPECTED_SHA=c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063
+TASK_DECELERATION=4.0
+TASK_LABEL=model24
+case "$TASK_VARIANT" in
+    original) ;;
+    decel6)
+        TASK_POLICY="${TASK_POLICY%.ts}_decel6.ts"
+        TASK_AGENT_CONFIG="${TASK_AGENT_CONFIG%.yaml}_decel6.yaml"
+        TASK_MANIFEST="$(dirname "$TASK_POLICY")/deployment_decel6.json"
+        TASK_EXPECTED_SHA=197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56
+        TASK_DECELERATION=6.0
+        TASK_LABEL=model24_decel6
+        ;;
+    *) printf 'Unknown Model24 variant: %s\n' "$TASK_VARIANT" >&2; exit 2 ;;
+esac
 TASK_VESC_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml"
 TASK_PYTHON="$HOME/venv/torch210/bin/python"
 
@@ -39,10 +55,10 @@ if not math.isfinite(cap) or not 0 < cap <= 8: raise SystemExit('speed cap must 
 PY
 
 verify_files() {
-    "$TASK_PYTHON" - "$TASK_POLICY" "$TASK_AGENT_CONFIG" <<'PY'
+    "$TASK_PYTHON" - "$TASK_POLICY" "$TASK_AGENT_CONFIG" "$TASK_EXPECTED_SHA" <<'PY'
 import hashlib,sys,yaml
 from pathlib import Path
-expected='c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063'
+expected=sys.argv[3]
 if hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()!=expected:
     raise SystemExit('Model24 policy hash mismatch')
 p=yaml.safe_load(Path(sys.argv[2]).read_text())['agent_node']['ros__parameters']
@@ -71,7 +87,7 @@ PY
 case "$TASK_ACTION" in
     check)
         verify_files
-        "$TASK_PYTHON" tools/model24_preflight.py --speed-cap "$TASK_CAP"
+        "$TASK_PYTHON" tools/model24_preflight.py --speed-cap "$TASK_CAP" --variant "$TASK_VARIANT"
         check_device
         printf 'Jetson software/config/device checks passed. No motor commands sent.\n'
         ;;
@@ -95,7 +111,7 @@ case "$TASK_ACTION" in
             "speed_limit:=$TASK_CAP" \
             enable_agent:=true \
             enable_speed_limiter:=false \
-            max_acceleration:=3.0 max_deceleration:=4.0 \
+            max_acceleration:=3.0 "max_deceleration:=$TASK_DECELERATION" \
             left_turn_assist:=false keyboard_control:=true \
             "dry_run:=$TASK_DRY"
         ;;
@@ -104,7 +120,7 @@ case "$TASK_ACTION" in
         ;;
     record)
         verify_files
-        TASK_DIR="$HOME/drive_model24_limit${TASK_CAP%.0}_$(date +%Y%m%d_%H%M%S)"
+        TASK_DIR="$HOME/drive_${TASK_LABEL}_limit${TASK_CAP%.0}_$(date +%Y%m%d_%H%M%S)"
         TASK_SNAPSHOT="${TASK_DIR}_settings"
         mkdir "$TASK_SNAPSHOT"
         cp "$TASK_AGENT_CONFIG" "$TASK_SNAPSHOT/agent_model24.yaml"
@@ -112,6 +128,9 @@ case "$TASK_ACTION" in
         git rev-parse HEAD > "$TASK_SNAPSHOT/git_commit.txt"
         git diff -- src/f1tenth_ros/f1tenth_stack/config/vesc.yaml > "$TASK_SNAPSHOT/vesc_local_changes.diff"
         sha256sum "$TASK_POLICY" > "$TASK_SNAPSHOT/policy_sha256.txt"
+        if [[ "$TASK_VARIANT" == decel6 ]]; then
+            cp "$TASK_MANIFEST" "$TASK_SNAPSHOT/deployment_decel6.json"
+        fi
         # ROS dump failure must be visible; do not record under an unverified label.
         # Foxy needs --print; newer CLI versions print YAML by default.
         # https://github.com/ros2/ros2cli/blob/foxy/ros2param/ros2param/verb/dump.py

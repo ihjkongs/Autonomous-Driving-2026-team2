@@ -20,21 +20,35 @@ POLICY = ROOT / ('src/f1tenth/results/imitation/'
 EXPECTED_SHA256 = 'c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063'
 
 
-def check(cap=6.0):
+def check(cap=6.0, variant='original'):
     if not np.isfinite(cap) or not 0 < cap <= 8:
         raise ValueError('speed cap must be in (0, 8] m/s')
-    digest = hashlib.sha256(POLICY.read_bytes()).hexdigest()
-    if digest != EXPECTED_SHA256:
+    policy = POLICY
+    expected_sha = EXPECTED_SHA256
+    deceleration = 4.0
+    if variant == 'decel6':
+        policy = POLICY.with_name('driving_policy_decel6.ts')
+        manifest = json.loads(POLICY.with_name('deployment_decel6.json').read_text())
+        if manifest['original_policy_sha256'] != EXPECTED_SHA256:
+            raise ValueError('Wrong experiment parent')
+        expected_sha = manifest['policy_sha256']
+        deceleration = 6.0
+    elif variant != 'original':
+        raise ValueError('Unknown Model24 experiment')
+    digest = hashlib.sha256(policy.read_bytes()).hexdigest()
+    if digest != expected_sha:
         raise ValueError('Model24 SHA-256 mismatch; do not substitute another policy')
     torch.set_num_threads(1)
     devices = ['cpu'] + (['cuda:0'] if torch.cuda.is_available() else [])
-    runners = [StandalonePolicy(POLICY, device) for device in devices]
+    runners = [StandalonePolicy(policy, device) for device in devices]
     meta = runners[0].metadata
     if meta.get('model_number') != 24 or meta.get('lidar_spatial_branches') != [1080, 270]:
         raise ValueError('Wrong model metadata')
     if meta.get('active_clearance_distance_feature_coefficients') is not False:
         raise ValueError('Model24 refinement differs from the frozen selection')
-    expected_rates = dict(steering_radps=3.5, acceleration_mps2=3.0, deceleration_mps2=4.0)
+    if variant == 'decel6' and meta.get('experiment') != 'model24_decel6':
+        raise ValueError('Wrong experiment metadata')
+    expected_rates = dict(steering_radps=3.5, acceleration_mps2=3.0, deceleration_mps2=deceleration)
     if meta.get('internal_command_rates') != expected_rates:
         raise ValueError('Unexpected embedded command limits')
     axis = np.linspace(-2.35, 2.35, 1080, dtype=np.float32)
@@ -60,7 +74,7 @@ def check(cap=6.0):
         if (not np.isfinite(command).all() or abs(command[0]) > .48001
                 or not 0 <= command[1] <= cap+1e-5):
             raise ValueError('Output range check failed')
-        if abs(change[0]) > 3.5*dt+1e-5 or change[1] > 3*dt+1e-5 or -change[1] > 4*dt+1e-5:
+        if abs(change[0]) > 3.5*dt+1e-5 or change[1] > 3*dt+1e-5 or -change[1] > deceleration*dt+1e-5:
             raise ValueError('Command/dt state feedback check failed')
         if len(outputs) > 1:
             max_error = max(max_error, float(abs(outputs[0]-outputs[1]).max()))
@@ -81,7 +95,7 @@ def check(cap=6.0):
             raise ValueError('Invalid scan accepted')
         if not np.allclose(runner.predict(scan, 502.0), first, atol=1e-6, rtol=0):
             raise ValueError('Invalid scan reset failed')
-    return dict(model_number=24, policy_sha256=digest, torch=torch.__version__,
+    return dict(model_number=24, variant=variant, policy_sha256=digest, torch=torch.__version__,
         machine=platform.machine(), host=platform.node(),
         cuda_device=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         cuda_available=torch.cuda.is_available(), tested_devices=devices,
@@ -96,9 +110,10 @@ def check(cap=6.0):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--speed-cap', type=float, default=6.0)
+    parser.add_argument('--variant', choices=['original', 'decel6'], default='original')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    report = check(args.speed_cap)
+    report = check(args.speed_cap, args.variant)
     text = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
