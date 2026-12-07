@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "drive_arguments": true,
+    "dry-run_arguments": true,
+    "duplicate_stack_refused": true,
+    "record_snapshot_modern": true,
+    "record_snapshot_foxy": true,
+    "mislabeled_bag_refused": true
+  },
+  "passed": true,
+  "scope": "Mock ROS CLI and temporary non-hardware serial file; no vehicle launched"
+}

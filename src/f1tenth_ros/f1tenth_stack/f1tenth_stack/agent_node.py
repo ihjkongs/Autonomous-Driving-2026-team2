@@ -113,6 +113,8 @@ class AgentNode(Node):
                                                    self.params['scan_timeout'])
             self.task = self.policy_runtime.metadata
             self.obs_dim = self.task['obs_dim']
+            if self.task.get('format') == 'f1tenth-recurrent-lidar-v2' and self.response_compensator is not None:
+                raise ValueError('Recurrent actuator policy already learns final commands; remove response_compensation_file')
         else:
             with (run / 'backup/f1tenth.yaml').open() as stream:
                 self.task = yaml.safe_load(stream)
@@ -311,6 +313,8 @@ class AgentNode(Node):
             self.candidate_pub.publish(candidate)
             if self.params['response_compensation_mode'] == 'active':
                 command_steer, command_speed = candidate_steer, candidate_speed
+            if self.policy_runtime is not None and getattr(self.policy_runtime, 'recurrent', False):
+                self.policy_runtime.record_command(command_steer, command_speed)
             self.last_valid_scan = now
             self.scan_count += 1
             msg = AckermannDriveStamped()

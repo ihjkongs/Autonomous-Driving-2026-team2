@@ -1,0 +1,132 @@
+{
+  "model_number": 24,
+  "artifact": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "method": "Full CNN multiscale1080/270 trained through raw-target BC and DAgger (Model21), followed by structured selection of steering/speed output gains (Model24).",
+  "runtime_inputs": "four chronological1080-ray LiDAR frames plus internal previous selected command only; no map, true pose, true response or external assist",
+  "selected_refinement": "Steering target multiplied by1.12, speed target by0.97; both keep explicit physical command/rate bounds. Other residual coefficients are zero.",
+  "external_response_compensation": false,
+  "left_turn_assist": false,
+  "external_speed_limiter": false,
+  "internal_structural_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 4.0
+  },
+  "simulation_target_passed": true,
+  "simulator": "identified-response ResponseSim",
+  "final_12lap_results": {
+    "primary/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.165625,
+      "mean_progress_laps": 12.000893521703418,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 5.632687665406333,
+      "mean_speed_mps": 3.638755741567931,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.071197265479103,
+      "max_command_speed_mps": 6.0
+    },
+    "primary/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.993836805555555,
+      "mean_progress_laps": 12.00081633058806,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 6.603835188322022,
+      "mean_speed_mps": 3.6803937315141204,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.897311237555067,
+      "max_command_speed_mps": 7.385934829711914
+    },
+    "stress/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.097395833333332,
+      "mean_progress_laps": 12.000900625284741,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 6.5322790669375985,
+      "mean_speed_mps": 3.677221249805029,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.004927523251702,
+      "max_command_speed_mps": 6.0
+    },
+    "stress/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.932378472222224,
+      "mean_progress_laps": 12.000944900212355,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 7.471171438187764,
+      "mean_speed_mps": 3.7176823179885563,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.837226901228263,
+      "max_command_speed_mps": 7.450899124145508
+    }
+  },
+  "additional_gaussian_lidar_noise": {
+    "sigma_m": 0.008,
+    "summary": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.531857638888889,
+      "mean_progress_laps": 12.001108337655593,
+      "minimum_body_clearance_40hz_m": 0.009050440547922511,
+      "max_speed_mps": 7.8145335537515885,
+      "mean_speed_mps": 3.8215829671632022
+    },
+    "passed": true
+  },
+  "software_checks_passed": true,
+  "deployment_ready": false,
+  "physical_vehicle_validated": false,
+  "primary_review_report": "reports/model24_fast_robust_response_summary_20261205.json",
+  "no_physical_deployment_performed": true,
+  "limitations": [
+    "Single qualifying track; not unseen-track generalization.",
+    "Three previously known fitted response families plus specified parameter variation; not arbitrary vehicles.",
+    "Static response parameters per episode and independent Gaussian range noise; not every sensor fault or time-varying disturbance.",
+    "No identified tyre saturation, current protection, battery or thermal dynamics.",
+    "Whole-body and native collisions scored at40Hz against5cm raster, not a continuous-time safety proof."
+  ],
+  "real_test_preparation_20261207": {
+    "state": "prepared; physical test not yet recorded",
+    "command_speed_cap_mps": 6.0,
+    "external_speed_limiter": false,
+    "external_response_compensation": false,
+    "left_turn_assist": false,
+    "keyboard_start_stop": true,
+    "internal_rates_unchanged": true,
+    "calibration_reference": {
+      "gain": 3350.0,
+      "offset": 0.0,
+      "servo_offset": 0.512
+    },
+    "guide": "docs/MODEL24_JETSON_TEST_20261207.txt",
+    "geometry_validation_caveat": {
+      "episodes": 360,
+      "complete": 301,
+      "failed_collision_rule": 59,
+      "actual_pre_native_body_contacts": 20,
+      "native_ttc_only": 39,
+      "all_conditions_passed": false,
+      "local_5cm_trials_passed": true,
+      "global_narrowing_passed": false,
+      "source": "reports/model24_map_geometry_20261205.json"
+    }
+  }
+}

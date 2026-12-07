@@ -17,6 +17,37 @@ class EchoPhysical(torch.nn.Module):
         return torch.stack([(x[:, -1]-x[:, 0])*.001, 1.+x.mean(-1)*.01], dim=-1)
 
 
+class StatefulIntegrator(torch.nn.Module):
+    """Observe the runner ABI through outputs, without loading training code."""
+    def forward(self, scans, hidden, previous, dt):
+        steering = previous[:, 0]*.48 + 2.*dt[:, 0]
+        speed = (previous[:, 1]+1.)*4. + 3.*dt[:, 0]
+        return torch.stack([steering, speed], dim=-1), hidden+1.
+
+
+@pytest.mark.parametrize('device', ['cpu']+(['cuda'] if torch.cuda.is_available() else []))
+def test_stateful_runner_uses_actual_dt_and_selected_command(tmp_path, device):
+    metadata = dict(format='f1tenth-recurrent-lidar-v2', lidar_frames=4, obs_dim=4320,
+                    rays_per_frame=1080, fov_rad=4.7, max_range_m=30.,
+                    max_steer=.48, min_speed=0., max_speed=8.,
+                    hidden_size=2, timestep_s=.025)
+    policy = torch.jit.script(StatefulIntegrator())
+    path = tmp_path/'stateful.ts'
+    torch.jit.save(policy, str(path), _extra_files={'metadata.json': json.dumps(metadata)})
+    runner = module.StandalonePolicy(path, device=device)
+    assert not runner.hidden.any()  # startup warmup must not arm controller memory
+    scan = np.full(1080, 5., dtype=np.float32)
+    assert runner.predict(scan, 1.) == pytest.approx((.05, .075), abs=1e-6)
+    runner.record_command(.01, .02)  # what the downstream cap/selector actually sent
+    assert runner.predict(scan, 1.03) == pytest.approx((.07, .11), abs=1e-6)
+    assert runner.hidden.cpu().numpy().tolist() == [[[2., 2.]]]
+    # Neither a stale scan nor a rejected scan may retain this command/state.
+    assert runner.predict(scan, 1.5) == pytest.approx((.05, .075), abs=1e-6)
+    with pytest.raises(ValueError):
+        runner.predict(np.full(1080, np.nan), 1.525)
+    assert runner.predict(scan, 1.55) == pytest.approx((.05, .075), abs=1e-6)
+
+
 def artifact(path, **overrides):
     metadata = dict(format='f1tenth-physical-lidar-v1', lidar_frames=4, obs_dim=4320,
                     rays_per_frame=1080, fov_rad=4.7, max_range_m=30.,

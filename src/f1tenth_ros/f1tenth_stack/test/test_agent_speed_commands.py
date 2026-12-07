@@ -16,6 +16,49 @@ import yaml
 PACKAGE = Path(__file__).parents[1] / 'f1tenth_stack'
 
 
+def test_recurrent_policy_remembers_selected_capped_command(runner, monkeypatch):
+    AgentNode, clock, _, scan = runner
+    module = sys.modules[AgentNode.__module__]
+    base = AgentNode.__bases__[0]
+    original = base.get_parameter
+    def parameter(self, key):
+        if key == 'policy_file': return NS(value='/model/recurrent.ts')
+        if key == 'enable_speed_limiter': return NS(value=False)
+        if key == 'speed_limit': return NS(value=3.)
+        return original(self, key)
+    monkeypatch.setattr(base, 'get_parameter', parameter)
+    class Runtime:
+        metadata = dict(obs_dim=4320, format='f1tenth-recurrent-lidar-v2')
+        recurrent = True
+        def __init__(self,*args): self.commands=[]; self.resets=0
+        def predict(self,*args): return .2,5.
+        def record_command(self,*command): self.commands.append(command)
+        def reset(self): self.resets+=1
+    monkeypatch.setattr(module,'StandalonePolicy',Runtime)
+    node=AgentNode();node.scan_callback(scan)
+    assert node.policy_runtime.commands[-1]==pytest.approx((.2,3.))
+    node.stop()
+    assert node.policy_runtime.resets>=1 and node.drive_pub.messages[-1].drive.speed==0.
+
+
+def test_recurrent_policy_rejects_duplicate_response_compensation(runner, monkeypatch):
+    AgentNode, _, _, _ = runner
+    module=sys.modules[AgentNode.__module__]
+    base=AgentNode.__bases__[0]; original=base.get_parameter
+    def parameter(self,key):
+        if key=='policy_file': return NS(value='/model/recurrent.ts')
+        if key=='response_compensation_file': return NS(value='/model/old-profile.json')
+        return original(self,key)
+    monkeypatch.setattr(base,'get_parameter',parameter)
+    monkeypatch.setattr(module.ResponseCompensator,'from_file',lambda *args,**kwargs: object())
+    class Runtime:
+        metadata=dict(obs_dim=4320,format='f1tenth-recurrent-lidar-v2')
+        def __init__(self,*args): pass
+    monkeypatch.setattr(module,'StandalonePolicy',Runtime)
+    with pytest.raises(ValueError,match='remove response_compensation_file'):
+        AgentNode()
+
+
 @pytest.fixture
 def runner(monkeypatch, tmp_path):
     clock = [0.0]

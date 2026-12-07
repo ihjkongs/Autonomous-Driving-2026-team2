@@ -1,0 +1,93 @@
+{
+  "model_number": 24,
+  "checked_at": "2026-12-05T01:38:09.902937+09:00",
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "source_sha256": "32b03a2e7dd1e8a87355d5134ef02e53acd633d9311dcdc69a37cb49002b3933",
+  "scan_file_sha256": "12e6d8679624dd5bfc7dbe70dccfe0f9a0250b9038b2950f9489a1d2f942403f",
+  "passed": true,
+  "samples": 160,
+  "dt_s": [
+    0.02,
+    0.025,
+    0.03
+  ],
+  "command_cap_mps": 6.0,
+  "cpu_cuda_tested": true,
+  "cpu_cuda_max_abs_difference": [
+    6.870180368423462e-05,
+    0.00046443939208984375
+  ],
+  "cpu_median_ms": 2.396228999714367,
+  "cpu_p95_ms": 5.270018799092212,
+  "cpu_device_description": "Development laptop, not Jetson; may include concurrent training load",
+  "actual_dt_bounds_passed": true,
+  "reset_passed": true,
+  "timeout_reset_passed": true,
+  "invalid_scan_reset_passed": true,
+  "cap_selected_command_feedback_passed": true,
+  "physical_vehicle_validated": false,
+  "metadata": {
+    "format": "f1tenth-recurrent-lidar-v2",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 0.0,
+    "max_speed": 8.0,
+    "hidden_size": 2,
+    "internal_state": "previous raw base targets and selected command",
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+    "auxiliary_ground_truth_at_runtime": false,
+    "runtime_map": false,
+    "runtime_expert": false,
+    "external_response_compensation": false,
+    "physical_vehicle_validated": false,
+    "internal_command_rates": {
+      "steering_radps": 3.5,
+      "acceleration_mps2": 3.0,
+      "deceleration_mps2": 4.0
+    },
+    "base_network": "Model21 full-CNN multiscale1080/270, trained with raw-target BC and DAgger",
+    "optimization": "Structured grid search of64 gain/lead/speed/heading candidates, then full10lap development selection",
+    "coefficients": [
+      0.11999999731779099,
+      0.0,
+      0.0,
+      -0.029999999329447746,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "deep_network_trained_in_this_refinement": false,
+    "lidar_spatial_branches": [
+      1080,
+      270
+    ],
+    "model_number": 24,
+    "full_cnn_retrained_here": false,
+    "selected_constant_steering_multiplier": 1.12,
+    "selected_constant_speed_multiplier": 0.97,
+    "selected_nonzero_coefficients": {
+      "steering_gain": 0.12,
+      "speed_gain": -0.03
+    },
+    "active_clearance_distance_feature_coefficients": false,
+    "learned_response_compensation_network": false,
+    "full_cnn_retrained_in_model21": true,
+    "full_cnn_retrained_in_this_refinement": false,
+    "runtime_privileged_state": false
+  }
+}

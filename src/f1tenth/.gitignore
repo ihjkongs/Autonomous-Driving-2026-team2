@@ -57,3 +57,15 @@ __pycache__
 /results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/*
 !/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts
 !/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/deployment.json
+
+# Experiment24: selected multi-resolution neural policy and frozen audit records only.
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/
+/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/*
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/selection.json
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/protocol.json
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/software_checks.json
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/final_metadata_freeze.json
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/
+/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/*
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment.json
