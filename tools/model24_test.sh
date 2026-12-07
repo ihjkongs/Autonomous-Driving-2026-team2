@@ -28,6 +28,14 @@ case "$TASK_VARIANT" in
         TASK_DECELERATION=6.0
         TASK_LABEL=model24_decel6_straight
         ;;
+    straight35)
+        TASK_POLICY="${TASK_POLICY%.ts}_decel6_straight35.ts"
+        TASK_AGENT_CONFIG="${TASK_AGENT_CONFIG%.yaml}_decel6_straight35.yaml"
+        TASK_MANIFEST="$(dirname "$TASK_POLICY")/deployment_decel6_straight35.json"
+        TASK_EXPECTED_SHA=69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47
+        TASK_DECELERATION=6.0
+        TASK_LABEL=model24_decel6_straight35
+        ;;
     *) printf 'Unknown Model24 variant: %s\n' "$TASK_VARIANT" >&2; exit 2 ;;
 esac
 TASK_VESC_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml"

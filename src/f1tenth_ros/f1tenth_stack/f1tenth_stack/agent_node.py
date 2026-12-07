@@ -107,10 +107,21 @@ class AgentNode(Node):
         if device == 'auto':
             device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
         self.device = torch.device(device)
+        # Match the preflight runtime and avoid a CPU thread pool competing
+        # with ROS callbacks for this batch-one policy process on Jetson.
+        torch.set_num_threads(1)
         self.policy_runtime = None
         if self.params['policy_file']:
+            self.get_logger().info('Preparing policy and checking startup inference timing; '
+                                   'wait for Policy ready before pressing l.')
             self.policy_runtime = StandalonePolicy(self.params['policy_file'], self.device,
                                                    self.params['scan_timeout'])
+            startup = getattr(self.policy_runtime, 'startup_stats', None)
+            if startup is not None:
+                self.get_logger().info('Policy ready: %d warmup calls, last maximum %.1fms '
+                                       '(limit %.1fms).' % (
+                                           startup['calls'], startup['last_window_max_ms'],
+                                           startup['accepted_max_ms']))
             self.task = self.policy_runtime.metadata
             self.obs_dim = self.task['obs_dim']
             if self.task.get('format') == 'f1tenth-recurrent-lidar-v2' and self.response_compensator is not None:
@@ -339,11 +350,18 @@ class AgentNode(Node):
                         steer, speed, target_speed, command_speed, self.dry_run,
                         command_steer, self.left_assist.state if self.left_assist else 'off'))
         except Exception as exc:
+            # In keyboard mode an inference/scan failure revokes the explicit
+            # start request. A later fast inference or heartbeat cannot resume
+            # driving without a fresh l press.
+            if self.params['keyboard_control']:
+                self.keyboard_enabled = False
             self.last_valid_scan = None
             self.stop()
             if time.monotonic() - self.last_error_log >= 1.0:
                 self.last_error_log = time.monotonic()
-                self.get_logger().error('Scan rejected: %s' % exc)
+                suffix = ('; drive disarmed, press l again after resolving the error'
+                          if self.params['keyboard_control'] else '')
+                self.get_logger().error('Scan rejected: %s%s' % (exc, suffix))
 
     def getObs(self, scan):
         # Resample one scan; standalone runtime manages the model's history.

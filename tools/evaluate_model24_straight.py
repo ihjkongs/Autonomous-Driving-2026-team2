@@ -14,6 +14,7 @@ def main():
  OUT=args.analysis.resolve();OUT.mkdir(parents=True,exist_ok=True)
  families,_=load_plants();policies={'baseline':ROOT/'src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6.ts'}
  policies['straight']=ROOT/'src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6_straight.ts'
+ policies['straight35']=ROOT/'src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6_straight35.ts'
  policies.update({name:OUT/'candidates'/(name+'.ts') for name in args.names.split(',') if name not in policies})
  jobs=[]
  for name in args.names.split(','):

@@ -1,6 +1,7 @@
 """One-file TorchScript policy runner; no map, waypoints or expert required."""
 from collections import deque
 import json
+import time
 from pathlib import Path
 import numpy as np
 import torch
@@ -38,11 +39,38 @@ class StandalonePolicy:
         if not np.isfinite(timestep) or not 0 < timestep <= self.scan_timeout:
             raise ValueError('Invalid policy timestep')
         self.reset()
-        # TorchScript may optimize its execution plan on the second invocation.
-        # Finish that startup work before accepting a time-limited scan callback.
-        for _ in range(3):
-            self._infer(np.zeros(self.frames*1080, dtype=np.float32))
-        self.reset()
+        self.startup_stats = self.warmup()
+
+    def warmup(self):
+        """Complete device startup before ROS can subscribe to an arming key.
+
+        Never return a selected command or retain temporal/controller state.
+        A persistently slow runtime fails initialization instead of starting
+        a vehicle which repeatedly times out after the operator presses l.
+        """
+        axis = np.linspace(-2.35, 2.35, 1080, dtype=np.float32)
+        profiles = [np.zeros(1080, np.float32), np.full(1080, 30., np.float32),
+                    (3.+.4*np.cos(axis)).astype(np.float32)]
+        limit = min(.05, self.scan_timeout*.25)
+        elapsed = []
+        try:
+            for i in range(48):
+                self.reset()
+                observation = np.tile(profiles[i % len(profiles)], self.frames)
+                started = time.perf_counter()
+                self._infer(observation)
+                elapsed.append(time.perf_counter()-started)
+                if len(elapsed) >= 12 and max(elapsed[-6:]) <= limit:
+                    return dict(calls=len(elapsed), last_window_calls=6,
+                                first_call_ms=1000*elapsed[0],
+                                all_calls_max_ms=1000*max(elapsed),
+                                last_window_max_ms=1000*max(elapsed[-6:]),
+                                accepted_max_ms=1000*limit,
+                                jit_runtime_optimization=False)
+            raise RuntimeError('Policy warmup did not stabilize: last max %.1fms > %.1fms; '
+                               'drive remains unavailable' % (1000*max(elapsed[-6:]), 1000*limit))
+        finally:
+            self.reset()
 
     def reset(self):
         self.history.clear()
@@ -66,7 +94,10 @@ class StandalonePolicy:
             device=self.device, dtype=torch.float32)
 
     def _infer(self, observation):
-        with torch.inference_mode():
+        # Jetson logs showed late first-use stalls after three zero-only
+        # warmup calls. Use the same non-optimizing execution path for warmup
+        # and every live call, so JIT optimization is not deferred until l.
+        with torch.inference_mode(), torch.jit.optimized_execution(False):
             tensor = torch.as_tensor(observation, device=self.device).unsqueeze(0)
             if self.recurrent:
                 action, hidden = self.module(tensor, self.hidden, self.previous_command,

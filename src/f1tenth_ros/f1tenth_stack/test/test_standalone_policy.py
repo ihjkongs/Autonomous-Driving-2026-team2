@@ -84,3 +84,42 @@ def test_missing_or_incompatible_contract_is_rejected(tmp_path):
         module.StandalonePolicy(tmp_path/'missing.ts')
     with pytest.raises(ValueError, match='contract'):
         module.StandalonePolicy(artifact(tmp_path/'wrong.ts', obs_dim=1080))
+
+
+def test_startup_requires_stable_timing_and_preserves_empty_controller_state(tmp_path, monkeypatch):
+    # Several slow cold calls must occur before construction returns, not after l.
+    readings = []
+    now = 0.
+    for duration in [.3, .2, .1]+[.002]*45:
+        readings.extend([now, now+duration]); now += duration+.001
+    monkeypatch.setattr(module.time, 'perf_counter', iter(readings).__next__)
+    runner = module.StandalonePolicy(artifact(tmp_path/'warmup.ts'))
+    assert runner.startup_stats['calls'] >= 12
+    assert runner.startup_stats['last_window_max_ms'] < 3.
+    assert not runner.history and runner.last_time is None
+    assert not runner.hidden.any()
+    assert runner.predict(np.full(1080, 5.), 1.) == pytest.approx((0., 1.05), abs=1e-6)
+
+
+def test_persistently_slow_policy_cannot_finish_startup(tmp_path, monkeypatch):
+    readings = [value for i in range(48) for value in (float(i), float(i)+.3)]
+    monkeypatch.setattr(module.time, 'perf_counter', iter(readings).__next__)
+    with pytest.raises(RuntimeError, match='warmup did not stabilize'):
+        module.StandalonePolicy(artifact(tmp_path/'slow.ts'))
+
+
+def test_warmup_and_live_calls_use_same_jit_execution_mode(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    actual = module.torch.jit.optimized_execution
+    modes = []
+    @contextmanager
+    def recorded_mode(enabled):
+        modes.append(enabled)
+        with actual(enabled):
+            yield
+    monkeypatch.setattr(module.torch.jit, 'optimized_execution', recorded_mode)
+    runner = module.StandalonePolicy(artifact(tmp_path/'execution.ts'))
+    warmup_calls = len(modes)
+    runner.predict(np.full(1080, 5.), 1.)
+    assert warmup_calls >= 12 and len(modes) == warmup_calls+1
+    assert all(mode is False for mode in modes)

@@ -394,6 +394,39 @@ def test_keyboard_client_does_not_queue_start_before_agent_subscribes(runner, mo
     assert sent == ['start', 'heartbeat', 'stop', 'stop']
 
 
+@pytest.mark.parametrize('preview_only', [False, True])
+def test_slow_inference_disarms_and_never_resumes_on_heartbeat(runner, preview_only):
+    AgentNode, clock, dry_run, scan = runner
+    dry_run[0] = preview_only
+    node = AgentNode()
+    node.params['keyboard_control'] = True
+    node.params['enable_speed_limiter'] = False
+    actor = node.actor
+    def delayed_actor(observation):
+        clock[0] += .3  # Exceeds scan timeout, but not keyboard timeout.
+        return actor(observation)
+    node.actor = delayed_actor
+    node.control_callback(NS(data='start'))
+    node.scan_callback(scan)
+    assert not node.keyboard_enabled
+    assert node.preview_pub.messages[-1].drive.speed == 0.
+    assert not node.pred_pub.messages
+    node.actor = actor
+    node.control_callback(NS(data='heartbeat'))
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert not node.keyboard_enabled and not node.pred_pub.messages
+    assert node.preview_pub.messages[-1].drive.speed == 0.
+    # Only a new explicit l is allowed to authorize another attempt.
+    node.control_callback(NS(data='start'))
+    clock[0] += .025
+    node.scan_callback(scan)
+    assert node.keyboard_enabled and node.pred_pub.messages
+    assert node.preview_pub.messages[-1].drive.speed > 0.
+    if not preview_only:
+        assert node.drive_pub.messages[-1].drive.speed > 0.
+
+
 @pytest.mark.parametrize('preview_only', [True, False])
 def test_left_assist_preserves_raw_predictions_and_bypasses_slew_on_block(runner, preview_only):
     AgentNode, clock, dry_run, scan = runner

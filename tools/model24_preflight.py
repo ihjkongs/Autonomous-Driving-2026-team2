@@ -26,8 +26,9 @@ def check(cap=6.0, variant='original'):
     policy = POLICY
     expected_sha = EXPECTED_SHA256
     deceleration = 4.0
-    if variant in ('decel6', 'straight'):
-        suffix = 'decel6_straight' if variant == 'straight' else 'decel6'
+    if variant in ('decel6', 'straight', 'straight35'):
+        suffix = {'decel6': 'decel6', 'straight': 'decel6_straight',
+                  'straight35': 'decel6_straight35'}[variant]
         policy = POLICY.with_name('driving_policy_'+suffix+'.ts')
         manifest = json.loads(POLICY.with_name('deployment_'+suffix+'.json').read_text())
         if manifest['original_policy_sha256'] != EXPECTED_SHA256:
@@ -49,8 +50,12 @@ def check(cap=6.0, variant='original'):
         raise ValueError('Model24 refinement differs from the frozen selection')
     if variant == 'decel6' and meta.get('experiment') != 'model24_decel6':
         raise ValueError('Wrong experiment metadata')
-    if variant == 'straight' and meta.get('experiment') != 'model24_decel6_straight':
-        raise ValueError('Wrong straight experiment metadata')
+    if variant in ('straight', 'straight35'):
+        expected_attenuation = .35 if variant == 'straight35' else .2
+        if (meta.get('experiment') != 'model24_decel6_straight' or
+                meta.get('straight_steering', {}).get('attenuation') != expected_attenuation or
+                meta['straight_steering']['time_constant_s'] != .04):
+            raise ValueError('Wrong straight experiment metadata')
     expected_rates = dict(steering_radps=3.5, acceleration_mps2=3.0, deceleration_mps2=deceleration)
     if meta.get('internal_command_rates') != expected_rates:
         raise ValueError('Unexpected embedded command limits')
@@ -105,6 +110,7 @@ def check(cap=6.0, variant='original'):
         speed_cap_mps=cap, frames=4, raw_rays_per_frame=1080,
         spatial_branches=[1080, 270], embedded_rates=expected_rates,
         cpu_cuda_max_abs_error=max_error,
+        startup_checks={d: r.startup_stats for d, r in zip(devices, runners)},
         inference_p95_ms={d:float(np.percentile(t[5:],95)) for d,t in zip(devices,timings)},
         synthetic_input_only=True, physical_vehicle_validated=False,
         scope='artifact/interface/timing smoke test; not a collision-avoidance test', passed=True)
@@ -113,7 +119,7 @@ def check(cap=6.0, variant='original'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--speed-cap', type=float, default=6.0)
-    parser.add_argument('--variant', choices=['original', 'decel6', 'straight'], default='original')
+    parser.add_argument('--variant', choices=['original', 'decel6', 'straight', 'straight35'], default='original')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     report = check(args.speed_cap, args.variant)

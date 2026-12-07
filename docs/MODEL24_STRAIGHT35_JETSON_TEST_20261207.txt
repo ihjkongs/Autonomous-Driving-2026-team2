@@ -1,0 +1,79 @@
+모델24 작은 조향 감쇠35% 비교 + 출발 준비 수정 — 2026-12-07
+
+이번 변경
+- 기존straight: 최대20% 감쇠, 평활 시정수 최대40ms.
+- 새straight35: 최대35% 감쇠, 평활 시정수 최대40ms 유지.
+- 같은신경망가중치, 같은라이다조건, 속도상한6, 가속3/감속6 유지.
+- 큰조향에서는같은상태에대한기존출력을사용한다. 바뀐전체주행궤적이같다는뜻은아니다.
+- 다른조건을고정해작은조향감쇠강화의효과를비교한다. 이번실차속도상한은6이다.
+
+초반 l 입력 후 출발 실패/뒤늦은 출발의 원인
+로그에서추론이약0.28~0.50초걸려scan_timeout0.2초를넘었다.
+추론과키보드콜백은기존rclpy.spin의한실행흐름을공유한다.
+추론이길어지면키보드heartbeat처리도밀릴수있다.
+기존코드는추론결과를버리고정지명령을보내도출발허가가남아있을수있어,
+나중에계산이빨라지면다시움직일수있었다.
+특정Jetson에서JIT/GPU초기화·클럭·시스템부하의기여율을분리측정한것은아니다.
+
+런타임 수정
+- 준비와실주행모두TorchScript실행중추가최적화를끄는동일경로를사용한다.
+- 영입력3번대신0m/30m/거리변화프로필로최소12번준비계산한다.
+- 마지막6번이모두50ms이내일때만준비완료한다(기본scan_timeout0.2초기준).
+- 최대48번까지안정화되지않으면노드초기화실패로종료한다.
+- 준비계산후히스토리/이전명령/제어기상태를초기화한다. 준비계산은차량명령을내지않는다.
+- Agent프로세스의PyTorch CPU스레드수를1로맞춰기존preflight조건과맞춘다.
+- 키보드모드에서추론/스캔오류가발생하면출발허가를해제한다.
+  나중에추론이빨라지거나heartbeat가와도새l입력없이는재출발하지않는다.
+- scan_timeout0.2초, keyboard_timeout0.5초를늘리지않았다.
+- 단일실행흐름을실시간운영체제로바꾼것은아니므로미래의모든지연을제거했다고보장하지않는다.
+
+시작 방법
+실행중인차량은기존키보드창에서s로정지하고녹화/런치를Ctrl+C로종료한다.
+
+Jetson SSH 터미널A:
+
+cd ~/Autonomous-Driving-2026-team2
+git pull --ff-only origin main
+source install/setup.bash
+source ~/venv/torch210/bin/activate
+colcon build --symlink-install --packages-select f1tenth_stack
+source install/setup.bash
+bash tools/model24_straight35_test.sh check 6
+
+이번에는ROS실행코드를수정했으므로빌드/환경적용도한다.
+passed=true, startup_checks, 보정값3350.0/0.0/0.512와USB경로를확인한다.
+
+bash tools/model24_straight35_test.sh drive 6
+
+Preparing policy... 동안기다린다.
+Policy ready... 및Waiting for keyboard...가나온후에출발키를입력한다.
+준비에실패하면반복해서l을눌러출발시키지않고해당시간측정/오류를확인한다.
+
+별도 Jetson SSH 터미널B:
+
+cd ~/Autonomous-Driving-2026-team2
+bash tools/model24_straight35_test.sh record 6
+
+Recording...확인후출발한다.
+
+별도 Jetson SSH 터미널C:
+
+cd ~/Autonomous-Driving-2026-team2
+bash tools/model24_straight35_test.sh keyboard
+
+l:출발 / s:정지.
+준비완료후l을한번누른다. 실행중오류로disarmed가뜨면원인을확인한뒤새l이필요하다.
+키보드창은열어둔다. 이전실험과같은출발위치·방향에서직선초입흔들림을비교한다.
+접촉여부와실제관찰바퀴수를기록한다.
+
+종료
+s -> 녹화Ctrl+C -> 런치Ctrl+C.
+
+ls -dt ~/drive_model24_decel6_straight35_limit6_*
+
+노트북 로컬 터미널에서전송(IP가같을때):
+
+scp -r 'team2@10.106.0.206:/home/team2/drive_model24_decel6_straight35_limit6_*' /home/jiwon/projects/
+
+bag과_settings폴더가한쌍이다. 이번후보는Jetson실차에서아직검증하지않았다.
+이전20%버전으로돌아가려면기존런치를종료하고tools/model24_straight_test.sh를사용한다.

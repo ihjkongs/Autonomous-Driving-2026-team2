@@ -1,0 +1,55 @@
+{
+  "model_number": 24,
+  "variant": "straight35",
+  "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+  "torch": "2.1.0+cu118",
+  "machine": "x86_64",
+  "host": "jiwon-16Z90SP-ED7BK",
+  "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "cuda_available": true,
+  "tested_devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "speed_cap_mps": 6.0,
+  "frames": 4,
+  "raw_rays_per_frame": 1080,
+  "spatial_branches": [
+    1080,
+    270
+  ],
+  "embedded_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 6.0
+  },
+  "cpu_cuda_max_abs_error": 0.0001049041748046875,
+  "startup_checks": {
+    "cpu": {
+      "calls": 12,
+      "last_window_calls": 6,
+      "first_call_ms": 4.847268000048643,
+      "all_calls_max_ms": 4.847268000048643,
+      "last_window_max_ms": 0.9580329997334047,
+      "accepted_max_ms": 50.0,
+      "jit_runtime_optimization": false
+    },
+    "cuda:0": {
+      "calls": 12,
+      "last_window_calls": 6,
+      "first_call_ms": 221.35659700052202,
+      "all_calls_max_ms": 221.35659700052202,
+      "last_window_max_ms": 1.9958639995820704,
+      "accepted_max_ms": 50.0,
+      "jit_runtime_optimization": false
+    }
+  },
+  "inference_p95_ms": {
+    "cpu": 1.521450900236232,
+    "cuda:0": 3.1589640997481103
+  },
+  "synthetic_input_only": true,
+  "physical_vehicle_validated": false,
+  "scope": "artifact/interface/timing smoke test; not a collision-avoidance test",
+  "passed": true
+}
