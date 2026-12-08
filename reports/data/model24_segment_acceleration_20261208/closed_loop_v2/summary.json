@@ -1,0 +1,170 @@
+{
+  "driving_policy_exit_release/current/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 15.045000000000002,
+    "mean_progress_laps": 10.001188370756925,
+    "minimum_body_clearance_40hz_m": 0.040403034055733235,
+    "max_speed_mps": 6.636426798880783,
+    "mean_speed_mps": 3.686237866627163,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 14.951738233171621,
+    "completed_trial_flying_lap_fastest_s": 14.906095903270781,
+    "max_command_speed_mps": 7.420872211456299,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_exit_release/old/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 14.931250000000002,
+    "mean_progress_laps": 10.001377285866255,
+    "minimum_body_clearance_40hz_m": 0.03079559006773182,
+    "max_speed_mps": 6.519077570594372,
+    "mean_speed_mps": 3.684134042886855,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 14.817359183303669,
+    "completed_trial_flying_lap_fastest_s": 14.772614944397901,
+    "max_command_speed_mps": 7.42078971862793,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_exit_release/current_stress/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 16.28375,
+    "mean_progress_laps": 10.000732946017642,
+    "minimum_body_clearance_40hz_m": 0.03903592662509003,
+    "max_speed_mps": 6.568474886097737,
+    "mean_speed_mps": 3.4143926500916435,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 16.183850908445233,
+    "completed_trial_flying_lap_fastest_s": 15.42079787458374,
+    "max_command_speed_mps": 7.521536827087402,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_segment_acceleration/current_stress/cap8": {
+    "episodes": 2,
+    "completed": 1,
+    "collisions": 1,
+    "mean_lap_s": 16.997500000000002,
+    "mean_progress_laps": 5.295154804703922,
+    "minimum_body_clearance_40hz_m": 0.03810298476321062,
+    "max_speed_mps": 6.000901675247933,
+    "mean_speed_mps": 3.2708233008495466,
+    "required_continuous_laps": 10,
+    "all_trials_complete": false,
+    "total_whole_laps": 10,
+    "completed_trial_flying_lap_mean_s": 16.89100979421979,
+    "completed_trial_flying_lap_fastest_s": 16.84059674989217,
+    "max_command_speed_mps": 7.526244640350342,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_exit_release/old_stress/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 15.967500000000001,
+    "mean_progress_laps": 10.001394269983363,
+    "minimum_body_clearance_40hz_m": 0.022569137434971118,
+    "max_speed_mps": 6.720793910877127,
+    "mean_speed_mps": 3.458463558392291,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 15.851515576882807,
+    "completed_trial_flying_lap_fastest_s": 14.821520732953687,
+    "max_command_speed_mps": 7.486839294433594,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_segment_acceleration/current/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 15.05625,
+    "mean_progress_laps": 10.001969682991614,
+    "minimum_body_clearance_40hz_m": 0.034025820458307016,
+    "max_speed_mps": 6.634194721235207,
+    "mean_speed_mps": 3.684023175614593,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 14.940639961475135,
+    "completed_trial_flying_lap_fastest_s": 14.910150747603922,
+    "max_command_speed_mps": 7.402977466583252,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_segment_acceleration/old/cap8": {
+    "episodes": 2,
+    "completed": 2,
+    "collisions": 0,
+    "mean_lap_s": 14.946250000000001,
+    "mean_progress_laps": 10.001273978451776,
+    "minimum_body_clearance_40hz_m": 0.03128975930836127,
+    "max_speed_mps": 6.5159009775902685,
+    "mean_speed_mps": 3.6810362856749173,
+    "required_continuous_laps": 10,
+    "all_trials_complete": true,
+    "total_whole_laps": 20,
+    "completed_trial_flying_lap_mean_s": 14.813394729331167,
+    "completed_trial_flying_lap_fastest_s": 14.760646254640427,
+    "max_command_speed_mps": 7.411022186279297,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "driving_policy_segment_acceleration/old_stress/cap8": {
+    "episodes": 2,
+    "completed": 1,
+    "collisions": 1,
+    "mean_lap_s": 16.94,
+    "mean_progress_laps": 9.795295098408758,
+    "minimum_body_clearance_40hz_m": 0.03209931713377985,
+    "max_speed_mps": 6.709062027766585,
+    "mean_speed_mps": 3.254183957200095,
+    "required_continuous_laps": 10,
+    "all_trials_complete": false,
+    "total_whole_laps": 19,
+    "completed_trial_flying_lap_mean_s": 16.81905393152203,
+    "completed_trial_flying_lap_fastest_s": 16.771809590937906,
+    "max_command_speed_mps": 7.499197006225586,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  }
+}

@@ -16,6 +16,33 @@ import yaml
 PACKAGE = Path(__file__).parents[1] / 'f1tenth_stack'
 
 
+def test_optional_segment_telemetry_reports_actual_bound(runner, monkeypatch):
+    AgentNode, _, _, scan = runner
+    module = sys.modules[AgentNode.__module__]
+    base = AgentNode.__bases__[0]; original = base.get_parameter
+    def parameter(self, key):
+        if key == 'policy_file': return NS(value='/model/segment.ts')
+        if key == 'enable_speed_limiter': return NS(value=False)
+        if key == 'speed_limit': return NS(value=8.)
+        return original(self, key)
+    monkeypatch.setattr(base, 'get_parameter', parameter)
+    class Runtime:
+        metadata = dict(obs_dim=4320, format='f1tenth-recurrent-lidar-v2',
+                        acceleration_telemetry_indices=dict(acceleration_limit=305))
+        recurrent = True
+        def __init__(self, *args): pass
+        def predict(self, *args): return .2, 3.
+        def record_command(self, *args): pass
+        def reset(self): pass
+        def acceleration_status(self): return dict(section_id=3, acceleration_limit=6.)
+    monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
+    node=AgentNode(); node.scan_callback(scan)
+    message=json.loads(node.acceleration_status_pub.messages[-1].data)
+    assert message['acceleration_limit']==6. and message['section_id']==3
+    assert 'scan_stamp_ns' in message and 'speed_cap_mps' in message
+    assert node.drive_pub.messages[-1].drive.speed==pytest.approx(3.)
+
+
 def test_recurrent_policy_remembers_selected_capped_command(runner, monkeypatch):
     AgentNode, clock, _, scan = runner
     module = sys.modules[AgentNode.__module__]

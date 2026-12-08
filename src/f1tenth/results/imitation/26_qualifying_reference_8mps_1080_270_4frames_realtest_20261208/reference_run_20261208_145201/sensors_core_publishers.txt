@@ -1,0 +1,32 @@
+Type: vesc_msgs/msg/VescStateStamped
+
+Publisher count: 1
+
+Node name: vesc_driver_node
+Node namespace: /
+Topic type: vesc_msgs/msg/VescStateStamped
+Endpoint type: PUBLISHER
+GID: 01.0f.e8.bd.6d.3e.4c.4a.01.00.00.00.00.00.12.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RMW_QOS_POLICY_RELIABILITY_RELIABLE
+  Durability: RMW_QOS_POLICY_DURABILITY_VOLATILE
+  Lifespan: 2147483651294967295 nanoseconds
+  Deadline: 2147483651294967295 nanoseconds
+  Liveliness: RMW_QOS_POLICY_LIVELINESS_AUTOMATIC
+  Liveliness lease duration: 2147483651294967295 nanoseconds
+
+Subscription count: 1
+
+Node name: vesc_to_odom_node
+Node namespace: /
+Topic type: vesc_msgs/msg/VescStateStamped
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.e8.bd.6b.3e.0f.56.01.00.00.00.00.00.14.04.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RMW_QOS_POLICY_RELIABILITY_RELIABLE
+  Durability: RMW_QOS_POLICY_DURABILITY_VOLATILE
+  Lifespan: 2147483651294967295 nanoseconds
+  Deadline: 2147483651294967295 nanoseconds
+  Liveliness: RMW_QOS_POLICY_LIVELINESS_AUTOMATIC
+  Liveliness lease duration: 2147483651294967295 nanoseconds
+

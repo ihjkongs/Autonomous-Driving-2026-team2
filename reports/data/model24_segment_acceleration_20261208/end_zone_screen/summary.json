@@ -1,0 +1,65 @@
+{
+  "lower_end19p5/current_stress/cap8": {
+    "episodes": 1,
+    "completed": 0,
+    "collisions": 1,
+    "mean_lap_s": null,
+    "mean_progress_laps": 0.58948403067951,
+    "minimum_body_clearance_40hz_m": 0.0720193414776887,
+    "max_speed_mps": 6.000901675247933,
+    "mean_speed_mps": null,
+    "required_continuous_laps": 10,
+    "all_trials_complete": false,
+    "total_whole_laps": 0,
+    "completed_trial_flying_lap_mean_s": null,
+    "completed_trial_flying_lap_fastest_s": null,
+    "max_command_speed_mps": 7.526244640350342,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "lower_end18p5/current_stress/cap8": {
+    "episodes": 1,
+    "completed": 0,
+    "collisions": 1,
+    "mean_lap_s": null,
+    "mean_progress_laps": 3.5898737578567586,
+    "minimum_body_clearance_40hz_m": 0.046306540075692244,
+    "max_speed_mps": 6.557537429068213,
+    "mean_speed_mps": null,
+    "required_continuous_laps": 10,
+    "all_trials_complete": false,
+    "total_whole_laps": 3,
+    "completed_trial_flying_lap_mean_s": null,
+    "completed_trial_flying_lap_fastest_s": null,
+    "max_command_speed_mps": 7.526244640350342,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  },
+  "lower_end17p5/current_stress/cap8": {
+    "episodes": 1,
+    "completed": 0,
+    "collisions": 1,
+    "mean_lap_s": null,
+    "mean_progress_laps": 5.589704634342948,
+    "minimum_body_clearance_40hz_m": 0.044686588493817174,
+    "max_speed_mps": 6.572128681951062,
+    "mean_speed_mps": null,
+    "required_continuous_laps": 10,
+    "all_trials_complete": false,
+    "total_whole_laps": 5,
+    "completed_trial_flying_lap_mean_s": null,
+    "completed_trial_flying_lap_fastest_s": null,
+    "max_command_speed_mps": 7.526244640350342,
+    "other_failures": {
+      "timeout": 0,
+      "progress_jump": 0
+    },
+    "observations": "original"
+  }
+}

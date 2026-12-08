@@ -1,0 +1,164 @@
+{
+  "model_number": 24,
+  "variant": "exit_release",
+  "created_at": "2026-12-07T16:40:54.837598+09:00",
+  "policy_relative": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts",
+  "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+  "parent_policy_sha256": "197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56",
+  "neural_weights_unchanged": true,
+  "retrained": false,
+  "validated_experiment_sha256": "b84b159b39277fec258c9f67d86778c47872bb64fca8ab1aadf551e41b693e75",
+  "source_evaluation_directory": "reports/data/model24_exit_20261207/release_final",
+  "source_episodes": [
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap6/408600.json",
+      "sha256": "a514d8ad47d801a81d12d7d38232b042de3a9824a387ddad400871a928393053"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap6/408601.json",
+      "sha256": "fc1fc213376ded7b42cd72c6ad13d895c5e7cf1c2b458e02574a0db2e622b76b"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap6/408602.json",
+      "sha256": "f843e2f4dde20242d9003570e5a6cfa60ac81e0da59eea6426a6f5f3beda030d"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap6/408603.json",
+      "sha256": "cfe48a73261e4e701a55b4a616a1a9d69c6617635d4a40832442d80a294a4a7b"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap8/408600.json",
+      "sha256": "28e0dc06934597e1684ad8ccbea5a2814ccf7dadd12e184e24f52b95123e27ce"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap8/408601.json",
+      "sha256": "fb9238a074a73f4dea7023eab5831b2ca4ff3ce37b465ecf96a3bef7dc343b3c"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap8/408602.json",
+      "sha256": "2738546a05a8631c1e19d917e60bbc8d4ecc55c90d6006ce9384e505a74f06c1"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current/cap8/408603.json",
+      "sha256": "7de215046be0a8dc6c6a1627f190bafec48d9ca3d8965762dc247ab0d7cdcb4a"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap6/408600.json",
+      "sha256": "24760c48f366421d2f2dfbcf127288db51b09dfae9d1b4453e3bdca263fd2c2b"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap6/408601.json",
+      "sha256": "8bf728366124d2f39022ca6f81fb93b1a9975b99697d04dd1295cd7a01cf6532"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap6/408602.json",
+      "sha256": "ddbfb6e31a66eec56daead0e65687c48f53641f0a44b6f06fd3f0015992b74f6"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap6/408603.json",
+      "sha256": "eb5c6ad5e3c8fdd796e0d15fabf56a187311ae14e80cd6a46c1cdeb02e3f5e06"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap8/408600.json",
+      "sha256": "e6119dd1e5f0d8c9325f55abcb8e2510d5a8c4ad884f1a8b6b69cd500e3dd1f5"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap8/408601.json",
+      "sha256": "d62a4a278d613ebc8282b3398c6f32c52b948c8577c1837d6f6c3f222f0dc69d"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap8/408602.json",
+      "sha256": "7614b4b97c762f0b328d1fa47cf291f69afc7a5d217628b156cc0f56d6d9c9bb"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/current_stress/cap8/408603.json",
+      "sha256": "807dd3e9932ce9b036905710afba77a5a251f98085166edfd5c41cb89c2b2537"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap6/408600.json",
+      "sha256": "9a3e752bbec42cef82e931e2c46f2b200ce40664b036a0e3442674f5b56dfb67"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap6/408601.json",
+      "sha256": "c436f24a2fbb1a7c75ecf8abfdc15f0ed53ec14e70b44ee99e90a655d65a3096"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap6/408602.json",
+      "sha256": "9eadea867d12b1dbf36c501bbeeecb268c5b7d0de9c07bc44da71876e1246df2"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap6/408603.json",
+      "sha256": "1449c967c4c65f8235502f06a25033a0f65641f39a35a6838298cb2d2f682dfd"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap8/408600.json",
+      "sha256": "8faa5ddff6a7a2fa88ea0fa950623b034fc48376926844591350cfa7df1dbd0e"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap8/408601.json",
+      "sha256": "7d687741b4e8079cb38de872e6d6d01b28bb8ce56449e8a8c9eef5048d58cd44"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap8/408602.json",
+      "sha256": "0d436436cf5ca7adc5dfcd6a66b6e7b3e3401aab1aca850a307f2148e995e2d9"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old/cap8/408603.json",
+      "sha256": "051711531a4ee1e89d08ac5a7b71a93c89448573ef82daab2c69146afb01e84a"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap6/408600.json",
+      "sha256": "d0092c1ecdf3e161dd8e12309f06775046819e3b36431884400d1c61b49e5d13"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap6/408601.json",
+      "sha256": "5cd10d6c3b8d52341d26756eb8e433d5d0702c321495be37f05286d87d2b629f"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap6/408602.json",
+      "sha256": "d181b53283dcfceab8ceee5302d8f1611a9e594c29437cf0df6b893e50e78568"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap6/408603.json",
+      "sha256": "8deec61a4a560f464241cd790aa3303c2e9dcdeed0283e42f2c56ff99fa9db7d"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap8/408600.json",
+      "sha256": "04be1751ecfbbf0c95f2796edc7d70ff598ae779b35da6cadfff17d9b7727fb2"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap8/408601.json",
+      "sha256": "d9479391dce29e90d307596bdbe43c0d2a3567d7999f37b46a5f0fa2656196f9"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap8/408602.json",
+      "sha256": "37ce22008ba79c1647eae5b37c89190906726ec4cbb6bd6c0f244b6a0509e7f2"
+    },
+    {
+      "path": "reports/data/model24_exit_20261207/release_final/original_release/old_stress/cap8/408603.json",
+      "sha256": "1491ca85a986a821c1bcbc2a73e1983bec679ceb15a873eb50eb6265bc3c8079"
+    }
+  ],
+  "simulation_trials": 32,
+  "simulation_complete": 32,
+  "continuous_laps_per_trial": 10,
+  "physical_vehicle_validated": false,
+  "broad_sensor_robustness_qualified": false,
+  "status": "controlled physical experiment candidate; not an all-track guarantee",
+  "preflight_fixture_sha256": "20ab641bf7eb4707afe8d7b77056b33bdf27fafb63037a5e1bf81451421f66de",
+  "fixture_scope": "Interface and CPU/CUDA comparison only",
+  "agent_config_relative": "src/f1tenth_ros/f1tenth_stack/config/agent_model24_exit.yaml",
+  "agent_config_sha256": "749eeabf5aa0d75fd2cd53d55b97979c13b2a4e59bb352b2729c259c50cb1cd3",
+  "expected_vehicle_calibration": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512
+  },
+  "metadata_freeze_control_equivalence": {
+    "test_frames": 128,
+    "bit_exact_outputs_and_states": true
+  },
+  "current_export_tool_sha256": "3791136caf91dcded490f928d810786b9eea369b43d3c26c3b86ece15be6c102",
+  "serialized_forward_code_sha256": "61b4b6cc2eb51c491e170d4ce551b0442a281e335c54bdcbef0f4955857f58f2"
+}

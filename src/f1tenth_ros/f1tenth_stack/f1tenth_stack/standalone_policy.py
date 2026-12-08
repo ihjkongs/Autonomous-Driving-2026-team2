@@ -93,6 +93,22 @@ class StandalonePolicy:
             np.clip(2*(speed-minimum)/(maximum-minimum)-1., -1., 1.)]],
             device=self.device, dtype=torch.float32)
 
+    def acceleration_status(self):
+        """Optional controller telemetry; absent for existing policy artifacts."""
+        indices = self.metadata.get('acceleration_telemetry_indices')
+        if not indices:
+            return None
+        if (not self.recurrent or any(type(i) is not int or not 0 <= i < self.hidden_size
+                                      for i in indices.values())):
+            raise ValueError('Invalid acceleration telemetry indices')
+        keys = list(indices)
+        values = self.hidden[0, 0, [indices[k] for k in keys]].detach().cpu().tolist()
+        result = dict(zip(keys, values))
+        # A reset hidden state has no inference yet; the normal bound is3.
+        if result['acceleration_limit'] == 0.:
+            result['acceleration_limit'] = 3.
+        return result
+
     def _infer(self, observation):
         # Jetson logs showed late first-use stalls after three zero-only
         # warmup calls. Use the same non-optimizing execution path for warmup

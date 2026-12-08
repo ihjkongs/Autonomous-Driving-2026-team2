@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """LiDAR policy runner. Default mode publishes predictions only, never drive."""
 import pickle
+import json
 import sys
 import time
 from pathlib import Path
@@ -124,6 +125,10 @@ class AgentNode(Node):
                                            startup['accepted_max_ms']))
             self.task = self.policy_runtime.metadata
             self.obs_dim = self.task['obs_dim']
+            if self.task.get('model_number') is not None:
+                self.get_logger().info('Driving model=%s; identity=%s; policy=%s' % (
+                    self.task['model_number'], self.task.get('model_name', 'legacy'),
+                    self.params['policy_file']))
             if self.task.get('format') == 'f1tenth-recurrent-lidar-v2' and self.response_compensator is not None:
                 raise ValueError('Recurrent actuator policy already learns final commands; remove response_compensation_file')
         else:
@@ -151,6 +156,9 @@ class AgentNode(Node):
         self.candidate_pub = self.create_publisher(
             AckermannDriveStamped, self.params['compensated_candidate_topic'], 1)
         self.assist_status_pub = self.create_publisher(String, '/agent/assist_status', 1)
+        self.acceleration_status_pub = (
+            self.create_publisher(String, '/agent/acceleration_status', 1)
+            if self.task.get('acceleration_telemetry_indices') else None)
         self.drive_pub = None
         if not self.dry_run:
             self.drive_pub = self.create_publisher(
@@ -328,6 +336,16 @@ class AgentNode(Node):
                 self.policy_runtime.record_command(command_steer, command_speed)
             self.last_valid_scan = now
             self.scan_count += 1
+            acceleration_suffix = ''
+            if self.acceleration_status_pub is not None:
+                status = self.policy_runtime.acceleration_status()
+                status['scan_stamp_ns'] = scan.header.stamp.sec*10**9+scan.header.stamp.nanosec
+                status['speed_cap_mps'] = self.params['speed_limit']
+                report = String()
+                report.data = json.dumps(status, allow_nan=False)
+                self.acceleration_status_pub.publish(report)
+                acceleration_suffix = ' segment=%d acceleration_limit=%.1f m/s^2' % (
+                    status['section_id'], status['acceleration_limit'])
             msg = AckermannDriveStamped()
             msg.header = scan.header
             msg.drive.steering_angle = steer
@@ -345,10 +363,11 @@ class AgentNode(Node):
                 self.get_logger().info(
                     'scan=%d rays=%d frame=%s steer=%.3f rad speed=%.3f m/s '
                     'target_speed=%.3f command_speed=%.3f m/s dry_run=%s '
-                    'command_steer=%.3f assist=%s' % (
+                    'command_steer=%.3f assist=%s%s' % (
                         self.scan_count, len(scan.ranges), scan.header.frame_id,
                         steer, speed, target_speed, command_speed, self.dry_run,
-                        command_steer, self.left_assist.state if self.left_assist else 'off'))
+                        command_steer, self.left_assist.state if self.left_assist else 'off',
+                        acceleration_suffix))
         except Exception as exc:
             # In keyboard mode an inference/scan failure revokes the explicit
             # start request. A later fast inference or heartbeat cannot resume

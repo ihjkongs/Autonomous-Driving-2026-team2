@@ -7,6 +7,11 @@ TASK_STAGE=${1:-help}
 if [[ "$TASK_STAGE" == help || "$TASK_STAGE" == --help || "$TASK_STAGE" == -h ]]; then
     cat <<'HELP'
 Run on the Jetson in ~/Autonomous-Driving-2026-team2.
+  bash tools/field_test.sh reference drive 8     # canonical Model26: preserved physical reference
+  bash tools/field_test.sh reference record 8
+  bash tools/field_test.sh segment drive 8       # canonical Model27: binary3/6 experiment
+  bash tools/field_test.sh segment record 8
+The stages below retain their original historical meaning; baseline is NOT Model26.
   bash tools/field_test.sh check                 # all three profiles; no motor commands
   bash tools/field_test.sh keyboard              # separate SSH TTY: l=start, s=stop
   bash tools/field_test.sh baseline drive 6       # Model24 decel6 straight35 reference
@@ -54,7 +59,12 @@ if [[ "$TASK_STAGE" == check ]]; then
 fi
 TASK_ACTION=${2:-help}
 TASK_CAP=${3:-6}
+case "$TASK_STAGE" in reference|segment|26|27) TASK_CAP=${3:-8};; esac
 case "$TASK_STAGE:$TASK_ACTION" in
+    reference:check|reference:dry-run|reference:drive|reference:record|26:check|26:dry-run|26:drive|26:record)
+        TASK_HELPER=tools/model26_test.sh ;;
+    segment:check|segment:dry-run|segment:drive|segment:record|27:check|27:dry-run|27:drive|27:record)
+        TASK_HELPER=tools/model27_test.sh ;;
     baseline:check|baseline:dry-run|baseline:drive|baseline:record)
         TASK_HELPER=tools/model24_straight35_test.sh ;;
     exit:check|exit:dry-run|exit:drive|exit:record)

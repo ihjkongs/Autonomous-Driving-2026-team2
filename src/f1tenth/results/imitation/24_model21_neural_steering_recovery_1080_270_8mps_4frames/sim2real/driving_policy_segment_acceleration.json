@@ -1,0 +1,141 @@
+{
+  "policy": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.ts",
+  "sha256": "9595e718e0863ae1eb8ab113978fd120eb43a58c4b24b539d0cee35a1e9464a9",
+  "metadata": {
+    "format": "f1tenth-recurrent-lidar-v2",
+    "model_number": 24,
+    "experiment": "qualifying_track_binary_segment_acceleration",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 0.0,
+    "max_speed": 8.0,
+    "hidden_size": 311,
+    "lidar_spatial_branches": [
+      1080,
+      270
+    ],
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "retrained": false,
+    "neural_weights_unchanged": true,
+    "runtime_map": true,
+    "runtime_expert": false,
+    "runtime_ground_truth": false,
+    "learned_gru": false,
+    "live_icp": false,
+    "external_response_compensation": false,
+    "physical_vehicle_validated": false,
+    "internal_command_rates": {
+      "steering_radps": 3.5,
+      "acceleration_mps2": 6.0,
+      "deceleration_mps2": 6.0
+    },
+    "acceleration_schedule": {
+      "normal_mps2": 3.0,
+      "aligned_corridor_max_mps2": 6.0,
+      "note": "Command rate only; actual acceleration is determined by the vehicle"
+    },
+    "controller": {
+      "blend": 1.0,
+      "preview_s": 0.06,
+      "boost": 1.0,
+      "auxiliary_blend": 0.0,
+      "motion_feedback": 0.0,
+      "persistence_s": 0.08,
+      "path_envelope_rad": 0.0,
+      "neural_source_sha256": null,
+      "aligned_straight_acceleration_mps2": 6.0,
+      "braking_preview_s": 0.0,
+      "release_fast": true
+    },
+    "parent_policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+    "validated_experiment_sha256": "b84b159b39277fec258c9f67d86778c47872bb64fca8ab1aadf551e41b693e75",
+    "metadata_only_freeze": true,
+    "internal_state": "16 timestamped selected commands, approximate actuator response and corridor confidence; no learned RNN",
+    "controller_state_indices": {
+      "steering_estimate": 48,
+      "speed_estimate": 49,
+      "confidence": 50,
+      "corridor_gate": 51,
+      "predicted_heading_error": 52,
+      "geometric_steering": 53,
+      "speed_gate": 54,
+      "corridor_width": 55,
+      "segment_mode": 303,
+      "segment_confirmation_s": 304,
+      "acceleration_limit": 305,
+      "section_id": 306,
+      "section_probability": 307,
+      "descriptor_error": 308,
+      "route_phase_m": 309,
+      "route_spread_m": 310
+    },
+    "simulator_validation": {
+      "required_continuous_laps": 10,
+      "trials": 32,
+      "completed": 32,
+      "speed_caps_mps": [
+        6.0,
+        8.0
+      ],
+      "independent_seeds": [
+        408600,
+        408601,
+        408602,
+        408603
+      ],
+      "includes": "old/current response and randomized response families, original sensor observations",
+      "statement": "Finite simulation evidence; sensor faults and real driving are separate validation domains"
+    },
+    "track_specific": true,
+    "reference_sha256": "9bc0e1f396fc0e5063d270048393b6358d20159cf7703c66044fbfbb808fe250",
+    "reference_source": "Dec1 past qualifying mapping run; no Dec8 trial templates",
+    "acceleration": {
+      "normal_mps2": 3.0,
+      "straight_mps2": 6.0,
+      "deceleration_mps2": 6.0,
+      "sections": [
+        {
+          "name": "lower_left",
+          "start_m": 14.5,
+          "end_m": 20.5
+        },
+        {
+          "name": "lower_right",
+          "start_m": 25.0,
+          "end_m": 29.5
+        },
+        {
+          "name": "upper",
+          "start_m": 41.5,
+          "end_m": 55.5
+        }
+      ],
+      "confirmation_s": 0.1,
+      "classification": "causal scan-template route belief"
+    },
+    "acceleration_telemetry_indices": {
+      "segment_mode": 303,
+      "segment_confirmation_s": 304,
+      "acceleration_limit": 305,
+      "section_id": 306,
+      "section_probability": 307,
+      "descriptor_error": 308,
+      "route_phase_m": 309,
+      "route_spread_m": 310
+    }
+  },
+  "development_status": "Not promoted: candidate6/8 vs baseline8/8 ten-lap simulation completions",
+  "qualification_report": "reports/model24_segment_acceleration_20261208.json",
+  "physical_vehicle_validated": false
+}

@@ -17,19 +17,37 @@ from f1tenth_stack.standalone_policy import StandalonePolicy
 DIRECTORY=ROOT/'src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real'
 
 
-def check(cap):
+def check(cap, policy_file=None):
     if not np.isfinite(cap) or not 0<cap<=8:raise ValueError('cap must be in (0,8]')
     manifest=json.loads((DIRECTORY/'deployment_exit_release.json').read_text())
     file=DIRECTORY/'driving_policy_exit_release.ts'
+    fixture=DIRECTORY/'preflight_exit_scans.npz'
+    expected_number=24
+    segment = policy_file is not None and Path(policy_file).resolve()!=file.resolve()
+    if segment:
+        file=Path(policy_file).resolve()
+        canonical=file.parent.parent/'deployment.json'
+        if canonical.is_file():
+            from driving_model_registry import resolve
+            identity=json.loads(canonical.read_text())['model_number']
+            manifest=resolve(identity)
+            if file != ROOT/manifest['policy_relative']:raise ValueError('Registered policy path mismatch')
+            expected_number=identity; segment=identity==27
+            fixture=ROOT/manifest['preflight_fixture_relative']
+        else:
+            artifact=json.loads(file.with_suffix('.json').read_text())
+            manifest=dict(policy_sha256=artifact['sha256'],
+                          preflight_fixture_sha256=manifest['preflight_fixture_sha256'])
     digest=hashlib.sha256(file.read_bytes()).hexdigest()
     if digest!=manifest['policy_sha256']:raise ValueError('Model24 exit policy hash mismatch')
     torch.set_num_threads(1)
     device='cuda:0' if torch.cuda.is_available() else 'cpu'
     runner=StandalonePolicy(file,device)
     meta=runner.metadata
-    if meta['model_number']!=24 or meta.get('experiment')!='model24_corridor_exit_release' or meta['runtime_map'] or meta['runtime_expert']:
+    expected_experiment=('qualifying_track_binary_segment_acceleration' if segment else 'model24_corridor_exit_release')
+    if (meta['model_number']!=expected_number or meta.get('experiment')!=expected_experiment or
+            (not segment and meta['runtime_map']) or meta['runtime_expert']):
         raise ValueError('Unexpected deployment metadata')
-    fixture=DIRECTORY/'preflight_exit_scans.npz'
     if hashlib.sha256(fixture.read_bytes()).hexdigest()!=manifest['preflight_fixture_sha256']:
         raise ValueError('Preflight fixture hash mismatch')
     scans=np.load(fixture)['scans'].astype(np.float32)
@@ -63,7 +81,7 @@ def check(cap):
         if not np.allclose(runner.predict(scans[0],102.),first,atol=1e-6,rtol=0):raise ValueError('Invalid-input reset failed')
     p95=float(np.percentile(timings[8:],95))
     if p95>25.:raise RuntimeError('Inference p95 %.1fms exceeds40Hz scan period; do not launch drive on this runtime' % p95)
-    return dict(passed=True,policy_sha256=digest,device=device,machine=platform.machine(),torch=torch.__version__,
+    return dict(passed=True,model_number=expected_number,policy_sha256=digest,device=device,machine=platform.machine(),torch=torch.__version__,
         cuda_device=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,speed_cap_mps=cap,
         actual_inference_p95_ms=p95,actual_inference_max_ms=max(timings),cpu_cuda_max_error=max(errors),
         startup=runner.startup_stats,scope='Loading, state, output and timing checks only; not a physical driving validation',
@@ -72,6 +90,7 @@ def check(cap):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--speed-cap',type=float,default=6.)
-    p.add_argument('--output',type=Path);a=p.parse_args();result=check(a.speed_cap)
+    p.add_argument('--output',type=Path);p.add_argument('--policy',type=Path)
+    a=p.parse_args();result=check(a.speed_cap,a.policy)
     if a.output:a.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

@@ -86,3 +86,15 @@ __pycache__
 !results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/landmarks.json
 
 !/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/simulation_inputs.json
+
+# Separate, unpromoted binary acceleration candidate for the qualifying track.
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.ts
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.json
+
+# Canonical frozen deployment: 26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208
+!/results/imitation/26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208/
+!/results/imitation/26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208/**
+
+# Canonical frozen deployment: 27_qualifying_segment_accel3to6_8mps_1080_270_4frames
+!/results/imitation/27_qualifying_segment_accel3to6_8mps_1080_270_4frames/
+!/results/imitation/27_qualifying_segment_accel3to6_8mps_1080_270_4frames/**

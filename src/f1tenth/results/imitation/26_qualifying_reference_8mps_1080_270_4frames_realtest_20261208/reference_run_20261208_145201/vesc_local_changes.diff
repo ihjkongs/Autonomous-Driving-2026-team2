@@ -1,0 +1,13 @@
+diff --git a/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml b/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
+index 3148cf8..ba14a50 100755
+--- a/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
++++ b/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
+@@ -2,7 +2,7 @@
+   # general parameters shared by all vesc-related nodes
+   ros__parameters:
+     # erpm (electrical rpm) = speed_to_erpm_gain * speed (meters / second) + speed_to_erpm_offset
+-    speed_to_erpm_gain: 3350.0    #8.69 2.53 1.92 3.17-> 9.82 3.64 2.88 4.17 
++    speed_to_erpm_gain: 3350.0
+     speed_to_erpm_offset: 0.0
+ 
+     # servo value (0 to 1) =  steering_angle_to_servo_gain * steering angle (radians) + steering_angle_to_servo_offset

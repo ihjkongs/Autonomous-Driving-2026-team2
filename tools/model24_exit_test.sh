@@ -14,6 +14,32 @@ TASK_LABEL=model24_exit
 TASK_VESC_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml"
 TASK_PYTHON="$HOME/venv/torch210/bin/python"
 
+# Opt-in companion profile; the existing exit helper keeps its original default.
+if [[ ${MODEL24_SEGMENT_TEST:-0} == 1 ]]; then
+    TASK_POLICY="$(dirname "$TASK_POLICY")/driving_policy_segment_acceleration.ts"
+    TASK_MANIFEST="${TASK_POLICY%.ts}.json"
+    TASK_EXPECTED_SHA=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sha256"])' "$TASK_MANIFEST")
+    TASK_AGENT_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/agent_model24_segment.yaml"
+    TASK_LABEL=model24_segment_acceleration
+fi
+
+# Canonical registered identities26/27 use the same proven launch/record path.
+# Their frozen vehicle files reproduce the reference without editing live YAML.
+if [[ -n ${DRIVING_MODEL_NUMBER:-} ]]; then
+    mapfile -t TASK_PROFILE < <(python3 "$TASK_ROOT/tools/driving_model_registry.py" "$DRIVING_MODEL_NUMBER" --shell)
+    if [[ ${#TASK_PROFILE[@]} != 7 ]]; then
+        printf 'Could not verify registered driving model %s.\n' "$DRIVING_MODEL_NUMBER" >&2
+        exit 1
+    fi
+    TASK_POLICY="$TASK_ROOT/${TASK_PROFILE[0]}"
+    TASK_AGENT_CONFIG="$TASK_ROOT/${TASK_PROFILE[1]}"
+    TASK_MANIFEST="$TASK_ROOT/${TASK_PROFILE[2]}"
+    TASK_EXPECTED_SHA="${TASK_PROFILE[3]}"
+    TASK_VESC_CONFIG="$TASK_ROOT/${TASK_PROFILE[4]}"
+    TASK_LABEL="${TASK_PROFILE[5]}"
+    printf 'Model%s: %s\n' "$DRIVING_MODEL_NUMBER" "${TASK_PROFILE[6]}"
+fi
+
 if [[ "$TASK_ACTION" == help || "$TASK_ACTION" == --help || "$TASK_ACTION" == -h ]]; then
     cat <<'HELP'
 bash tools/model24_exit_test.sh check [6.0]    # CPU/CUDA/model/config/USB checks; no commands to motors
@@ -49,10 +75,10 @@ import hashlib,sys,yaml
 from pathlib import Path
 expected=sys.argv[3]
 if hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()!=expected:
-    raise SystemExit('Model24 policy hash mismatch')
+    raise SystemExit('Selected policy hash mismatch')
 p=yaml.safe_load(Path(sys.argv[2]).read_text())['agent_node']['ros__parameters']
 if p.get('response_compensation_file') or p.get('left_turn_assist') or p.get('enable_speed_limiter'):
-    raise SystemExit('Use the Model24 config without extra response/assist/rate limiting')
+    raise SystemExit('Use the selected profile without extra response/assist/rate limiting')
 PY
 }
 
@@ -78,7 +104,7 @@ PY
 case "$TASK_ACTION" in
     check)
         verify_files
-        "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP"
+        "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY"
         check_device
         printf 'Jetson software/config/device checks passed. No motor commands sent.\n'
         ;;
@@ -114,7 +140,7 @@ case "$TASK_ACTION" in
         TASK_DIR="$HOME/drive_${TASK_LABEL}_limit${TASK_CAP%.0}_$(date +%Y%m%d_%H%M%S)"
         TASK_SNAPSHOT="${TASK_DIR}_settings"
         mkdir "$TASK_SNAPSHOT"
-        cp "$TASK_AGENT_CONFIG" "$TASK_SNAPSHOT/agent_model24_exit.yaml"
+        cp "$TASK_AGENT_CONFIG" "$TASK_SNAPSHOT/$(basename "$TASK_AGENT_CONFIG")"
         cp "$TASK_VESC_CONFIG" "$TASK_SNAPSHOT/vesc.yaml"
         git rev-parse HEAD > "$TASK_SNAPSHOT/git_commit.txt"
         git diff -- src/f1tenth_ros/f1tenth_stack/config/vesc.yaml > "$TASK_SNAPSHOT/vesc_local_changes.diff"
@@ -150,7 +176,7 @@ expected=dict(dry_run=False,keyboard_control=True,enable_speed_limiter=False,lef
 for k,v in expected.items():
     if p.get(k)!=v: raise SystemExit('Runtime parameter mismatch: %s=%r, expected %r' % (k,p.get(k),v))
 if abs(p['speed_limit']-float(sys.argv[2]))>1e-6: raise SystemExit('Bag name cap differs from running cap')
-if Path(p['policy_file']).resolve()!=Path(sys.argv[3]).resolve(): raise SystemExit('Running policy is not Model24')
+if Path(p['policy_file']).resolve()!=Path(sys.argv[3]).resolve(): raise SystemExit('Running policy differs from the selected model')
 PY
         printf 'ROS bag: %s\nSettings: %s\nStop driving with s, then stop this recording with Ctrl+C.\n' "$TASK_DIR" "$TASK_SNAPSHOT"
         exec ros2 bag record -o "$TASK_DIR" \
@@ -158,6 +184,6 @@ PY
             /agent/compensated_candidate /agent/command_preview /drive \
             /ackermann_cmd /commands/motor/speed /commands/servo/position \
             /sensors/core /odom /tf /tf_static /agent/control /agent/assist_status \
-            /parameter_events /rosout
+            /agent/acceleration_status /parameter_events /rosout
         ;;
 esac
