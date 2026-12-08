@@ -1,0 +1,9 @@
+{
+  "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+  "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment_exit_release.json": "329481bc414ac4e35ad2e093d28f0df58553695b2d4aa946d62007331baf7196",
+  "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/preflight_exit_scans.npz": "20ab641bf7eb4707afe8d7b77056b33bdf27fafb63037a5e1bf81451421f66de",
+  "src/f1tenth_ros/f1tenth_stack/config/agent_model24_exit.yaml": "749eeabf5aa0d75fd2cd53d55b97979c13b2a4e59bb352b2729c259c50cb1cd3",
+  "tools/model24_exit_test.sh": "28f8b8b79117ada4fd4c8379df049fcf3f150bb155b4b359ca03e61e300f5c18",
+  "tools/model24_exit_preflight.py": "942ef7b65d267e4ea878049fbae103ab1898f3728bb3ce300838edbb15ac11b2",
+  "docs/model24_exit_20261207/RUNBOOK.txt": "301eb2072aca227c518e9c6a7db47d713747b3e410f6af1bdfc650583b2885be"
+}

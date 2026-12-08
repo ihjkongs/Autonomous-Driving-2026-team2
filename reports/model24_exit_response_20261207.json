@@ -1,0 +1,174 @@
+{
+  "schema": "effective-response-learning-v1",
+  "parameters": [
+    0.9035368998361847,
+    -0.020703350607290262,
+    0.06127801542670426,
+    0.08655424866967747,
+    5.771080961467874,
+    0.9762272333250728,
+    -0.09591338688498123,
+    0.2619905013127496,
+    0.037403933079966756,
+    3.4467583239900903,
+    4.999027240414862,
+    0.25079548391678486,
+    0.00011212710846174306
+  ],
+  "parameter_names": [
+    "steering_gain",
+    "steering_bias",
+    "steering_tau",
+    "steering_delay",
+    "steering_rate",
+    "speed_gain",
+    "speed_bias",
+    "speed_tau",
+    "speed_delay",
+    "acceleration",
+    "deceleration",
+    "effective_slip_gain",
+    "effective_slip_bias"
+  ],
+  "fit_success": true,
+  "metrics": {
+    "identification": {
+      "samples": 1401,
+      "speed_rmse_mps": 0.1180631238481378,
+      "yaw_rate_rmse_radps": 0.23250096980696044
+    },
+    "heldout": {
+      "samples": 1417,
+      "speed_rmse_mps": 0.1332622680780961,
+      "yaw_rate_rmse_radps": 0.24737805594837065
+    }
+  },
+  "training_source": "drive_model24_decel6_straight35_limit6_20261207_134354",
+  "heldout_source": "drive_model24_decel6_straight35_limit8_20261207_135705",
+  "training_database_sha256": "45b129060a679de19defa73eb9fc9ba6ba4f4d12bd9cc3d8e02419ccf62a167c",
+  "heldout_database_sha256": "db6b9affdef08ecca0e13519b983561d3e3a8e74056d671cc6d8a2161088b935",
+  "bounds": {
+    "steering_gain": [
+      0.65,
+      1.3
+    ],
+    "steering_bias": [
+      -0.05,
+      0.05
+    ],
+    "steering_tau": [
+      0.02,
+      0.2
+    ],
+    "steering_delay": [
+      0.0,
+      0.2
+    ],
+    "steering_rate": [
+      1.5,
+      6.0
+    ],
+    "speed_gain": [
+      0.85,
+      1.15
+    ],
+    "speed_bias": [
+      -0.1,
+      0.1
+    ],
+    "speed_tau": [
+      0.04,
+      0.5
+    ],
+    "speed_delay": [
+      0.0,
+      0.2
+    ],
+    "acceleration": [
+      1.5,
+      5.0
+    ],
+    "deceleration": [
+      1.5,
+      5.0
+    ]
+  },
+  "near_bounds": [
+    "speed_bias",
+    "deceleration"
+  ],
+  "physical_ground_truth": false,
+  "limitations": [
+    "ERPM/3350 speed proxy and local undeskewed LiDAR yaw; no wheel-angle or ground-speed sensor.",
+    "Acceleration/rate parameters may be unidentifiable; randomization is a hypothesis.",
+    "Heldout cap8 record is excluded from parameter fitting and policy action labels."
+  ],
+  "old_primary_parameters": [
+    0.9418759114713596,
+    -0.021078846560061582,
+    0.05694827112896708,
+    0.08225985178824903,
+    4.340116458230305,
+    0.9563871536578984,
+    -0.09999999999994633,
+    0.27659823974445463,
+    0.11834165187208193,
+    3.0,
+    3.0,
+    0.30627349168162404,
+    0.004684252693451049
+  ],
+  "old_vs_fit": {
+    "old_primary": {
+      "identification": {
+        "speed_rmse_mps": 0.20487673321968067,
+        "yaw_rmse_radps": 0.2851552179176192
+      },
+      "heldout": {
+        "speed_rmse_mps": 0.23631834197176874,
+        "yaw_rmse_radps": 0.32280864001602877
+      }
+    },
+    "fit_cap6": {
+      "identification": {
+        "speed_rmse_mps": 0.1180631238481378,
+        "yaw_rmse_radps": 0.23250096980696044
+      },
+      "heldout": {
+        "speed_rmse_mps": 0.1332622680780961,
+        "yaw_rmse_radps": 0.24737805594837062
+      }
+    }
+  },
+  "diagnostic_only": true,
+  "not_installed_in_simulator_or_vehicle": true,
+  "additional_limitations": [
+    "Both records include user-reported contact; robust loss does not prove complete contact exclusion.",
+    "Closed-loop excitation and effective slip can confound separately identified steering gain, time constant and delay.",
+    "A lower heldout error does not establish predictive collision/lap-time validity.",
+    "40Hz comparison uses the same EffectiveResponse update as ResponseSim, with identical replayed commands. It is an open-loop response check, not a closed-loop lap test."
+  ],
+  "old_vs_fit_40hz": {
+    "old_primary": {
+      "identification": {
+        "speed_rmse_mps": 0.22314261448070588,
+        "yaw_rmse_radps": 0.2843127929559516
+      },
+      "heldout": {
+        "speed_rmse_mps": 0.2560305605493869,
+        "yaw_rmse_radps": 0.32277276763637497
+      }
+    },
+    "fit_cap6": {
+      "identification": {
+        "speed_rmse_mps": 0.12035602081109724,
+        "yaw_rmse_radps": 0.2507688748293428
+      },
+      "heldout": {
+        "speed_rmse_mps": 0.13858253891093728,
+        "yaw_rmse_radps": 0.26401978056056585
+      }
+    }
+  },
+  "provenance_text_correction": "The original limitation text said cap6; actual training_source is cap6 and heldout_source is cap8. Numerical parameters are unchanged."
+}

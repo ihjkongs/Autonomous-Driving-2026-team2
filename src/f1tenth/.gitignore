@@ -69,3 +69,8 @@ __pycache__
 /results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/*
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment.json
+
+# Model24 corridor-exit experiment: frozen artifact and interface test fixture.
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment_exit_release.json
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/preflight_exit_scans.npz

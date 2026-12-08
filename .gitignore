@@ -12,3 +12,8 @@ venv/
 # 에디터
 .vscode/
 .idea/
+
+# Local December7 exit-controller search populations and rollout caches.
+/reports/data/model24_exit_20261207/
+/artifacts/model24_exit_20261207.tar.gz
+/artifacts/model24_exit_20261207.tar.gz.sha256

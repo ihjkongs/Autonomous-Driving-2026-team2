@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Model24 exit variant: reset, cap feedback, CPU/CUDA parity and timing checks."""
+import argparse
+from collections import deque
+import hashlib
+import json
+from pathlib import Path
+import platform
+import sys
+import time
+import numpy as np
+import torch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src/f1tenth_ros/f1tenth_stack'))
+from f1tenth_stack.standalone_policy import StandalonePolicy
+DIRECTORY=ROOT/'src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real'
+
+
+def check(cap):
+    if not np.isfinite(cap) or not 0<cap<=8:raise ValueError('cap must be in (0,8]')
+    manifest=json.loads((DIRECTORY/'deployment_exit_release.json').read_text())
+    file=DIRECTORY/'driving_policy_exit_release.ts'
+    digest=hashlib.sha256(file.read_bytes()).hexdigest()
+    if digest!=manifest['policy_sha256']:raise ValueError('Model24 exit policy hash mismatch')
+    torch.set_num_threads(1)
+    device='cuda:0' if torch.cuda.is_available() else 'cpu'
+    runner=StandalonePolicy(file,device)
+    meta=runner.metadata
+    if meta['model_number']!=24 or meta.get('experiment')!='model24_corridor_exit_release' or meta['runtime_map'] or meta['runtime_expert']:
+        raise ValueError('Unexpected deployment metadata')
+    fixture=DIRECTORY/'preflight_exit_scans.npz'
+    if hashlib.sha256(fixture.read_bytes()).hexdigest()!=manifest['preflight_fixture_sha256']:
+        raise ValueError('Preflight fixture hash mismatch')
+    scans=np.load(fixture)['scans'].astype(np.float32)
+    reference=torch.jit.load(str(file),map_location='cpu').eval()
+    hidden=torch.zeros(1,1,meta['hidden_size']);previous=torch.tensor([[0.,-1.]])
+    history=deque(maxlen=meta['lidar_frames']);last=np.zeros(2);timings=[];errors=[];now=10.
+    with torch.inference_mode(),torch.jit.optimized_execution(False):
+        for i,scan in enumerate(scans):
+            dt=[.025,.02,.03][i%3];now+=dt
+            if not history:
+                history.extend([scan.copy() for _ in range(meta['lidar_frames'])])
+            else:history.append(scan.copy())
+            y,hidden=reference(torch.from_numpy(np.concatenate(history))[None],hidden,previous,torch.tensor([[dt]]))
+            expected=y.numpy()[0];expected[1]=min(expected[1],cap)
+            previous=torch.tensor([[expected[0]/.48,expected[1]/4.-1.]],dtype=torch.float32)
+            start=time.perf_counter();actual=np.asarray(runner.predict(scan,now));timings.append(1000*(time.perf_counter()-start))
+            actual[1]=min(actual[1],cap);runner.record_command(*actual)
+            if not np.isfinite(actual).all() or abs(actual[0])>.48001 or not 0<=actual[1]<=cap+1e-5:
+                raise ValueError('Invalid output')
+            change=actual-last
+            if abs(change[0])>3.5*dt+1e-5 or abs(change[1])>6.*dt+1e-5:
+                raise ValueError('Executed-command feedback or rate contract failed')
+            errors.append(float(abs(expected-actual).max()));last=actual
+        if max(errors)>.001:raise ValueError('CPU/CUDA output mismatch >1e-3')
+        runner.reset();first=runner.predict(scans[0],100.)
+        runner.predict(scans[1],100.025)
+        if not np.allclose(runner.predict(scans[0],100.4),first,atol=1e-6,rtol=0):raise ValueError('Stale reset failed')
+        try:runner.predict(np.full(1080,np.nan,np.float32),101.)
+        except ValueError:pass
+        else:raise ValueError('Invalid scan accepted')
+        if not np.allclose(runner.predict(scans[0],102.),first,atol=1e-6,rtol=0):raise ValueError('Invalid-input reset failed')
+    p95=float(np.percentile(timings[8:],95))
+    if p95>25.:raise RuntimeError('Inference p95 %.1fms exceeds40Hz scan period; do not launch drive on this runtime' % p95)
+    return dict(passed=True,policy_sha256=digest,device=device,machine=platform.machine(),torch=torch.__version__,
+        cuda_device=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,speed_cap_mps=cap,
+        actual_inference_p95_ms=p95,actual_inference_max_ms=max(timings),cpu_cuda_max_error=max(errors),
+        startup=runner.startup_stats,scope='Loading, state, output and timing checks only; not a physical driving validation',
+        physical_vehicle_validated=False)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--speed-cap',type=float,default=6.)
+    p.add_argument('--output',type=Path);a=p.parse_args();result=check(a.speed_cap)
+    if a.output:a.output.write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result,indent=2),flush=True)

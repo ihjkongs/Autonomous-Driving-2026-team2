@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+  "device": "cuda:0",
+  "machine": "x86_64",
+  "torch": "2.1.0+cu118",
+  "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "speed_cap_mps": 6.0,
+  "actual_inference_p95_ms": 4.218635648976488,
+  "actual_inference_max_ms": 5.956387001788244,
+  "cpu_cuda_max_error": 0.0003871917724609375,
+  "startup": {
+    "calls": 12,
+    "last_window_calls": 6,
+    "first_call_ms": 283.8576270005433,
+    "all_calls_max_ms": 283.8576270005433,
+    "last_window_max_ms": 3.6687589999928605,
+    "accepted_max_ms": 50.0,
+    "jit_runtime_optimization": false
+  },
+  "scope": "Loading, state, output and timing checks only; not a physical driving validation",
+  "physical_vehicle_validated": false
+}
