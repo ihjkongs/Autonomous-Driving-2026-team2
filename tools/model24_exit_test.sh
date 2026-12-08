@@ -104,7 +104,9 @@ PY
 case "$TASK_ACTION" in
     check)
         verify_files
-        "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY"
+        TASK_PREFLIGHT_REPORT="$HOME/model${DRIVING_MODEL_NUMBER:-24}_preflight_$(date +%Y%m%d_%H%M%S).json"
+        printf 'Preflight timing report (also retained on timing failure): %s\n' "$TASK_PREFLIGHT_REPORT"
+        "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY" --output "$TASK_PREFLIGHT_REPORT"
         check_device
         printf 'Jetson software/config/device checks passed. No motor commands sent.\n'
         ;;
