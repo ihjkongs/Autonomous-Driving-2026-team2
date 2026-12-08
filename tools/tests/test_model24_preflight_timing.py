@@ -27,6 +27,21 @@ def test_budget_boundary_not_relaxed():
     assert report['passed']
 
 
+def test_explicit_cpu_check_is_not_silently_switched_back_to_cuda(monkeypatch):
+    captured=[]
+    class StopBeforeInference(Exception): pass
+    def runner(file, device):
+        captured.append(device)
+        raise StopBeforeInference()
+    monkeypatch.setattr(preflight.torch.cuda, 'is_available', lambda: True)
+    monkeypatch.setattr(preflight, 'StandalonePolicy', runner)
+    from driving_model_registry import resolve
+    reference=ROOT/resolve(26)['policy_relative']
+    with pytest.raises(StopBeforeInference):
+        preflight.check(8., reference, device='cpu')
+    assert captured==['cpu']
+
+
 def test_timing_covers_selected_feedback_and_keeps_pacing_outside_measurement(monkeypatch):
     class Clock:
         now=0.

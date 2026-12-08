@@ -78,7 +78,8 @@ def enforce_budget(report):
         raise InferenceBudgetError(report)
 
 
-def check(cap, policy_file=None):
+def check(cap, policy_file=None, device='auto'):
+    requested_device=device
     if not np.isfinite(cap) or not 0<cap<=8:raise ValueError('cap must be in (0,8]')
     manifest=json.loads((DIRECTORY/'deployment_exit_release.json').read_text())
     file=DIRECTORY/'driving_policy_exit_release.ts'
@@ -102,7 +103,7 @@ def check(cap, policy_file=None):
     digest=hashlib.sha256(file.read_bytes()).hexdigest()
     if digest!=manifest['policy_sha256']:raise ValueError('Model24 exit policy hash mismatch')
     torch.set_num_threads(1)
-    device='cuda:0' if torch.cuda.is_available() else 'cpu'
+    if device=='auto':device='cuda:0' if torch.cuda.is_available() else 'cpu'
     print('Preflight device=%s; CPU parity first, then separate40Hz runtime timing; limit=25ms.' % device,
           file=sys.stderr,flush=True)
     runner=StandalonePolicy(file,device)
@@ -129,7 +130,7 @@ def check(cap, policy_file=None):
         else:raise ValueError('Invalid scan accepted')
         if not np.allclose(runner.predict(scans[0],102.),first,atol=1e-6,rtol=0):raise ValueError('Invalid-input reset failed')
     p95=float(np.percentile(timings[8:],95))
-    report=dict(passed=True,model_number=expected_number,policy_sha256=digest,device=device,machine=platform.machine(),torch=torch.__version__,
+    report=dict(passed=True,model_number=expected_number,policy_sha256=digest,device=device,requested_device=requested_device,machine=platform.machine(),torch=torch.__version__,
         cuda_device=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,speed_cap_mps=cap,
         actual_inference_p95_ms=p95,actual_inference_max_ms=max(timings),cpu_cuda_max_error=float(max(errors)),
         actual_inference_median_ms=float(np.median(timings[8:])),
@@ -145,8 +146,9 @@ def check(cap, policy_file=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--speed-cap',type=float,default=6.)
     p.add_argument('--output',type=Path);p.add_argument('--policy',type=Path)
+    p.add_argument('--device',choices=['auto','cpu','cuda:0'],default='auto')
     a=p.parse_args()
-    try:result=check(a.speed_cap,a.policy)
+    try:result=check(a.speed_cap,a.policy,a.device)
     except InferenceBudgetError as exc:
         if a.output:a.output.write_text(json.dumps(exc.report,indent=2)+'\n')
         print(json.dumps(exc.report,indent=2),flush=True)

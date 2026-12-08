@@ -21,6 +21,7 @@ def check(cap, device='auto', report=None):
     if report is None:report = {}
     report.update(passed=False, profile='model26_jturn',
                   created_at=datetime.now(timezone.utc).isoformat(),
+                  requested_device=device,
                   physical_vehicle_validated=False,
                   scope='Artifact/config/reset/parity/40Hz runtime timing only; no motor commands')
     if not np.isfinite(cap) or not 0 < cap <= 8:
@@ -97,7 +98,7 @@ def check(cap, device='auto', report=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--speed-cap',type=float,default=8.)
-    parser.add_argument('--device',default='auto')
+    parser.add_argument('--device',choices=['auto','cpu','cuda:0'],default='auto')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args(); report={}
     try:check(args.speed_cap,args.device,report)

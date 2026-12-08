@@ -32,6 +32,32 @@ J턴만 구별하는 방식
 이 후보는 기존 퀄리파잉 맵용이다. 장소 인식 오류나 실제 응답 오차는 실차에서 확인해야 한다.
 예측 비용의 목표 간격 18cm는 실차에서 항상 18cm를 확보한다는 보장이 아니다.
 
+추론 지연 발생 시 추가된 실행 장치 선택 — 20:05/20:06 검사 이후
+Jetson에서 기준 26 GPU p95=28.36ms, J턴 후보 GPU 전체 p95=32.70ms/활성 p95=35.61ms로 실패했다.
+두 검사는 서로 다른 고정 스캔을 사용하므로 두 숫자의 차이를 추가 보정의 순수 비용으로
+해석하지 않는다. J턴 후보 자체는 위치 판별을 매 프레임 수행하고, 활성 구간에 궤적 예측을 더한다.
+CPU/GPU 출력 오차는 1e-3 기준 이내였다. 현재 문제는 계산 시간이며, Jetson CPU 속도는 별도 검사한다.
+시작 50ms/제어 25ms 기준과 모델 파일·명령 계산·차량 설정은 변경하지 않았다.
+
+최신 코드로 git pull/colcon build한 뒤 CPU를 선택하려면:
+  bash tools/model26_jturn_test.sh check 8 cpu
+통과한 경우에만 아래를 각각 별도 SSH 창에서 실행한다:
+  bash tools/model26_jturn_test.sh drive 8 cpu
+  bash tools/model26_jturn_test.sh record 8 cpu
+  bash tools/model26_jturn_test.sh keyboard
+검사와 실행, 기록의 세 번째 인수는 같아야 한다. 생략하면 기존처럼 auto(GPU 우선)다.
+CPU로 검사한 뒤 drive 8로 실행하면 다시 GPU로 실행될 수 있으므로 반드시 drive 8 cpu를 쓴다.
+CPU 기록은 ~/drive_model26_jturn_cpu_limit8_시각 및 _settings로 구분되며 list에도 나온다.
+launch의 Model loaded on cpu 로그와 설정 스냅샷의 device: cpu로 실제 장치를 확인한다.
+기준 26도 check 8 cpu / drive 8 cpu / record 8 cpu로 같은 장치를 선택할 수 있다.
+GPU를 명시하려면 cpu 대신 cuda:0을 쓴다. 장치를 바꾸면 다시 검사한다.
+
+아직 새 코드를 받지 않은 Jetson에서도 CPU 시간만 먼저 확인할 수 있다:
+  /home/team2/venv/torch210/bin/python tools/model26_jturn_preflight.py --device cpu --speed-cap 8 --output ~/model26_jturn_cpu_check.json
+직접 실행 시 가상환경이 활성화되지 않았다면 일반 python은 torch를 찾지 못할 수 있다.
+위 명령의 절대 경로 또는 source ~/venv/torch210/bin/activate를 사용한다.
+이 문서의 나머지 인수 생략 명령은 기존 auto 실행 방법이다.
+
 1. Jetson: 업데이트 및 검사(기존 주행 launch와 keyboard는 먼저 종료)
 노트북에서 SSH로 접속한다. 기존 IP가 유지됐다면:
   ssh team2@10.106.0.206

@@ -13,10 +13,10 @@ Model27 = new binary segment acceleration trial; simulation completed6/8 conditi
 Both default to cap8, internal deceleration6; exact vehicle snapshot is preserved.
 No new neural training; canonical identities have the same controls as their sources.
 
-bash tools/model${TASK_MODEL}_test.sh check [8]    # model/config/device checks; no motor commands
-bash tools/model${TASK_MODEL}_test.sh dry-run [8]
-bash tools/model${TASK_MODEL}_test.sh drive [8]    # waits for l in the keyboard terminal
-bash tools/model${TASK_MODEL}_test.sh record [8]   # separate SSH terminal, before l
+bash tools/model${TASK_MODEL}_test.sh check [8] [auto|cpu|cuda:0]    # checks; no motor commands
+bash tools/model${TASK_MODEL}_test.sh dry-run [8] [auto|cpu|cuda:0]
+bash tools/model${TASK_MODEL}_test.sh drive [8] [auto|cpu|cuda:0]    # waits for l
+bash tools/model${TASK_MODEL}_test.sh record [8] [auto|cpu|cuda:0]   # before l
 bash tools/model${TASK_MODEL}_test.sh keyboard     # separate SSH TTY; l=start,s=stop
 
 Guide: docs/model26_model27_field_guide.txt
@@ -26,4 +26,4 @@ fi
 case "$TASK_ACTION" in check|dry-run|drive|record|keyboard) ;; *) printf 'Unknown action: %s\n' "$TASK_ACTION" >&2; exit 2;; esac
 export DRIVING_MODEL_NUMBER="$TASK_MODEL"
 unset MODEL24_SEGMENT_TEST
-exec bash "$TASK_ROOT/tools/model24_exit_test.sh" "$TASK_ACTION" "${2:-8}"
+exec bash "$TASK_ROOT/tools/model24_exit_test.sh" "$TASK_ACTION" "${2:-8}" "${3:-auto}"

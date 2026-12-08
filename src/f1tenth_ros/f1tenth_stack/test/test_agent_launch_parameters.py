@@ -10,6 +10,7 @@ ROOT = Path(__file__).parents[1]
 
 @pytest.mark.parametrize('flag, expected', [('false', False), ('true', True)])
 @pytest.mark.parametrize('overrides', [{}, {'speed_limit': '1.0', 'max_acceleration': '1.5',
+                                           'agent_device': 'cpu',
                                            'max_deceleration': '2.0',
                                            'enable_speed_limiter': 'false',
                                            'keyboard_control': 'false',
@@ -21,6 +22,7 @@ ROOT = Path(__file__).parents[1]
                                       'response_compensation_file': '/project/config/response.json',
                                       'response_compensation_mode': 'shadow'},
                                      {'response_compensation_file': '/project/config/response.json',
+                                      'agent_device': 'cuda:0',
                                       'response_compensation_mode': 'active',
                                       'speed_limit': '6.0',
                                       'response_compensation_experimental_max_speed': '6.0'}])
@@ -43,7 +45,7 @@ def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path)
     # Vehicle-specific YAML settings must survive unspecified launch overrides.
     config = tmp_path / 'agent.yaml'
     config.write_text(yaml.safe_dump({'agent_node': {'ros__parameters': {
-        'name': 'imitation', 'algo_idx': 2, 'dry_run': True,
+        'name': 'imitation', 'algo_idx': 2, 'dry_run': True, 'device': 'auto',
         'speed_limit': 1.7, 'max_acceleration': 2.0, 'max_deceleration': 3.0,
         'enable_speed_limiter': True, 'keyboard_control': True,
         'left_turn_assist': False, 'left_assist_speed': .8}}}))
@@ -57,6 +59,7 @@ def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path)
     assert parameters['project_root'] == context['project_root']
     assert parameters['name'] == 'imitation'
     assert parameters['algo_idx'] == 2
+    assert parameters['device'] == overrides.get('agent_device', 'auto')
     assert parameters['speed_limit'] == float(overrides.get('speed_limit', 1.7))
     assert parameters['max_acceleration'] == float(overrides.get('max_acceleration', 2.0))
     assert parameters['max_deceleration'] == float(overrides.get('max_deceleration', 3.0))

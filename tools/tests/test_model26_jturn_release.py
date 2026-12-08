@@ -45,9 +45,26 @@ def test_helper_lists_only_trial_bags_and_keeps_settings_together(tmp_path):
     bag=tmp_path/'drive_model26_jturn_limit8_20261208_200001'
     bag.mkdir(); (tmp_path/(bag.name+'_settings')).mkdir()
     (tmp_path/'drive_model26_reference_limit8_20261208_200002').mkdir()
+    cpu_bag=tmp_path/'drive_model26_jturn_cpu_limit8_20261208_201101'
+    cpu_bag.mkdir(); (tmp_path/(cpu_bag.name+'_settings')).mkdir()
     import os
     result=subprocess.run(['bash',str(ROOT/'tools/model26_jturn_test.sh'),'list'],
                           env=dict(os.environ,HOME=str(tmp_path)),capture_output=True,text=True,check=True)
     assert str(bag)+'\n' in result.stdout
     assert str(bag)+'_settings' in result.stdout
     assert 'reference' not in result.stdout
+    assert str(cpu_bag)+'\n' in result.stdout
+
+
+@pytest.mark.parametrize('helper', ['model26_jturn_test.sh', 'model26_test.sh'])
+@pytest.mark.parametrize('action', ['check', 'drive', 'record'])
+def test_selected_cpu_reaches_shared_check_launch_and_record_path(tmp_path, helper, action):
+    # Exercise real wrapper argument handling; the shared helper is replaced
+    # at the process boundary to avoid any ROS or hardware dependency.
+    tools=tmp_path/'tools'; tools.mkdir()
+    for name in [helper, 'registered_model_test.sh']:
+        (tools/name).write_bytes((ROOT/'tools'/name).read_bytes())
+    (tools/'model24_exit_test.sh').write_text('printf "%s\\n" "$@"\n')
+    result=subprocess.run(['bash',str(tools/helper),action,'8','cpu'],
+                          capture_output=True,text=True,check=True)
+    assert result.stdout.splitlines()==[action,'8','cpu']

@@ -29,6 +29,11 @@ def _launch_agent(context):
     policy_file = LaunchConfiguration('policy_file').perform(context).strip()
     if policy_file:
         parameters['policy_file'] = policy_file
+    device = LaunchConfiguration('agent_device').perform(context).strip()
+    if device:
+        if device not in ('auto', 'cpu', 'cuda', 'cuda:0'):
+            raise ValueError('agent_device must be auto, cpu, cuda or cuda:0')
+        parameters['device'] = device
     compensation_file = LaunchConfiguration('response_compensation_file').perform(context).strip()
     if compensation_file:
         parameters['response_compensation_file'] = compensation_file
@@ -117,6 +122,9 @@ def generate_launch_description():
     agent_python_la = DeclareLaunchArgument(
         'agent_python', default_value=sys.executable,
         description='Python interpreter with ROS 2 and PyTorch available')
+    agent_device_la = DeclareLaunchArgument(
+        'agent_device', default_value='',
+        description='Optional policy execution device: auto, cpu or cuda:0')
     speed_limit_la = DeclareLaunchArgument(
         'speed_limit', default_value='', description='Override speed cap in m/s')
     policy_file_la = DeclareLaunchArgument(
@@ -149,7 +157,7 @@ def generate_launch_description():
         'left_assist_front_min_distance', 'left_assist_model_steer_max')]
     ld = LaunchDescription([
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
-        dry_run_la, project_root_la, agent_python_la,
+        dry_run_la, project_root_la, agent_python_la, agent_device_la,
         speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
         keyboard_la, assist_la, response_la, response_mode_la,
         response_experimental_la] + assist_settings)
