@@ -8,10 +8,14 @@ import torch
 
 
 class StandalonePolicy:
-    def __init__(self, path, device='cpu', scan_timeout=.2):
+    def __init__(self, path, device='cpu', scan_timeout=.2, backend='torchscript'):
+        if backend not in ('torchscript', 'split'):
+            raise ValueError('Policy backend must be torchscript or split')
+        self.backend = backend
         self.device = torch.device(device)
+        self.state_device = torch.device('cpu') if backend == 'split' else self.device
         extra = {'metadata.json': ''}
-        self.module = torch.jit.load(str(Path(path).expanduser()), map_location=self.device, _extra_files=extra).eval()
+        self.module = torch.jit.load(str(Path(path).expanduser()), map_location=self.state_device, _extra_files=extra).eval()
         if not extra['metadata.json']:
             raise ValueError('Standalone policy has no embedded metadata')
         self.metadata = json.loads(extra['metadata.json'])
@@ -38,6 +42,10 @@ class StandalonePolicy:
         timestep = float(self.metadata.get('timestep_s', .025))
         if not np.isfinite(timestep) or not 0 < timestep <= self.scan_timeout:
             raise ValueError('Invalid policy timestep')
+        self.split_runtime = None
+        if backend == 'split':
+            from f1tenth_stack.split_policy import SplitExecution
+            self.split_runtime = SplitExecution(self.module, self.metadata, self.device)
         self.reset()
         self.startup_stats = self.warmup()
 
@@ -66,6 +74,8 @@ class StandalonePolicy:
                                 all_calls_max_ms=1000*max(elapsed),
                                 last_window_max_ms=1000*max(elapsed[-6:]),
                                 accepted_max_ms=1000*limit,
+                                backend=self.backend, neural_device=str(self.device),
+                                controller_device=str(self.state_device),
                                 jit_runtime_optimization=False)
             raise RuntimeError('Policy warmup did not stabilize: last max %.1fms > %.1fms; '
                                'drive remains unavailable' % (1000*max(elapsed[-6:]), 1000*limit))
@@ -76,8 +86,8 @@ class StandalonePolicy:
         self.history.clear()
         self.last_time = None
         self.inference_dt = float(self.metadata.get('timestep_s', .025))
-        self.hidden = torch.zeros(1, 1, self.hidden_size, device=self.device)
-        self.previous_command = torch.tensor([[0., -1.]], device=self.device)
+        self.hidden = torch.zeros(1, 1, self.hidden_size, device=self.state_device)
+        self.previous_command = torch.tensor([[0., -1.]], device=self.state_device)
 
     def record_command(self, steering, speed):
         """Remember the selected command after a cap/stop; no sensor input added."""
@@ -91,7 +101,7 @@ class StandalonePolicy:
         self.previous_command = torch.tensor([[
             np.clip(steering/self.metadata['max_steer'], -1., 1.),
             np.clip(2*(speed-minimum)/(maximum-minimum)-1., -1., 1.)]],
-            device=self.device, dtype=torch.float32)
+            device=self.state_device, dtype=torch.float32)
 
     def acceleration_status(self):
         """Optional controller telemetry; absent for existing policy artifacts."""
@@ -138,10 +148,13 @@ class StandalonePolicy:
         # warmup calls. Use the same non-optimizing execution path for warmup
         # and every live call, so JIT optimization is not deferred until l.
         with torch.inference_mode(), torch.jit.optimized_execution(False):
-            tensor = torch.as_tensor(observation, device=self.device).unsqueeze(0)
+            tensor = torch.as_tensor(observation, device=self.state_device).unsqueeze(0)
             if self.recurrent:
-                action, hidden = self.module(tensor, self.hidden, self.previous_command,
-                    torch.tensor([[self.inference_dt]], device=self.device))
+                step = torch.tensor([[self.inference_dt]], device=self.state_device)
+                if self.split_runtime is None:
+                    action, hidden = self.module(tensor, self.hidden, self.previous_command, step)
+                else:
+                    action, hidden = self.split_runtime(tensor, self.hidden, self.previous_command, step)
                 if hidden.shape != self.hidden.shape or not torch.isfinite(hidden).all():
                     self.reset()
                     raise ValueError('Invalid recurrent policy state')

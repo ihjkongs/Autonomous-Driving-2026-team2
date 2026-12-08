@@ -17,11 +17,12 @@ sys.path.insert(0, str(ROOT/'src/f1tenth_ros/f1tenth_stack'))
 from f1tenth_stack.standalone_policy import StandalonePolicy
 
 
-def check(cap, device='auto', report=None):
+def check(cap, device='auto', report=None, backend='torchscript'):
     if report is None:report = {}
     report.update(passed=False, profile='model26_jturn',
                   created_at=datetime.now(timezone.utc).isoformat(),
                   requested_device=device,
+                  backend=backend,
                   physical_vehicle_validated=False,
                   scope='Artifact/config/reset/parity/40Hz runtime timing only; no motor commands')
     if not np.isfinite(cap) or not 0 < cap <= 8:
@@ -57,11 +58,11 @@ def check(cap, device='auto', report=None):
         raise ValueError('Invalid J-turn timing fixture')
     expected=reference_sequence(model,scans,meta,cap)
     del model,original,parent_state,inner_state
-    runner=StandalonePolicy(file,device=device)
+    runner=StandalonePolicy(file,device=device,backend=backend)
     report['startup']=runner.startup_stats
-    statuses=[]
+    statuses=[]; stages=[]
     actual,timings=timed_sequence(runner,scans,cap,include_corner_telemetry=True,
-                                 telemetry_records=statuses)
+                                 telemetry_records=statuses,execution_records=stages)
     elapsed=np.asarray(timings[8:]); active=np.asarray([s['correction_active']>.5 for s in statuses])
     error=float(abs(actual-expected).max()); p95=float(np.percentile(elapsed,95))
     report.update(cpu_runtime_max_error=error,actual_inference_p95_ms=p95,
@@ -73,6 +74,12 @@ def check(cap, device='auto', report=None):
                               active_predictor_calls=int(active.sum()),
                               active_predictor_p95_ms=float(np.percentile(np.asarray(timings)[active],95)) if active.any() else None),
                   maximum_steering_correction_rad=max(abs(s['steering_correction_rad']) for s in statuses))
+    if stages:
+        report['execution_stage_ms']={key:dict(median=float(np.median([r[key] for r in stages[8:]])),
+                                             p95=float(np.percentile([r[key] for r in stages[8:]],95)))
+                                      for key in stages[0]}
+        report['controller_device']='cpu'
+        report['neural_fp32_tf32_disabled']=True
     if error>.001:raise ValueError('CPU/runtime command mismatch >1e-3')
     if int(active[8:].sum())<8:raise ValueError('Timing fixture did not exercise the active J-turn predictor')
     # Stale/invalid input must clear place belief as well as the original state.
@@ -99,9 +106,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--speed-cap',type=float,default=8.)
     parser.add_argument('--device',choices=['auto','cpu','cuda:0'],default='auto')
+    parser.add_argument('--backend',choices=['torchscript','split'],default='torchscript')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args(); report={}
-    try:check(args.speed_cap,args.device,report)
+    try:check(args.speed_cap,args.device,report,args.backend)
     except Exception as exc:
         report.update(passed=False,error=str(exc))
         report.setdefault('failure',type(exc).__name__)

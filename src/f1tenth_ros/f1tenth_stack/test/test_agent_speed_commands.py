@@ -16,6 +16,30 @@ import yaml
 PACKAGE = Path(__file__).parents[1] / 'f1tenth_stack'
 
 
+def test_selected_backend_is_passed_to_runner_and_stop_still_resets(runner,monkeypatch):
+    AgentNode, _, _, scan = runner
+    module = sys.modules[AgentNode.__module__]
+    base=AgentNode.__bases__[0]; original=base.get_parameter
+    overrides=dict(policy_file='/model/frozen26.ts',policy_backend='split',device='cpu',
+                   enable_speed_limiter=False,speed_limit=8.)
+    monkeypatch.setattr(base,'get_parameter',lambda self,key:
+                        NS(value=overrides[key]) if key in overrides else original(self,key))
+    class Runtime:
+        metadata=dict(obs_dim=4320,format='f1tenth-recurrent-lidar-v2')
+        recurrent=True
+        def __init__(self,*args): self.arguments=args;self.resets=0
+        def predict(self,*args): return .2,3.
+        def record_command(self,*args): pass
+        def reset(self): self.resets+=1
+    monkeypatch.setattr(module,'StandalonePolicy',Runtime)
+    node=AgentNode();node.scan_callback(scan)
+    assert str(node.policy_runtime.arguments[1])=='cpu'
+    assert node.policy_runtime.arguments[3]=='split'
+    assert node.drive_pub.messages[-1].drive.speed==3.
+    node.stop()
+    assert node.drive_pub.messages[-1].drive.speed==0. and node.policy_runtime.resets>0
+
+
 def test_corner_telemetry_reports_selected_trial_without_changing_command(runner, monkeypatch):
     AgentNode, _, _, scan = runner
     module = sys.modules[AgentNode.__module__]

@@ -34,6 +34,11 @@ def _launch_agent(context):
         if device not in ('auto', 'cpu', 'cuda', 'cuda:0'):
             raise ValueError('agent_device must be auto, cpu, cuda or cuda:0')
         parameters['device'] = device
+    backend = LaunchConfiguration('agent_backend').perform(context).strip()
+    if backend:
+        if backend not in ('torchscript', 'split'):
+            raise ValueError('agent_backend must be torchscript or split')
+        parameters['policy_backend'] = backend
     compensation_file = LaunchConfiguration('response_compensation_file').perform(context).strip()
     if compensation_file:
         parameters['response_compensation_file'] = compensation_file
@@ -125,6 +130,9 @@ def generate_launch_description():
     agent_device_la = DeclareLaunchArgument(
         'agent_device', default_value='',
         description='Optional policy execution device: auto, cpu or cuda:0')
+    agent_backend_la = DeclareLaunchArgument(
+        'agent_backend', default_value='',
+        description='Optional policy execution: torchscript or Model26 split neural/controller')
     speed_limit_la = DeclareLaunchArgument(
         'speed_limit', default_value='', description='Override speed cap in m/s')
     policy_file_la = DeclareLaunchArgument(
@@ -157,7 +165,7 @@ def generate_launch_description():
         'left_assist_front_min_distance', 'left_assist_model_steer_max')]
     ld = LaunchDescription([
         vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
-        dry_run_la, project_root_la, agent_python_la, agent_device_la,
+        dry_run_la, project_root_la, agent_python_la, agent_device_la, agent_backend_la,
         speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
         keyboard_la, assist_la, response_la, response_mode_la,
         response_experimental_la] + assist_settings)

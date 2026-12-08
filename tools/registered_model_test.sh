@@ -26,4 +26,4 @@ fi
 case "$TASK_ACTION" in check|dry-run|drive|record|keyboard) ;; *) printf 'Unknown action: %s\n' "$TASK_ACTION" >&2; exit 2;; esac
 export DRIVING_MODEL_NUMBER="$TASK_MODEL"
 unset MODEL24_SEGMENT_TEST
-exec bash "$TASK_ROOT/tools/model24_exit_test.sh" "$TASK_ACTION" "${2:-8}" "${3:-auto}"
+exec bash "$TASK_ROOT/tools/model24_exit_test.sh" "$TASK_ACTION" "${2:-8}" "${3:-auto}" "${4:-torchscript}"

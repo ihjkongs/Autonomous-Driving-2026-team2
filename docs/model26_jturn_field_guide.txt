@@ -1,5 +1,41 @@
 모델 26 J턴 전용 벽 간격 보정 실차 시험 — 2026-12-08
 
+현재 권장 검사 경로: 신경망 GPU + 제어 CPU 분리 실행
+기존 전체 GPU 실행은 p95 32.7ms, 전체 CPU 실행은 42.5ms로 둘 다 25ms 검사를 실패했다.
+따라서 장치를 통째로 바꾸는 대신 신경망 targets만 GPU에서 계산하고,
+벽 형상 계산·응답 상태·명령 제한·장소 판별·벽 간격 예측은 CPU에서 계산하는 split 경로를 추가했다.
+기존 정책 파일과 가중치는 그대로 쓰며 모델 26 기준 파일은 교체하지 않는다.
+이 경로도 Jetson 통과 전에는 주행 가능하다고 간주하지 않는다.
+
+Jetson에서 기존 launch와 keyboard를 종료한 후:
+  cd ~/Autonomous-Driving-2026-team2
+  git pull --ff-only origin main
+  source install/setup.bash
+  source ~/venv/torch210/bin/activate
+  colcon build --symlink-install --packages-select f1tenth_stack
+  source install/setup.bash
+  bash tools/model26_jturn_fast_test.sh check 8
+
+검사가 통과하면 같은 창에서:
+  bash tools/model26_jturn_fast_test.sh drive 8
+별도 SSH 창에서 기록:
+  cd ~/Autonomous-Driving-2026-team2
+  bash tools/model26_jturn_fast_test.sh record 8
+또 다른 SSH 창에서 키보드:
+  cd ~/Autonomous-Driving-2026-team2
+  bash tools/model26_jturn_fast_test.sh keyboard
+기록 시작 후 l로 출발, s로 정지한다. launch 로그는 backend=split이어야 한다.
+검사·주행·기록에 모두 fast_test.sh를 사용한다. 후보 속도 상한은 8이며 명령 제한은 3~6/6이다.
+저장명: ~/drive_model26_jturn_cuda_0_split_limit8_날짜_시각 및_settings.
+목록: bash tools/model26_jturn_fast_test.sh list
+종료 순서: 키보드 s → 차량 정지 → 녹화 Ctrl+C → launch Ctrl+C → keyboard Ctrl+C.
+
+새 검사 JSON의 execution_stage_ms는 신경망+전달, 기존 제어 CPU, 장소 판별+보정 CPU를 구분한다.
+각 단계 p95의 합은 전체 p95와 같지 않다. 전체 예산에는 상태 검사, 선택 명령 피드백,
+진단값 읽기와 직렬화도 포함하며, ROS 전체 스케줄 지연 검사를 대신하지 않는다.
+실차 실행 전에 전체와 활성 J턴 구간 p95가 각각 25ms 이하여야 한다. 시작 준비 50ms도 완화하지 않았다.
+분리 경로의 controller는 기준 26의 고정 설정에만 적용하며 다른 제어기 설정이면 실패하도록 한다.
+
 이번 시험의 목적
 가장 긴 상단 직선에 들어가기 직전 J턴에서만 벽에 과하게 붙는 현상이 줄었는지 확인한다.
 기준 모델 26과 이번 후보를 서로 다른 명령으로 실행한다. 새 공식 모델 번호는 부여하지 않았다.
@@ -157,3 +193,12 @@ launch 로그에는 1초마다 jturn=0/1, correction=추가 조향 값도 출력
   python tools/model26_predictive_clearance_fast.py --output reports/data/model26_wall_entry_20261208/candidates/vectorized18_h35.ts
   python tools/model26_corner_clearance.py --output /tmp/model26_jturn_rebuilt.ts
 중간 파일명은 생성 도구의 입력 경로이며 실차 주행 명령은 항상 전용 helper를 사용한다.
+
+분리 실행 검증 근거
+  reports/model26_split_runtime_20261208.json
+  실차 고정 입력8001프레임: CPU제어식의명령/상태는기존CPU정책과비트단위동일.
+  FP32신경망을GPU로옮긴비교: 조향최대오차4.47e-7rad, 속도최대오차2.38e-6m/s.
+  J턴활성768프레임과실제조향변경여부판정이같았다. 실제바뀐경로를측정한것은아니다.
+  노트북Ampere의TF32경로는장기기록에서속도오차1.29e-3m/s로기존1e-3허용치를넘었다.
+  실패기록도보존했다. 새분리경로는신경망계산을FP32로고정하고다른프로세스설정을복원한다.
+  노트북새경로p95약4.7ms,활성J턴약4.9ms였다. Jetson통과를의미하지않는다.

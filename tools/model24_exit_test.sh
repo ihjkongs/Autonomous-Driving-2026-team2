@@ -6,6 +6,8 @@ TASK_ACTION=${1:-help}
 TASK_CAP=${2:-6.0}
 TASK_DEVICE=${3:-auto}
 case "$TASK_DEVICE" in auto|cpu|cuda:0) ;; *) printf 'Device must be auto, cpu or cuda:0.\n' >&2; exit 2;; esac
+TASK_BACKEND=${4:-torchscript}
+case "$TASK_BACKEND" in torchscript|split) ;; *) printf 'Backend must be torchscript or split.\n' >&2; exit 2;; esac
 TASK_VARIANT=exit_release
 TASK_POLICY="$TASK_ROOT/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts"
 TASK_AGENT_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/agent_model24_exit.yaml"
@@ -61,6 +63,9 @@ if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
 fi
 if [[ "$TASK_DEVICE" != auto ]]; then
     TASK_LABEL="${TASK_LABEL}_${TASK_DEVICE//:/_}"
+fi
+if [[ "$TASK_BACKEND" != torchscript ]]; then
+    TASK_LABEL="${TASK_LABEL}_${TASK_BACKEND}"
 fi
 
 if [[ "$TASK_ACTION" == help || "$TASK_ACTION" == --help || "$TASK_ACTION" == -h ]]; then
@@ -129,13 +134,13 @@ case "$TASK_ACTION" in
         verify_files
         TASK_PREFLIGHT_REPORT="$HOME/model${DRIVING_MODEL_NUMBER:-24}_preflight_$(date +%Y%m%d_%H%M%S).json"
         if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
-            TASK_PREFLIGHT_REPORT="$HOME/model26_jturn_preflight_${TASK_DEVICE//:/_}_$(date +%Y%m%d_%H%M%S).json"
+            TASK_PREFLIGHT_REPORT="$HOME/model26_jturn_preflight_${TASK_DEVICE//:/_}_${TASK_BACKEND}_$(date +%Y%m%d_%H%M%S).json"
         fi
         printf 'Preflight timing report (also retained on timing failure): %s\n' "$TASK_PREFLIGHT_REPORT"
         if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
-            "$TASK_PYTHON" tools/model26_jturn_preflight.py --speed-cap "$TASK_CAP" --device "$TASK_DEVICE" --output "$TASK_PREFLIGHT_REPORT"
+            "$TASK_PYTHON" tools/model26_jturn_preflight.py --speed-cap "$TASK_CAP" --device "$TASK_DEVICE" --backend "$TASK_BACKEND" --output "$TASK_PREFLIGHT_REPORT"
         else
-            "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY" --device "$TASK_DEVICE" --output "$TASK_PREFLIGHT_REPORT"
+            "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY" --device "$TASK_DEVICE" --backend "$TASK_BACKEND" --output "$TASK_PREFLIGHT_REPORT"
         fi
         check_device
         printf 'Jetson software/config/device checks passed. No motor commands sent.\n'
@@ -155,6 +160,7 @@ case "$TASK_ACTION" in
             "project_root:=$TASK_ROOT" \
             "agent_python:=$TASK_PYTHON" \
             "agent_device:=$TASK_DEVICE" \
+            "agent_backend:=$TASK_BACKEND" \
             "agent_config:=$TASK_AGENT_CONFIG" \
             "policy_file:=$TASK_POLICY" \
             "vesc_config:=$TASK_VESC_CONFIG" \
@@ -181,6 +187,7 @@ case "$TASK_ACTION" in
         ros2 node list > "$TASK_SNAPSHOT/nodes.actual.txt"
         printf '%s\n' "${ROS_DOMAIN_ID:-0}" > "$TASK_SNAPSHOT/ros_domain_id.txt"
         printf '%s\n' "$TASK_DEVICE" > "$TASK_SNAPSHOT/requested_device.txt"
+        printf '%s\n' "$TASK_BACKEND" > "$TASK_SNAPSHOT/policy_backend.txt"
         # Decel6 trial contained interleaved repeated VESC states. Preserve the
         # next run's endpoint identities to distinguish duplicate publishers.
         if ros2 topic info --help | grep -q -- '--verbose'; then
@@ -193,7 +200,7 @@ case "$TASK_ACTION" in
         fi
         if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
             # Retain the matching successful hardware-runtime check, if present.
-            "$TASK_PYTHON" - "$TASK_CAP" "$TASK_EXPECTED_SHA" "$TASK_SNAPSHOT" "$TASK_DEVICE" <<'PY'
+            "$TASK_PYTHON" - "$TASK_CAP" "$TASK_EXPECTED_SHA" "$TASK_SNAPSHOT" "$TASK_DEVICE" "$TASK_BACKEND" <<'PY'
 import json,sys,shutil
 from pathlib import Path
 for file in sorted(Path.home().glob('model26_jturn_preflight_*.json'),reverse=True):
@@ -202,6 +209,7 @@ for file in sorted(Path.home().glob('model26_jturn_preflight_*.json'),reverse=Tr
     if (report.get('passed') and report.get('policy_sha256')==sys.argv[2]
             and report.get('speed_cap_mps')==float(sys.argv[1])
             and report.get('requested_device','auto')==sys.argv[4]
+            and report.get('backend','torchscript')==sys.argv[5]
             and (sys.argv[4]=='auto' or report.get('device')==sys.argv[4])):
         shutil.copyfile(file,Path(sys.argv[3])/'preflight.actual.json')
         break
@@ -219,7 +227,7 @@ PY
         ros2 param dump /agent_node "${TASK_DUMP_OPTIONS[@]}" > "$TASK_SNAPSHOT/agent_node.actual.yaml"
         ros2 param dump /ackermann_to_vesc_node "${TASK_DUMP_OPTIONS[@]}" > "$TASK_SNAPSHOT/ackermann_to_vesc.actual.yaml"
         ros2 param dump /vesc_driver_node "${TASK_DUMP_OPTIONS[@]}" > "$TASK_SNAPSHOT/vesc_driver.actual.yaml"
-        "$TASK_PYTHON" - "$TASK_SNAPSHOT/agent_node.actual.yaml" "$TASK_CAP" "$TASK_POLICY" "$TASK_DEVICE" <<'PY'
+        "$TASK_PYTHON" - "$TASK_SNAPSHOT/agent_node.actual.yaml" "$TASK_CAP" "$TASK_POLICY" "$TASK_DEVICE" "$TASK_BACKEND" <<'PY'
 import sys,yaml
 from pathlib import Path
 cfg=yaml.safe_load(Path(sys.argv[1]).read_text())
@@ -230,6 +238,7 @@ for k,v in expected.items():
 if abs(p['speed_limit']-float(sys.argv[2]))>1e-6: raise SystemExit('Bag name cap differs from running cap')
 if Path(p['policy_file']).resolve()!=Path(sys.argv[3]).resolve(): raise SystemExit('Running policy differs from the selected model')
 if p.get('device','auto')!=sys.argv[4]: raise SystemExit('Recording device differs from running agent device; pass the same third argument as drive')
+if p.get('policy_backend','torchscript')!=sys.argv[5]: raise SystemExit('Recording backend differs from running agent backend; use the same helper/arguments as drive')
 PY
         printf 'ROS bag: %s\nSettings: %s\nStop driving with s, then stop this recording with Ctrl+C.\n' "$TASK_DIR" "$TASK_SNAPSHOT"
         exec ros2 bag record -o "$TASK_DIR" \

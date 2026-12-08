@@ -40,7 +40,8 @@ def reference_sequence(reference, scans, meta, cap):
     return np.asarray(expected)
 
 
-def timed_sequence(runner, scans, cap, include_corner_telemetry=False, telemetry_records=None):
+def timed_sequence(runner, scans, cap, include_corner_telemetry=False, telemetry_records=None,
+                   execution_records=None):
     """Measure the live runner plus selected-command feedback, paced at40Hz.
 
     There is no CPU reference forward pass in this loop. The runner copies
@@ -60,6 +61,8 @@ def timed_sequence(runner, scans, cap, include_corner_telemetry=False, telemetry
             if telemetry_records is not None:telemetry_records.append(status)
         elapsed=time.perf_counter()-started
         timings.append(1000*elapsed)
+        if execution_records is not None and runner.split_runtime is not None:
+            execution_records.append(dict(runner.split_runtime.last_stage_ms))
         if not np.isfinite(actual).all() or abs(actual[0])>.48001 or not 0<=actual[1]<=cap+1e-5:
             raise ValueError('Invalid output')
         change=actual-last
@@ -78,7 +81,7 @@ def enforce_budget(report):
         raise InferenceBudgetError(report)
 
 
-def check(cap, policy_file=None, device='auto'):
+def check(cap, policy_file=None, device='auto', backend='torchscript'):
     requested_device=device
     if not np.isfinite(cap) or not 0<cap<=8:raise ValueError('cap must be in (0,8]')
     manifest=json.loads((DIRECTORY/'deployment_exit_release.json').read_text())
@@ -106,7 +109,8 @@ def check(cap, policy_file=None, device='auto'):
     if device=='auto':device='cuda:0' if torch.cuda.is_available() else 'cpu'
     print('Preflight device=%s; CPU parity first, then separate40Hz runtime timing; limit=25ms.' % device,
           file=sys.stderr,flush=True)
-    runner=StandalonePolicy(file,device)
+    runner=(StandalonePolicy(file,device) if backend=='torchscript' else
+            StandalonePolicy(file,device,backend=backend))
     meta=runner.metadata
     expected_experiment=('qualifying_track_binary_segment_acceleration' if segment else 'model24_corridor_exit_release')
     if (meta['model_number']!=expected_number or meta.get('experiment')!=expected_experiment or
@@ -130,7 +134,7 @@ def check(cap, policy_file=None, device='auto'):
         else:raise ValueError('Invalid scan accepted')
         if not np.allclose(runner.predict(scans[0],102.),first,atol=1e-6,rtol=0):raise ValueError('Invalid-input reset failed')
     p95=float(np.percentile(timings[8:],95))
-    report=dict(passed=True,model_number=expected_number,policy_sha256=digest,device=device,requested_device=requested_device,machine=platform.machine(),torch=torch.__version__,
+    report=dict(passed=True,model_number=expected_number,policy_sha256=digest,device=device,requested_device=requested_device,backend=backend,machine=platform.machine(),torch=torch.__version__,
         cuda_device=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,speed_cap_mps=cap,
         actual_inference_p95_ms=p95,actual_inference_max_ms=max(timings),cpu_cuda_max_error=float(max(errors)),
         actual_inference_median_ms=float(np.median(timings[8:])),
@@ -147,8 +151,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--speed-cap',type=float,default=6.)
     p.add_argument('--output',type=Path);p.add_argument('--policy',type=Path)
     p.add_argument('--device',choices=['auto','cpu','cuda:0'],default='auto')
+    p.add_argument('--backend',choices=['torchscript','split'],default='torchscript')
     a=p.parse_args()
-    try:result=check(a.speed_cap,a.policy,a.device)
+    try:result=check(a.speed_cap,a.policy,a.device,a.backend)
     except InferenceBudgetError as exc:
         if a.output:a.output.write_text(json.dumps(exc.report,indent=2)+'\n')
         print(json.dumps(exc.report,indent=2),flush=True)

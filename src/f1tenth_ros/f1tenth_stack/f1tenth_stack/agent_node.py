@@ -47,7 +47,7 @@ class AgentNode(Node):
             'response_compensation_mode': 'shadow',
             'response_compensation_experimental_max_speed': 0.0,
             'compensated_candidate_topic': '/agent/compensated_candidate',
-            'dry_run': True, 'device': 'auto', 'laser_yaw_offset': 0.0,
+            'dry_run': True, 'device': 'auto', 'policy_backend': 'torchscript', 'laser_yaw_offset': 0.0,
             'speed_limit': 1.0, 'scan_timeout': 0.2,
             'max_acceleration': 2.0, 'max_deceleration': 3.0,
             'enable_speed_limiter': True,
@@ -64,6 +64,8 @@ class AgentNode(Node):
             self.declare_parameter(key, value)
         self.params = {key: self.get_parameter(key).value for key in defaults}
         self.dry_run = self.params['dry_run']
+        if self.params['policy_backend'] not in ('torchscript', 'split'):
+            raise ValueError('policy_backend must be torchscript or split')
         if self.params['response_compensation_mode'] not in ('shadow', 'active'):
             raise ValueError('response_compensation_mode must be shadow or active')
         if not all(np.isfinite(self.params[k]) and self.params[k] > 0
@@ -115,8 +117,12 @@ class AgentNode(Node):
         if self.params['policy_file']:
             self.get_logger().info('Preparing policy and checking startup inference timing; '
                                    'wait for Policy ready before pressing l.')
-            self.policy_runtime = StandalonePolicy(self.params['policy_file'], self.device,
-                                                   self.params['scan_timeout'])
+            if self.params['policy_backend'] == 'torchscript':
+                self.policy_runtime = StandalonePolicy(self.params['policy_file'], self.device,
+                                                       self.params['scan_timeout'])
+            else:
+                self.policy_runtime = StandalonePolicy(self.params['policy_file'], self.device,
+                                                       self.params['scan_timeout'], self.params['policy_backend'])
             startup = getattr(self.policy_runtime, 'startup_stats', None)
             if startup is not None:
                 self.get_logger().info('Policy ready: %d warmup calls, last maximum %.1fms '
@@ -132,6 +138,8 @@ class AgentNode(Node):
             if self.task.get('format') == 'f1tenth-recurrent-lidar-v2' and self.response_compensator is not None:
                 raise ValueError('Recurrent actuator policy already learns final commands; remove response_compensation_file')
         else:
+            if self.params['policy_backend'] != 'torchscript':
+                raise ValueError('Split backend requires a known standalone Model26 policy_file')
             with (run / 'backup/f1tenth.yaml').open() as stream:
                 self.task = yaml.safe_load(stream)
             self.obs_dim = self.task['obs_dim']
@@ -178,11 +186,11 @@ class AgentNode(Node):
         self.get_logger().info(
             'Model loaded on %s; dry_run=%s; waiting for %s. Predictions: %s; '
             'speed_limit=%.2f m/s, acceleration=%.2f, deceleration=%.2f m/s^2, '
-            'enable_speed_limiter=%s' % (
+            'enable_speed_limiter=%s backend=%s' % (
                 self.device, self.dry_run, self.params['scan_topic'],
                 self.params['prediction_topic'], self.params['speed_limit'],
                 self.params['max_acceleration'], self.params['max_deceleration'],
-                self.params['enable_speed_limiter']))
+                self.params['enable_speed_limiter'], self.params['policy_backend']))
         if self.response_compensator is not None:
             self.get_logger().info('Response compensation profile: %s; mode=%s' %
                                    (self.params['response_compensation_file'],

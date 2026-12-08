@@ -67,4 +67,15 @@ def test_selected_cpu_reaches_shared_check_launch_and_record_path(tmp_path, help
     (tools/'model24_exit_test.sh').write_text('printf "%s\\n" "$@"\n')
     result=subprocess.run(['bash',str(tools/helper),action,'8','cpu'],
                           capture_output=True,text=True,check=True)
-    assert result.stdout.splitlines()==[action,'8','cpu']
+    assert result.stdout.splitlines()==[action,'8','cpu','torchscript']
+
+
+@pytest.mark.parametrize('action',['check','drive','record'])
+def test_split_helper_uses_the_same_backend_and_device_for_each_action(tmp_path,action):
+    tools=tmp_path/'tools';tools.mkdir()
+    for name in ['model26_jturn_fast_test.sh','model26_jturn_test.sh']:
+        (tools/name).write_bytes((ROOT/'tools'/name).read_bytes())
+    (tools/'model24_exit_test.sh').write_text('printf "%s\\n" "$@"\n')
+    result=subprocess.run(['bash',str(tools/'model26_jturn_fast_test.sh'),action,'8'],
+                          capture_output=True,text=True,check=True)
+    assert result.stdout.splitlines()==[action,'8','cuda:0','split']

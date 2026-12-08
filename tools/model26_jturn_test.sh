@@ -26,4 +26,4 @@ if [[ $1 == list ]]; then
     exit 0
 fi
 exec env DRIVING_MODEL_NUMBER= MODEL24_SEGMENT_TEST=0 MODEL26_JTURN_TEST=1 \
-    bash "$TASK_ROOT/tools/model24_exit_test.sh" "$1" "${2:-8}" "${3:-auto}"
+    bash "$TASK_ROOT/tools/model24_exit_test.sh" "$1" "${2:-8}" "${3:-auto}" "${4:-torchscript}"

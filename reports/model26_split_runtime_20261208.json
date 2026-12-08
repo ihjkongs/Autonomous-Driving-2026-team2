@@ -1,0 +1,175 @@
+{
+  "objective": "Keep the frozen J-turn policy and reduce execution cost by neural/controller device partition",
+  "policy_sha256": "342562646b5ee98c646f2289fe4bc8d84882d0b90805bfcbc9a6af043b14ad54",
+  "parent_policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+  "runtime": {
+    "backend": "split",
+    "neural": "cuda:0",
+    "analytic_controller": "cpu",
+    "place_and_guard": "cpu",
+    "neural_precision": "FP32; TF32 disabled during dispatch and original process settings restored",
+    "trained_weights_changed": false,
+    "policy_file_changed": false,
+    "command_rate_bounds_changed": false,
+    "preflight_budget_changed": false
+  },
+  "cpu_exactness_audit": {
+    "passed": true,
+    "frames": 8001,
+    "neural_device": "cpu",
+    "controller_device": "cpu",
+    "policy_sha256": "342562646b5ee98c646f2289fe4bc8d84882d0b90805bfcbc9a6af043b14ad54",
+    "parent_policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+    "exact_outputs": true,
+    "exact_states": true,
+    "maximum_command_error": [
+      0.0,
+      0.0
+    ],
+    "maximum_state_error": 0.0,
+    "reference_active_frames": 768,
+    "split_active_frames": 768,
+    "active_state_mismatch_frames": 0,
+    "changed_state_mismatch_frames": 0,
+    "input_sha256": {
+      "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/data/model24_path_acceleration_20261208/recorded_evidence.npz": "67ac70c2da4f4a172776c48ae6091278eba33d936edc8d3652ef744c29d3a38a",
+      "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201_analysis/video_control_limits.npz": "99d48b587c47a1192ad943306187d1ad8d63dfc11a735e19a47a4d2de8fe50f8"
+    },
+    "scope": "Fixed accepted real scans with common recorded selected-command feedback; no changed vehicle trajectory",
+    "physical_vehicle_validated": false,
+    "jetson_timing_validated": false
+  },
+  "cuda_fp32_audit": {
+    "passed": true,
+    "frames": 8001,
+    "neural_device": "cuda:0",
+    "controller_device": "cpu",
+    "policy_sha256": "342562646b5ee98c646f2289fe4bc8d84882d0b90805bfcbc9a6af043b14ad54",
+    "parent_policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+    "exact_outputs": false,
+    "exact_states": false,
+    "maximum_command_error": [
+      4.470348358154297e-07,
+      2.384185791015625e-06
+    ],
+    "maximum_state_error": 7.152557373046875e-07,
+    "reference_active_frames": 768,
+    "split_active_frames": 768,
+    "active_state_mismatch_frames": 0,
+    "changed_state_mismatch_frames": 0,
+    "input_sha256": {
+      "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/data/model24_path_acceleration_20261208/recorded_evidence.npz": "67ac70c2da4f4a172776c48ae6091278eba33d936edc8d3652ef744c29d3a38a",
+      "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201_analysis/video_control_limits.npz": "99d48b587c47a1192ad943306187d1ad8d63dfc11a735e19a47a4d2de8fe50f8"
+    },
+    "scope": "Fixed accepted real scans with common recorded selected-command feedback; no changed vehicle trajectory",
+    "physical_vehicle_validated": false,
+    "jetson_timing_validated": false
+  },
+  "retained_failed_tf32_screen": {
+    "passed": false,
+    "frames": 8001,
+    "neural_device": "cuda:0",
+    "controller_device": "cpu",
+    "policy_sha256": "342562646b5ee98c646f2289fe4bc8d84882d0b90805bfcbc9a6af043b14ad54",
+    "parent_policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+    "exact_outputs": false,
+    "exact_states": false,
+    "maximum_command_error": [
+      0.0001526176929473877,
+      0.0012936592102050781
+    ],
+    "maximum_state_error": 0.00023825466632843018,
+    "reference_active_frames": 768,
+    "split_active_frames": 768,
+    "active_state_mismatch_frames": 0,
+    "changed_state_mismatch_frames": 0,
+    "input_sha256": {
+      "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/data/model24_path_acceleration_20261208/recorded_evidence.npz": "67ac70c2da4f4a172776c48ae6091278eba33d936edc8d3652ef744c29d3a38a",
+      "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201_analysis/video_control_limits.npz": "99d48b587c47a1192ad943306187d1ad8d63dfc11a735e19a47a4d2de8fe50f8"
+    },
+    "scope": "Fixed accepted real scans with common recorded selected-command feedback; no changed vehicle trajectory",
+    "physical_vehicle_validated": false,
+    "jetson_timing_validated": false,
+    "failure": "cuda_cpu_tolerance_exceeded_before_disabling_tf32",
+    "note": "Retained failed laptop precision screen; subsequent candidate uses full FP32 neural computation."
+  },
+  "laptop_preflight": {
+    "passed": true,
+    "profile": "model26_jturn",
+    "created_at": "2026-12-08T11:25:22.128745+00:00",
+    "requested_device": "cuda:0",
+    "backend": "split",
+    "physical_vehicle_validated": false,
+    "scope": "Artifact/config/reset/parity/40Hz runtime timing only; no motor commands",
+    "policy_sha256": "342562646b5ee98c646f2289fe4bc8d84882d0b90805bfcbc9a6af043b14ad54",
+    "parent_policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+    "fixture_sha256": "9de664a2940bf1a65826c4c3bdf0dd408b42334276f814eaa41f921d1a09c715",
+    "speed_cap_mps": 8.0,
+    "device": "cuda:0",
+    "machine": "x86_64",
+    "torch": "2.1.0+cu118",
+    "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "neural_weights_bit_exact": true,
+    "startup": {
+      "calls": 12,
+      "last_window_calls": 6,
+      "first_call_ms": 162.8332690015668,
+      "all_calls_max_ms": 162.8332690015668,
+      "last_window_max_ms": 2.346661000046879,
+      "accepted_max_ms": 50.0,
+      "backend": "split",
+      "neural_device": "cuda:0",
+      "controller_device": "cpu",
+      "jit_runtime_optimization": false
+    },
+    "cpu_runtime_max_error": 9.5367431640625e-07,
+    "actual_inference_p95_ms": 4.7016384020025725,
+    "actual_inference_median_ms": 3.4038989997497993,
+    "actual_inference_max_ms": 6.151801997475559,
+    "timing": {
+      "input_period_ms": 25.0,
+      "budget_ms": 25.0,
+      "measured_calls": 128,
+      "discarded_initial_calls": 8,
+      "cpu_reference_interleaved": false,
+      "selected_command_feedback_included": true,
+      "corner_telemetry_included": true,
+      "over_budget_fraction": 0.0,
+      "active_predictor_calls": 19,
+      "active_predictor_p95_ms": 4.889293699670816
+    },
+    "maximum_steering_correction_rad": 0.03999999165534973,
+    "execution_stage_ms": {
+      "neural_and_transfers": {
+        "median": 1.317362000918365,
+        "p95": 1.7820573521021288
+      },
+      "controller_cpu": {
+        "median": 0.7792334999976447,
+        "p95": 1.4103811525274068
+      },
+      "place_and_guard_cpu": {
+        "median": 0.6454174999817042,
+        "p95": 1.1508450501423795
+      }
+    },
+    "controller_device": "cpu",
+    "neural_fp32_tf32_disabled": true
+  },
+  "software_tests": {
+    "passed": 83,
+    "scope": "Runner, specialization, state/stop, locality, launch and helper argument propagation"
+  },
+  "jetson_timing_validated": false,
+  "physical_vehicle_validated": false,
+  "limitations": [
+    "Fixed recorded inputs prove finite arithmetic agreement, not changed trajectories or physical contact safety.",
+    "Laptop timing does not establish Xavier timing; run the fast helper check on Jetson.",
+    "No measured CPU/GPU stage breakdown from Jetson yet; dispatch/transfer bottleneck remains a hypothesis."
+  ],
+  "source_sha256": {
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/split_policy.py": "5ee5f0677b09036ef61ed8601bc7bf1173f24a97a89a8e35712eec7100eca83b",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "5de611978c4d2184503f54bb9df02f3036a795d1ca0f233ac3427bbfd5e40645",
+    "tools/model26_jturn_preflight.py": "20e98ebd6b15ee6d79657324d9b751c1d1e8a8904b3c621aadd8c8ebe3d06fdc"
+  }
+}
