@@ -12,6 +12,29 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
+def test_jturn_telemetry_matches_exported_state_abi_and_does_not_mutate_state():
+    runner = object.__new__(module.StandalonePolicy)
+    runner.metadata = dict(experiment='model26_single_jturn_predictive_clearance')
+    runner.recurrent = True
+    runner.hidden_size = 315
+    runner.hidden = torch.zeros(1, 1, 315)
+    runner.hidden[0, 0, 59:65] = torch.tensor([.10, .16, .3, .1, -.04, .2])
+    runner.hidden[0, 0, 309:315] = torch.tensor([1., .1, .98, 39., .3, .08])
+    runner.hidden[0, 0, 54] = .5
+    before = runner.hidden.clone()
+    status = runner.corner_status()
+    assert status['predicted_original_gap_m'] == pytest.approx(.10)
+    assert status['predicted_selected_gap_m'] == pytest.approx(.16)
+    assert status['steering_correction_rad'] == pytest.approx(-.04)
+    assert status['correction_active'] == 1. and status['predictor_changed']
+    assert status['route_phase_m'] == 39.
+    assert status['acceleration_limit_mps2'] == 4.5
+    assert status['deceleration_limit_mps2'] == 6.
+    assert torch.equal(runner.hidden, before)
+    runner.metadata = dict(model_number=26, experiment='model24_corridor_exit_release')
+    assert runner.corner_status() is None
+
+
 class EchoPhysical(torch.nn.Module):
     def forward(self, x):
         return torch.stack([(x[:, -1]-x[:, 0])*.001, 1.+x.mean(-1)*.01], dim=-1)

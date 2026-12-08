@@ -1,0 +1,16 @@
+# Opt-in J-turn-only clearance trial; does not replace reference Model26.
+agent_node:
+  ros__parameters:
+    policy_file: src/f1tenth/results/imitation/26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208/sim2real/jturn_trial/driving_policy.ts
+    dry_run: true
+    speed_limit: 8.0
+    enable_speed_limiter: false
+    max_acceleration: 6.0
+    max_deceleration: 6.0
+    response_compensation_file: ''
+    response_compensation_mode: shadow
+    response_compensation_experimental_max_speed: 0.0
+    left_turn_assist: false
+    keyboard_control: true
+    keyboard_timeout: 0.5
+    scan_timeout: 0.2

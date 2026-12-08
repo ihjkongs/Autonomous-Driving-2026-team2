@@ -1,4 +1,4 @@
-"""One-file TorchScript policy runner; no map, waypoints or expert required."""
+"""One-file TorchScript runner; optional map-derived features are embedded."""
 from collections import deque
 import json
 import time
@@ -107,6 +107,30 @@ class StandalonePolicy:
         # A reset hidden state has no inference yet; the normal bound is3.
         if result['acceleration_limit'] == 0.:
             result['acceleration_limit'] = 3.
+        return result
+
+    def corner_status(self):
+        """Read the frozen J-turn trial's diagnostic state without changing it.
+
+        The artifact ABI fixes slots59..64 as predictor diagnostics and309..314
+        as place-recognition diagnostics. No extra forward pass is performed.
+        Other artifacts have no J-turn telemetry.
+        """
+        if self.metadata.get('experiment') != 'model26_single_jturn_predictive_clearance':
+            return None
+        if not self.recurrent or self.hidden_size != 315:
+            raise ValueError('Invalid J-turn telemetry state contract')
+        keys = ('predicted_original_gap_m', 'predicted_selected_gap_m',
+                'original_risk', 'selected_risk', 'steering_correction_rad',
+                'clearance_urgency',
+                'correction_active', 'confirmation_s', 'region_probability',
+                'route_phase_m', 'route_spread_m', 'descriptor_error', 'speed_gate')
+        indices = list(range(59, 65))+list(range(309, 315))+[54]
+        values = self.hidden[0, 0, indices].detach().cpu().tolist()
+        result = dict(zip(keys, values))
+        result['predictor_changed'] = abs(result['steering_correction_rad']) > 1e-6
+        result['acceleration_limit_mps2'] = 3.+3.*result['speed_gate']
+        result['deceleration_limit_mps2'] = 6.
         return result
 
     def _infer(self, observation):

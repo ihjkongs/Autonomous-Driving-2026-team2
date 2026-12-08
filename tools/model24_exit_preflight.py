@@ -40,7 +40,7 @@ def reference_sequence(reference, scans, meta, cap):
     return np.asarray(expected)
 
 
-def timed_sequence(runner, scans, cap):
+def timed_sequence(runner, scans, cap, include_corner_telemetry=False, telemetry_records=None):
     """Measure the live runner plus selected-command feedback, paced at40Hz.
 
     There is no CPU reference forward pass in this loop. The runner copies
@@ -52,6 +52,12 @@ def timed_sequence(runner, scans, cap):
         started=time.perf_counter()
         actual=np.asarray(runner.predict(scan,now))
         actual[1]=min(actual[1],cap); runner.record_command(*actual)
+        if include_corner_telemetry:
+            # Match the optional live readback/serialization, with no CPU
+            # reference inference inside the timed loop.
+            status=runner.corner_status()
+            json.dumps(status, allow_nan=False)
+            if telemetry_records is not None:telemetry_records.append(status)
         elapsed=time.perf_counter()-started
         timings.append(1000*elapsed)
         if not np.isfinite(actual).all() or abs(actual[0])>.48001 or not 0<=actual[1]<=cap+1e-5:

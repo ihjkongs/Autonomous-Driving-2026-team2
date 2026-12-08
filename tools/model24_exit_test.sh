@@ -13,6 +13,7 @@ TASK_DECELERATION=6.0
 TASK_LABEL=model24_exit
 TASK_VESC_CONFIG="$TASK_ROOT/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml"
 TASK_PYTHON="$HOME/venv/torch210/bin/python"
+TASK_EXTRA_TOPICS=()
 
 # Opt-in companion profile; the existing exit helper keeps its original default.
 if [[ ${MODEL24_SEGMENT_TEST:-0} == 1 ]]; then
@@ -38,6 +39,23 @@ if [[ -n ${DRIVING_MODEL_NUMBER:-} ]]; then
     TASK_VESC_CONFIG="$TASK_ROOT/${TASK_PROFILE[4]}"
     TASK_LABEL="${TASK_PROFILE[5]}"
     printf 'Model%s: %s\n' "$DRIVING_MODEL_NUMBER" "${TASK_PROFILE[6]}"
+fi
+
+# Explicit trial profile. The frozen Model26 reference and Model27 are untouched.
+if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
+    mapfile -t TASK_PROFILE < <(python3 "$TASK_ROOT/tools/model26_jturn_profile.py" --shell)
+    if [[ ${#TASK_PROFILE[@]} != 7 ]]; then
+        printf 'Could not verify the J-turn trial release.\n' >&2
+        exit 1
+    fi
+    TASK_POLICY="$TASK_ROOT/${TASK_PROFILE[0]}"
+    TASK_AGENT_CONFIG="$TASK_ROOT/${TASK_PROFILE[1]}"
+    TASK_MANIFEST="$TASK_ROOT/${TASK_PROFILE[2]}"
+    TASK_EXPECTED_SHA="${TASK_PROFILE[3]}"
+    TASK_VESC_CONFIG="$TASK_ROOT/${TASK_PROFILE[4]}"
+    TASK_LABEL="${TASK_PROFILE[5]}"
+    TASK_EXTRA_TOPICS=(/agent/corner_status)
+    printf 'Model26 J-turn trial: %s\n' "${TASK_PROFILE[6]}"
 fi
 
 if [[ "$TASK_ACTION" == help || "$TASK_ACTION" == --help || "$TASK_ACTION" == -h ]]; then
@@ -105,8 +123,15 @@ case "$TASK_ACTION" in
     check)
         verify_files
         TASK_PREFLIGHT_REPORT="$HOME/model${DRIVING_MODEL_NUMBER:-24}_preflight_$(date +%Y%m%d_%H%M%S).json"
+        if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
+            TASK_PREFLIGHT_REPORT="$HOME/model26_jturn_preflight_$(date +%Y%m%d_%H%M%S).json"
+        fi
         printf 'Preflight timing report (also retained on timing failure): %s\n' "$TASK_PREFLIGHT_REPORT"
-        "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY" --output "$TASK_PREFLIGHT_REPORT"
+        if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
+            "$TASK_PYTHON" tools/model26_jturn_preflight.py --speed-cap "$TASK_CAP" --output "$TASK_PREFLIGHT_REPORT"
+        else
+            "$TASK_PYTHON" tools/model24_exit_preflight.py --speed-cap "$TASK_CAP" --policy "$TASK_POLICY" --output "$TASK_PREFLIGHT_REPORT"
+        fi
         check_device
         printf 'Jetson software/config/device checks passed. No motor commands sent.\n'
         ;;
@@ -159,6 +184,22 @@ case "$TASK_ACTION" in
         if [[ -n ${TASK_MANIFEST:-} ]]; then
             cp "$TASK_MANIFEST" "$TASK_SNAPSHOT/$(basename "$TASK_MANIFEST")"
         fi
+        if [[ ${MODEL26_JTURN_TEST:-0} == 1 ]]; then
+            # Retain the matching successful hardware-runtime check, if present.
+            "$TASK_PYTHON" - "$TASK_CAP" "$TASK_EXPECTED_SHA" "$TASK_SNAPSHOT" <<'PY'
+import json,sys,shutil
+from pathlib import Path
+for file in sorted(Path.home().glob('model26_jturn_preflight_*.json'),reverse=True):
+    try: report=json.loads(file.read_text())
+    except (OSError,ValueError): continue
+    if (report.get('passed') and report.get('policy_sha256')==sys.argv[2]
+            and report.get('speed_cap_mps')==float(sys.argv[1])):
+        shutil.copyfile(file,Path(sys.argv[3])/'preflight.actual.json')
+        break
+else:
+    print('No matching passed J-turn timing report was found for this settings snapshot.',file=sys.stderr)
+PY
+        fi
         # ROS dump failure must be visible; do not record under an unverified label.
         # Foxy needs --print; newer CLI versions print YAML by default.
         # https://github.com/ros2/ros2cli/blob/foxy/ros2param/ros2param/verb/dump.py
@@ -186,6 +227,6 @@ PY
             /agent/compensated_candidate /agent/command_preview /drive \
             /ackermann_cmd /commands/motor/speed /commands/servo/position \
             /sensors/core /odom /tf /tf_static /agent/control /agent/assist_status \
-            /agent/acceleration_status /parameter_events /rosout
+            /agent/acceleration_status "${TASK_EXTRA_TOPICS[@]}" /parameter_events /rosout
         ;;
 esac

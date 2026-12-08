@@ -159,6 +159,9 @@ class AgentNode(Node):
         self.acceleration_status_pub = (
             self.create_publisher(String, '/agent/acceleration_status', 1)
             if self.task.get('acceleration_telemetry_indices') else None)
+        self.corner_status_pub = (
+            self.create_publisher(String, '/agent/corner_status', 1)
+            if self.task.get('experiment') == 'model26_single_jturn_predictive_clearance' else None)
         self.drive_pub = None
         if not self.dry_run:
             self.drive_pub = self.create_publisher(
@@ -346,6 +349,15 @@ class AgentNode(Node):
                 self.acceleration_status_pub.publish(report)
                 acceleration_suffix = ' segment=%d acceleration_limit=%.1f m/s^2' % (
                     status['section_id'], status['acceleration_limit'])
+            if self.corner_status_pub is not None:
+                status = self.policy_runtime.corner_status()
+                status['scan_stamp_ns'] = scan.header.stamp.sec*10**9+scan.header.stamp.nanosec
+                status['speed_cap_mps'] = self.params['speed_limit']
+                report = String()
+                report.data = json.dumps(status, allow_nan=False)
+                self.corner_status_pub.publish(report)
+                acceleration_suffix += ' jturn=%d correction=%+.3f rad' % (
+                    status['correction_active'] > .5, status['steering_correction_rad'])
             msg = AckermannDriveStamped()
             msg.header = scan.header
             msg.drive.steering_angle = steer

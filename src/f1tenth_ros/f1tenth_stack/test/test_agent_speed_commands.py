@@ -16,6 +16,34 @@ import yaml
 PACKAGE = Path(__file__).parents[1] / 'f1tenth_stack'
 
 
+def test_corner_telemetry_reports_selected_trial_without_changing_command(runner, monkeypatch):
+    AgentNode, _, _, scan = runner
+    module = sys.modules[AgentNode.__module__]
+    base = AgentNode.__bases__[0]; original = base.get_parameter
+    overrides = dict(policy_file='/model/jturn.ts', enable_speed_limiter=False, speed_limit=8.)
+    monkeypatch.setattr(base, 'get_parameter', lambda self, key:
+                        NS(value=overrides[key]) if key in overrides else original(self, key))
+    class Runtime:
+        metadata = dict(obs_dim=4320, format='f1tenth-recurrent-lidar-v2',
+                        experiment='model26_single_jturn_predictive_clearance')
+        recurrent = True
+        def __init__(self, *args): pass
+        def predict(self, *args): return .2, 3.
+        def record_command(self, *args): pass
+        def reset(self): pass
+        def corner_status(self):
+            return dict(correction_active=1., steering_correction_rad=-.04,
+                        route_phase_m=39., acceleration_limit_mps2=3., deceleration_limit_mps2=6.)
+    monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
+    node = AgentNode(); node.scan_callback(scan)
+    status = json.loads(node.corner_status_pub.messages[-1].data)
+    assert status['correction_active'] == 1.
+    assert status['steering_correction_rad'] == -.04
+    assert status['scan_stamp_ns'] == 0 and status['speed_cap_mps'] == 8.
+    assert node.drive_pub.messages[-1].drive.speed == 3.
+    assert node.drive_pub.messages[-1].drive.steering_angle == .2
+
+
 def test_optional_segment_telemetry_reports_actual_bound(runner, monkeypatch):
     AgentNode, _, _, scan = runner
     module = sys.modules[AgentNode.__module__]
