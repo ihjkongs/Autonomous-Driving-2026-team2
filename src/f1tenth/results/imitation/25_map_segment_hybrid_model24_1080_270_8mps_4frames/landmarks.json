@@ -1,0 +1,16 @@
+{
+  "source_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+  "current_test_scans_used": false,
+  "future_scans_from_current_test_used": false,
+  "creation_method": "Past mapping-run scan landmarks binned along one accepted loop; all runtime filtering is forward only",
+  "landmarks": 2439,
+  "route_bins": 488,
+  "descriptor_points": 136,
+  "sha256": "9bc0e1f396fc0e5063d270048393b6358d20159cf7703c66044fbfbb808fe250",
+  "source_sha256": {
+    "extracted.npz": "7ac3ca68664e387efa7ff4aeeb7431a9aa35996e2d79e5dd002fb147a946b371",
+    "final_graph_poses.npy": "ac5106867fa42f658080d1b2c1586e2eccd973e222e4f25eb8c54ea113a4bf1f",
+    "final_graph.json": "f94a145a01c7b1456499a713d6b89c2a332a9e21789e09bc60a7881c216e162a",
+    "icp_odometry.npz": "ba046b70367264fea332bed3babb1d1600b7666ddaafebc680ede80e106c1079"
+  }
+}

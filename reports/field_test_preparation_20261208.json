@@ -1,0 +1,183 @@
+{
+  "prepared_kst": "2026-12-08T14:11:44.584670+09:00",
+  "parent_commit": "c21aad9dc15ebeee40424332ca685f6b104173b5",
+  "source": "Independent checkout of selected Git index files; no untracked working-directory dependencies",
+  "software_tests": {
+    "tests": 72,
+    "failures": 0,
+    "errors": 0
+  },
+  "preflights": {
+    "baseline": {
+      "model_number": 24,
+      "variant": "straight35",
+      "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+      "torch": "2.1.0+cu118",
+      "machine": "x86_64",
+      "host": "jiwon-16Z90SP-ED7BK",
+      "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "cuda_available": true,
+      "tested_devices": [
+        "cpu",
+        "cuda:0"
+      ],
+      "speed_cap_mps": 6.0,
+      "frames": 4,
+      "raw_rays_per_frame": 1080,
+      "spatial_branches": [
+        1080,
+        270
+      ],
+      "embedded_rates": {
+        "steering_radps": 3.5,
+        "acceleration_mps2": 3.0,
+        "deceleration_mps2": 6.0
+      },
+      "cpu_cuda_max_abs_error": 0.0001049041748046875,
+      "startup_checks": {
+        "cpu": {
+          "calls": 12,
+          "last_window_calls": 6,
+          "first_call_ms": 5.379201000323519,
+          "all_calls_max_ms": 5.379201000323519,
+          "last_window_max_ms": 1.1110719988209894,
+          "accepted_max_ms": 50.0,
+          "jit_runtime_optimization": false
+        },
+        "cuda:0": {
+          "calls": 12,
+          "last_window_calls": 6,
+          "first_call_ms": 224.59568300109822,
+          "all_calls_max_ms": 224.59568300109822,
+          "last_window_max_ms": 1.880739999251091,
+          "accepted_max_ms": 50.0,
+          "jit_runtime_optimization": false
+        }
+      },
+      "inference_p95_ms": {
+        "cpu": 1.4047786005903617,
+        "cuda:0": 2.1514290001505287
+      },
+      "synthetic_input_only": true,
+      "physical_vehicle_validated": false,
+      "scope": "artifact/interface/timing smoke test; not a collision-avoidance test",
+      "passed": true
+    },
+    "exit": {
+      "passed": true,
+      "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "device": "cuda:0",
+      "machine": "x86_64",
+      "torch": "2.1.0+cu118",
+      "cuda_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+      "speed_cap_mps": 6.0,
+      "actual_inference_p95_ms": 8.16562334966875,
+      "actual_inference_max_ms": 12.294492000364698,
+      "cpu_cuda_max_error": 0.0003871917724609375,
+      "startup": {
+        "calls": 12,
+        "last_window_calls": 6,
+        "first_call_ms": 280.6110109995643,
+        "all_calls_max_ms": 280.6110109995643,
+        "last_window_max_ms": 5.389293999542133,
+        "accepted_max_ms": 50.0,
+        "jit_runtime_optimization": false
+      },
+      "scope": "Loading, state, output and timing checks only; not a physical driving validation",
+      "physical_vehicle_validated": false
+    },
+    "map_shadow": {
+      "model_number": 25,
+      "passed": true,
+      "scope": "artifact/interface and recorded-scan timing; not a driving qualification",
+      "torch": "2.1.0+cu118",
+      "host": "jiwon-16Z90SP-ED7BK",
+      "devices": [
+        "cpu",
+        "cuda:0"
+      ],
+      "cap": 6.0,
+      "timing": {
+        "cpu": {
+          "p95_ms": 15.096778550650923,
+          "max_ms": 21.38820399886754
+        },
+        "cuda:0": {
+          "p95_ms": 19.264340999507105,
+          "max_ms": 23.36070099954668
+        }
+      },
+      "cpu_cuda_max_abs_error": 9.393692016601562e-05,
+      "short_fixture_tracking_valid_fraction": {
+        "cpu": 0.921875,
+        "cuda:0": 0.921875
+      },
+      "active_drive_qualified": false,
+      "physical_vehicle_validated": false
+    }
+  },
+  "standalone_simulation_smoke": {
+    "outcome": "complete",
+    "progress_laps": 1.0005330445490457,
+    "steps": 656,
+    "original_trace_bit_exact": true,
+    "all20_response_parameter_snapshots_bit_exact": true
+  },
+  "shell_syntax_passed": true,
+  "field_helper_help_passed": true,
+  "model25_active_shortcut_rejected_before_ros": true,
+  "hardware_calibration_changed": false,
+  "ros_launch_tested": false,
+  "jetson_tested": false,
+  "vehicle_tested_today": false,
+  "planned_trials": [
+    {
+      "stage": "baseline",
+      "model": "24 straight35",
+      "cap": 6.0,
+      "target_laps": 10
+    },
+    {
+      "stage": "exit",
+      "model": "24 exit_release",
+      "cap": 6.0,
+      "target_laps": 10
+    },
+    {
+      "stage": "map",
+      "model": "25 shadow; parent24 drives",
+      "cap": 6.0,
+      "target_laps": 10
+    },
+    {
+      "stage": "exit_optional",
+      "model": "24 exit_release",
+      "cap": 8.0,
+      "condition": "cap6 clean completion",
+      "target_laps": 10
+    }
+  ],
+  "model25_active_drive_qualified": false,
+  "required_jetson_python_extras": {
+    "scipy": "1.10.1",
+    "Pillow": "10.4.0",
+    "PyYAML": "6.0.3"
+  },
+  "python38_aarch64_wheel_availability_verified_from": "https://pypi.org/pypi/{name}/{version}/json",
+  "unrelated_working_changes_left_out": true,
+  "browser_fixture_check": {
+    "passed": true,
+    "browser": "installed Chrome/Playwright",
+    "page_errors": [],
+    "checks": [
+      "self-contained file opening",
+      "playback and slider",
+      "failure trial visible",
+      "source labels",
+      "telemetry",
+      "initial pose button available",
+      "mobile no horizontal overflow"
+    ],
+    "live_viewer_scope": "ROS-free fixture backend only; not live Jetson or vehicle validation"
+  }
+}

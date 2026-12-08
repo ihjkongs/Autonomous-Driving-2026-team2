@@ -437,6 +437,7 @@ async function start() {
     $("map-info").textContent = `${number(meta.width*meta.resolution,2)} × ${number(meta.height*meta.resolution,2)} m · 해상도 ${number(meta.resolution*100,0)} cm`;
     $("source").textContent = {
       live: "LIVE · AMCL",
+      model25_causal: "LIVE · 모델25 지도 정합",
       rosbag: "ROS BAG · AMCL",
       recorded_slam: "SLAM 기록 재생",
       preview: "지도 미리보기"
@@ -446,7 +447,7 @@ async function start() {
     $("restart").hidden = meta.source !== "recorded_slam";
     if (meta.source !== "live") {
       $("source-note").hidden = false;
-      $("source-note").textContent = meta.source === "recorded_slam" ? "과거 지도 제작 시 계산한 SLAM 궤적과 실제 라이다를 재생하고 있습니다. 새 주행의 AMCL 위치 추정 결과가 아닙니다." : meta.source === "rosbag" ? "저장된 센서 기록으로 AMCL 위치 추정을 재실행하고 있습니다. 실시간 차량에 연결된 화면이 아닙니다." : "지도 미리보기입니다. 센서와 차량 위치는 아직 연결되지 않았습니다.";
+      $("source-note").textContent = meta.source === "model25_causal" ? "모델25의 현재·과거 라이다 기반 지도 정합 추정입니다. AMCL이나 정답 위치가 아닙니다. 시작 위치는 차량을 정지한 상태에서 지정하세요." : meta.source === "recorded_slam" ? "과거 지도 제작 시 계산한 SLAM 궤적과 실제 라이다를 재생하고 있습니다. 새 주행의 AMCL 위치 추정 결과가 아닙니다." : meta.source === "rosbag" ? "저장된 센서 기록으로 AMCL 위치 추정을 재실행하고 있습니다. 실시간 차량에 연결된 화면이 아닙니다." : "지도 미리보기입니다. 센서와 차량 위치는 아직 연결되지 않았습니다.";
     }
     image.onload = () => {
       resize();

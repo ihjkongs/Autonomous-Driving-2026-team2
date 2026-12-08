@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모델 25 · 지도 구간 제어 실험</title>
+<style>
+:root{font-family:system-ui,"Noto Sans CJK KR",sans-serif;color:#dce7ee;background:#0e1722;line-height:1.7;color-scheme:dark}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:38px 22px 72px}h1{font-size:clamp(27px,4vw,42px);line-height:1.25;letter-spacing:-.04em}h2{font-size:23px;margin:38px 0 12px}p{max-width:920px}a{color:#83d7f4}small,.muted{color:#a5b5c4}.eyebrow{color:#78c7ce;font-size:13px;letter-spacing:.1em}.card{border:1px solid #2b3b4d;border-radius:14px;padding:20px;background:#152231}.notice{border-left:4px solid #eab66a;background:#30291f;padding:18px 22px;border-radius:8px;margin:24px 0}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.value{font-size:27px;color:#a2e4c5;font-weight:700}.flow{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}.flow div{flex:1;min-width:150px;border:1px solid #36516a;padding:15px;border-radius:10px;background:#152231}.flow b{display:block;color:#8ddbd6}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}button,select{font:inherit;background:#263c52;border:1px solid #526b84;color:#eff7ff;border-radius:7px;padding:6px 15px;cursor:pointer}input[type=range]{flex:1;min-width:150px}label{white-space:nowrap}canvas{display:block;width:100%;aspect-ratio:2.1;background:#cad0d4;border-radius:10px;border:1px solid #395168}#frame-info{font-size:14px;min-height:3em;color:#b4ccde}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:16px}.legend span::before{content:"●";color:var(--color);padding-right:6px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid #304153}th{color:#9fc9dd}code,pre{font:13px/1.8 ui-monospace,monospace;background:#0d1723;border-radius:6px}code{padding:2px 5px}pre{padding:17px;overflow:auto;color:#b9e3d7}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.file{overflow-wrap:anywhere}footer{border-top:1px solid #304153;margin-top:38px;padding-top:18px;color:#9fb0bf;font-size:13px}@media(max-width:650px){main{padding:24px 14px}.row,.two{grid-template-columns:1fr}.value{font-size:23px}.card{padding:15px}canvas{aspect-ratio:1.3}.toolbar{gap:8px}h2{font-size:20px}}
+</style>
+<main>
+<div class="eyebrow">TEAM 2 / 2026.12.08 / MODEL 25</div>
+<h1>현재 위치를 알고,<br>직선에서는 지도 경로를 따라간다면?</h1>
+<p>기존 모델 24 위에 <b>지도 위치 추정 + 구간별 제어</b>를 추가했다. 모델 번호 25는 이 조합의 실험 번호다. 새 신경망 가중치를 학습한 버전은 아니다.</p>
+<div class="notice"><b>구현은 됐고, 실차 active 주행 자격은 아직 통과하지 못했다.</b><br>6m/s 시뮬레이션은 4가지 출발 조건에서 각각 10바퀴 완주했다. 8m/s는 한 조건에서 위치 추정이 틀어져 정지했다. 실차 기록에서도 위치 추정 간 불일치가 남아 있어, 현재는 dry-run과 shadow 확인용으로 제공한다.</div>
+<div class="row"><div class="card"><small>최신 응답 · 상한 6m/s</small><div class="value">4 / 4 완주</div><small>각 10바퀴, 약 15.54초/바퀴</small></div><div class="card"><small>최신 응답 · 상한 8m/s</small><div class="value">3 / 4 완주</div><small>완주한 시험만 약 15.40초/바퀴</small></div><div class="card"><small>실차 기록의 내부 추적 유효 비율</small><div class="value">__TRACKING__%</div><small>실제 위치 정확도·실차 완주율과 다름</small></div></div>
+
+<h2>제어 명령이 만들어지는 순서</h2>
+<div class="flow"><div><b>① 현재 위치 추정</b>라이다 + 지도 + 이전 명령 + ERPM 속도. 시작 위치는 한 번 직접 지정.</div><div><b>② 구간 판단</b>경로 거리 s=0~16m는 긴 직선. 그 밖은 기존 모델 구간.</div><div><b>③ 두 제어 후보</b>기존 모델 명령과 지도 경로 제어. 전환 구간은 서서히 혼합.</div><div><b>④ 실제 선택</b>shadow: 기존 모델<br>active: 새 제어<br>dry-run: /drive 발행 없음</div></div>
+<p>직선에서 조향을 무조건 0으로 고정하지 않는다. 들어오는 위치와 방향이 틀어졌다면 벽 쪽으로 계속 갈 수 있기 때문이다. 기준 경로에 대한 오차를 줄이는 작은 조향을 계산한다. 다음 코너를 위한 감속 계획과 가까운 정면 장애물의 정지 우선권도 둔다.</p>
+
+<h2>지도에서 적용 구간과 실차 위치 추정 보기</h2>
+<p class="muted">12월 7일 실제 기록을 순서대로 처리한 결과다. 화면의 지도 후보로 실제 주행한 결과가 아니다. 파란색과 주황색은 서로 다른 위치 추정이며, 주황색도 독립적인 정답 위치가 아니다. 라이다 점은 파란 위치 추정으로 변환했다.</p>
+<div class="card">
+<div class="toolbar"><select id="view" aria-label="표시할 시험"><option value="real">실차 기록 · 순방향 위치 추정</option><option value="good">시뮬레이션 · 8m/s 10바퀴 완주</option><option value="bad">시뮬레이션 · 8m/s 위치 추정 실패</option></select><button id="play">재생</button><button id="reset">처음</button><label><input id="scan" type="checkbox" checked> 라이다</label><label><input id="reference" type="checkbox" checked> 비교 궤적</label></div>
+<canvas id="map" role="img" aria-label="예선 지도와 직선 제어 구간, 기록된 추정 궤적"></canvas>
+<div class="toolbar"><input id="time" type="range" min="0" value="0" aria-label="주행 시각"><span id="clock"></span></div>
+<div class="legend"><span style="--color:#00a888">지도 제어 구간</span><span style="--color:#2162da">현재 시험의 추정/궤적</span><span id="reference-legend" style="--color:#e78b14">오프라인 비교 추정</span><span style="--color:#d4436d">변환한 라이다</span></div>
+<div id="frame-info" aria-live="polite"></div>
+</div>
+
+<h2>10바퀴 검증 전체 결과</h2>
+<p>현재 응답, 이전 응답, 응답 계수에 변동을 준 조건을 분리했다. 속도 상한은 명령 상한이며 실제 속도가 항상 6/8m/s라는 뜻은 아니다. 시뮬레이터의 위치 정답은 초기 위치 지정과 사후 채점에만 썼다. 제어에는 20Hz의 가상 ERPM 속도 센서도 넣었다.</p>
+<div class="table-wrap"><table><thead><tr><th>실행</th><th>응답 조건</th><th>상한(m/s)</th><th>10바퀴 완주</th><th>평균 랩타임</th><th>최소 차체 간격</th></tr></thead><tbody>__RESULTS__</tbody></table></div>
+<p class="muted">랩타임 = 시험 총시간 ÷ 10. 출발 가속과 초기 위치 확인 시간을 포함한다. 실패한 시험은 평균 랩타임 계산에서 제외하고 실패로 표시했다. 최소 간격은 해당 그룹의 모든 시험에서 차체 전체와 래스터 경계를 40Hz로 검사한 값이다. 지도 벽이 5~10cm 바뀌는 검증은 이번에 추가하지 않았다.</p>
+<p><b>더 빨라졌다는 결과는 아니다.</b>같은 출발 조건의 기존 부모 모델은 약 15.2~15.3초였다. 새 지도 제어는 직선 경로 추종과 보수적인 감속을 우선한 첫 구현이라 약간 느렸다. 모델 24의 가중치와 기존 실행 경로는 유지했다.</p>
+
+<h2>지금 남아 있는 문제</h2>
+<div class="two"><div class="card"><b>8m/s의 반례</b><p>최신 응답의 seed 408613은 약 2.59바퀴에서 위치 추정이 틀어져 정지했다. 이 사례를 지우지 않고 전체 결과에 포함했다. 위 지도에서 실패 시험을 선택할 수 있다.</p></div><div class="card"><b>실차 위치의 독립 확인 부족</b><p>순방향 추정과 기존 오프라인 추정의 위치 차이 95백분위는 __DISCREPANCY__m였다. 기준 추정도 정답은 아니지만, 어느 추정이 정확한지 확인하지 않은 채 구간 제어를 켜기에는 차이가 크다.</p></div></div>
+<p>지도 제작 주행의 과거 스캔을 장소 특징으로 사용하고, 직전 스캔과의 이동량도 계산한다. 현재 시험의 미래 스캔으로 궤적을 되돌려 고치는 처리는 사용하지 않는다. 관측된 빈 공간과 미관측 영역의 경계도 정합에 쓰므로, 화면의 ‘유효’ 상태를 실제 벽이나 정확도 보증으로 해석하면 안 된다.</p>
+
+<h2>Jetson에서 확인하는 방법</h2>
+<p>GitHub로 코드를 전달한 뒤 새 실행 항목을 빌드한다. 모델 25의 실제 새 제어를 실행하는 <code>drive</code>는 현재 자격 검사에서 거부된다. 먼저 <code>dry-run</code>, 그다음 기존 모델로 주행하며 후보를 기록하는 <code>shadow</code>를 사용한다.</p>
+<pre>cd ~/Autonomous-Driving-2026-team2
+source install/setup.bash
+source ~/venv/torch210/bin/activate
+colcon build --symlink-install --packages-select f1tenth_stack
+source install/setup.bash
+bash tools/model25_test.sh check 6
+bash tools/model25_test.sh dry-run 6</pre>
+<p>별도 Jetson SSH 터미널에서 <code>bash tools/model25_test.sh keyboard</code>. <b>l 시작 / s 정지</b>. 노트북에서 SSH 터널을 열면 지도를 보고 시작 위치를 지정할 수 있다.</p>
+<pre>ssh -N -L 8789:127.0.0.1:8789 team2@젯슨IP
+# 브라우저: http://127.0.0.1:8789</pre>
+<p>dry-run을 종료하고 기존 모델의 실제 주행과 비교하려면 <code>bash tools/model25_test.sh shadow 6</code>. 이 모드는 지도 후보를 실행하지 않고 부모 모델로 차량을 움직인다. 기록은 세 번째 SSH 터미널에서 <code>bash tools/model25_test.sh record 6</code>을 실행한다. l을 누르기 전에 기록하고, 종료할 때는 s를 먼저 누른다.</p>
+<p><a href="../model25_map_segment_guide.txt">전체 사용법·파일 역할·파라미터·진단 토픽</a> · <a href="../../reports/model25_map_segment_validation_20261208.json">전체 수치 JSON</a> · <a href="../../reports/model25_preflight_20261208.json">CPU/CUDA 사전 검사</a></p>
+<footer>소프트웨어 검사 __TESTS__건 통과. PC의 함수·시뮬레이션·기록 재생 검사이며 Jetson ROS 빌드와 실차 폐루프 시험은 미실시. 이 문서는 지도·재생 데이터를 포함하므로 파일 자체를 브라우저로 열 수 있다.</footer>
+</main>
+<script>
+const DATA=__PAYLOAD__;
+const $=id=>document.getElementById(id), canvas=$('map'),ctx=canvas.getContext('2d'),img=new Image();img.src=DATA.map;
+let index=0,running=false,scale=1,ox=0,oy=0;
+function current(){const v=$('view').value;return v==='real'?DATA.frames:DATA.sim_paths[v==='good'?0:1].trace;}
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);scale=Math.min(canvas.width/(DATA.width*.05),canvas.height/(DATA.height*.05));ox=(canvas.width-DATA.width*.05*scale)/2;oy=(canvas.height-DATA.height*.05*scale)/2;draw();}
+function xy(x,y){return [ox+(x-DATA.origin[0])*scale,oy+(DATA.height*.05-y+DATA.origin[1])*scale]}
+function line(points,color,width,dash=[]){if(!points.length)return;ctx.strokeStyle=color;ctx.lineWidth=width*devicePixelRatio;ctx.setLineDash(dash.map(x=>x*devicePixelRatio));ctx.beginPath();points.forEach((p,i)=>{const q=xy(p[0],p[1]);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.stroke();ctx.setLineDash([]);}
+function draw(){if(!img.complete)return;const list=current();index=Math.max(0,Math.min(index,list.length-1));$('time').max=list.length-1;$('time').value=index;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,ox,oy,DATA.width*.05*scale,DATA.height*.05*scale);line(DATA.route,'#71889588',1);line(DATA.straight,'#00a888',5);const real=$('view').value==='real',row=list[index],pose=real?row.p:[row[1],row[2],row[3]];const trail=list.slice(Math.max(0,index-1200),index+1);line(trail.map(r=>real?r.p:r.slice(1,3)),'#2162da',2);
+$('reference-legend').textContent=real?'오프라인 비교 추정':'온라인 위치 추정 (파랑=시뮬레이터 정답)';if($('reference').checked){if(real)line(trail.map(r=>r.reference),'#e78b14',1.5,[4,3]);else line(DATA.sim_paths[$('view').value==='good'?0:1].estimates.filter(r=>r[0]<=row[0]).map(r=>r.slice(1,3)),'#e78b14',1.5,[4,3])}if(real&&$('scan').checked){ctx.fillStyle='#d4436d99';const c=Math.cos(pose[2]),s=Math.sin(pose[2]);for(const p of row.points){const a=xy(pose[0]+c*p[0]-s*p[1],pose[1]+s*p[0]+c*p[1]);ctx.fillRect(a[0]-devicePixelRatio,a[1]-devicePixelRatio,2*devicePixelRatio,2*devicePixelRatio)}}
+const p=xy(pose[0],pose[1]);ctx.save();ctx.translate(...p);ctx.rotate(-pose[2]);ctx.fillStyle=real&&!row.valid?'#b13e3e':'#1951b8';ctx.fillRect(-.285*scale,-.145*scale,.57*scale,.29*scale);ctx.strokeStyle='#fff';ctx.lineWidth=2*devicePixelRatio;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(.5*scale,0);ctx.stroke();ctx.restore();
+const t=real?row.t:row[0];$('clock').textContent=t.toFixed(1)+'초';if(real){const delta=Math.hypot(pose[0]-row.reference[0],pose[1]-row.reference[1]);$('frame-info').textContent=`순방향 추정 ${row.valid?'내부 조건 유효':'위치 불확실'} · ${row.mode} · 기록된 명령 ${row.nominal[1].toFixed(2)}m/s · 지도 후보 ${row.candidate[1].toFixed(2)}m/s · 두 추정의 위치 차이 ${delta.toFixed(2)}m (실제 오차 아님)`;}else{$('frame-info').textContent=`시뮬레이션 seed ${DATA.sim_paths[$('view').value==='good'?0:1].seed} · 실제 시뮬레이터 궤적 · 속도 ${row[4].toFixed(2)}m/s · 차체 간격 ${(row[7]*100).toFixed(1)}cm · 표시 마지막은 ${DATA.sim_paths[$('view').value==='good'?0:1].outcome}`;}}
+let timer=0;function stop(){running=false;clearTimeout(timer);$('play').textContent='재생'}function step(){if(!running)return;if(index>=current().length-1){stop();return}const list=current(),real=$('view').value==='real',a=real?list[index].t:list[index][0],b=real?list[index+1].t:list[index+1][0];timer=setTimeout(()=>{if(!running)return;index++;draw();step()},Math.max(10,(b-a)*1000))}
+$('play').onclick=()=>{if(running){stop();return}if(index>=current().length-1)index=0;running=true;$('play').textContent='일시정지';step()};$('reset').onclick=()=>{stop();index=0;draw()};$('time').oninput=()=>{stop();index=+$('time').value;draw()};$('view').onchange=()=>{stop();index=0;draw()};$('scan').onchange=$('reference').onchange=draw;img.onload=resize;window.addEventListener('resize',resize);
+</script></html>

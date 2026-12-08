@@ -1,0 +1,50 @@
+{
+  "model_number": 25,
+  "name": "Known-map segment hybrid with Model24 neural baseline",
+  "new_neural_weights": false,
+  "base_policy": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_decel6_straight35.ts",
+  "base_policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+  "profile": "src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/profile.yaml",
+  "profile_sha256": "ea6d0d4aaf4e7ff00b7b77e3a3408221345b77d62ab6a75257292f0f821aa1ea",
+  "initial_pose_required": true,
+  "uses_runtime_map": true,
+  "requires_future_scans": false,
+  "uses_simulator_pose_after_initialization": false,
+  "default_mode": "shadow",
+  "status": "shadow_prototype_pending_localization_qualification",
+  "physical_vehicle_validated": false,
+  "active_drive_qualified": false,
+  "expected_vehicle_calibration": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512
+  },
+  "validation_report": "reports/model25_map_segment_validation_20261208.json",
+  "uses_past_mapping_scan_landmarks": true,
+  "localization_method": "Causal command/ERPM prior, previous-scan point-to-line registration, likelihood-field registration, forward-only past-map landmark fallback",
+  "localization_map_matching": "observed free-space boundary, including boundary with unknown; not verified physical walls",
+  "files_sha256": {
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/mapped_route.py": "b47a9b05ab8990cb4c3e137e1ce279b4fd84aaee7074d60961baac8e7a2df451",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/model25_node.py": "8d98004ca0bb2fdcaf72bf26bf21b700a9558dfcc5e3b985e3630a7ce04bce11",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "f3fcfa106ea638fa532363ce32bd0f8ff07b6cb4fcdef8a8ef02fec98600ff26",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py": "79d0d75e88fd73cc414d57919a56b570ec58f268cdab5312f4858e1d8805d251",
+    "src/f1tenth_ros/f1tenth_stack/launch/model25_launch.py": "20666b9203ea6fba4e563d541dc86fc053aa1a144b5780e08560136811b8dead",
+    "src/f1tenth_ros/f1tenth_stack/config/agent_model25.yaml": "c464f3240a728388d85089870d858a0800900abd0625916772bc53017c25e091",
+    "tools/model25_test.sh": "3ec1160bcc6a9e6aa4d19e0c29ae2d85fbf1471bd37c623aead312262b6cfdef",
+    "tools/model25_preflight.py": "f991b5716de0999f042bf2aea427f5fb12a8e5f7c44fde74ba45e8c9af1be872",
+    "src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/profile.yaml": "ea6d0d4aaf4e7ff00b7b77e3a3408221345b77d62ab6a75257292f0f821aa1ea",
+    "src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/preflight_scans.npz": "659ef37e3fa46cbbd6d5a7721357524dd49f3381620778a19d7f4ead14752806",
+    "src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/map_landmarks.npz": "9bc0e1f396fc0e5063d270048393b6358d20159cf7703c66044fbfbb808fe250",
+    "src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/landmarks.json": "4faf0cd669365dd1fc1920986d55048714c2cb1072d9c5368166d7b2f93acbf4",
+    "maps/qualifying_20261201/map.yaml": "105c44c99fc5ba5135bdd427ae4cb80fe4a7186b05f1b8fc81dcc785772ef04f",
+    "maps/qualifying_20261201/map.pgm": "d41ad1f070ad36a7930f5033b3e6f11cde0359c3f12a392d78e1281ddfb5ecb9",
+    "src/f1tenth/installation/maps/Qualifying_20261201/Qualifying_20261201_centerline.csv": "235d48070b832ae363ef43daadbf0aff864de3ae4f966574440d49eae5465f6b"
+  },
+  "validation_report_sha256": "bfefe4ab3fbd2a4993dc2466eb61acec20700d6f20aac8cab7351186de2af401",
+  "release_block_reasons": [
+    "One of four current-response cap8 runs stopped after localization failure before completing ten laps.",
+    "The causal replay and the offline estimate disagree by >1m in part of the real recording. Neither is independent position ground truth.",
+    "Jetson ROS build, live timing and Model25 physical closed-loop operation have not been checked."
+  ]
+}

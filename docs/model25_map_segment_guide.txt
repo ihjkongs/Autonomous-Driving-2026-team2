@@ -1,0 +1,172 @@
+모델 25 — 알려진 지도에서 구간별로 제어하는 실험
+작성: 2026-12-08 / Asia/Seoul
+
+1. 무엇을 만들었나
+
+모델 24의 신경망 가중치는 그대로 둔다. 라이다와 지도, 이전 제어 명령,
+ERPM을 이용한 속도 추정값으로 현재 위치를 추정하고, 지정한 직선에서는
+지도 경로를 따라 조향과 속도를 정하는 제어기를 추가했다.
+새로운 신경망을 학습한 것은 아니다. 모델 25는 이 전체 조합의 실험 번호다.
+
+일반 구간: 모델 24 straight35 부모 정책의 명령.
+긴 직선: 지도상의 기준 경로를 따라가는 Pure Pursuit + 코너 전 감속 계획.
+경계: 두 명령을 서서히 섞어 전환.
+위치 추정 불량: active 후보는 감속해 정지. shadow의 실제 명령은 부모 모델.
+가까운 정면 장애물: 지도 후보에 정지 우선권.
+
+직선에서도 조향을 무조건 0으로 고정하지 않는다. 차량이 이미 기울어져
+들어오면 조향 0을 유지해도 벽으로 간다. 직선 경로에 대한 위치·방향 오차를
+줄이는 작은 조향을 사용한다. 속도 상한은 반드시 그 속도로 달리라는 뜻이 아니다.
+
+2. 지도와 위치 추정
+
+지도: maps/qualifying_20261201/map.yaml
+경로: src/f1tenth/installation/maps/Qualifying_20261201/Qualifying_20261201_centerline.csv
+첫 직선의 경로 거리 s=0~16m에 새 제어를 적용한다.
+지도 그림과 구간 위치는 docs/model25_map_segment/index.html에서 확인한다.
+
+처음 한 번 차량 중심(base_link)의 지도 위치와 방향을 사람이 지정해야 한다.
+이후에는 과거/현재 스캔만 사용한다. 미래 주행 데이터나 시뮬레이터의 실제
+x/y/yaw는 제어 입력으로 사용하지 않는다.
+
+현재 명령·ERPM으로 짧은 시간 이동을 예측하고, 직전 스캔과 현재 스캔을
+비교한 뒤 지도에 정합한다. 12월 1일 지도 제작 주행의 스캔 특징도 장소
+후보로 사용한다. 이 과거 지도 자료와 현재 시험의 미래 스캔은 서로 다르다.
+지도 제작 자료는 고정된 랜드마크 파일로 함께 배포한다.
+
+정합에는 관측된 빈 공간의 경계도 사용한다. 지도에서 unknown인 경계가
+물리적으로 확인된 벽이라는 뜻은 아니다. 지도 변경, 반복되는 통로,
+미측정 조향 응답 때문에 잘못된 위치가 추정될 수 있다.
+화면의 tracking/valid는 내부 품질 조건이며 센티미터 정확도 보증이 아니다.
+
+시뮬레이션에서는 ERPM 센서에 해당하는 속도 신호를 20Hz, 1.5% 배율 오차,
+0.025m/s 표준편차 잡음과 함께 제공한다. 차량 위치 정답은 초기 위치 지정과
+사후 채점에만 사용한다. 라이다만 사용하는 모델 24와 입력 조건이 다르다.
+
+3. 현재 상태를 먼저 확인
+
+최종 수치와 실패 사례: reports/model25_map_segment_validation_20261208.json
+읽기 쉬운 설명·지도·결과: docs/model25_map_segment/index.html
+
+deployment.json의 active_drive_qualified가 false이면 실차 active 주행을
+스크립트와 노드 양쪽에서 거부한다. 새 제어의 검증이 실패하거나 충분하지
+않기 때문이다. 실행을 위해 이 플래그만 true로 바꾸지 않는다.
+shadow는 모델 24로 실제 주행한다. dry-run은 /drive를 발행하지 않는다.
+이번 PC 시험은 Jetson의 ROS 실행·통신·추론 시간이나 실차 주행 검증을 대신하지 않는다.
+
+4. Jetson 준비 — GitHub로 전달한 뒤
+
+먼저 노트북의 변경을 검토해서 커밋·푸시하고 Jetson에서 받는다.
+로컬 VESC 설정은 덮어쓰지 않는다. 변경이 있으면 git status와 git diff로
+확인하고 보존한 다음 병합한다. 아래 명령에는 강제 초기화가 없다.
+
+  cd ~/Autonomous-Driving-2026-team2
+  git status --short --branch
+  git pull --ff-only origin main
+  source install/setup.bash
+  source ~/venv/torch210/bin/activate
+  python -c "import numpy, scipy, PIL, yaml, torch; print(torch.__version__, torch.cuda.is_available())"
+  colcon build --symlink-install --packages-select f1tenth_stack
+  source install/setup.bash
+  bash tools/model25_test.sh check 6
+
+가상환경에 SciPy/Pillow/PyYAML이 없다면 해당 의존성을 설치한 후 check를 다시 한다.
+새 ROS 실행 항목을 추가했으므로 이번에는 colcon build가 필요하다.
+ROS가 설치되지 않은 노트북에서는 colcon/ros2 명령을 검증하지 못했다.
+
+필수 차량 캘리브레이션(YAML 실수):
+  speed_to_erpm_gain: 3350.0
+  speed_to_erpm_offset: 0.0
+  steering_angle_to_servo_gain: 1.0
+  steering_angle_to_servo_offset: 0.512
+helper는 이 값과 USB 장치, 모델/지도/코드 해시를 확인하며 값을 수정하지 않는다.
+
+5. 권장 순서 — 세 개의 Jetson SSH 터미널
+
+터미널 A: 다른 주행 런치를 Ctrl+C로 종료한 후, 예측만 확인한다.
+  cd ~/Autonomous-Driving-2026-team2
+  bash tools/model25_test.sh dry-run 6
+
+노트북의 별도 터미널: 지도 화면을 연다. Jetson IP는 실제 접속 주소를 쓴다.
+  ssh -N -L 8789:127.0.0.1:8789 team2@젯슨IP
+브라우저: http://127.0.0.1:8789
+‘시작 위치 지정’을 누르고 차량 중심에서 앞 방향으로 드래그한 뒤 전송한다.
+차량은 정지 상태여야 한다. 초기 위치는 l을 누르기 전에 지정한다.
+
+터미널 B: 키보드. 노트북 SSH 터미널에 포커스를 둔다.
+  cd ~/Autonomous-Driving-2026-team2
+  bash tools/model25_test.sh keyboard
+  l = 시작 / s = 정지
+키보드 heartbeat가 끊기면 정지한다. 브라우저에는 주행 시작 버튼이 없다.
+dry-run의 l은 예측 계산을 시작하며 차량을 움직이지 않는다.
+
+터미널 C: l을 누르기 전에 기록을 시작한다.
+  cd ~/Autonomous-Driving-2026-team2
+  bash tools/model25_test.sh record 6
+종료 순서: B에서 s → C에서 Ctrl+C → A에서 Ctrl+C.
+
+실제 기존 모델로 움직이면서 지도 후보만 비교하려면 A를 종료하고:
+  bash tools/model25_test.sh shadow 6
+B의 키보드는 유지할 수 있다. 새 런치에서 초기 위치를 다시 지정한다.
+C에서 record 6을 새로 시작한다. shadow에서는 지도 위치가 틀려도 기존
+부모 모델이 계속 주행하므로 화면을 기존 모델의 안전 장치로 오해하지 않는다.
+
+active 자격이 추후 확인된 릴리스에서만:
+  bash tools/model25_test.sh drive 6
+현재 자격 여부는 deployment.json과 검증 보고서를 따른다.
+
+6. 기록 파일과 진단
+
+~/drive_model25_shadow_limit6_시각/             실제 rosbag
+~/drive_model25_shadow_limit6_시각_settings/    실행 당시 설정·Git 버전·해시
+dry-run에는 이름에 _dry가 추가된다. active에는 shadow 대신 active가 들어간다.
+record는 실제 노드의 모드·상한·캘리브레이션을 읽어 이름과 대조한다.
+
+/model25/status              추정 품질, 경로 거리, 적용 구간, 혼합 비율, 세 명령
+/model25/nominal_command     부모 모델 24의 명령
+/model25/route_candidate     지도 제어 후보
+/agent/command_preview       최종 선택 명령(dry-run에서도 확인 가능)
+/drive                      실제 자율주행 명령(dry-run에서는 발행하지 않음)
+/model25/pose                실시간 지도 위치 추정값, 정답 위치 아님
+/model25/initialpose         사람이 지정하는 시작 위치
+/model25/scan_points         지도 좌표로 변환한 라이다
+/model25/map                 unknown을 보존한 지도
+/model25/reference_path      기준 경로
+
+  ros2 topic echo /model25/status
+  ls -dt ~/drive_model25_*
+
+rosbag은 기존과 같이 scp로 노트북에 복사한다. 모델·설정 배포는 GitHub를
+사용하고, 원시 rosbag을 저장소에 추가하지 않는다.
+
+7. 어떤 파일을 바꾸나
+
+구간/시선거리/속도 계획:
+  src/f1tenth/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/profile.yaml
+  controller.start_s_m, end_s_m: 적용할 경로 거리(m)
+  transition_m: 구간 경계에서 섞는 거리
+  lookahead_m, lookahead_speed_s: 앞서 바라보는 거리
+  lateral_acceleration_mps2: 곡률에 따른 계획 속도
+  planning_deceleration_mps2: 다음 코너를 위한 감속 계획
+  straight_acceleration_mps2: 직선 후보 명령의 가속 제한
+
+알고리즘: src/f1tenth_ros/f1tenth_stack/f1tenth_stack/mapped_route.py
+ROS·지도 화면: src/f1tenth_ros/f1tenth_stack/f1tenth_stack/model25_node.py
+독립 런치: src/f1tenth_ros/f1tenth_stack/launch/model25_launch.py
+런타임 기본값: src/f1tenth_ros/f1tenth_stack/config/agent_model25.yaml
+실행·로깅: tools/model25_test.sh
+
+프로필/코드를 바꾸면 릴리스 해시도 달라진다. 해시 검사를 우회하지 말고
+새 후보로 평가한 후 deployment.json의 목록과 검증 보고서를 함께 갱신한다.
+기존 모델 24 런치와 가중치, VESC 설정은 이번 작업에서 바꾸지 않았다.
+
+8. PC에서 검증을 다시 실행
+
+  /home/jiwon/venv/torch210/bin/python -m pytest -q src/f1tenth_ros/f1tenth_stack/test/test_mapped_route.py
+  /home/jiwon/venv/torch210/bin/python tools/model25_preflight.py --speed-cap 6
+  /home/jiwon/venv/torch210/bin/python tools/evaluate_model25.py --output reports/data/model25_development_20261208/recheck --seeds 4 --seed-start 408610 --caps 6 8 --worlds current --laps 10 --workers 4
+
+real replay는 변경한 명령으로 주행했을 때의 결과가 아니다. 기록된 라이다와
+실행 명령을 순서대로 읽어 위치 추정·후보 계산만 평가한다. 독립 위치 정답이
+없어서 기존 오프라인 궤적과의 차이를 실제 위치 오차로 단정할 수 없다.
+시뮬레이션에서는 폐루프로 명령이 차량 궤적과 다음 라이다를 실제로 바꾼다.

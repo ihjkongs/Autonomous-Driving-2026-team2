@@ -30,6 +30,7 @@ setup(
             'keyboard_to_ackermann_drive = f1tenth_stack.keyboard_to_ackermann_drive:main',
             'listen_scan = f1tenth_stack.listen_scan:main',
             'agent_node = f1tenth_stack.agent_node:main',
+            'model25_agent = f1tenth_stack.model25_node:main',
             'agent_keyboard = f1tenth_stack.agent_keyboard:main',
         ],
     },

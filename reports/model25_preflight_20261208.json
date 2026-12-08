@@ -1,0 +1,29 @@
+{
+  "model_number": 25,
+  "passed": true,
+  "scope": "artifact/interface and recorded-scan timing; not a driving qualification",
+  "torch": "2.1.0+cu118",
+  "host": "jiwon-16Z90SP-ED7BK",
+  "devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "cap": 6.0,
+  "timing": {
+    "cpu": {
+      "p95_ms": 28.92829150068791,
+      "max_ms": 56.97041299936245
+    },
+    "cuda:0": {
+      "p95_ms": 26.895526600947047,
+      "max_ms": 62.67212300008396
+    }
+  },
+  "cpu_cuda_max_abs_error": 9.393692016601562e-05,
+  "short_fixture_tracking_valid_fraction": {
+    "cpu": 0.921875,
+    "cuda:0": 0.921875
+  },
+  "active_drive_qualified": false,
+  "physical_vehicle_validated": false
+}

@@ -17,3 +17,6 @@ venv/
 /reports/data/model24_exit_20261207/
 /artifacts/model24_exit_20261207.tar.gz
 /artifacts/model24_exit_20261207.tar.gz.sha256
+
+# Model25 local rollouts and raw recording extracts.
+/reports/data/model25_development_20261208/

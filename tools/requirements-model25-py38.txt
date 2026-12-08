@@ -1,0 +1,5 @@
+# Tested in the Python3.8 policy environment. Keep the Jetson NVIDIA torch wheel.
+# NumPy<1.27 is required by this SciPy version; no torch package is requested.
+scipy==1.10.1
+Pillow==10.4.0
+PyYAML==6.0.3

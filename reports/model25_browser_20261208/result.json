@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "browser": "installed Chrome/Playwright",
+  "page_errors": [],
+  "checks": [
+    "self-contained file opening",
+    "playback and slider",
+    "failure trial visible",
+    "source labels",
+    "telemetry",
+    "initial pose button available",
+    "mobile no horizontal overflow"
+  ],
+  "live_viewer_scope": "ROS-free fixture backend only; not live Jetson or vehicle validation"
+}

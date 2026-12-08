@@ -74,3 +74,15 @@ __pycache__
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment_exit_release.json
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/preflight_exit_scans.npz
+
+# Model25 is a mapped controller with a pinned, existing Model24 parent.
+!/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/
+/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/*
+!/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/profile.yaml
+!/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/deployment.json
+!/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/preflight_scans.npz
+
+!results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/map_landmarks.npz
+!results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/landmarks.json
+
+!/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/simulation_inputs.json
