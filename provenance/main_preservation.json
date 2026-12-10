@@ -1,0 +1,9 @@
+{
+  "verified_date_kst": "2026-12-11",
+  "original_worktree": "/home/jiwon/projects/Autonomous-Driving-2026-team2",
+  "original_branch": "main",
+  "original_head": "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+  "tracked_uncommitted_diff_sha256_before": "578d780401c4bb1aa79d6ba323f64cf88467e2793a5156c640e824e13f79120e",
+  "tracked_uncommitted_diff_sha256_after": "578d780401c4bb1aa79d6ba323f64cf88467e2793a5156c640e824e13f79120e",
+  "original_tracked_edits_preserved": true
+}

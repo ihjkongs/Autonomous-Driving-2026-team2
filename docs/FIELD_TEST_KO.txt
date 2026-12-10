@@ -1,0 +1,162 @@
+외부 v10b 모델 / Team2 독립 실차 시험 안내
+작성: 2026-12-11 (한국 시간)
+
+1. 무엇을 시험하는가
+
+우리 모델26과 별개인 외부 v10b 체크포인트2343을 시험한다.
+모델, v10 레이스라인, QUAL1201 지도, 12/01+12/07 벽 관측 데이터를 함께 고정했다.
+신경망 입력119개: 라이다54구역 최솟값 + 속도/명령 이력 + 추정 위치에서 본 레이스라인/품질 등.
+기존 main 폴더, 미커밋 수정, torch210 환경, VESC 본체 설정은 변경하지 않는다.
+시험 브랜치의 파일 구성이 크게 다르므로 이 브랜치를 main에 통째로 병합하지 않는다.
+
+2. Jetson에 처음 받기 (Jetson SSH 터미널)
+
+기존 주행 launch와 키보드 프로그램은 각 터미널에서 종료한다.
+기존 프로젝트의 브랜치를 바꾸거나 stash/restore할 필요가 없다.
+
+cd ~/Autonomous-Driving-2026-team2
+git -c credential.helper= -c core.askPass= fetch origin
+git worktree add -b trial/external-racing-20261211 ~/Autonomous-Driving-external-trial origin/trial/external-racing-20261211
+cd ~/Autonomous-Driving-external-trial
+git branch --show-current
+
+이미 같은 시험 폴더가 있는 경우 새 worktree를 다시 만들지 않는다:
+cd ~/Autonomous-Driving-external-trial
+git status --short --branch
+git -c credential.helper= -c core.askPass= pull --ff-only origin trial/external-racing-20261211
+
+3. 독립 환경과 빌드 (Jetson, 최초 또는 업데이트 후)
+
+일반 SSH 터미널에서 다음 명령을 쓴다. 예전 setup.bash나 torch210을 따로 source할 필요 없다.
+trial.sh가 기존 PYTHONPATH/ROS 작업공간 환경을 제거하고 /opt/ros/foxy와 이 작업공간만 불러온다.
+
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh setup
+bash trial_tools/trial.sh build
+bash trial_tools/trial.sh check 3
+
+setup이 numpy/scipy/cv2/yaml 또는 venv 부족을 알리면:
+sudo apt-get install -y python3-venv python3-numpy python3-scipy python3-opencv python3-yaml
+bash trial_tools/trial.sh setup
+
+colcon 의존 패키지가 없다는 빌드 오류라면 (rosdep가 설치된 Jetson):
+source /opt/ros/foxy/setup.bash
+rosdep install --from-paths ros2_ws/src --ignore-src --rosdistro foxy -r -y
+bash trial_tools/trial.sh build
+
+모든 차량 관련 패키지를 이번 작업공간에서 빌드하므로 이전 ros2_ws/install을 source하지 않는다.
+빌드 후 패키지 경로와 현재 소스 일치를 검사한다. 업데이트 뒤에는 build와 check를 다시 한다.
+
+check는 차량 명령 없이 기존 실차900프레임을 전용 위치 추정/모델에 넣는다.
+40Hz로 호출하고 최초8회를 제외한 p95 <=25ms, 이후 단일 계산 <=100ms를 확인한다.
+passed:true가 필요하다. 결과는 reports/local/preflight_limit3.json에 저장된다.
+다른 PC, 다른 속도, 이전 코드의 결과를 live 실행에 재사용할 수 없다.
+이는 실차 완주 검증이 아니다. 현장에서도 실제 계산 시간/센서 신선도를 감시한다.
+
+4. 차량을 놓을 출발점
+
+먼저 docs/start_position.png를 노트북에서 연다.
+하단 직선의 초록 START 점 부근에 놓고 초록 화살표 방향(그림 오른쪽)으로 향하게 한다.
+지도의 s=15.0m, 대략 x=4.01m, y=-3.85m, yaw=0.108rad이다.
+좌표 숫자를 실제 바닥에서 잴 필요는 없다. 그림에서 코너와 직선의 관계로 위치를 확인한다.
+위쪽 직선은 비슷하게 생겼으므로 그쪽에 놓지 않는다.
+현장 벽이 움직였다면 지도 위치 추정 품질과 위치가 실제와 맞는지 먼저 확인한다.
+
+5. 정지 상태에서 위치 추정만 확인
+
+터미널A:
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh dry-run 3
+
+터미널B:
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh status
+
+dry-run은 /drive 발행기가 없다. /external_trial/prediction은 예측 확인용이다.
+dry-run에서도 keyboard를 별도 창에 열고 L을 누르면 명령 전달 없이 모델 출력을 볼 수 있다.
+quality가 안정적이고 ready:true인지 확인한다. x/y/yaw/s도 START 그림과 대조한다.
+quality가 높아도 비슷한 다른 직선으로 오인할 수 있으므로 실제 놓은 위치/방향을 함께 확인한다.
+라이브 시험으로 바꾸기 전 터미널A를 Ctrl+C로 종료한다.
+
+6. 첫 실제 주행 (목표 상한3)
+
+터미널A - 차량 드라이버/모델/정지 제어:
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh drive 3
+
+터미널B - rosbag 기록을 먼저 시작:
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh record 3
+
+터미널C - 키보드:
+cd ~/Autonomous-Driving-external-trial
+bash trial_tools/trial.sh keyboard
+
+C 창을 클릭하고 L로 출발, S로 정지한다. 대소문자는 상관없다.
+준비 전에 누른 L은 예약되지 않는다. start_rejected 뒤 준비가 되면 L을 새로 누른다.
+연결이 끊겼다가 돌아와도 자동 재출발하지 않는다.
+정지는 모델 계산과 다른 프로세스에서 처리한다.
+
+ready 조건: 실제 드라이버 파라미터 일치, 신선한 VESC 데이터, 정지 상태,
+위치 품질0.6 이상1초 지속, 충분한 계산 시간 표본과 p95<=25ms, 최초에는 START 주변.
+주행 중에는 키보드0.5초, 새 예측0.15초, VESC 데이터0.25초 초과 시 정지한다.
+낮은 위치 품질0.1 미만이0.3초 지속되거나 VESC fault가 들어오면 정지하고 L 재입력이 필요하다.
+이 기능이 모델의 충돌 가능성을 없애는 것은 아니다.
+
+7. 속도 숫자의 의미
+
+우리 VESC 설정은3350.0 / 0.0 / 1.0 / 0.512이다.
+외부 프로그램은 실제속도 해석에2950ERPM/(m/s)를 사용한다. 이 해석은 외부 코드와 함께 보존했다.
+목표 상한3 -> ROS 속도 명령 상한2.64179 -> 목표ERPM8850.
+목표 상한6 -> ROS 속도 명령 상한5.28358 -> 목표ERPM17700.
+목표 상한8 -> ROS 속도 명령 상한7.04478 -> 목표ERPM23600.
+이는 명령 변환이며 실제 지면 속도 보장이 아니다. 2950을 우리 차의 새 실측값으로 확정하지 않았다.
+속도 해석과 ERPM을 기록하므로 이후 실측 비교 때 구분할 수 있다.
+
+학습 시뮬레이션의 가속5/감속6은 모델26의 명령 변화 제한과 다른 개념이다.
+이번 어댑터는 정상 주행 명령에 추가 가감속 제한을 넣지 않았다.
+목표 상한을 바꾸려면 S로 멈추고 기록/launch를 종료한 뒤 check와 drive를 같은 값으로 다시 실행한다.
+예: check 4 -> drive 4 -> record 4. 첫 시험은3을 사용한다.
+
+8. 종료와 기록 위치
+
+순서: C에서 S -> 차량 정지 확인 -> B에서 Ctrl+C(rosbag 저장) -> A에서 Ctrl+C -> C에서 Ctrl+C.
+
+bash trial_tools/trial.sh list
+
+Jetson 홈에 아래 두 폴더가 생긴다:
+~/drive_external_v10b_limit3_YYYYMMDD_HHMMSS
+~/drive_external_v10b_limit3_YYYYMMDD_HHMMSS_settings
+
+두 폴더를 함께 가져온다. settings에는 실제 실행 상태, 속도 해석, 설정 파일,
+모델 해시, preflight, Git 커밋/수정 여부가 들어 있다. rosbag을 Git에 넣지 않는다.
+주요 토픽: /scan, /sensors/core, /drive, /ackermann_cmd, /commands/motor/speed,
+/external_trial/candidate, /external_trial/status, /external_trial/pose, /external_trial/keyboard.
+
+9. 자주 나올 수 있는 메시지
+
+VESC USB device missing: 전원/USB를 확인하고 다시 연결한 후 아래 경로가 생겼는지 확인:
+ls -l /dev/sensors/vesc /dev/ttyACM*
+
+Wrong ROS workspace / changed since build: 이번 폴더에서 trial.sh build를 다시 실행한다.
+Stop existing launch: 다른 차량 launch와 예전 키보드 프로그램을 각 터미널에서 종료한다.
+No external trial status: A의 실행 상태/오류를 확인한다.
+vehicle_parameters_not_verified: 드라이버 시작 오류 또는 calibration 값 차이를 확인한다.
+waiting_for_stable_localization: START 위치/방향과 지도 벽 일치를 확인한다.
+not_at_marked_start: 하단 START 점과 화살표를 확인한다.
+compute_budget_exceeded: 현재 Jetson에서 계산이 늦다. 검사를 우회하지 말고 report를 보낸다.
+
+10. 기존 모델26으로 돌아가기
+
+외부 시험의 A/B/C 프로그램을 모두 종료한다.
+새 터미널에서 ~/Autonomous-Driving-2026-team2로 이동해 기존 실행 명령을 사용한다.
+기존 프로젝트는 계속 main에 있으며 브랜치 전환/파일 복원이 필요 없다.
+두 작업공간의 차량 launch를 동시에 실행하지 않는다.
+
+11. 로컬에서 검증한 범위
+
+tests/: L/S, 타이밍, 잘못된 출력, 끊긴 센서/키보드, 재출발 방지, 지도/가중치 일치,
+실제 CarDriver 정지/상한, ROS 어댑터 메시지 경계와 Foxy용 launch 값 전달.
+reports/laptop_validation.json: 실차 입력900프레임 재생의 계산 시간과 검증 결과.
+노트북에는 ROS2 Foxy가 없으므로 실제 colcon 빌드와 ROS 통신은 Jetson에서 확인해야 한다.
+현재 Jetson 연결/실차10바퀴 완주가 확인됐다는 문서는 아니다.

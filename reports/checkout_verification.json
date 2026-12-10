@@ -1,0 +1,9 @@
+{
+  "date_kst": "2026-12-11",
+  "tests_passed": 40,
+  "source": "git checkout-index of staged source and assets",
+  "scope": "Python gate, model contracts, ROS boundary stubs, Foxy launch argument types and shell isolation; no actual ROS2 installation on the laptop",
+  "jetson_ros_build_verified": false,
+  "jetson_ssh_result": "Connection timed out at last known address 10.106.0.206",
+  "physical_vehicle_validated": false
+}

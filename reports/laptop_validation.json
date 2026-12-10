@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "profile": "external_v10b_it2343",
+  "machine": "x86_64",
+  "node": "jiwon-16Z90SP-ED7BK",
+  "speed_cap_mps": 3.0,
+  "backend": "numpy_cpu",
+  "runtime_digest": "26594cea589e11a0d534870e83f18b004fa5ebcc1d6dc1dc654fcb6fba02c150",
+  "policy_sha256": "413e083f21c8424d9ccd519ce3cd82a8243cfc369f9e9ad71a35263409a5672e",
+  "frames": 900,
+  "measured_calls": 892,
+  "discard_initial": 8,
+  "timing": {
+    "paced_at_hz": 40,
+    "p50_ms": 4.266251999979431,
+    "p95_ms": 7.70577979999416,
+    "max_ms": 14.939859000151046,
+    "first_call_ms": 46.06912899998861,
+    "budget_ms": 25.0
+  },
+  "quality": {
+    "median": 0.7373870879178662,
+    "minimum": 0.04337958068323955
+  },
+  "vehicle": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512,
+    "erpm_per_mps": 2950.0,
+    "port": "/dev/sensors/vesc"
+  },
+  "physical_vehicle_validated": false,
+  "scope": "Fixed recorded LiDAR/core/steering inputs through the real CarDriver; no changed trajectory, no ROS scheduling or motor commands"
+}

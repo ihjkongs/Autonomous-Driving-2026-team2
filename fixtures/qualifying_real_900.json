@@ -1,0 +1,15 @@
+{
+  "source_bag": "drive_model24_exit_limit8_20261208_145201",
+  "source_scan_start": 282,
+  "frames": 900,
+  "source_db_sha256": {
+    "drive_model24_exit_limit8_20261208_145201_0.db3": "00d9ea4b59c2573636a353c82f3f37645ecb2188a375991b9f380d83467edb80"
+  },
+  "fixture_sha256": "d49760ed1efba4413c3e270781ba9539aa65cb5df5165aaedb2266861d8045aa",
+  "initial_rough_pose": [
+    3.6,
+    -4.2,
+    0.0
+  ],
+  "scope": "Recorded inputs and recorded steering; offline replay does not prove a changed driving trajectory"
+}

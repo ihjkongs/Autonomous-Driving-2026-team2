@@ -1,0 +1,43 @@
+schema: 1
+name: external_v10b_it2343
+model:
+  sim_path: ros2_ws/src/f1tenth
+  policy: runs/bc_QUAL1201_v10/residual_priv_b/ckpt/it2343/policy.npz
+  map: installation/maps/QUAL1201
+  raceline: installation/maps/QUAL1201/QUAL1201_raceline_v10.csv
+  hits: installation/maps/QUAL1201/QUAL1201_1207
+  policy_sha256: 413e083f21c8424d9ccd519ce3cd82a8243cfc369f9e9ad71a35263409a5672e
+vehicle:
+  speed_to_erpm_gain: 3350.0
+  speed_to_erpm_offset: 0.0
+  steering_angle_to_servo_gain: 1.0
+  steering_angle_to_servo_offset: 0.512
+  erpm_per_mps: 2950.0  # Upstream speed interpretation; not a new calibration measurement.
+  port: /dev/sensors/vesc
+driver:
+  start_s: 15.0  # Place the car at START in docs/start_position.png, pointing along the arrow.
+  init_win: [1.0, 0.5]
+  steer_lag: 0.15
+  lidar_x: 0.13
+  beam_step: 3
+  reloc: true
+  res_q_off: 0.5
+  res_hold: 1.0
+  lost_stop_time: 0.3
+control:
+  default_speed_cap_mps: 3.0
+  max_speed_cap_mps: 8.0
+  max_steer_rad: 0.48
+  heartbeat_timeout_s: 0.5
+  candidate_timeout_s: 0.15
+  core_timeout_s: 0.25
+  quality_to_start: 0.6
+  quality_to_stop: 0.1
+  quality_stop_delay_s: 0.3
+  ready_hold_s: 1.0
+  timing_window: 120
+  timing_min_samples: 20
+  timing_p95_ms: 25.0
+  maximum_compute_ms: 100.0
+  initial_start_radius_m: 1.2
+  initial_heading_error_rad: 0.5
