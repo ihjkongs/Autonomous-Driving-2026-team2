@@ -1,9 +1,0 @@
-/ackermann_mux
-/ackermann_to_vesc_node
-/agent_keyboard
-/agent_node
-/keyboard_to_ackermann_drive
-/static_baselink_to_laser
-/urg_node
-/vesc_driver_node
-/vesc_to_odom_node

@@ -1,0 +1,30 @@
+QUAL1201, real localizer on the 12/01 map (HITS=installation/maps/QUAL1201/QUAL1201_1207), 48 episodes, v10 line, steer table v10
+crash BC 1/48, q0.5 1/48, q0.5selF 1/48, q0.5selM 1/48
+  BC      crash 1 (at t=0 1), lap2 n 47 mean 13.25 s, residual off 0.0% of steps, alt map 0.0% of steps, switches 0
+  q0.5    crash 1 (at t=0 1), lap2 n 47 mean 12.71 s, residual off 13.7% of steps, alt map 0.0% of steps, switches 0; vs BC: only this 0, only BC 0
+  q0.5selF crash 1 (at t=0 1), lap2 n 47 mean 12.55 s, residual off 2.0% of steps, alt map 88.0% of steps, switches 85; vs BC: only this 0, only BC 0
+  q0.5selM crash 1 (at t=0 1), lap2 n 47 mean 12.55 s, residual off 3.8% of steps, alt map 80.8% of steps, switches 48; vs BC: only this 0, only BC 0
+
+== BC: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.42 / 0.42 m  q 1.00  t 0.0 s
+  1 crashes, 1 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+== q0.5: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.42 / 0.42 m  q 1.00  t 0.0 s
+  1 crashes, 1 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+== q0.5selF: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.42 / 0.42 m  q 1.00  t 0.0 s
+  1 crashes, 1 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+== q0.5selM: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.42 / 0.42 m  q 1.00  t 0.0 s
+  1 crashes, 1 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+
+by track position (5 m bins): share of steps with loc error > 0.3 m, mean speed, per policy
+  BC      err>0.3:    0    0    0    0    0    0    0    0    1    0    0    0
+  BC      speed  :  3.2  3.5  3.1  6.6  7.3  3.8  2.9  3.4  6.5  7.4  4.5  2.7
+  q0.5    err>0.3:    0    0    0    0    0    0    0    0    1    0    0    0
+  q0.5    speed  :  3.3  3.6  3.4  6.9  7.2  4.0  3.0  3.5  7.0  7.4  4.8  2.8
+  q0.5selF err>0.3:    0    0    0    0    0    0    0    0    1    0    0    0
+  q0.5selF speed  :  3.3  3.7  3.5  6.9  7.2  4.0  3.0  3.5  7.0  7.4  4.8  2.8
+  q0.5selM err>0.3:    0    0    0    0    0    0    0    0    1    0    0    0
+  q0.5selM speed  :  3.3  3.7  3.5  6.9  7.2  4.0  3.0  3.5  7.0  7.4  4.8  2.8
+  bins s:    0    5   10   15   20   25   30   35   40   45   50   55

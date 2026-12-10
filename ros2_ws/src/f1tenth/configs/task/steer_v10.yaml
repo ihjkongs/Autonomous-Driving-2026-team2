@@ -1,0 +1,10 @@
+# v10 steering table (12/10, runs/lap_floor/README.md): real effective full-lock steering halfway between the
+# 12/07 table (0.442 @1.3, 0.338 @2.1, 0.311 @2.7, 0.293 @3.5) and the median of 7 real drives (steady full lock,
+# runs/lap_floor/steer_env.py: 0.426 @1.3, 0.386 @1.9, 0.366 @2.5, 0.321 @3.15). Angles are atan(curvature x 0.33).
+# real_steer_rad: sim steering command limits that give these curvatures in the sim's steady state
+# (utils/env.py steady_curvature_gain, wheelbase 0.33 as in the OCP and the measurement; the 12/07 sim table used
+# 0.35, so the sim turned ~6 % less than the line planned). Opt-in: RaceEnv(steer_table='v10'), --steer_table v10.
+eff_v: [0.0, 1.3, 1.9, 2.5, 3.15, 3.5, 4.5, 6.0, 9.0]
+eff_s: [0.48, 0.434, 0.375, 0.343, 0.311, 0.293, 0.293, 0.293, 0.293]
+real_steer_v: [0.0, 1.3, 1.9, 2.5, 3.15, 3.5]
+real_steer_rad: [0.48, 0.48, 0.429, 0.398, 0.368, 0.351]

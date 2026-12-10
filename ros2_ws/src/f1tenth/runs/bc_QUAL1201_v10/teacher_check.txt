@@ -1,0 +1,2 @@
+pool: crash 1/96 | L 1/21 S 0/47 orig 0/28 | lap2 13.26 (n 95) speed 4.13 | crashed on ['QUAL1201L14']
+W1207c: crash 1/96 | QUAL1201W1207c 1/96 | lap2 13.62 (n 95) speed 3.98 | crashed on ['QUAL1201W1207c']

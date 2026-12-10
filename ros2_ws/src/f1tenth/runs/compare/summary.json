@@ -1,0 +1,181 @@
+{
+ "clean": {
+  "expert": {
+   "crash": false,
+   "laps": [
+    17.25,
+    16.98
+   ]
+  },
+  "bc_new": {
+   "crash": false,
+   "laps": [
+    17.2,
+    17.03
+   ]
+  },
+  "res_old": {
+   "crash": false,
+   "laps": [
+    15.6,
+    15.33
+   ]
+  },
+  "res_new": {
+   "crash": false,
+   "laps": [
+    15.4,
+    15.12
+   ]
+  }
+ },
+ "faults_1": {
+  "bc_old": {
+   "crash": true,
+   "laps": [
+    17.2
+   ],
+   "progress": 67.1
+  },
+  "bc_new": {
+   "crash": false,
+   "laps": [
+    17.28,
+    17.07
+   ],
+   "progress": 113.1
+  },
+  "res_old": {
+   "crash": true,
+   "laps": [
+    15.7
+   ],
+   "progress": 67.1
+  },
+  "res_new": {
+   "crash": false,
+   "laps": [
+    15.45,
+    15.15
+   ],
+   "progress": 124.1
+  },
+  "fault_list": [
+   {
+    "s": 33.0,
+    "mode": "drift",
+    "dur": 0.5,
+    "off": [
+     0.25,
+     0.05,
+     0.08
+    ],
+    "rate": [
+     0.6,
+     0,
+     0.3
+    ]
+   },
+   {
+    "s": 2.0,
+    "mode": "drift",
+    "dur": 0.4,
+    "off": [
+     -0.2,
+     0.05,
+     -0.06
+    ],
+    "rate": [
+     -0.5,
+     0,
+     -0.3
+    ]
+   },
+   {
+    "s": 65.82233025252494,
+    "mode": "lost",
+    "dur": 1.2,
+    "off": [
+     -2.0,
+     0.15,
+     0.3
+    ],
+    "q_ok": true
+   }
+  ]
+ },
+ "faults_2": {
+  "bc_old": {
+   "crash": true,
+   "laps": [
+    17.2
+   ],
+   "progress": 88.4
+  },
+  "bc_new": {
+   "crash": false,
+   "laps": [
+    17.28,
+    16.95
+   ],
+   "progress": 113.5
+  },
+  "res_old": {
+   "crash": true,
+   "laps": [
+    15.7
+   ],
+   "progress": 88.3
+  },
+  "res_new": {
+   "crash": true,
+   "laps": [
+    15.45
+   ],
+   "progress": 88.5
+  },
+  "fault_list": [
+   {
+    "s": 33.0,
+    "mode": "drift",
+    "dur": 0.5,
+    "off": [
+     0.25,
+     0.05,
+     0.08
+    ],
+    "rate": [
+     0.6,
+     0,
+     0.3
+    ]
+   },
+   {
+    "s": 2.0,
+    "mode": "drift",
+    "dur": 0.4,
+    "off": [
+     -0.2,
+     0.05,
+     -0.06
+    ],
+    "rate": [
+     -0.5,
+     0,
+     -0.3
+    ]
+   },
+   {
+    "s": 85.82233025252494,
+    "mode": "lost",
+    "dur": 1.2,
+    "off": [
+     -2.0,
+     0.15,
+     0.3
+    ],
+    "q_ok": true
+   }
+  ]
+ }
+}

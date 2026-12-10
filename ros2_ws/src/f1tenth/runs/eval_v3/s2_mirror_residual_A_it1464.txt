@@ -1,0 +1,1 @@
+crash 1/72, lap 2 mean 15.70 s (70 eps), loc err p50 0.039 m, worst max 18.34 m, compute 17.4 ms

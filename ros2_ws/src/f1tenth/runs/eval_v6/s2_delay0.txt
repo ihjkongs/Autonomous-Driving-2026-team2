@@ -1,0 +1,4 @@
+L1201_v6/residual_priv/ckpt/it1000/policy.npz delay 0 crash 0/48 s []
+L1201_v6/residual_priv/ckpt/it1300/policy.npz delay 0 crash 1/48 s [30]
+L1201_v6/residual_priv/ckpt/it1425/policy.npz delay 0 crash 0/48 s []
+tion/maps/QUAL1201/QUAL1201_raceline_acc5.csv delay 0 crash 3/48 s [38, 39, 39]

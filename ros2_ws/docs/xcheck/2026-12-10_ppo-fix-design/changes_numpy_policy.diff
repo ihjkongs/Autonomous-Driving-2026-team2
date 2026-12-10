@@ -1,0 +1,21 @@
+--- docs/xcheck/2026-12-10_ppo-fix-design/numpy_policy.orig.py	2026-12-10 00:15:43.613688600 +0900
++++ src/f1tenth/racing/numpy_policy.py	2026-12-10 00:15:43.665360500 +0900
+@@ -11,6 +11,9 @@
+         self.bc = [(d[f'bc_W{i}'], d[f'bc_b{i}']) for i in range(int(d['bc_n']))]
+         self.res = [(d[f'res_W{i}'], d[f'res_b{i}']) for i in range(int(d['res_n']))] if 'res_n' in d else None
+         self.scale = d['res_scale'] if 'res_scale' in d else None
++        # res_gain: fixed factor on the trained residual (12/10: v8 it1300 at 0.5 crashed less than both the BC and the
++        # full residual on two 96-seed sets, docs/xcheck/2026-12-10_ppo-fix-design); absent = 1
++        self.gain = float(d['res_gain']) if 'res_gain' in d else 1.0
+ 
+     @staticmethod
+     def _run(layers, x, act):
+@@ -28,7 +31,7 @@
+         a = a_bc
+         if self.res is not None:
+             u = self._run(self.res, np.concatenate([x, a_bc], -1), np.tanh)
+-            a = np.clip(a_bc + self.scale * np.clip(u, -1, 1), -1, 1)
++            a = np.clip(a_bc + self.gain * self.scale * np.clip(u, -1, 1), -1, 1)
+         return a_bc, a
+ 
+     def __call__(self, obs):

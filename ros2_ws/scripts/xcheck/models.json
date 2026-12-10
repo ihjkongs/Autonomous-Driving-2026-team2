@@ -1,0 +1,8 @@
+{
+  "_설명": "단계별 Codex 모델과 추론 강도. model이 null이면 ~/.codex/config.toml의 model(없으면 Codex 기본값)을 쓴다. 우선순위: 명령줄 --model/--effort > 이 파일의 단계 값 > 이 파일의 default > ~/.codex/config.toml. 쓸 수 있는 모델 이름은 터미널에서 codex 실행 후 /model 로 확인.",
+  "default":  {"model": null,            "effort": "high"},
+  "blind":    {"model": "gpt-6.2-astra", "effort": "high"},
+  "design":   {"model": "gpt-6.2-astra", "effort": "high"},
+  "impl":     {"model": "gpt-6.2-sol",   "effort": "medium"},
+  "analysis": {"model": "gpt-6.2-sol",   "effort": "high"}
+}

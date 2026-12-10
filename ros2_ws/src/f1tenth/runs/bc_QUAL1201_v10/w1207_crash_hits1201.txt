@@ -1,0 +1,115 @@
+QUAL1201W1207c, real localizer on the 12/01 map (HITS=default), 48 episodes, v10 line, steer table v10
+crash BC 30/48, it2343 32/48, q0.5 32/48
+  BC      crash 30 (at t=0 2), lap2 n 20 mean 14.28 s, residual off 0.0% of steps
+  it2343  crash 32 (at t=0 2), lap2 n 19 mean 13.56 s, residual off 0.0% of steps; vs BC: only this 9, only BC 7
+  q0.5    crash 32 (at t=0 2), lap2 n 18 mean 14.22 s, residual off 60.6% of steps; vs BC: only this 9, only BC 7
+
+== BC: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 2.62 / 2.62 m  q 0.60  t 0.0 s
+  ep  2 s0   2.3: crash s  32.2  v 1.55  err 13.68 / 17.69 m  q 0.00  t 22.8 s
+  ep  3 s0   3.5: crash s  55.0  v 3.60  err 15.83 / 16.47 m  q 0.13  t 26.7 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.24 / 0.24 m  q 1.00  t 0.0 s
+  ep  9 s0  10.4: crash s  26.9  v 5.40  err 5.65 / 5.78 m  q 0.01  t 32.3 s
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.06 / 0.06 m  q 1.00  t 0.0 s
+  ep 13 s0  15.0: crash s  26.7  v 5.32  err 6.90 / 6.90 m  q 0.04  t 16.4 s
+  ep 14 s0  16.2: crash s  26.3  v 5.02  err 8.09 / 8.10 m  q 0.00  t 16.4 s
+  ep 15 s0  17.3: crash s  32.3  v 2.00  err 15.55 / 18.02 m  q 0.10  t 32.1 s
+  ep 16 s0  18.5: crash s  10.2  v 1.80  err 7.33 / 7.33 m  q 0.34  t 13.2 s
+  ep 17 s0  19.7: crash s  11.1  v 1.45  err 6.84 / 7.64 m  q 0.11  t 13.8 s
+  ep 19 s0  22.0: crash s  11.1  v 1.53  err 6.98 / 7.69 m  q 0.18  t 27.7 s
+  ep 20 s0  23.1: crash s  11.2  v 1.56  err 9.81 / 10.08 m  q 0.03  t 13.0 s
+  ep 22 s0  25.4: crash s  29.6  v 1.82  err 15.36 / 15.45 m  q 0.06  t 2.1 s
+  ep 23 s0  26.6: crash s   9.5  v 3.29  err 5.68 / 5.68 m  q 0.08  t 11.5 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.13 / 0.13 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s  11.1  v 1.41  err 7.39 / 7.76 m  q 0.05  t 12.2 s
+  ep 26 s0  30.1: crash s  10.5  v 1.48  err 7.42 / 7.56 m  q 0.04  t 10.6 s
+  ep 28 s0  32.4: crash s  26.7  v 4.01  err 14.04 / 14.04 m  q 0.10  t 12.6 s
+  ep 29 s0  33.5: crash s  11.1  v 1.50  err 9.99 / 10.09 m  q 0.03  t 9.9 s
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.13 / 0.14 m  q 1.00  t 0.0 s
+  ep 32 s0  37.0: crash s  26.9  v 4.84  err 1.74 / 2.85 m  q 0.21  t 26.6 s
+  ep 34 s0  39.3: crash s  11.2  v 1.44  err 6.51 / 7.36 m  q 0.05  t 22.3 s
+  ep 35 s0  40.5: crash s  11.1  v 1.42  err 0.06 / 8.31 m  q 0.18  t 8.4 s
+  ep 36 s0  41.6: crash s   9.6  v 3.39  err 5.87 / 5.87 m  q 0.06  t 20.9 s
+  ep 37 s0  42.8: crash s  11.1  v 1.31  err 6.43 / 7.72 m  q 0.03  t 7.8 s
+  ep 39 s0  45.1: crash s  10.2  v 1.90  err 7.30 / 7.30 m  q 0.40  t 20.7 s
+  ep 40 s0  46.3: crash s   8.9  v 3.27  err 4.42 / 4.42 m  q 0.13  t 19.5 s
+  ep 42 s0  48.6: crash s  10.6  v 1.56  err 7.61 / 7.61 m  q 0.02  t 6.8 s
+  ep 45 s0  52.0: crash s  11.8  v 1.99  err 5.65 / 7.19 m  q 0.12  t 6.5 s
+  30 crashes, 26 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [1, 4, 14, 0, 0, 7, 2, 1, 0, 0, 0, 1]
+== it2343: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 2.62 / 2.62 m  q 0.60  t 0.0 s
+  ep  1 s0   1.2: crash s   9.2  v 3.10  err 0.12 / 3.99 m  q 0.45  t 29.7 s  (BC ok)
+  ep  2 s0   2.3: crash s  29.8  v 3.16  err 19.27 / 19.27 m  q 0.00  t 7.1 s
+  ep  3 s0   3.5: crash s   9.4  v 2.94  err 5.45 / 5.45 m  q 0.09  t 2.5 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.24 / 0.24 m  q 1.00  t 0.0 s
+  ep  8 s0   9.3: crash s  27.3  v 3.55  err 3.90 / 4.41 m  q 0.05  t 31.2 s  (BC ok)
+  ep 10 s0  11.6: crash s   8.5  v 2.02  err 3.28 / 3.28 m  q 0.10  t 13.0 s  (BC ok)
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.06 / 0.06 m  q 1.00  t 0.0 s
+  ep 15 s0  17.3: crash s   9.6  v 3.84  err 0.11 / 4.70 m  q 0.41  t 12.2 s
+  ep 16 s0  18.5: crash s   8.5  v 1.37  err 3.94 / 3.94 m  q 0.30  t 12.1 s
+  ep 17 s0  19.7: crash s   8.4  v 1.38  err 0.29 / 3.68 m  q 0.42  t 11.8 s
+  ep 19 s0  22.0: crash s   8.6  v 2.00  err 4.40 / 4.40 m  q 0.36  t 24.6 s
+  ep 22 s0  25.4: crash s   0.9  v 2.48  err 17.49 / 17.98 m  q 0.03  t 9.6 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.13 / 0.13 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s   7.8  v 1.62  err 2.82 / 2.82 m  q 0.39  t 9.8 s
+  ep 26 s0  30.1: crash s   8.4  v 1.36  err 3.90 / 3.90 m  q 0.45  t 9.0 s
+  ep 27 s0  31.2: crash s   8.4  v 1.44  err 0.33 / 3.59 m  q 0.43  t 9.4 s  (BC ok)
+  ep 28 s0  32.4: crash s   8.4  v 1.61  err 0.23 / 3.59 m  q 0.46  t 8.4 s
+  ep 29 s0  33.5: crash s   3.3  v 3.58  err 0.49 / 0.60 m  q 0.14  t 34.2 s
+  ep 30 s0  34.7: crash s   8.2  v 1.41  err 3.78 / 3.78 m  q 0.43  t 21.2 s  (BC ok)
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.13 / 0.14 m  q 1.00  t 0.0 s
+  ep 32 s0  37.0: crash s   3.4  v 3.53  err 0.13 / 0.56 m  q 0.15  t 5.2 s
+  ep 35 s0  40.5: crash s   8.1  v 1.34  err 3.21 / 3.21 m  q 0.26  t 19.2 s
+  ep 36 s0  41.6: crash s   4.7  v 2.02  err 0.61 / 0.62 m  q 0.57  t 5.1 s
+  ep 37 s0  42.8: crash s   8.6  v 1.94  err 0.17 / 3.96 m  q 0.42  t 19.5 s
+  ep 39 s0  45.1: crash s   8.4  v 1.34  err 3.89 / 3.89 m  q 0.38  t 5.9 s
+  ep 40 s0  46.3: crash s   8.7  v 2.60  err 0.16 / 4.18 m  q 0.51  t 18.9 s
+  ep 41 s0  47.4: crash s   3.3  v 3.42  err 0.44 / 0.61 m  q 0.16  t 3.7 s  (BC ok)
+  ep 42 s0  48.6: crash s   8.0  v 1.25  err 3.11 / 3.11 m  q 0.06  t 5.3 s
+  ep 43 s0  49.7: crash s   9.2  v 2.15  err 5.01 / 5.07 m  q 0.40  t 5.6 s  (BC ok)
+  ep 44 s0  50.9: crash s   4.7  v 2.16  err 0.61 / 0.62 m  q 0.55  t 3.6 s  (BC ok)
+  ep 46 s0  53.2: crash s   3.4  v 3.55  err 0.47 / 0.62 m  q 0.14  t 2.6 s  (BC ok)
+  32 crashes, 28 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [8, 19, 1, 0, 0, 3, 0, 1, 0, 0, 0, 0]
+== q0.5: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 2.62 / 2.62 m  q 0.60  t 0.0 s
+  ep  2 s0   2.3: crash s  26.9  v 5.65  err 0.24 / 7.18 m  q 0.00  t 6.4 s
+  ep  3 s0   3.5: crash s   8.9  v 3.48  err 4.64 / 4.77 m  q 0.27  t 2.2 s
+  ep  5 s0   5.8: crash s   8.9  v 3.22  err 4.35 / 4.50 m  q 0.37  t 15.5 s  (BC ok)
+  ep  6 s0   6.9: crash s   9.5  v 3.24  err 5.61 / 5.61 m  q 0.09  t 29.0 s  (BC ok)
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.24 / 0.24 m  q 1.00  t 0.0 s
+  ep  8 s0   9.3: crash s  11.2  v 1.31  err 6.41 / 7.49 m  q 0.04  t 30.0 s  (BC ok)
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.06 / 0.06 m  q 1.00  t 0.0 s
+  ep 12 s0  13.9: crash s  11.1  v 2.12  err 6.34 / 6.34 m  q 0.14  t 29.4 s  (BC ok)
+  ep 13 s0  15.0: crash s  26.3  v 4.69  err 7.37 / 8.25 m  q 0.00  t 16.2 s
+  ep 15 s0  17.3: crash s  26.4  v 5.01  err 8.10 / 8.12 m  q 0.00  t 15.8 s
+  ep 16 s0  18.5: crash s  32.2  v 1.46  err 13.62 / 17.61 m  q 0.13  t 18.4 s
+  ep 17 s0  19.7: crash s   9.5  v 3.17  err 5.60 / 5.60 m  q 0.09  t 25.7 s
+  ep 20 s0  23.1: crash s   9.6  v 3.37  err 5.79 / 5.79 m  q 0.07  t 25.9 s
+  ep 22 s0  25.4: crash s  29.6  v 1.72  err 15.77 / 15.96 m  q 0.24  t 2.1 s
+  ep 23 s0  26.6: crash s  10.3  v 1.72  err 7.02 / 7.37 m  q 0.05  t 12.6 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.13 / 0.13 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s  10.3  v 1.65  err 7.48 / 7.48 m  q 0.06  t 11.0 s
+  ep 28 s0  32.4: crash s  26.8  v 5.84  err 16.23 / 16.23 m  q 0.06  t 25.6 s
+  ep 30 s0  34.7: crash s  32.4  v 2.11  err 15.23 / 18.10 m  q 0.05  t 28.1 s  (BC ok)
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.13 / 0.14 m  q 1.00  t 0.0 s
+  ep 34 s0  39.3: crash s  11.1  v 1.34  err 6.99 / 7.56 m  q 0.17  t 8.3 s
+  ep 35 s0  40.5: crash s  11.2  v 1.34  err 6.35 / 7.35 m  q 0.05  t 22.2 s
+  ep 37 s0  42.8: crash s  11.2  v 1.31  err 6.77 / 7.47 m  q 0.03  t 21.7 s
+  ep 38 s0  43.9: crash s  28.6  v 4.36  err 10.36 / 10.36 m  q 0.00  t 23.8 s  (BC ok)
+  ep 39 s0  45.1: crash s  11.1  v 1.30  err 6.44 / 7.73 m  q 0.03  t 7.4 s
+  ep 40 s0  46.3: crash s  26.9  v 5.19  err 6.98 / 6.98 m  q 0.00  t 9.9 s
+  ep 42 s0  48.6: crash s  11.1  v 1.35  err 6.98 / 7.72 m  q 0.03  t 20.5 s
+  ep 44 s0  50.9: crash s  10.6  v 1.54  err 8.44 / 8.44 m  q 0.00  t 19.4 s  (BC ok)
+  ep 45 s0  52.0: crash s  11.8  v 1.95  err 5.67 / 7.01 m  q 0.13  t 20.5 s
+  ep 46 s0  53.2: crash s   9.2  v 2.59  err 3.03 / 3.74 m  q 0.27  t 5.8 s  (BC ok)
+  ep 47 s0  54.3: crash s  26.8  v 5.78  err 0.30 / 7.28 m  q 0.01  t 7.6 s  (BC ok)
+  32 crashes, 28 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [1, 7, 12, 0, 0, 9, 2, 1, 0, 0, 0, 0]
+
+by track position (5 m bins): share of steps with loc error > 0.3 m, mean speed, per policy
+  BC      err>0.3:   48   71   36   23   18   22   22    8   28    9    4    3
+  BC      speed  :  2.8  3.0  2.9  6.5  6.9  3.8  2.8  3.3  6.3  7.1  4.5  2.9
+  it2343  err>0.3:   53   44    8   10    5    8    7    2   20    3    1    1
+  it2343  speed  :  2.9  3.1  3.3  6.5  6.8  3.7  2.9  3.5  6.8  7.1  4.6  3.1
+  q0.5    err>0.3:   48   75   38   28   22   16   10    7   22    8    3    1
+  q0.5    speed  :  2.8  3.0  2.9  6.5  6.9  3.7  2.8  3.5  6.7  7.1  4.6  3.0
+  bins s:    0    5   10   15   20   25   30   35   40   45   50   55

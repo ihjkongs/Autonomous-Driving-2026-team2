@@ -1,0 +1,15 @@
+v9 log idle 30 min, starting v10
+v9:  | v10 start 15:06
+teacher check 15:06
+teacher check done 15:59
+pool: crash 1/96 | L 1/21 S 0/47 orig 0/28 | lap2 13.26 (n 95) speed 4.13 | crashed on ['QUAL1201L14']
+W1207c: crash 1/96 | QUAL1201W1207c 1/96 | lap2 13.62 (n 95) speed 3.98 | crashed on ['QUAL1201W1207c']
+bc start 15:59
+bc process gone 18:48
+ppo done 19:10
+ppo b start 20:35
+ppo b done 22:23
+select start 22:24
+select done 22:35
+car_sim start 22:41
+car_sim done 22:43

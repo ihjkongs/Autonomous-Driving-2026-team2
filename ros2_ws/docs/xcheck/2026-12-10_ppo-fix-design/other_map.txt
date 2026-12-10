@@ -1,0 +1,6 @@
+Austin       BC         end 23/24 (contact 15)  mean progress 77 m in 20 s  speed 3.70 m/s
+Austin       cand g0.5  end 24/24 (contact  7)  mean progress 50 m in 12 s  speed 4.32 m/s
+Austin       PPO g1     end 24/24 (contact 16)  mean progress 40 m in 8 s  speed 4.77 m/s
+Spielberg    BC         end  2/24 (contact  2)  mean progress 147 m in 48 s  speed 3.04 m/s
+Spielberg    cand g0.5  end  4/24 (contact  4)  mean progress 172 m in 48 s  speed 3.58 m/s
+Spielberg    PPO g1     end 12/24 (contact 11)  mean progress 157 m in 37 s  speed 4.22 m/s

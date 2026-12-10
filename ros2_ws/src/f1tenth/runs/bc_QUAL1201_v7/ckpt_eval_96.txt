@@ -1,0 +1,11 @@
+v6 final   crash  6/96  by delay {0: '3/31', 1: '0/25', 2: '3/40'}  lap2 mean 14.45 best 13.95 (n 90)  alat99 mean 9.4 max 11.5
+v7 BC      crash  2/96  by delay {0: '2/31', 1: '0/25', 2: '0/40'}  lap2 mean 14.58 best 14.05 (n 94)  alat99 mean 9.8 max 11.8
+v7 it650   crash  2/96  by delay {0: '1/31', 1: '0/25', 2: '1/40'}  lap2 mean 15.02 best 14.25 (n 94)  alat99 mean 11.7 max 15.6
+v7 it1000  crash  4/96  by delay {0: '2/31', 1: '0/25', 2: '2/40'}  lap2 mean 14.47 best 13.60 (n 92)  alat99 mean 11.4 max 14.9
+v7 it1100  crash  4/96  by delay {0: '0/31', 1: '1/25', 2: '3/40'}  lap2 mean 14.42 best 13.68 (n 92)  alat99 mean 10.5 max 14.1
+v7 it1200  crash  4/96  by delay {0: '0/31', 1: '1/25', 2: '3/40'}  lap2 mean 14.28 best 13.35 (n 92)  alat99 mean 10.6 max 13.9
+v7 it1300  crash  4/96  by delay {0: '3/31', 1: '0/25', 2: '1/40'}  lap2 mean 14.15 best 13.30 (n 92)  alat99 mean 10.3 max 11.7
+v7 it1425  crash  8/96  by delay {0: '3/31', 1: '2/25', 2: '3/40'}  lap2 mean 14.22 best 13.33 (n 88)  alat99 mean 10.5 max 13.4
+v7 it1450  crash  8/96  by delay {0: '3/31', 1: '3/25', 2: '2/40'}  lap2 mean 14.33 best 13.33 (n 88)  alat99 mean 10.8 max 13.5
+v7 it1464  crash  8/96  by delay {0: '4/31', 1: '2/25', 2: '2/40'}  lap2 mean 14.32 best 13.40 (n 88)  alat99 mean 10.6 max 13.3
+

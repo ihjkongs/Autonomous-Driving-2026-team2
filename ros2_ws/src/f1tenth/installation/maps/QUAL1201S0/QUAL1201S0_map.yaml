@@ -1,0 +1,10 @@
+free_thresh: 0.196
+image: QUAL1201S0_map.png
+negate: 0
+occupied_thresh: 0.45
+origin:
+- -2.0863
+- -7.0348
+- 0.0
+resolution: 0.025
+width: 1.38

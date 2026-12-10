@@ -1,0 +1,7 @@
+image: QUAL1201_map.png
+resolution: 0.050000
+origin: [-2.0863, -7.0348, 0.000000]
+negate: 0
+occupied_thresh: 0.45
+free_thresh: 0.196
+width: 1.38

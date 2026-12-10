@@ -1,0 +1,161 @@
+{
+ "clean": {
+  "expert": {
+   "crash": false,
+   "laps": [
+    17.25,
+    16.98
+   ]
+  },
+  "bc_v2": {
+   "crash": false,
+   "laps": [
+    17.2,
+    17.0
+   ]
+  },
+  "res_v2": {
+   "crash": false,
+   "laps": [
+    15.88,
+    15.6
+   ]
+  },
+  "res_v3": {
+   "crash": false,
+   "laps": [
+    15.7,
+    15.4
+   ]
+  }
+ },
+ "stale": {
+  "bc_v2": {
+   "crash": false,
+   "laps": [
+    17.03,
+    16.88
+   ],
+   "progress": 114.5
+  },
+  "res_v2": {
+   "crash": false,
+   "laps": [
+    16.38,
+    15.93
+   ],
+   "progress": 118.3
+  },
+  "res_v3": {
+   "crash": false,
+   "laps": [
+    16.03,
+    15.53
+   ],
+   "progress": 121.2
+  }
+ },
+ "faults_1": {
+  "bc_v2": {
+   "crash": false,
+   "laps": [
+    17.23,
+    16.93
+   ],
+   "progress": 113.7
+  },
+  "res_v2": {
+   "crash": false,
+   "laps": [
+    15.9,
+    15.58
+   ],
+   "progress": 121.6
+  },
+  "res_v3": {
+   "crash": false,
+   "laps": [
+    15.73,
+    15.43
+   ],
+   "progress": 122.5
+  },
+  "fault_list": [
+   {
+    "s": 33.0,
+    "mode": "glitch",
+    "dur": 0.4,
+    "off": [
+     0.45,
+     0.1,
+     0.05
+    ],
+    "q": 0.5
+   },
+   {
+    "s": 2.0,
+    "mode": "glitch",
+    "dur": 0.3,
+    "off": [
+     -0.4,
+     0.05,
+     -0.05
+    ],
+    "q": 0.5
+   },
+   {
+    "s": 65.82233025252494,
+    "mode": "lost",
+    "dur": 1.2,
+    "off": [
+     2.0,
+     0.15,
+     0.3
+    ],
+    "q": 0.75
+   }
+  ]
+ },
+ "wrong_start_1": {
+  "bc_v2": {
+   "crash": true,
+   "laps": [],
+   "progress": 6.1
+  },
+  "res_v2": {
+   "crash": true,
+   "laps": [],
+   "progress": 6.1
+  },
+  "res_v3": {
+   "crash": false,
+   "laps": [
+    17.2,
+    15.4
+   ],
+   "progress": 121.8
+  }
+ },
+ "wrong_start_2": {
+  "bc_v2": {
+   "crash": false,
+   "laps": [
+    18.28
+   ],
+   "progress": 110.7
+  },
+  "res_v2": {
+   "crash": false,
+   "laps": [
+    17.25,
+    15.58
+   ],
+   "progress": 124.5
+  },
+  "res_v3": {
+   "crash": true,
+   "laps": [],
+   "progress": 10.6
+  }
+ }
+}

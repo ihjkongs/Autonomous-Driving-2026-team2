@@ -1,0 +1,4 @@
+no_rand seed 0: crash False at s 43.5 | laps [13.4, 13.15] | delay 0 steer x1.00 | wall p1 0.25 m | mpc fails 0 | 67 s
+v4 seed 0: crash False at s 4.9 | laps [13.32, 13.05] | delay 1 steer x1.09 | wall p1 0.25 m | mpc fails 0 | 80 s
+v4 seed 1: crash False at s 32.1 | laps [14.4, 13.58] | delay 1 steer x0.91 | wall p1 0.25 m | mpc fails 0 | 84 s
+v4 seed 2: crash False at s 27.2 | laps [13.42, 13.15] | delay 1 steer x0.98 | wall p1 0.25 m | mpc fails 0 | 79 s

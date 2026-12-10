@@ -1,5 +1,0 @@
-lat4_look09: {lateral_acceleration: 4.0, tlad: 0.9, max_lookahead: 1.2}
-lat4p5_look09: {lateral_acceleration: 4.5, tlad: 0.9, max_lookahead: 1.2}
-lat5_look09: {lateral_acceleration: 5.0, tlad: 0.9, max_lookahead: 1.2}
-lat5p3_look09: {lateral_acceleration: 5.3, tlad: 0.9, max_lookahead: 1.2}
-lat6_look09: {lateral_acceleration: 6.0, tlad: 0.9, max_lookahead: 1.2}

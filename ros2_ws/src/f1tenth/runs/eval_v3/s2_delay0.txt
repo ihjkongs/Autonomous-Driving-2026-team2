@@ -1,0 +1,4 @@
+QUAL1201_v3/residual_A/ckpt/it1464/policy.npz delay 0 crash 10/48 s [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+QUAL1201_v3/residual_A/ckpt/it1400/policy.npz delay 0 crash 10/48 s [39, 39, 39, 39, 39, 39, 39, 39, 39, 39]
+QUAL1201_v3/residual_B/ckpt/it1300/policy.npz delay 0 crash 0/48 s []
+runs/bc_QUAL1201_v3/residual/policy.npz delay 0 crash 0/48 s []

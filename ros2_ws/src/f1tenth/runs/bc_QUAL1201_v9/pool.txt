@@ -1,0 +1,49 @@
+QUAL1201S0: dents 12, panels (s, side, r, depth) []
+QUAL1201S1: dents 12, panels (s, side, r, depth) []
+QUAL1201S2: dents 12, panels (s, side, r, depth) []
+QUAL1201S3: dents 12, panels (s, side, r, depth) []
+QUAL1201S4: dents 12, panels (s, side, r, depth) []
+QUAL1201S5: dents 12, panels (s, side, r, depth) []
+QUAL1201S6: dents 12, panels (s, side, r, depth) []
+QUAL1201S7: dents 12, panels (s, side, r, depth) []
+QUAL1201S8: dents 12, panels (s, side, r, depth) []
+QUAL1201S9: dents 12, panels (s, side, r, depth) []
+QUAL1201S10: dents 12, panels (s, side, r, depth) []
+QUAL1201S11: dents 12, panels (s, side, r, depth) []
+QUAL1201S12: dents 12, panels (s, side, r, depth) []
+QUAL1201S13: dents 12, panels (s, side, r, depth) []
+QUAL1201S14: dents 12, panels (s, side, r, depth) []
+QUAL1201S15: dents 12, panels (s, side, r, depth) []
+QUAL1201L0: dents 12, panels (s, side, r, depth) [(6.69494, -1.0, 0.42, 0.7), (19.38832, 1.0, 0.35, 0.7)]
+QUAL1201L1: dents 12, panels (s, side, r, depth) [(54.67012, 1.0, 0.31, 0.243), (11.19156, -1.0, 0.35, 0.7)]
+QUAL1201L2: dents 12, panels (s, side, r, depth) [(19.28835, -1.0, 0.4, 0.642), (29.78332, 1.0, 0.31, 0.245)]
+QUAL1201L3: dents 12, panels (s, side, r, depth) [(3.09797, 1.0, 0.36, 0.213), (50.37262, 1.0, 0.29, 0.56)]
+QUAL1201L4: dents 12, panels (s, side, r, depth) [(53.2717, 1.0, 0.27, 0.229)]
+QUAL1201L5: dents 12, panels (s, side, r, depth) [(35.57842, 1.0, 0.36, 0.286)]
+QUAL1201L6: dents 12, panels (s, side, r, depth) [(54.07105, 1.0, 0.36, 0.252)]
+QUAL1201L7: dents 12, panels (s, side, r, depth) [(32.68077, -1.0, 0.36, 0.315), (14.9896, -1.0, 0.28, 0.605)]
+QUAL1201L8: dents 12, panels (s, side, r, depth) [(51.97215, -1.0, 0.44, 0.471), (37.6764, 1.0, 0.42, 0.448)]
+QUAL1201L9: dents 12, panels (s, side, r, depth) [(34.07959, -1.0, 0.37, 0.431), (20.0881, 1.0, 0.29, 0.7)]
+QUAL1201L10: dents 12, panels (s, side, r, depth) [(48.97302, -1.0, 0.31, 0.358)]
+QUAL1201L11: dents 12, panels (s, side, r, depth) [(31.6817, 1.0, 0.39, 0.56)]
+QUAL1201L12: dents 12, panels (s, side, r, depth) [(45.27409, 1.0, 0.32, 0.693), (4.09719, -1.0, 0.26, 0.186)]
+QUAL1201L13: dents 12, panels (s, side, r, depth) [(21.38772, 1.0, 0.38, 0.591), (50.17267, -1.0, 0.27, 0.468)]
+QUAL1201L14: dents 12, panels (s, side, r, depth) [(12.99018, -1.0, 0.27, 0.417)]
+QUAL1201L15: dents 12, panels (s, side, r, depth) [(31.5818, -1.0, 0.29, 0.271), (39.27583, 1.0, 0.38, 0.7)]
+QUAL1201L0 line covered at s - | line clearance min 0.26 | free width min 0.68
+QUAL1201L1 line covered at s - | line clearance min 0.07 | free width min 0.61
+QUAL1201L2 line covered at s [19, 20] | line clearance min -0.28 | free width min 0.67
+QUAL1201L3 line covered at s - | line clearance min 0.07 | free width min 0.66
+QUAL1201L4 line covered at s - | line clearance min 0.26 | free width min 0.70
+QUAL1201L5 line covered at s [35] | line clearance min -0.03 | free width min 0.69
+QUAL1201L6 line covered at s - | line clearance min 0.21 | free width min 0.66
+QUAL1201L7 line covered at s [32, 33] | line clearance min -0.02 | free width min 0.74
+QUAL1201L8 line covered at s [52] | line clearance min -0.08 | free width min 0.68
+QUAL1201L9 line covered at s - | line clearance min 0.04 | free width min 0.69
+QUAL1201L10 line covered at s - | line clearance min 0.18 | free width min 0.69
+QUAL1201L11 line covered at s - | line clearance min 0.21 | free width min 0.67
+QUAL1201L12 line covered at s - | line clearance min 0.10 | free width min 0.66
+QUAL1201L13 line covered at s [21] | line clearance min -0.04 | free width min 0.73
+QUAL1201L14 line covered at s [13] | line clearance min -0.12 | free width min 0.71
+QUAL1201L15 line covered at s - | line clearance min 0.06 | free width min 0.67
+large maps: line covered 6 / 16, line clearance < 0.15 m (car half width) 5 / 16

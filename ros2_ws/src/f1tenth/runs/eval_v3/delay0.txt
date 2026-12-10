@@ -1,0 +1,4 @@
+runs/bc_QUAL1201_v3/residual_priv/policy.npz delay 0 crash 8/48 s38.4 v0.0 ss0.92 as1.04 k543 s38.2 v0.0 ss0.92 as0.99 k799 s38.4 v0.0 ss0.91 as1.07 k329 s38.4 v0.0 ss0.92 as0.91 k207 s38.2 v0.0 ss0.91 as1.03 k320 s38.4 v0.0 ss0.91 as1.08 k364 s38.2 v0.0 ss0.91 as1.02 k978 s38.4 v0.0 ss0.91 as0.91 k437
+runs/bc_QUAL1201_v3/residual_priv/policy.npz delay 1 crash 0/48 
+runs/bc_QUAL1201_loc2/residual/policy.npz delay 0 crash 0/48 
+runs/bc_QUAL1201_loc2/residual/policy.npz delay 1 crash 1/48 s1.1 v0.0 ss0.92 as0.97 k92

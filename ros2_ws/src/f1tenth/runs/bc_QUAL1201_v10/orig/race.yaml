@@ -1,0 +1,21 @@
+race_node:
+  ros__parameters:
+    sim_path: src/f1tenth                            # f1tenth project, relative to where ros2 launch is run (ws root)
+    map: installation/maps/QUAL1201                  # <MAP_DIR>/<NAME>; must match today's course (re-map if panels moved)
+    raceline: ''                                     # '' = <map>/<NAME>_raceline.csv (v6's line: 100% steering, accel 5 / brake 6 / 8 m/s); v4 needs ..._raceline_acc5.csv, v3 ..._raceline_acc35.csv
+    policy: runs/bc_QUAL1201_v6/residual/policy.npz   # v6 = MPC teacher (12/09); v4 + _acc5 line = previous, slower but proven
+    hits: ''                                         # '' = <NAME>_hits.npz next to the map; 'none' = map image only;
+                                                     # or a SLAM prefix, e.g. installation/maps/QUAL1201/QUAL1201_1207
+    start_pose: [0.0]                                # rough start [x, y, yaw] in the map frame (write decimals: [3.0, 1.2, 0.0]); [0.0] = unused
+    start_s: -1.0                                    # or rough start as m along the racing line (e.g. 18.0); < 0 = unused
+                                                     # QUAL1201: the two long straights look the same, name the right one
+    init_win: [1.0, 0.5]                             # first scan is searched +-1 m, +-0.5 rad around the start
+    v_limit: 8.0                                     # cap on the real target speed (m/s); 8.0 = car top speed the sim trains with (12/09); lower for first tests; 0 = none
+    lost_stop_time: 0.0                              # stop when quality < 0.1 for this long (s); 0 = never
+    autostart: false                                 # false: wait for `ros2 topic pub --once /race_enable std_msgs/Bool "{data: true}"`
+    erpm_per_mps: 2950.0                             # measured ERPM per real m/s
+    speed_to_erpm_gain: 3350.0                       # must equal vesc.yaml
+    steer_lag: 0.15
+    lidar_x: 0.13                                    # base_link -> laser
+    beam_step: 3                                     # localizer uses every n-th beam; raise to 4-5 if compute > 20 ms (log)
+    reloc: true                                      # wrong-lock check along the racing line (+1-2 ms per scan)

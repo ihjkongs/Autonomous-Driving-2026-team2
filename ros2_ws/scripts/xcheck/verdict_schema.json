@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "issues", "agreements", "unverified", "independent_view"],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "REVISE", "FAIL"],
+      "description": "critical 이슈가 하나라도 있으면 FAIL, major가 있으면 REVISE, 그 밖에는 PASS"
+    },
+    "summary": {
+      "type": "string",
+      "description": "판정 이유를 3문장 안으로"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "target", "problem", "evidence", "suggestion"],
+        "properties": {
+          "id": {"type": "string", "description": "I1, I2, ..."},
+          "severity": {"type": "string", "enum": ["critical", "major", "minor"]},
+          "target": {"type": "string", "description": "문제 삼는 주장 번호 또는 파일:줄"},
+          "problem": {"type": "string"},
+          "evidence": {"type": "string", "description": "직접 연 파일:줄, 돌린 명령과 그 출력 값"},
+          "suggestion": {"type": "string"}
+        }
+      }
+    },
+    "agreements": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "직접 확인해서 맞다고 본 주장 (번호와 확인 방법)"
+    },
+    "unverified": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "확인하지 못한 주장과 그 이유"
+    },
+    "independent_view": {
+      "type": "string",
+      "description": "Claude와 다르게 접근했을 지점. 없으면 빈 문자열"
+    }
+  }
+}

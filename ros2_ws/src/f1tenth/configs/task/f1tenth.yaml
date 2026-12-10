@@ -1,0 +1,44 @@
+# base
+map: null
+max_episode_steps: 1000
+obs_dim: 1080
+action_dim: 2
+show_centerline: false
+
+# env configs
+timestep: 0.025      # control period (policy acts at the LiDAR rate)
+physics_substeps: 2  # physics runs at timestep / 2: the gym's vehicle model is unstable at low speed with 25 ms steps
+min_speed: 1.0
+max_speed: 8.5     # command limit (was 4.0); real speed = command * 3350/2950 on the car
+real_v_max: 8.0    # racing/env.py caps the speed command here (12/09 car top speed); max_speed stays 8.5 so the
+                   # policies' action scale is unchanged (car: race.yaml v_limit 8.0 does the same)
+max_steer: 0.48     # calibration
+# real-car steering limit (utils/env.py): steering is clipped so the sim turns no more than the
+# real car does at the current speed. Real effective full-lock steering (12/07 SLAM, includes tyre
+# slip): 0.442 rad @1.3 m/s, 0.338 @2.1, 0.311 @2.7, 0.293 @3.5. The sim model adds its own
+# understeer (turns ~92% of the command at 2.6 m/s), so the clip values below are the sim commands
+# that give those real angles (tools/mapping/README.md). Without the clip the sim corners far better than the car.
+real_steer: true
+real_steer_v: [0.0, 1.3, 2.1, 2.7, 3.5]          # m/s (flat above the last value)
+real_steer_rad: [0.48, 0.48, 0.364, 0.34, 0.331]  # sim steering command limit (rad)
+real_steer_rand: 0.1                              # per-episode scale of the table, +-10%
+# real-car grip (utils/env.py, 12/09): steering is also clipped to the angle that gives real_grip m/s^2 of lateral
+# acceleration in the sim model's steady state. Real data (m24slam bag, wheel speed, 0.1-0.2 s average): p99 9.5-9.7,
+# max 9.9-10.1 at full lock at 3-4 m/s; no hard cornering above 4 m/s was logged. The video only gives >= 9.
+# Without it the linear sim tyres allow 15-20 m/s^2 above 4 m/s (the MPC teacher weaved at that with 100 ms delay).
+real_grip: 9.5                                    # m/s^2 (12/09: 9.2 -> 9.5, the cleanest bag reaches 9.5-10 at full lock, 3-4 m/s)
+real_grip_rand: 0.07                              # per-episode scale, +-7%
+# real-car acceleration limit (utils/env.py): the sim car would accelerate and brake at a_max
+# (9.51 m/s^2, dynamic.yaml); the real car does ~3 accelerating and ~4 braking (12/07 SLAM:
+# median 2.6 / p90 3.3 accelerating, median 3.6 / p90 5.2 braking).
+real_accel: true
+real_a_acc: 5.0                                   # m/s^2 (12/09, was 3.5; 3.0 before 12/08)
+real_a_brk: 6.0                                   # m/s^2 (12/09, was 5.5; 4.0 before 12/08)
+real_accel_rand: 0.1                              # per-episode scale of both limits, +-10%
+control_input: ["speed", "steering_angle"]
+observation_config: {"type": "original"}
+reset_config: {"type": "cl_random_static"}
+
+# etc
+num_agents: 1
+ego_idx: 0

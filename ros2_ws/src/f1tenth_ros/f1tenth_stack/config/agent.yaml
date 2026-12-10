@@ -1,0 +1,14 @@
+agent_node:
+  ros__parameters:
+    name: 
+    algo_idx: 
+    scan_topic: scan
+    drive_topic: drive
+    # steering-dependent speed cap: real speed <= sqrt(a_lat_max * wheelbase / tan|steer|)
+    # speed_to_erpm_gain must match vesc.yaml (real speed = command * gain / 2950)
+    speed_cap.enabled: false  # off: the 3.5 m/s^2 grip estimate it was built on was too low (SLAM 12/07: 5.5-9 m/s^2)
+    speed_cap.a_lat_max: 6.0
+    speed_cap.wheelbase: 0.33
+    speed_cap.speed_to_erpm_gain: 3350.0
+    speed_cap.min_cap: 2.0
+    speed_cap.steer_deadband: 0.02

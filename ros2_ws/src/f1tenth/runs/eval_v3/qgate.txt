@@ -1,0 +1,14 @@
+== preset v3 runs/bc_QUAL1201_v3/residual/policy.npz
+  none      crash  30/192  {'wrong_start': 10, 'loc_fault': 15, 'first_2s': 4, 'clean': 1}  lap2 15.89  capped 0.0% of steps
+  q.5_v2.5  crash  20/192  {'wrong_start': 6, 'loc_fault': 8, 'first_2s': 4, 'clean': 2}  lap2 16.31  capped 19.0% of steps
+  q.5_v2    crash  19/192  {'wrong_start': 4, 'loc_fault': 7, 'first_2s': 4, 'clean': 4}  lap2 16.32  capped 19.0% of steps
+  q.4_v2.5  crash  22/192  {'wrong_start': 6, 'loc_fault': 9, 'first_2s': 4, 'clean': 3}  lap2 16.22  capped 15.5% of steps
+  q.5_v3    crash  26/192  {'wrong_start': 8, 'loc_fault': 11, 'first_2s': 4, 'clean': 3}  lap2 16.23  capped 19.5% of steps
+  q.6_v2.5  crash  19/192  {'wrong_start': 6, 'loc_fault': 6, 'first_2s': 4, 'clean': 3}  lap2 16.30  capped 20.8% of steps
+== preset default runs/bc_QUAL1201_v3/residual/policy.npz
+  none      crash   5/192  {'wrong_start': 0, 'loc_fault': 2, 'first_2s': 1, 'clean': 2}  lap2 15.82  capped 0.0% of steps
+  q.5_v2.5  crash  11/192  {'wrong_start': 0, 'loc_fault': 5, 'first_2s': 1, 'clean': 5}  lap2 16.18  capped 14.1% of steps
+  q.5_v2    crash  10/192  {'wrong_start': 0, 'loc_fault': 2, 'first_2s': 1, 'clean': 7}  lap2 16.25  capped 14.1% of steps
+  q.4_v2.5  crash  11/192  {'wrong_start': 0, 'loc_fault': 6, 'first_2s': 1, 'clean': 4}  lap2 16.16  capped 11.4% of steps
+  q.5_v3    crash   5/192  {'wrong_start': 0, 'loc_fault': 1, 'first_2s': 1, 'clean': 3}  lap2 16.20  capped 13.5% of steps
+  q.6_v2.5  crash  12/192  {'wrong_start': 0, 'loc_fault': 7, 'first_2s': 1, 'clean': 4}  lap2 16.24  capped 16.2% of steps

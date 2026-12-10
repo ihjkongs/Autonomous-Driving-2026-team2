@@ -1,0 +1,16 @@
+LOC 1.0 bc             crash 11 (collision 10) stale  9/50 other 2/46 | lap2 n 85 mean 14.64 | common 85 diff vs bc +0.000 | mean g 0.00 | alat99 9.9 over_turn 0.0260 over_alat 0.0225
+        paired vs bc: only this 0, only bc 0, both 11
+LOC 1.0 ppo            crash 10 (collision 10) stale 10/50 other 0/46 | lap2 n 86 mean 14.72 | common 78 diff vs bc +0.116 | mean g 1.00 | alat99 8.3 over_turn 0.0040 over_alat 0.0016
+        paired vs bc: only this 7, only bc 8, both 3
+LOC 1.0 const0.5       crash  4 (collision  4) stale  4/50 other 0/46 | lap2 n 93 mean 14.54 | common 84 diff vs bc -0.087 | mean g 0.50 | alat99 8.7 over_turn 0.0092 over_alat 0.0032
+        paired vs bc: only this 2, only bc 9, both 2
+LOC 1.0 const0.3       crash  5 (collision  5) stale  5/50 other 0/46 | lap2 n 92 mean 14.51 | common 84 diff vs bc -0.135 | mean g 0.30 | alat99 9.0 over_turn 0.0149 over_alat 0.0062
+        paired vs bc: only this 2, only bc 8, both 3
+LOC 0.0 bc             crash  2 (collision  2) stale  0/0 other 2/96 | lap2 n 94 mean 14.61 | common 94 diff vs bc +0.000 | mean g 0.00 | alat99 9.6 over_turn 0.0234 over_alat 0.0170
+        paired vs bc: only this 0, only bc 0, both 2
+LOC 0.0 ppo            crash  1 (collision  1) stale  0/0 other 1/96 | lap2 n 95 mean 14.48 | common 94 diff vs bc -0.133 | mean g 1.00 | alat99 8.3 over_turn 0.0018 over_alat 0.0005
+        paired vs bc: only this 0, only bc 1, both 1
+LOC 0.0 const0.5       crash  1 (collision  1) stale  0/0 other 1/96 | lap2 n 95 mean 14.43 | common 94 diff vs bc -0.177 | mean g 0.50 | alat99 8.5 over_turn 0.0077 over_alat 0.0006
+        paired vs bc: only this 0, only bc 1, both 1
+LOC 0.0 const0.3       crash  1 (collision  1) stale  0/0 other 1/96 | lap2 n 95 mean 14.44 | common 94 diff vs bc -0.175 | mean g 0.30 | alat99 8.8 over_turn 0.0138 over_alat 0.0034
+        paired vs bc: only this 0, only bc 1, both 1

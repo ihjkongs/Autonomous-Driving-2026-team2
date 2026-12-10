@@ -1,5 +1,0 @@
-# Python3.8-compatible; the live bridge additionally requires ROS2 packages.
-numpy>=1.19,<1.25
-scipy>=1.5,<1.11
-Pillow>=8,<11
-PyYAML>=5.3,<7

@@ -1,0 +1,33 @@
+--- docs/xcheck/2026-12-09_grip-lap13-analysis/orig/src/f1tenth/tools/mapping/raceline_ocp.py	2026-12-09 16:30:35.199936400 +0900
++++ src/f1tenth/tools/mapping/raceline_ocp.py	2026-12-09 16:35:16.970247900 +0900
+@@ -52,15 +52,24 @@
+         vl[i] = vg[ok].max() if ok.any() else 0.5
+     vl = np.maximum(vl, 0.5)
+     v = vl.copy()
+-    for _ in range(2):
+-        for i in range(1, 2 * n):
++    ak = np.abs(kappa)
++
++    def use(vv, i):
++        # friction use of the OCP constraints: max of lateral acceleration and steering use (k / kmax(v)), both
++        # combine with the longitudinal acceleration as ay^2 + (acc / a_brk)^2 <= 1 and acc <= a_acc (1 - ay^2).
++        # 12/09: was (v / vl)^2, which under-counts where the steering limit binds; the written profile then broke
++        # the OCP's combined constraints by up to 46% (s 28-36, 54 m on QUAL1201)
++        return min(max(vv * vv * ak[i] / a.a_lat, ak[i] / kmax_of_v(vv, a.steer_margin)), 1.0)
++
++    for _ in range(3):
++        for i in range(1, 2 * n):  # accelerating out of k (the OCP applies the limit at the node, with its speed)
+             j, k = i % n, (i - 1) % n
+-            ay = min((v[k] / vl[k]) ** 2, 1.0)
++            ay = use(v[k], k)
+             v[j] = min(v[j], np.sqrt(v[k] ** 2 + 2 * a.a_acc * (1 - ay * ay) * seg[k]))
+-        for i in range(2 * n - 2, -1, -1):
++        for i in range(2 * n - 2, -1, -1):  # braking into k = j + 1 (its speed is already final in this pass)
+             j, k = i % n, (i + 1) % n
+-            ay = min((v[k] / vl[k]) ** 2, 1.0)
+-            v[j] = min(v[j], np.sqrt(v[k] ** 2 + 2 * a.a_brk * np.sqrt(1 - ay * ay) * seg[j]))
++            ay = use(v[k], k)
++            v[j] = min(v[j], np.sqrt(v[k] ** 2 + 2 * a.a_brk * np.sqrt(max(1 - ay * ay, 0.0)) * seg[j]))
+     over = np.abs(kappa) > kmax_of_v(v, a.steer_margin) + 1e-3
+     return dict(xy=xy, kappa=kappa, v=v, seg=seg, T=float(np.sum(seg / v)), over=int(over.sum()))
+ 

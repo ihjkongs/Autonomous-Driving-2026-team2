@@ -1,0 +1,16 @@
+== runs/bc_QUAL1201_v10/policy.npz normal
+crash 0/24, lap 2 mean 13.24 s (24 eps), loc err p50 0.039 m, worst max 0.78 m, compute 2.8 ms
+== runs/bc_QUAL1201_v10/policy.npz mirror
+crash 0/24, lap 2 mean 13.25 s (24 eps), loc err p50 0.039 m, worst max 20.03 m, compute 2.6 ms
+QUAL1201 runs\bc_QUAL1201_v10\policy.npz: end 1/48 (contact 1) lap2 n 47 mean 13.23 | loc err p50 0.039 p99 mean 0.07 worst 0.73 m, time > 0.3 m 0.1% q med 0.90
+   crashed at s0: [28]
+QUAL1201W1207c runs\bc_QUAL1201_v10\policy.npz: end 19/48 (contact 19) lap2 n 32 mean 13.90 | loc err p50 0.078 p99 mean 4.33 worst 19.24 m, time > 0.3 m 17.9% q med 0.84
+   crashed at s0: [0, 1, 2, 6, 8, 13, 14, 22, 24, 28, 30, 31, 36, 37, 39, 46, 49, 50, 52]
+== runs/bc_QUAL1201_v10/residual_priv_b/ckpt/it2343/policy.npz normal
+crash 0/24, lap 2 mean 12.51 s (24 eps), loc err p50 0.039 m, worst max 0.78 m, compute 2.6 ms
+== runs/bc_QUAL1201_v10/residual_priv_b/ckpt/it2343/policy.npz mirror
+crash 0/24, lap 2 mean 12.51 s (24 eps), loc err p50 0.039 m, worst max 20.23 m, compute 2.8 ms
+QUAL1201 runs\bc_QUAL1201_v10\residual_priv_b\ckpt\it2343\policy.npz: end 1/48 (contact 1) lap2 n 47 mean 12.54 | loc err p50 0.039 p99 mean 0.07 worst 0.73 m, time > 0.3 m 0.0% q med 0.90
+   crashed at s0: [28]
+QUAL1201W1207c runs\bc_QUAL1201_v10\residual_priv_b\ckpt\it2343\policy.npz: end 32/48 (contact 32) lap2 n 20 mean 13.26 | loc err p50 0.081 p99 mean 2.76 worst 20.59 m, time > 0.3 m 20.7% q med 0.84
+   crashed at s0: [0, 1, 4, 6, 7, 8, 9, 10, 12, 13, 15, 16, 17, 21, 23, 24, 27, 28, 29, 32, 36, 37, 42, 44, 45, 46, 49, 50, 51, 52, 53, 54]

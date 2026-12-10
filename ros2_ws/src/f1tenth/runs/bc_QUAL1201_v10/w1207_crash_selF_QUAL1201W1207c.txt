@@ -1,0 +1,53 @@
+QUAL1201W1207c, real localizer on the 12/01 map (HITS=installation/maps/QUAL1201/QUAL1201_1207), 48 episodes, v10 line, steer table v10
+crash BC 6/48, q0.5 7/48, q0.5selF 7/48, q0.5selM 7/48
+  BC      crash 6 (at t=0 2), lap2 n 42 mean 13.86 s, residual off 0.0% of steps, alt map 0.0% of steps, switches 0
+  q0.5    crash 7 (at t=0 2), lap2 n 41 mean 13.17 s, residual off 0.6% of steps, alt map 0.0% of steps, switches 0; vs BC: only this 1, only BC 0
+  q0.5selF crash 7 (at t=0 2), lap2 n 41 mean 13.17 s, residual off 0.6% of steps, alt map 0.0% of steps, switches 0; vs BC: only this 1, only BC 0
+  q0.5selM crash 7 (at t=0 2), lap2 n 41 mean 13.17 s, residual off 0.6% of steps, alt map 0.0% of steps, switches 0; vs BC: only this 1, only BC 0
+
+== BC: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 0.02 / 0.02 m  q 1.00  t 0.0 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.04 / 0.04 m  q 1.00  t 0.0 s
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.08 / 0.08 m  q 1.00  t 0.0 s
+  ep 23 s0  26.6: crash s  26.8  v 1.38  err 0.04 / 0.07 m  q 0.99  t 0.3 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.01 / 0.01 m  q 1.00  t 0.0 s
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.05 / 0.05 m  q 1.00  t 0.0 s
+  6 crashes, 0 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [1, 1, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0]
+== q0.5: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 0.02 / 0.02 m  q 1.00  t 0.0 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.04 / 0.04 m  q 1.00  t 0.0 s
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.08 / 0.08 m  q 1.00  t 0.0 s
+  ep 23 s0  26.6: crash s  26.8  v 1.42  err 0.04 / 0.07 m  q 0.99  t 0.3 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.01 / 0.01 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s   3.3  v 3.54  err 0.06 / 0.12 m  q 0.86  t 8.1 s  (BC ok)
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.05 / 0.05 m  q 1.00  t 0.0 s
+  7 crashes, 0 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [2, 1, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0]
+== q0.5selF: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 0.02 / 0.02 m  q 1.00  t 0.0 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.04 / 0.04 m  q 1.00  t 0.0 s
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.08 / 0.08 m  q 1.00  t 0.0 s
+  ep 23 s0  26.6: crash s  26.8  v 1.42  err 0.04 / 0.07 m  q 0.99  t 0.3 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.01 / 0.01 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s   3.3  v 3.54  err 0.06 / 0.12 m  q 0.86  t 8.1 s  (BC ok)
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.05 / 0.05 m  q 1.00  t 0.0 s
+  7 crashes, 0 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [2, 1, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0]
+== q0.5selM: crashes (s along line at the crash, speed, loc error at crash / max in last 1 s, quality, time since start)
+  ep  0 s0   0.0: crash s   0.0  v 0.08  err 0.02 / 0.02 m  q 1.00  t 0.0 s
+  ep  7 s0   8.1: crash s   8.1  v 0.08  err 0.04 / 0.04 m  q 1.00  t 0.0 s
+  ep 11 s0  12.7: crash s  12.7  v 0.00  err 0.08 / 0.08 m  q 1.00  t 0.0 s
+  ep 23 s0  26.6: crash s  26.8  v 1.42  err 0.04 / 0.07 m  q 0.99  t 0.3 s
+  ep 24 s0  27.7: crash s  27.7  v 0.00  err 0.01 / 0.01 m  q 1.00  t 0.0 s
+  ep 25 s0  28.9: crash s   3.3  v 3.54  err 0.06 / 0.12 m  q 0.86  t 8.1 s  (BC ok)
+  ep 31 s0  35.8: crash s  35.8  v 0.08  err 0.05 / 0.05 m  q 1.00  t 0.0 s
+  7 crashes, 0 with loc error > 0.3 m in the last 1 s; crash s histogram (5 m bins): [2, 1, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0]
+
+by track position (5 m bins): share of steps with loc error > 0.3 m, mean speed, per policy
+  BC      err>0.3:    0    0    0    0    0    0    0    0    0    0    0    0
+  BC      speed  :  2.7  3.4  3.1  6.6  7.2  4.0  2.8  3.3  6.5  7.4  4.5  2.8
+  q0.5    err>0.3:    0    0    0    0    0    0    0    0    0    0    0    0
+  q0.5    speed  :  2.9  3.6  3.4  6.8  7.1  4.0  3.0  3.6  7.0  7.3  4.8  3.2
+  q0.5selF err>0.3:    0    0    0    0    0    0    0    0    0    0    0    0
+  q0.5selF speed  :  2.9  3.6  3.4  6.8  7.1  4.0  3.0  3.6  7.0  7.3  4.8  3.2
+  q0.5selM err>0.3:    0    0    0    0    0    0    0    0    0    0    0    0
+  q0.5selM speed  :  2.9  3.6  3.4  6.8  7.1  4.0  3.0  3.6  7.0  7.3  4.8  3.2
+  bins s:    0    5   10   15   20   25   30   35   40   45   50   55

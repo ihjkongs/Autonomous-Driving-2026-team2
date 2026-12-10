@@ -1,0 +1,16 @@
+LOC 0 walls +- 0 cm BC    end  0 (contact  0) | lap2 n 96 mean 14.79 | common 96 diff vs BC +0.000 | wall dist p1 0.231 m | only this 0 only BC 0
+LOC 0 walls +- 0 cm cand  end  1 (contact  1) | lap2 n 95 mean 14.57 | common 95 diff vs BC -0.211 | wall dist p1 0.234 m | only this 1 only BC 0
+LOC 0 walls +- 5 cm BC    end  1 (contact  1) | lap2 n 95 mean 14.78 | common 95 diff vs BC +0.000 | wall dist p1 0.229 m | only this 0 only BC 0
+LOC 0 walls +- 5 cm cand  end  1 (contact  1) | lap2 n 95 mean 14.57 | common 95 diff vs BC -0.209 | wall dist p1 0.233 m | only this 0 only BC 0
+LOC 0 walls +-10 cm BC    end  0 (contact  0) | lap2 n 96 mean 14.81 | common 96 diff vs BC +0.000 | wall dist p1 0.228 m | only this 0 only BC 0
+LOC 0 walls +-10 cm cand  end  0 (contact  0) | lap2 n 96 mean 14.61 | common 96 diff vs BC -0.203 | wall dist p1 0.230 m | only this 0 only BC 0
+LOC 0 walls +-20 cm BC    end  2 (contact  2) | lap2 n 94 mean 14.82 | common 94 diff vs BC +0.000 | wall dist p1 0.216 m | only this 0 only BC 0
+LOC 0 walls +-20 cm cand  end  6 (contact  6) | lap2 n 90 mean 14.58 | common 90 diff vs BC -0.241 | wall dist p1 0.219 m | only this 4 only BC 0
+LOC 1 walls +- 0 cm BC    end  5 (contact  5) | lap2 n 94 mean 14.82 | common 94 diff vs BC +0.000 | wall dist p1 0.228 m | only this 0 only BC 0
+LOC 1 walls +- 0 cm cand  end  5 (contact  5) | lap2 n 91 mean 14.68 | common 91 diff vs BC -0.139 | wall dist p1 0.230 m | only this 3 only BC 3
+LOC 1 walls +- 5 cm BC    end  6 (contact  6) | lap2 n 93 mean 14.79 | common 93 diff vs BC +0.000 | wall dist p1 0.228 m | only this 0 only BC 0
+LOC 1 walls +- 5 cm cand  end  7 (contact  7) | lap2 n 89 mean 14.66 | common 89 diff vs BC -0.124 | wall dist p1 0.229 m | only this 4 only BC 3
+LOC 1 walls +-10 cm BC    end  5 (contact  5) | lap2 n 92 mean 14.84 | common 92 diff vs BC +0.000 | wall dist p1 0.224 m | only this 0 only BC 0
+LOC 1 walls +-10 cm cand  end  4 (contact  4) | lap2 n 92 mean 14.72 | common 91 diff vs BC -0.129 | wall dist p1 0.226 m | only this 1 only BC 2
+LOC 1 walls +-20 cm BC    end 17 (contact 17) | lap2 n 84 mean 14.86 | common 84 diff vs BC +0.000 | wall dist p1 0.213 m | only this 0 only BC 0
+LOC 1 walls +-20 cm cand  end 10 (contact 10) | lap2 n 87 mean 14.65 | common 81 diff vs BC -0.198 | wall dist p1 0.217 m | only this 2 only BC 9
