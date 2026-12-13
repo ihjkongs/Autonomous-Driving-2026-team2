@@ -1,5 +1,6 @@
 """Independent 50Hz command gate; map matching runs in a different process."""
 import json
+import math
 import time
 from pathlib import Path
 from rclpy.node import Node
@@ -49,7 +50,10 @@ class TrialGuard(Node):
                                ('LIVE' if self.live else 'DRY RUN (no /drive publisher)', self.cap, self.cap*self.gate.ratio))
 
     def on_core(self, m):
-        self.gate.on_core(time.monotonic(), m.state.speed, m.state.fault_code, self.p['vehicle']['erpm_per_mps'])
+        stamp = m.header.stamp.sec+m.header.stamp.nanosec*1e-9
+        source_age_ms = 1000*(self.get_clock().now().nanoseconds/1e9-stamp)
+        self.gate.on_core(time.monotonic(), m.state.speed, m.state.fault_code,
+                          self.p['vehicle']['erpm_per_mps'], source_age_ms=source_age_ms)
 
     def on_candidate(self, m):
         try:
@@ -118,6 +122,15 @@ class TrialGuard(Node):
                           quality=candidate.get('quality'), x=candidate.get('x'), y=candidate.get('y'),
                           yaw=candidate.get('yaw'), s=candidate.get('s'), residual_on=candidate.get('residual_on'),
                           compute_p95_ms=self.gate.timing_p95(), runtime_digest=self.runtime_hash,
+                          localization_mode=candidate.get('mode'),
+                          localization_ms=candidate.get('localization_ms'),
+                          localization_twin_active=candidate.get('localization_twin_active'),
+                          localization_challenger_active=candidate.get('localization_challenger_active'),
+                          vesc_receive_age_ms=(1000*(now-self.gate.core_time)
+                                               if math.isfinite(self.gate.core_time) else None),
+                          vesc_source_age_at_receive_ms=self.gate.core_source_age_at_receive_ms,
+                          vesc_max_receive_gap_ms=(max(self.gate.core_receive_gaps_ms)
+                                                   if self.gate.core_receive_gaps_ms else None),
                           localization_backend=self.p.get('execution', {}).get('localization_backend', 'numpy'),
                           verified_vehicle_nodes=self.verified, vehicle=self.p['vehicle'],
                           policy_sha256=self.p['model']['policy_sha256'], project_root=str(self.profile.ROOT),

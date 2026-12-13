@@ -19,8 +19,11 @@ class CommandGate:
         self.last_seq = -1
         self.core_fault = 0
         self.wheel_speed = 0.
+        self.core_receive_gaps_ms = deque(maxlen=120)
+        self.core_source_age_at_receive_ms = None
         self.ready_since = self.low_since = None
         self.timings = deque(maxlen=int(self.c['timing_window']))
+        self._timing_p95 = None
         self.reason = 'waiting_for_inputs'
         self.last_token = None
 
@@ -28,12 +31,16 @@ class CommandGate:
         self.armed = False
         self.reason = reason
 
-    def on_core(self, now, erpm, fault, erpm_per_mps):
+    def on_core(self, now, erpm, fault, erpm_per_mps, source_age_ms=None):
         if not math.isfinite(erpm):
             self.core_time = -math.inf
             self.stop('invalid_core')
             return
+        if math.isfinite(self.core_time):
+            self.core_receive_gaps_ms.append(1000*(now-self.core_time))
         self.core_time = now
+        self.core_source_age_at_receive_ms = (
+            float(source_age_ms) if source_age_ms is not None and math.isfinite(source_age_ms) else None)
         self.core_fault = int(fault)
         self.wheel_speed = erpm/erpm_per_mps
         if self.core_fault:
@@ -72,6 +79,7 @@ class CommandGate:
             return False
         self.candidate, self.candidate_time = dict(packet), now
         self.timings.append(float(packet['compute_ms']))
+        self._timing_p95 = float(np.percentile(self.timings, 95))
         if packet['quality'] < self.c['quality_to_stop']:
             self.low_since = now if self.low_since is None else self.low_since
         else:
@@ -83,7 +91,7 @@ class CommandGate:
         return True
 
     def timing_p95(self):
-        return float(np.percentile(self.timings, 95)) if self.timings else None
+        return self._timing_p95
 
     def timing_ok(self):
         return len(self.timings) >= self.c['timing_min_samples'] and self.timing_p95() <= self.c['timing_p95_ms']

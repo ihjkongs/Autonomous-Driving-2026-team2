@@ -19,7 +19,7 @@ def validate_native_fixture(cap):
         raise ValueError('Real-input validation fixture changed')
     driver = make_driver(cap, start_pose=meta['initial_rough_pose'], verify_native=True)
     driver.set_enabled(True)
-    print('Native localization: validating every score/lookup/grid against NumPy on900 recorded frames (no motor commands).', flush=True)
+    print('Native localization: validating every score/lookup/grid/refinement against NumPy on900 recorded frames (no motor commands).', flush=True)
     with np.load(fixture, allow_pickle=False) as data:
         scans, amin, ainc = data['scans'], float(data['amin']), float(data['ainc'])
         for i, scan in enumerate(scans):
@@ -30,7 +30,7 @@ def validate_native_fixture(cap):
             if (i+1) % 300 == 0:
                 print('Native/NumPy primitive parity: %d/900 frames' % (i+1), flush=True)
     counts = dict(driver._native_verified_calls)
-    if any(counts[k] <= 0 for k in ('score', 'lookup', 'grids')):
+    if any(counts[k] <= 0 for k in ('score', 'lookup', 'grids', 'refine')):
         raise ValueError('Native primitive validation did not cover all paths')
     return dict(frames=len(scans), all_checked_values_bit_exact=True, checked_calls=counts,
                 library_sha256=build['library_sha256'], validation_interleaved_with_timing=False)
@@ -94,7 +94,7 @@ def validate_receipt(path, cap):
                 or proof.get('frames') != 900 or not proof.get('all_checked_values_bit_exact')
                 or proof.get('validation_interleaved_with_timing') is not False
                 or proof.get('library_sha256') != validate_build()['library_sha256']
-                or any(proof.get('checked_calls', {}).get(k, 0) <= 0 for k in ('score', 'lookup', 'grids'))):
+                or any(proof.get('checked_calls', {}).get(k, 0) <= 0 for k in ('score', 'lookup', 'grids', 'refine'))):
             raise ValueError('Native localization requires current-device exact-value validation before driving')
     return report
 

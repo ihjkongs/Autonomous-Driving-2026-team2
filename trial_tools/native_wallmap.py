@@ -1,8 +1,9 @@
 """Optional exact-operation WallMap acceleration, outside frozen upstream code.
 
-Only score array gathering and bilinear lookups change implementation. Original
-search grids, iterations, beams, map, filter, recovery and policy remain intact.
-The NumPy reduction for score means is retained verbatim.
+Array gathering and bilinear lookups use compiled kernels. Refinement reuses
+identical intermediates and constant matrices. Original search grids, iterations,
+beams, map, filter, recovery and policy remain intact. NumPy matrix/reduction
+operations retain their original order.
 """
 import argparse
 import ctypes
@@ -105,11 +106,13 @@ def accelerate_wallmap(wall, verify=False, counts=None):
     if getattr(wall, '_native_wallmap', False):
         return wall
     lib = kernels()
-    original_score, original_lookup = wall.score, wall.lookup
+    original_score, original_lookup, original_refine = wall.score, wall.lookup, wall.refine
     if (wall.lik_flat.dtype != np.float32 or not wall.lik_flat.flags.c_contiguous
             or wall.dg_flat.dtype != np.float32 or not wall.dg_flat.flags.c_contiguous):
         raise ValueError('Unsupported WallMap storage contract')
-    counts = counts if counts is not None else dict(score=0, lookup=0, grids=0)
+    counts = counts if counts is not None else dict(score=0, lookup=0, grids=0, refine=0)
+    regularization = np.diag([1e-3, 1e-3, 1e-3])
+    regularization.setflags(write=False)
 
     def score(pts, poses):
         poses = np.asarray(poses, float)
@@ -172,7 +175,41 @@ def accelerate_wallmap(wall, verify=False, counts=None):
             dxy, dth, sxy, sth = sxy, sth, sxy/3, sth/3
         return best
 
-    wall.score, wall.lookup, wall.search = score, lookup, search
+    def refine(pts, pose, iters=6, huber=0.10):
+        # Same Gauss-Newton equations as the frozen WallMap.refine. Reuse the
+        # identical weighted Jacobian and diagonal; avoid np.clip's dispatcher
+        # for the two-element/scalar step bounds. No iterations are removed.
+        p = np.array(pose, float)
+        for _ in range(iters):
+            c, s = np.cos(p[2]), np.sin(p[2])
+            wx = c*pts[:, 0]-s*pts[:, 1]+p[0]
+            wy = s*pts[:, 0]+c*pts[:, 1]+p[1]
+            dg = wall.lookup(wx, wy).astype(float)
+            d, gx, gy = dg[:, 0], dg[:, 1], dg[:, 2]
+            dwx_dth = -s*pts[:, 0]-c*pts[:, 1]
+            dwy_dth = c*pts[:, 0]-s*pts[:, 1]
+            J = np.stack([gx, gy, gx*dwx_dth+gy*dwy_dth], 1)
+            w = np.where(d < huber, 1.0, huber/np.maximum(d, 1e-6))
+            weighted = J*w[:, None]
+            H = weighted.T@J+regularization
+            step = -np.linalg.solve(H, weighted.T@d)
+            step[:2] = np.minimum(np.maximum(step[:2], -0.1), 0.1)
+            step[2] = np.minimum(np.maximum(step[2], -0.05), 0.05)
+            p += step
+            if np.abs(step).max() < 1e-4:
+                break
+        inl = d < 0.15
+        Ji = J[inl]
+        info = Ji.T@Ji
+        rms = float(np.sqrt(np.mean(d[inl]**2))) if inl.any() else 1.0
+        result = (p, rms, float(inl.mean()), info, int(inl.sum()))
+        if verify and not all(np.array_equal(a, b) for a, b in
+                              zip(result, original_refine(pts, pose, iters=iters, huber=huber))):
+            raise RuntimeError('Native/NumPy WallMap refinement mismatch; drive unavailable')
+        counts['refine'] = counts.get('refine', 0)+1
+        return result
+
+    wall.score, wall.lookup, wall.search, wall.refine = score, lookup, search, refine
     wall._native_wallmap = True
     wall._native_verified_calls = counts
     return wall
@@ -181,7 +218,7 @@ def accelerate_wallmap(wall, verify=False, counts=None):
 def accelerate_driver(driver, verify=False):
     """Only the new localizer factory is wrapped; upstream files stay frozen."""
     original = driver._new_localizer
-    counts = dict(score=0, lookup=0, grids=0)
+    counts = dict(score=0, lookup=0, grids=0, refine=0)
 
     def new_localizer(*args, **kwargs):
         loc = original(*args, **kwargs)

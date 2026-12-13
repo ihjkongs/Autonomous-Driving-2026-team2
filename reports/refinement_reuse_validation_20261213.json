@@ -1,0 +1,54 @@
+{
+  "diagnostic_only": true,
+  "machine": "x86_64",
+  "node": "jiwon-16Z90SP-ED7BK",
+  "jetson_after_change_validated": false,
+  "scope": "Laptop unpaced ABBA comparison; driver plus JSON only, no ROS.",
+  "baseline": "Existing native score/lookup/search with frozen upstream refinement.",
+  "candidate": "Identical native score/lookup/search with reused refinement intermediates and elementwise step bounds.",
+  "speed_cap_mps": 3.0,
+  "discard_initial": 8,
+  "fixture_sha256": "d49760ed1efba4413c3e270781ba9539aa65cb5df5165aaedb2266861d8045aa",
+  "runs": [
+    {
+      "implementation": "previous_native",
+      "frames": 900,
+      "measured_calls": 892,
+      "median_ms": 3.004707999934908,
+      "p95_ms": 5.932282449930424,
+      "maximum_ms": 13.304390000485,
+      "outputs_and_filter_state_bit_exact": true
+    },
+    {
+      "implementation": "reuse_native",
+      "frames": 900,
+      "measured_calls": 892,
+      "median_ms": 2.5994074999289296,
+      "p95_ms": 4.614182549812539,
+      "maximum_ms": 12.507354000263149,
+      "outputs_and_filter_state_bit_exact": true
+    },
+    {
+      "implementation": "reuse_native",
+      "frames": 900,
+      "measured_calls": 892,
+      "median_ms": 2.3639099999854807,
+      "p95_ms": 3.668647699987559,
+      "maximum_ms": 9.233273999598168,
+      "outputs_and_filter_state_bit_exact": true
+    },
+    {
+      "implementation": "previous_native",
+      "frames": 900,
+      "measured_calls": 892,
+      "median_ms": 2.558672999839473,
+      "p95_ms": 4.256609449885218,
+      "maximum_ms": 8.633887000542018,
+      "outputs_and_filter_state_bit_exact": true
+    }
+  ],
+  "limitations": [
+    "Not a Jetson timing result or physical driving validation.",
+    "Live ROS scheduling and VESC receipt behavior are not measured by this benchmark."
+  ]
+}

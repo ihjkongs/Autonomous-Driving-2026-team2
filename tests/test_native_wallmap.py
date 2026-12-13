@@ -63,6 +63,30 @@ def test_cached_search_preserves_result_and_does_not_mutate_guess():
     assert np.array_equal(guess, saved)
 
 
+@pytest.mark.parametrize('huber', [.01, .10, .5])
+def test_refinement_reuse_preserves_every_result_and_inputs(huber):
+    wall = small_map(); rng = np.random.RandomState(41)
+    points = rng.normal(size=(90, 2))*.3
+    pose = np.array([-1.5, -2.5, .03])
+    saved_points, saved_pose = points.copy(), pose.copy()
+    expected = wall.refine(points, pose, iters=9, huber=huber)
+    accelerate_wallmap(wall, verify=True)
+    actual = wall.refine(points, pose, iters=9, huber=huber)
+    assert all(np.array_equal(a, b) for a, b in zip(actual, expected))
+    assert np.array_equal(points, saved_points) and np.array_equal(pose, saved_pose)
+
+
+def test_refinement_keeps_the_no_inlier_result():
+    wall = small_map()
+    wall.dg_flat[:, 0] = 5.
+    points, pose = np.ones((25, 2))*.1, np.zeros(3)
+    expected = wall.refine(points, pose)
+    accelerate_wallmap(wall, verify=True)
+    actual = wall.refine(points, pose)
+    assert all(np.array_equal(a, b) for a, b in zip(actual, expected))
+    assert actual[1] == 1. and actual[-1] == 0
+
+
 def test_nonfinite_coordinates_fail_without_a_native_array_access():
     wall = accelerate_wallmap(small_map())
     with pytest.raises(RuntimeError, match='lookup failed'):

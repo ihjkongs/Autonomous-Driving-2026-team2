@@ -107,10 +107,29 @@ def test_policy_only_publishes_candidates_and_rejects_bad_lidar(ros):
     node.on_scan(scan)
     report = json.loads(node.publishers['/external_trial/candidate'].messages[-1].data)
     assert report['valid'] and report['target_speed_mps'] == 0.
+    assert report['localization_ms'] >= 0.
+    assert type(report['localization_twin_active']) is bool
+    assert type(report['localization_challenger_active']) is bool
     assert '/drive' not in node.publishers
     scan.ranges = np.full(1081, np.nan)
     node.on_scan(scan)
     assert not json.loads(node.publishers['/external_trial/candidate'].messages[-1].data)['valid']
+
+
+def test_guard_reports_core_receive_age_separately_from_source_age(ros, monkeypatch):
+    from external_racing_trial.guard_node import TrialGuard
+    node = TrialGuard()
+    monkeypatch.setattr('external_racing_trial.guard_node.time.monotonic', lambda: 12.)
+    message = Message(state=NS(speed=0., fault_code=0))
+    message.header.stamp = NS(sec=99, nanosec=990_000_000)
+    node.on_core(message)
+    monkeypatch.setattr('external_racing_trial.guard_node.time.monotonic', lambda: 12.02)
+    node.on_core(message)
+    node.tick()
+    status = json.loads(node.publishers['/external_trial/status'].messages[-1].data)
+    assert status['vesc_receive_age_ms'] == 0.
+    assert status['vesc_source_age_at_receive_ms'] == pytest.approx(10.)
+    assert status['vesc_max_receive_gap_ms'] == pytest.approx(20.)
 
 
 def test_live_guard_checks_receipt_and_s_stops_without_scan(ros, monkeypatch):

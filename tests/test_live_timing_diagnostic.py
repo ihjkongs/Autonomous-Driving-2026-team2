@@ -29,13 +29,18 @@ def test_live_summary_separates_modes_input_age_and_reported_compute(diagnostic)
     rows = []
     for i in range(130):
         rows.append(dict(received_s=i*.025, input_age_ms=40., packet=dict(
-            valid=True, compute_ms=float(i), quality=.94, mode='wide' if i > 125 else 'track')))
+            valid=True, compute_ms=float(i), quality=.94, mode='wide' if i > 125 else 'track',
+            localization_ms=float(i)*.9, localization_twin_active=i < 10,
+            localization_challenger_active=False)))
     rows.append(dict(received_s=3.3, input_age_ms=200., packet=dict(valid=False, error='bad scan')))
     status = dict(readiness_reason='compute_budget_exceeded', quality=.94, compute_p95_ms=28.8)
     report = diagnostic.report(rows, [status], 4.)
     assert report['candidate_messages'] == 131 and report['valid_candidates'] == 130
     assert report['last_120_valid_compute_ms']['median'] == 69.5
     assert report['frames_over_25ms'] == 104
+    assert report['localization_ms']['maximum'] == pytest.approx(116.1)
+    assert report['background_localizer_compute_ms']['twin']['samples'] == 10
+    assert report['background_localizer_compute_ms']['challenger'] is None
     assert report['by_localization_mode']['wide']['compute_ms']['samples'] == 4
     assert report['latest_guard_status'] == status
     assert report['invalid_candidate_errors'] == {'bad scan': 1}

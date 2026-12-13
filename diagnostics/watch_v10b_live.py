@@ -27,12 +27,19 @@ def report(rows, statuses, elapsed, budget_ms=25.):
     valid = [r for r in rows if r['packet'].get('valid') is True]
     times = [r['packet']['compute_ms'] for r in valid]
     modes = sorted(set(str(r['packet'].get('mode', 'unknown')) for r in valid))
+    localization = [r['packet']['localization_ms'] for r in valid
+                    if 'localization_ms' in r['packet']]
     latest = statuses[-1] if statuses else None
     return dict(
         diagnostic_only=True, inference_performed=False, motor_commands_sent=False,
         observed_seconds=elapsed, candidate_messages=len(rows), valid_candidates=len(valid),
         policy_compute_ms=statistics(times), last_120_valid_compute_ms=statistics(times[-120:]),
         frames_over_25ms=sum(t > budget_ms for t in times),
+        localization_ms=statistics(localization),
+        background_localizer_compute_ms={name: statistics([
+            r['packet']['compute_ms'] for r in valid
+            if r['packet'].get('localization_'+name+'_active') is True])
+            for name in ('twin', 'challenger')},
         input_stamp_to_listener_ms=statistics([r['input_age_ms'] for r in rows
                                                if r['input_age_ms'] is not None]),
         candidate_listener_interarrival_ms=statistics([

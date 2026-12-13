@@ -57,6 +57,9 @@ class TrialPolicy(Node):
                           target_speed_mps=float(last['v_target']), quality=float(last['quality']),
                           x=float(last['x']), y=float(last['y']), yaw=float(last['yaw']),
                           s=float(last['s']), residual_on=bool(last['res_on']), mode=str(last['mode']),
+                          localization_ms=1000*float(last['t_loc']),
+                          localization_twin_active=self.driver.loc.twin is not None,
+                          localization_challenger_active=self.driver.loc.chal is not None,
                           model_enabled=bool(self.driver.enabled))
             packet['compute_ms'] = 1000*(time.perf_counter()-t0)
             encoded = json.dumps(packet, allow_nan=False)

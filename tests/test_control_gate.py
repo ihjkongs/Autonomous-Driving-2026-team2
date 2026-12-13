@@ -1,5 +1,6 @@
 """Admission and stop behavior must work independently of a stalled model process."""
 import copy
+import numpy as np
 import pytest
 from control_gate import CommandGate
 from trial_profile import load_profile, start_pose
@@ -127,6 +128,42 @@ def test_timing_budget_does_not_relax_for_the_new_model():
         feed(g, i, i*.025, compute_ms=32.)
     assert not g.on_key('start1', True, 3.5)
     assert 'compute_budget' in g.reason
+
+
+def test_timing_cache_recomputes_once_per_accepted_sample_and_keeps_rolling_percentile(monkeypatch):
+    g = CommandGate(load_profile(), 3., start_pose())
+    g.vehicle_verified = True
+    original = np.percentile
+    calls = []
+
+    def counted(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr('control_gate.np.percentile', counted)
+    assert g.timing_p95() is None
+    values = []
+    for i in range(1, 161):
+        t = i*.025
+        value = 10.+i % 23
+        values.append(value)
+        feed(g, i, t, compute_ms=value)
+        for _ in range(4):
+            assert g.timing_p95() == original(values[-120:], 95)
+            g.ready(t)
+            g.tick(t)
+        assert len(calls) == i
+    assert not g.on_candidate(packet(160, 4.), 4.01, 4.01)
+    assert len(calls) == 160
+
+
+def test_core_receive_diagnostics_keep_the_existing_timeout():
+    g = prepared()
+    g.on_core(2.52, 0., 0, 2950., source_age_ms=3.)
+    assert g.core_receive_gaps_ms[-1] == pytest.approx(20.)
+    assert g.core_source_age_at_receive_ms == 3.
+    assert g.fault(2.525) is None
+    assert g.fault(2.771) == 'vesc_telemetry_stale'
 
 
 def test_first_start_requires_marked_pose_and_stationary_vehicle():
