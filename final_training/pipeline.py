@@ -261,16 +261,18 @@ def main():
             init=trained['weights']
             existing=next((c for c in candidates if c['name']==stage),None)
             if existing:
-                continue
-            rows=batch(run,stage+'_screen',eval_jobs(run,stage,names['dev'],trained['policy'],laps=1))
-            c=dict(name=stage,policy=trained['policy'],weights=init,screen=summarize(rows),round=round_index)
-            candidates.append(c);atomic_json(run/'candidates.json',candidates);report(run,'RUNNING')
+                c=existing
+            else:
+                rows=batch(run,stage+'_screen',eval_jobs(run,stage,names['dev'],trained['policy'],laps=1))
+                c=dict(name=stage,policy=trained['policy'],weights=init,screen=summarize(rows),round=round_index)
+                candidates.append(c);atomic_json(run/'candidates.json',candidates);report(run,'RUNNING')
             # Cache is reproducible from immutable episode NPZs; keep raw datasets/checkpoints.
             cache=stage_dir/'data'
             if cache.is_dir():shutil.rmtree(str(cache))
             if (round_index>=2 and c['screen']['completion_rate']>=.95) or round_index%4==3:
-                rows=batch(run,stage+'_5lap',eval_jobs(run,stage+'_5lap',names['dev'],trained['policy'],laps=5,seeds=2,full=True))
-                c['five_lap']=summarize(rows);atomic_json(run/'candidates.json',candidates)
+                if 'five_lap' not in c:
+                    rows=batch(run,stage+'_5lap',eval_jobs(run,stage+'_5lap',names['dev'],trained['policy'],laps=5,seeds=2,full=True))
+                    c['five_lap']=summarize(rows);atomic_json(run/'candidates.json',candidates)
                 full_candidates.append(c)
                 if c['five_lap']['all_tests_complete_without_contact'] and c['five_lap']['successful_pass_opportunities']>0:
                     break

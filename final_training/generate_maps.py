@@ -40,7 +40,9 @@ def build(rng, index):
                     rh, r1 = rng.uniform(.61, .90), rng.uniform(.62, .88)
                     deep = index % 5 in (1, 2, 4)
                     depth = rng.uniform(1.8 if deep else .65, min(4.0 if deep else 2.35, H-1.8))
-                    f, length = MG.finger(1, depth, rh, r1, rng.uniform(.94, 1.18), rng.uniform(.94, 1.20))
+                    narrow=index%5 in (0,3)
+                    low,high=(.78,.96) if narrow else (.94,1.18)
+                    f, length = MG.finger(1, depth, rh, r1, rng.uniform(low, high), rng.uniform(low, high))
                     tag = dict(kind='inward_hairpin', side=side, depth=depth)
                 else:
                     f, length = MG.chicane(rng.uniform(.3, .75), rng.uniform(.95, 1.6), rng.uniform(.95, 1.25))
