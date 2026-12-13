@@ -123,7 +123,7 @@ def collect_jobs(run,stage,maps,policy=None,round_index=0):
                 beta=max(.04,.30*math.exp(-round_index/5)),teacher_prefix=12 if policy else 0,
                 randomized=round_index>=2,sensor_noise=round_index>=1,
                 lateral_acceleration=[3.2,3.8,4.4,4.9][min(3,round_index//4)],
-                opponent_speed=1.4+(i+k)%7*.3,
+                opponent_speed=(1.+(i%5)*.2) if scenario=='pass' else 1.4+(i+k)%7*.3,
                 lead_distance=3.5+(i%3)*1.2,stop_duration_s=2.,
                 trace=(i<2 and k in (0,3)),trace_output=str(run/'traces'/(ident+'.npz'))))
     return jobs
@@ -141,7 +141,7 @@ def eval_jobs(run,label,maps,policy,laps=1,seeds=1,final=False,full=False):
                         cap=cap,laps=laps,scenario=scenario,plant=['PF','slow_steer','weak_brake'][seed_index%3] if final else 'PF',
                         role='heldout_test' if final else 'development',policy=str(policy),
                         randomized=seed_index>0,sensor_noise=True,
-                        lead_distance=4.,opponent_speed=1.5+(i%5)*.4,
+                        lead_distance=4.,opponent_speed=1.5 if scenario=='pass' else 1.5+(i%5)*.4,
                         stop_duration_s=2.,trace=final and i<2 and seed_index==0,
                         trace_output=str(run/'traces'/(ident+'.npz'))))
     return jobs

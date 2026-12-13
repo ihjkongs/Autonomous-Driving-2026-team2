@@ -244,7 +244,7 @@ def episode(job):
         op_pl=dict(PLANTS['nominal']);op_teacher=Teacher(route,op_pl,cap=4.)
         op_teacher.base_offset=opponent_lateral;op_teacher.offset=opponent_lateral
         limiter=Limiter();op_limiter=Limiter()
-        if job.get('scenario')=='pass':
+        if job.get('scenario')=='pass' and row.get('pass_opportunity',False):
             # A separate moving-start passing scenario; solo/follow/stop retain standing starts.
             for i,velocity in enumerate((2.5,float(job.get('opponent_speed',1.5)))):
                 core.sim.agents[i].state[3]=velocity

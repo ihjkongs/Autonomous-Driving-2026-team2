@@ -21,7 +21,7 @@ import json,sys,time
 print(max(1,int(json.load(open(sys.argv[1]))['deadline_unix']-time.time())))
 PY
 )
-    if systemd-run --user --unit="$TASK_UNIT" --collect \
+    if test "${USE_SYSTEMD_USER_SERVICE:-0}" = 1 && systemd-run --user --unit="$TASK_UNIT" --collect \
       --property=Type=exec --property=KillMode=control-group \
       --property=TimeoutStopSec=30 --property="RuntimeMaxSec=$TASK_REMAINING" \
       --property="WorkingDirectory=$TASK_ROOT/.." \
@@ -32,12 +32,12 @@ PY
       "$TASK_PY" "$TASK_ROOT/background.py" --run "$TASK_RUN"; then
       echo "Started systemd user service."
     else
-      echo "User-service creation unavailable; using a detached supervised process with the same deadline and sleep lock."
+      echo "Using a detached supervised process with the authorized deadline and sleep lock."
       "$TASK_PY" "$TASK_ROOT/background.py" --run "$TASK_RUN" --detach
     fi
     ;;
   status)
-    systemctl --user status "$TASK_UNIT" --no-pager || true
+    if systemctl --user is-active --quiet "$TASK_UNIT"; then systemctl --user status "$TASK_UNIT" --no-pager; fi
     if test -f "$TASK_RUN/supervisor.json"; then cat "$TASK_RUN/supervisor.json"; fi
     if test -f "$TASK_RUN/STATUS.md"; then cat "$TASK_RUN/STATUS.md"; fi
     ;;
