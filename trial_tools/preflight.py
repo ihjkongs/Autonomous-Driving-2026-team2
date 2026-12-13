@@ -6,7 +6,34 @@ import platform
 import time
 from pathlib import Path
 import numpy as np
-from trial_profile import ROOT, checked_cap, digest, load_profile, make_driver, runtime_digest, verify_bundle
+from trial_profile import ROOT, checked_cap, digest, localization_backend, make_driver, runtime_digest, verify_bundle
+
+
+def validate_native_fixture(cap):
+    """Compare every accelerated primitive against NumPy before timing starts."""
+    from native_wallmap import validate_build
+    build = validate_build()
+    meta = json.loads((ROOT/'fixtures/qualifying_real_900.json').read_text())
+    fixture = ROOT/'fixtures/qualifying_real_900.npz'
+    if digest(fixture) != meta['fixture_sha256']:
+        raise ValueError('Real-input validation fixture changed')
+    driver = make_driver(cap, start_pose=meta['initial_rough_pose'], verify_native=True)
+    driver.set_enabled(True)
+    print('Native localization: validating every score/lookup/grid against NumPy on900 recorded frames (no motor commands).', flush=True)
+    with np.load(fixture, allow_pickle=False) as data:
+        scans, amin, ainc = data['scans'], float(data['amin']), float(data['ainc'])
+        for i, scan in enumerate(scans):
+            stamp = 10.+float(data['t'][i])
+            driver.on_core(stamp, float(data['erpm'][i]))
+            driver.on_steer(stamp, float(data['steering'][i]))
+            driver.on_scan(stamp, scan, amin, ainc)
+            if (i+1) % 300 == 0:
+                print('Native/NumPy primitive parity: %d/900 frames' % (i+1), flush=True)
+    counts = dict(driver._native_verified_calls)
+    if any(counts[k] <= 0 for k in ('score', 'lookup', 'grids')):
+        raise ValueError('Native primitive validation did not cover all paths')
+    return dict(frames=len(scans), all_checked_values_bit_exact=True, checked_calls=counts,
+                library_sha256=build['library_sha256'], validation_interleaved_with_timing=False)
 
 
 def check(cap, paced=True):
@@ -15,6 +42,8 @@ def check(cap, paced=True):
     fixture = ROOT/'fixtures/qualifying_real_900.npz'
     if digest(fixture) != meta['fixture_sha256']:
         raise ValueError('Real-input timing fixture changed')
+    native_validation = validate_native_fixture(cap) if localization_backend() == 'native_wallmap' else None
+    print('Timing a fresh driver separately at40Hz; p95 limit25ms.', flush=True)
     driver = make_driver(cap, start_pose=meta['initial_rough_pose'])
     driver.set_enabled(True)
     durations, outputs, qualities = [], [], []
@@ -39,7 +68,9 @@ def check(cap, paced=True):
     p95 = float(np.percentile(elapsed, 95))
     return dict(passed=p95 <= p['control']['timing_p95_ms'] and max(durations[8:]) <= p['control']['maximum_compute_ms'],
                 profile=p['name'], machine=platform.machine(), node=platform.node(), speed_cap_mps=cap,
-                backend='numpy_cpu', runtime_digest=runtime_digest(), policy_sha256=p['model']['policy_sha256'],
+                backend='numpy_cpu', localization_backend=localization_backend(),
+                native_validation=native_validation,
+                runtime_digest=runtime_digest(), policy_sha256=p['model']['policy_sha256'],
                 frames=len(durations), measured_calls=len(elapsed), discard_initial=8,
                 timing=dict(paced_at_hz=40 if paced else None, p50_ms=float(np.median(elapsed)),
                             p95_ms=p95, max_ms=float(max(elapsed)), first_call_ms=durations[0], budget_ms=25.),
@@ -56,6 +87,15 @@ def validate_receipt(path, cap):
             report.get('timing', {}).get('budget_ms') != 25. or
             abs(report.get('speed_cap_mps', -1)-cap) > 1e-6):
         raise ValueError('Run check at this speed on this Jetson after the latest update; receipt is absent or stale')
+    if localization_backend() == 'native_wallmap':
+        from native_wallmap import validate_build
+        proof = report.get('native_validation') or {}
+        if (report.get('localization_backend') != 'native_wallmap'
+                or proof.get('frames') != 900 or not proof.get('all_checked_values_bit_exact')
+                or proof.get('validation_interleaved_with_timing') is not False
+                or proof.get('library_sha256') != validate_build()['library_sha256']
+                or any(proof.get('checked_calls', {}).get(k, 0) <= 0 for k in ('score', 'lookup', 'grids'))):
+            raise ValueError('Native localization requires current-device exact-value validation before driving')
     return report
 
 

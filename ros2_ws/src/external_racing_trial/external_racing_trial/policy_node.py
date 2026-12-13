@@ -29,7 +29,7 @@ class TrialPolicy(Node):
         self.create_subscription(VescStateStamped, '/sensors/core', self.on_core, 1)
         self.create_subscription(AckermannDriveStamped, '/ackermann_cmd', self.on_command, 1)
         self.create_subscription(Bool, '/external_trial/armed', self.on_armed, 1)
-        self.get_logger().info('External v10b/2343 loaded on NumPy CPU; candidate output only; speed cap %.1f; START s=15.0' % self.cap)
+        self.get_logger().info('External v10b/2343 loaded: NumPy policy CPU, %s localization; candidate output only; speed cap %.1f; START s=15.0' % (self.p.get('execution', {}).get('localization_backend', 'numpy'), self.cap))
 
     def on_core(self, m):
         self.driver.on_core(stamp(m.header.stamp), m.state.speed)

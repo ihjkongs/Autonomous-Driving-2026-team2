@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-13",
+  "scope": "Frozen external v10b array-kernel acceleration validation; no physical driving.",
+  "policy_sha256": "413e083f21c8424d9ccd519ce3cd82a8243cfc369f9e9ad71a35263409a5672e",
+  "upstream_bundle_verified": true,
+  "machine": "x86_64",
+  "original_upstream_files_modified": false,
+  "main_workspace_modified": false,
+  "changed": "C++ score gather and bilinear lookup, plus cached identical search-grid arrays in the separate adapter.",
+  "preserved": [
+    "weights",
+    "map",
+    "raceline",
+    "beam_step3",
+    "119-dimensional input",
+    "localizer filter and recovery thresholds",
+    "vehicle calibration",
+    "speed interpretation",
+    "timing admission thresholds"
+  ],
+  "jetson_before_acceleration": {
+    "total_mean_ms": 20.486261457393905,
+    "localization_mean_ms": 18.56384180830283,
+    "neural_mean_ms": 0.5049361558262452,
+    "other_mean_ms": 1.4174834932648301,
+    "total_p95_ms": 32.12956625000061,
+    "localization_p95_ms": 30.11184595002304,
+    "localization_mean_fraction": 0.9061605430991297,
+    "source": "User-provided Jetson diagnostic console, v10b_runtime_breakdown_20261213_174646.json"
+  },
+  "laptop_fixed_input_comparison": {
+    "frames": 900,
+    "cap_mps": 3.0,
+    "paced": false,
+    "numpy_median_ms": 4.087723,
+    "numpy_p95_ms": 6.5601483,
+    "native_median_ms": 2.9292695,
+    "native_p95_ms": 5.00156795,
+    "commands_pose_quality_phase_bit_exact": true
+  },
+  "laptop_full_pipeline_restart_checks": {
+    "frames_per_cap": 900,
+    "caps_mps": [
+      3.0,
+      8.0
+    ],
+    "stop_frames": [
+      300,
+      650
+    ],
+    "restart_frames": [
+      305,
+      655
+    ],
+    "command_pose_quality_phase_covariance_history_and_mode_bit_exact": true
+  },
+  "laptop_paced_check": {
+    "timing": {
+      "paced_at_hz": 40,
+      "p50_ms": 2.9998350003097585,
+      "p95_ms": 5.163821199789707,
+      "max_ms": 10.000218999721255,
+      "first_call_ms": 26.514505999784888,
+      "budget_ms": 25.0
+    },
+    "native_validation": {
+      "frames": 900,
+      "all_checked_values_bit_exact": true,
+      "checked_calls": {
+        "score": 2076,
+        "lookup": 8743,
+        "grids": 1402
+      },
+      "library_sha256": "172d2718ae00a5a85569296e70320b6da5ae84a7589f899d6a0d5e1127221d0a",
+      "validation_interleaved_with_timing": false
+    }
+  },
+  "native_build_on_laptop": {
+    "source_sha256": "9c2dac9449d8a31e83071d1ee2789db850cc2f53b4fae423117fb67bd0ca0f41",
+    "library_sha256": "172d2718ae00a5a85569296e70320b6da5ae84a7589f899d6a0d5e1127221d0a",
+    "machine": "x86_64",
+    "flags": [
+      "-std=c++11",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "compiler": "/usr/bin/c++",
+    "compiler_version": "c++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0"
+  },
+  "tests": {
+    "full_suite_passed": 50,
+    "additional_targeted_fault_and_adapter_tests_passed": 6,
+    "full_suite_log_sha256": "bff8520570eac9193db424df17ef2ea64a891d89b13808debbdac03514429b73"
+  },
+  "jetson_after_acceleration": null,
+  "physical_vehicle_validated": false,
+  "limits": [
+    "Laptop speedup is not a Jetson timing result.",
+    "Finite recorded-input parity is not a physical completion test.",
+    "Jetson rebuilds its own architecture-specific binary and must pass exact-value replay before separate40Hz timing."
+  ]
+}

@@ -53,6 +53,9 @@ if [[ "$ACTION" == setup ]]; then
   echo "Independent environment prepared: $VIRTUAL_ENV"; exit 0
 fi
 if [[ "$ACTION" == build ]]; then
+  if "$PYTHON_BIN" -c 'import sys;sys.path.insert(0,"trial_tools");from trial_profile import localization_backend;sys.exit(localization_backend()!="native_wallmap")'; then
+    "$PYTHON_BIN" trial_tools/native_wallmap.py --build
+  fi
   cd "$TRIAL_ROOT/ros2_ws"
   "$PYTHON_BIN" "$TRIAL_ROOT/trial_tools/build_workspace.py" build --symlink-install --packages-up-to external_racing_trial
   cd "$TRIAL_ROOT"

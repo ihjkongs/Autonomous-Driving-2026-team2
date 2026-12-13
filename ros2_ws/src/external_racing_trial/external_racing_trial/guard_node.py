@@ -115,6 +115,7 @@ class TrialGuard(Node):
                           quality=candidate.get('quality'), x=candidate.get('x'), y=candidate.get('y'),
                           yaw=candidate.get('yaw'), s=candidate.get('s'), residual_on=candidate.get('residual_on'),
                           compute_p95_ms=self.gate.timing_p95(), runtime_digest=self.runtime_hash,
+                          localization_backend=self.p.get('execution', {}).get('localization_backend', 'numpy'),
                           verified_vehicle_nodes=self.verified, vehicle=self.p['vehicle'],
                           policy_sha256=self.p['model']['policy_sha256'], project_root=str(self.profile.ROOT),
                           stamp=self.get_clock().now().nanoseconds/1e9)

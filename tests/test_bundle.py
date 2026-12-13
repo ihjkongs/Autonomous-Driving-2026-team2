@@ -21,12 +21,20 @@ def test_bad_cap_is_rejected(cap):
 
 
 def test_receipt_requires_this_host_current_code_and_paced_test(tmp_path):
+    from native_wallmap import validate_build
     f = tmp_path/'receipt.json'
     good = dict(passed=True, machine=platform.machine(), node=platform.node(), speed_cap_mps=3.,
-                runtime_digest=runtime_digest(), timing=dict(paced_at_hz=40, budget_ms=25.))
+                runtime_digest=runtime_digest(), timing=dict(paced_at_hz=40, budget_ms=25.),
+                localization_backend='native_wallmap',
+                native_validation=dict(frames=900, all_checked_values_bit_exact=True,
+                    validation_interleaved_with_timing=False,
+                    library_sha256=validate_build()['library_sha256'],
+                    checked_calls=dict(score=1, lookup=1, grids=1)))
     f.write_text(json.dumps(good)); validate_receipt(f, 3.)
     for change in [dict(machine='other'), dict(node='other'), dict(speed_cap_mps=8.),
-                   dict(passed=False), dict(runtime_digest='old'), dict(timing=dict(paced_at_hz=None, budget_ms=25.))]:
+                   dict(passed=False), dict(runtime_digest='old'), dict(timing=dict(paced_at_hz=None, budget_ms=25.)),
+                   dict(native_validation=None), dict(localization_backend='numpy'),
+                   dict(native_validation=dict(good['native_validation'], library_sha256='stale'))]:
         f.write_text(json.dumps(dict(good, **change)))
         with pytest.raises(ValueError):
             validate_receipt(f, 3.)

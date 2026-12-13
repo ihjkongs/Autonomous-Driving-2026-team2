@@ -1,5 +1,7 @@
 schema: 1
 name: external_v10b_it2343
+execution:
+  localization_backend: native_wallmap  # Same beams/search/filter; compiled array kernels only.
 model:
   sim_path: ros2_ws/src/f1tenth
   policy: runs/bc_QUAL1201_v10/residual_priv_b/ckpt/it2343/policy.npz

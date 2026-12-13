@@ -35,6 +35,12 @@ bash trial_tools/trial.sh setup
 bash trial_tools/trial.sh build
 bash trial_tools/trial.sh check 3
 
+2026-12-13 업데이트: 위치 추정의 점수 계산·지도 보간을 별도 C++ 커널로 가속한다.
+build가 Jetson의 C++ 컴파일러로 로컬 라이브러리를 만든다. 추가 Python 패키지 설치는 없다.
+원본 모델/지도/위치추정 소스는 보존하며, 사용 빔 수·탐색 범위·필터 설정을 바꾸지 않는다.
+check는 먼저900프레임에서 가속된 계산과 원래 NumPy 계산이 같은지 확인하고,
+그다음 새 드라이버의40Hz 처리 시간을 별도로 측정한다. 상세 설명: V10B_TIMING_DIAGNOSIS_KO.txt.
+
 setup이 numpy/scipy/cv2/yaml 또는 venv 부족을 알리면:
 sudo apt-get install -y python3-venv python3-numpy python3-scipy python3-opencv python3-yaml
 bash trial_tools/trial.sh setup

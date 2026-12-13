@@ -36,3 +36,56 @@ modes는 추적·재위치추정 등 처리 모드별 집계이며, slowest_fram
 
 노트북에서 얻은 수치로Jetson의 합격 여부를 대신 판단할 수 없다. 실차 주행 검증도 아니다.
 결과에 따라 계산이 무거운 부분을 최적화하고, 출력·위치추정의 동등성과Jetson의check를 다시 확인한다.
+
+2026-12-13: 위치 추정 배열 계산 가속 적용
+
+Jetson 실측으로 병목이 확인됐다.
+- 전체 평균20.486ms 중 위치 추정18.564ms: 약90.6%.
+- 신경망 평균0.505ms, 기타 평균1.417ms.
+- 전체p95 32.130ms, 위치 추정p95 30.112ms. 이 두p95의 차이로 비중을 계산하지 않는다.
+- 추적(track)890개, 재위치추정(reloc)1개, 넓은 탐색(wide)1개이다.
+
+이번 변경 범위
+- 원본 racing/car_driver.py, numpy_policy.py, obs.py, loc_filter.py는 수정하지 않는다.
+- 우리 어댑터가 WallMap의 점수 계산/지도 보간만 컴파일된 배열 계산으로 실행한다.
+- 탐색 후보 격자는 값과 순서를 그대로 유지하면서 반복 생성만 캐시한다.
+- score의 평균 계산은 NumPy의 기존 합산 순서를 그대로 사용한다.
+- -fno-fast-math, -ffp-contract=off로 연산 재배치와 곱셈·덧셈 융합을 막는다.
+- 라이다 빔 수, 지도, 레이스라인, 신경망 가중치/입출력, 위치추정 필터/복구 기준은 유지한다.
+- 캘리브레이션3350/0/1/.512 및 외부 속도 해석2950도 유지한다.
+- 검사p95 25ms, 단일100ms, 키보드/위치추정 정지 기준도 유지한다.
+
+검증
+- 노트북에서900프레임의 명령·위치·품질·진행도 결과가 기존과 완전히 같았다.
+- 상한3 및8에서 S/L 정지·재출발 이력을 넣은900프레임 비교도 수행했다.
+- 경계 좌표, 반올림 경계, 비연속 배열, 잘못된 수치 입력과 계산 불일치 거부를 검사했다.
+- 노트북 비교: 기존 중앙값4.09/p95 6.56ms -> 가속 중앙값2.93/p95 5.00ms.
+- 노트북 별도40Hz 검사: 중앙값3.00/p95 5.16ms. Jetson 성능 예측값이 아니다.
+- Jetson에서 가속 커널을 새로 빌드하고 재측정해야 한다. 아직 Jetson 합격/실차 완주는 미확인이다.
+
+Jetson 업데이트 및 검사 (기존 주행 프로그램을 종료한 상태)
+
+cd ~/Autonomous-Driving-external-trial
+git pull --ff-only origin trial/external-racing-20261211
+bash trial_tools/trial.sh build
+bash trial_tools/trial.sh check 3
+
+build는 Jetson에서 c++로 작은 공유 라이브러리를 만든다. apt/pip 다운로드가 필요하지 않다.
+컴파일러가 없거나 컴파일이 실패하면 주행으로 넘어가지 않는다.
+노트북에서 빌드한 바이너리를 Jetson에 복사해서 쓰지 않는다.
+
+check의 순서
+1)900프레임의 모든 가속 점수/보간/캐시 격자를 기존 NumPy 계산과 값 단위로 비교.
+2)비교 작업이 끝난 뒤 새 드라이버에서40Hz 계산 시간을 별도로 측정.
+3)모델·설정·커널 소스·Jetson 바이너리의 해시와 검사 결과를 주행 허용 기록에 저장.
+한 단계라도 불일치하면 실패한다. 비교 계산의 부하는 속도 측정에 섞지 않는다.
+진행 메시지300/900,600/900,900/900이 나오며 첫 검사는1분 이상 걸릴 수 있다.
+passed:true와 localization_backend:native_wallmap을 확인한 뒤 정지 상태 위치 추정 확인으로 넘어간다.
+
+원래 NumPy 구현과 다시 비교할 때의 읽기 전용 진단
+env -u PYTHONPATH -u PYTHONHOME \
+  PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  .venv/bin/python diagnostics/profile_v10b_runtime.py --cap 3 --backend numpy \
+  --output "$HOME/v10b_numpy_comparison.json"
+--backend native_wallmap으로 바꾸면 가속 버전을 진단한다. 이 인수는 주행 설정을 변경하지 않는다.

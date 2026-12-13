@@ -30,13 +30,13 @@ def statistics(values):
                 mean_ms=float(a.mean()))
 
 
-def record(cap=3., paced=True, frames=None):
+def record(cap=3., paced=True, frames=None, backend=None):
     profile = verify_bundle()
     meta = json.loads((ROOT/'fixtures/qualifying_real_900.json').read_text())
     fixture = ROOT/'fixtures/qualifying_real_900.npz'
     if digest(fixture) != meta['fixture_sha256']:
         raise ValueError('Timing input fixture hash changed')
-    driver = make_driver(cap, start_pose=meta['initial_rough_pose'])
+    driver = make_driver(cap, start_pose=meta['initial_rough_pose'], backend=backend)
     driver.set_enabled(True)
     original = driver.policy.parts
     last_neural_ms = [None]
@@ -102,7 +102,8 @@ def record(cap=3., paced=True, frames=None):
         diagnostic_only=True, creates_preflight_receipt=False, motor_commands_sent=False,
         runtime_digest=runtime_digest(), profile=profile['name'], policy_sha256=profile['model']['policy_sha256'],
         machine=platform.machine(), node=platform.node(), speed_cap_mps=cap,
-        backend='numpy_cpu', fixture_sha256=meta['fixture_sha256'],
+        backend='numpy_cpu', localization_backend=driver._localization_backend,
+        fixture_sha256=meta['fixture_sha256'],
         paced_at_hz=40 if paced else None, frames=len(rows), measured_frames=len(steady), discard_initial=8,
         first_call_ms=first_ms, components=timing, dominant_component_by_mean=max(means, key=means.get),
         component_mean_fractions={k:v/timing['total_ms']['mean_ms'] for k,v in means.items()},
@@ -125,7 +126,7 @@ def record(cap=3., paced=True, frames=None):
 def check_parity(cap, profiled):
     """Separate uninstrumented sequence, never interleaved with timing samples."""
     meta = json.loads((ROOT/'fixtures/qualifying_real_900.json').read_text())
-    driver = make_driver(cap, start_pose=meta['initial_rough_pose'])
+    driver = make_driver(cap, start_pose=meta['initial_rough_pose'], backend='numpy')
     driver.set_enabled(True)
     baseline = []
     with np.load(ROOT/'fixtures/qualifying_real_900.npz', allow_pickle=False) as data:
@@ -151,13 +152,15 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--unpaced', action='store_true')
     parser.add_argument('--parity', action='store_true')
+    parser.add_argument('--backend', choices=['numpy', 'native_wallmap'],
+                        help='Diagnostic-only localization override; no live profile changes')
     args = parser.parse_args()
-    report, outputs = record(args.cap, paced=not args.unpaced)
+    report, outputs = record(args.cap, paced=not args.unpaced, backend=args.backend)
     if args.parity:
         report['separate_recorded_input_parity'] = check_parity(args.cap, outputs)
     args.output.expanduser().parent.mkdir(parents=True, exist_ok=True)
     args.output.expanduser().write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
-    console = {k:report[k] for k in ('diagnostic_only', 'backend', 'paced_at_hz', 'frames',
+    console = {k:report[k] for k in ('diagnostic_only', 'backend', 'localization_backend', 'paced_at_hz', 'frames',
                'measured_frames', 'components', 'dominant_component_by_mean', 'mode_counts')}
     if 'separate_recorded_input_parity' in report:
         console['separate_recorded_input_parity'] = report['separate_recorded_input_parity']
