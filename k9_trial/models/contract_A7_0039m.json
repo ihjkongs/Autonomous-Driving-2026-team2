@@ -1,0 +1,38 @@
+[
+ {
+  "file": "<REPO>/src/f1tenth/results/hj/261206/99d_build/driving_policy_99d_K9_A7_0039m_off.ts",
+  "sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "cap": 8.0,
+  "loader": "main StandalonePolicy OK",
+  "model8_metadata_keys_equal_except_max_speed": true,
+  "meta_max_speed": 8.0,
+  "meta_combo": {
+   "name": "K9",
+   "speed_cap_mps": 8.0,
+   "max_acceleration": 4.0,
+   "max_deceleration": 4.0
+  },
+  "extra_keys": [
+   "base_sha256",
+   "hj97s_base_ts",
+   "hj97s_ckpt",
+   "hj99d_combo",
+   "hj99d_note",
+   "input_clamp_m",
+   "output_speed_floor_mps"
+  ],
+  "obs_dim": 4320,
+  "max_range_m": 30.0,
+  "min_speed_meta": 1.0,
+  "stateless_diff": 0.0,
+  "state_dict_unchanged": true,
+  "steer_absmax": 0.47999998927116394,
+  "speed_min": 1.100000023841858,
+  "speed_max": 7.529798984527588,
+  "clamp10_maxdiff": 0.0,
+  "batch1_maxdiff": 2.384185791015625e-06,
+  "predict_ms_p50": 0.334,
+  "predict_ms_p99": 0.435,
+  "ok": true
+ }
+]

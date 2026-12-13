@@ -1,0 +1,52 @@
+{
+  "profile": "K9_A7_0039m",
+  "policy_sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "training_combo": [
+    8,
+    4,
+    4
+  ],
+  "reference_drive_combo": [
+    8,
+    4,
+    7
+  ],
+  "physical_validation_on_this_setup": false,
+  "files": {
+    "k9_trial/.gitattributes": "c1914f25ad0e45b3565e8f9648f4c633c05d49262376691393684587e7fad1be",
+    "k9_trial/configs/agent.yaml": "e7177fc2302689b4659506000b72de25f1649fabd1283bee5ef6792b10963930",
+    "k9_trial/configs/mux.yaml": "ba2a7119a13c8aa9f734c08422cad2cee888d5400f6bb4da33b2c8432a104991",
+    "k9_trial/configs/sensors.yaml": "26694592cf90f1b4b727977678fb582e4cdf8de3fb1c9daf444a69c6609d5216",
+    "k9_trial/configs/vesc.yaml": "8eab370b51cbd1692c9bd04dea59156f82a68cd6e0fb7b4b1614f00290155dd0",
+    "k9_trial/models/MODELS.md": "666693c8ab6dc0272b5c0fe5640811a67f70de77cf9b875effd5afc5e8669ed3",
+    "k9_trial/models/SHA256SUMS": "a2dd2a0f370b83f48ba2812a7f30466b468c854ca2c9579c1f73e41967410941",
+    "k9_trial/models/contract_A7_0039m.json": "ecefa4a5bdfbf22a422721fe42aeb060913d5a49641ae94531d65f5e869c28a0",
+    "k9_trial/models/driving_policy_99d_K9_A7_0039m_off.ts": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+    "k9_trial/reference/clean_bags_README.md": "62ac20962d89e096e3ee9b2d44a4ea59298674cdcf99c2969cf6a8dd74f9e475",
+    "k9_trial/reference/clean_measurable_laps.csv": "c3ccac67206628ba7a7656344c6589de020dcaf489c706c44a7357adc8557409",
+    "k9_trial/reference/qsections.py": "486a083bc41a7e55b15c59a8636a7e3828c5cd40916276f093df7ca03a097754",
+    "k9_trial/reference/qual_sections.json": "e45b1e61491ae68bae55d8b5fa6eea71c56d12665cf4d1b4c37df4c27363bca8",
+    "k9_trial/reference/qual_sections.png": "2aa73f7077e3b36eece7e73859c3ae03a6acc7d0832511ba0e10ba19459e60a8",
+    "k9_trial/reference/recorded_fixture.npz": "b46e3decc8b6b47c0e1f6cf406d31c7b6ad143c73bd9df38bd6543428c6c7cc3",
+    "k9_trial/reference/teammate_laps.csv": "e5ba46758f61989cda027213d29e1ac06258372c7eaf051931ced9c802e7f546",
+    "k9_trial/run.sh": "bd8d063ee81d3d6afb85e721ac6470d217b8bcf2eba33bb10aeebbe28f2eca0a",
+    "k9_trial/runtime_base.json": "afcb77780ab1e50f03199099f3d7ad0998cef11b6e31379b3487fb1ef3746a76",
+    "k9_trial/tools/audit_bag.py": "79ce460332efbf8733e19631fed58f1a0f7e739052157be5f7da18b8afce4ed7",
+    "k9_trial/tools/bagio.py": "889285acb28b4fad393bddcb39c89d4113f1660315d8edccd8bfc4cbb8af6528",
+    "k9_trial/tools/build_workspace.py": "528a312fcdbf0641d59dd87537b9f662921a1741db8cac7aa8984d74d52f0c61",
+    "k9_trial/tools/compare.py": "dcffdee209f7fb773a0b107b8fccb6f5b339844c1fdfe50cbc7c7545d540a987",
+    "k9_trial/tools/field.py": "496b4278e6b7afb3349901ebc23a7bf127923e616767527ff945abcff73e9c52",
+    "k9_trial/tools/freeze_release.py": "c55b737e086f5a36ab98ffbce90c2e4668096e3e4cc5c4dd9ac8ea8cbb7ce2a8",
+    "k9_trial/tools/k9_profile.py": "62ea9b33134770bf92b45949d3a74327ecb0bce7044ef9a867fd8b3c606f898e",
+    "k9_trial/tools/preflight.py": "ff404f9987c2d72fa1c8424e2809291391a92d7af2668397420367a6de1aab75",
+    "k9_trial/upstream_docs/AGENT_README.md": "f30431e8e25c86a5d0ec2faa517013d7bdd36b6ecf5487029e8ac0f5837565bb",
+    "k9_trial/upstream_docs/CHANGES_vs_261209.md": "6087d3b12a4c7747732b4fbe2d278aec5f5700a1eba86a60c4e0fddfbff72be7",
+    "k9_trial/upstream_docs/K9_training_cfg.json": "b994dc3bb0c0978b9dd63e1e1858cba9390b34e2e93b6a57c36bdbda24b79d52",
+    "k9_trial/upstream_docs/PROMPTS.md": "ab1a818fea211297642d8c51ca50d5f0e314c46ed92af1ff0eee8eb89cb6101c",
+    "k9_trial/upstream_docs/PROMPT_qual_K.md": "0c8d416f6ae892ac5826fcf8d49b7176ea09db9e7dd7a1562c73c60c36ca3ea2",
+    "k9_trial/upstream_docs/README_K_method.md": "3ef2792ea45930a3fff862c374b69ea5c5a5f383a13e3d808bcd8891b56d8e3b",
+    "k9_trial/upstream_docs/lidar_pitch_note.md": "be4accc619ee87b6a8f6567189ef31665a47e99b19e41f3726e4d23021b0eb8e",
+    "k9_trial/upstream_docs/simulation_judge_table.md": "6cc65670a8c225ac0ca132b306b3a47d0d5c5b567579c9d773c2069e474991cf",
+    "k9_trial/upstream_docs/teammate_all_bags.md": "824ebb4d332d6ac4bd2c61b4e215e80dce699fdaa0eb615968e23cd7c235a76b"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-13T18:56:11.097792+09:00",
+  "model": "K9_A7_0039m",
+  "source_archives": {
+    "K9_847_clean_bags_20261208.tar": {
+      "size_bytes": 82073600,
+      "sha256": "4c198ffc504ad18537df1ced658972adc678de56c54a9002474edeb3d2c22362"
+    },
+    "k9_knowhow_pkg_261210.tar.gz": {
+      "size_bytes": 200016044,
+      "sha256": "a5d2c093053a79d13b6f6edf36c7fb9902283c2c66b51aa402cd8f423c5716c5"
+    }
+  },
+  "package_manifest_verified_files": 1910,
+  "package_manifest_mismatches": [],
+  "source_web_pages": {
+    "https://claude.ai/artifact/RZ27smRgedXMghWa5TW4ty": "Shell reachable; artifact content blocked by Cloudflare in automated browser. Local README/CSV/code/recordings used.",
+    "https://claude.ai/artifact/WkRpQQGQEvybUXExtMkeS9": "Shell reachable; content not retrievable. Local extras/hj1208_rosbag_summary.md reviewed."
+  },
+  "runtime_base_commit": "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+  "jetson_status": "SSH reachable at10.106.0.206; noninteractive authentication denied. Jetson build/runtime timing/driving not performed by this laptop.",
+  "teammate_config": {
+    "speed_limit": 8.0,
+    "max_acceleration": 4.0,
+    "max_deceleration": 7.0,
+    "enable_speed_limiter": true,
+    "training_combo": [
+      8.0,
+      4.0,
+      4.0
+    ]
+  },
+  "lap_caveat": "Original notes claim12 clean laps and15.41–15.71s; supplied lap13 at15.710s contains obstacle contact and is cut. Lap11 spans the recording gap. For these files,11 clean complete laps have measurable times:1–10,12. Do not call the missing lap a failure or complete independently measured lap.",
+  "clean_lap_summary": {
+    "count": 11,
+    "min_s": 15.411,
+    "median_s": 15.502,
+    "max_s": 15.623,
+    "lap_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ]
+  }
+}

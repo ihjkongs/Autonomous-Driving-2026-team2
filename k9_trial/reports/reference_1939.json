@@ -1,0 +1,1898 @@
+{
+  "bag": "/home/jiwon/projects/k9_received_20261213/clean_bags/hj1208K_K9_847_1939_full",
+  "policy_sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "device": "cpu",
+  "start_kst": "2026-12-08T19:39:50.973683+09:00",
+  "duration_s": 217.496464887,
+  "topic_counts": {
+    "/agent/control": 2177,
+    "/parameter_events": 54,
+    "/rosout": 174,
+    "/scan": 7638,
+    "/sensors/core": 8579,
+    "/drive": 6840,
+    "/agent/command_preview": 6840,
+    "/commands/motor/speed": 6840,
+    "/commands/servo/position": 6840,
+    "/agent/nominal_command": 6839,
+    "/agent/prediction": 6563
+  },
+  "database_sha256": {
+    "hj1208K_K9_847_1939_full_0.db3": "07f6aa7c36cfb5a5df2beba63cf2cce7346e599c85b57bfe3c9180c3b461f50c"
+  },
+  "scan_metadata": {
+    "angle_min": -2.356194496154785,
+    "angle_max": 2.356194496154785,
+    "angle_increment": 0.004363323096185923,
+    "time_increment": 1.736111516947858e-05,
+    "scan_time": 0.02500000037252903,
+    "range_min": 0.019999999552965164,
+    "range_max": 30.0,
+    "header_ns": 1796726417222631642,
+    "frame": "laser"
+  },
+  "scan_count": 7638,
+  "scan_receive_gap_ms": {
+    "n": 7637,
+    "minimum": 1.915373,
+    "median": 25.536073,
+    "mean": 25.040592027235828,
+    "p95": 30.8482874,
+    "maximum": 50.259292
+  },
+  "scan_receive_hz": 39.935158039088414,
+  "scans_rejected_by_current_preprocessing": 0,
+  "raw_range_min_m": 0.13300000131130219,
+  "predictions_total": 6563,
+  "replayed": 6563,
+  "stable_history_replayed": 6554,
+  "replay_error_steering_rad": {
+    "n": 6554,
+    "minimum": 0.0,
+    "median": 2.9802322387695312e-08,
+    "mean": 5.09265344163649e-08,
+    "p95": 1.744832843542094e-07,
+    "maximum": 9.08970832824707e-07
+  },
+  "replay_error_speed_mps": {
+    "n": 6554,
+    "minimum": 0.0,
+    "median": 4.76837158203125e-07,
+    "mean": 4.69179680189564e-07,
+    "p95": 1.430511474609375e-06,
+    "maximum": 5.4836273193359375e-06
+  },
+  "replay_coverage_note": "Only matching scan headers and four consecutive available processed scans are scored. Missing bag messages cannot reconstruct hidden history.",
+  "scan_receive_to_prediction_receive_ms": {
+    "n": 6563,
+    "minimum": 0.591421,
+    "median": 11.897558,
+    "mean": 12.281889041292091,
+    "p95": 16.340807399999996,
+    "maximum": 41.59908
+  },
+  "positive_drive_speed": {
+    "n": 6562,
+    "minimum": 0.09187227487564087,
+    "median": 3.216685652732849,
+    "mean": 3.7089978292293755,
+    "p95": 7.029798913002014,
+    "maximum": 7.958641052246094
+  },
+  "prediction_speed": {
+    "n": 6563,
+    "minimum": 1.100000023841858,
+    "median": 3.3599953651428223,
+    "mean": 3.858607475175993,
+    "p95": 7.2173417568206775,
+    "maximum": 8.0
+  },
+  "wheel_speed_erpm3350_mps": {
+    "n": 7264,
+    "minimum": 0.2083582089552239,
+    "median": 2.926865671641791,
+    "mean": 3.4642751002695773,
+    "p95": 6.665402985074626,
+    "maximum": 7.0602985074626865
+  },
+  "vesc_fault_counts": {
+    "0": 8579
+  },
+  "motor_current_a": {
+    "n": 8579,
+    "minimum": -13.82,
+    "median": 3.15,
+    "mean": 6.971486187201306,
+    "p95": 25.97,
+    "maximum": 32.1
+  },
+  "observed_command_slew_mps2": {
+    "n": 6771,
+    "minimum": -25.331986489476826,
+    "median": 3.5024879843273835,
+    "mean": 0.004115227799603426,
+    "p95": 4.446626064766084,
+    "maximum": 15.916936647230301
+  },
+  "prediction_to_drive_steering_max_error": 0.0,
+  "keyboard_transitions": [
+    {
+      "receive_ns": 1796726390973683307,
+      "command": "stop"
+    },
+    {
+      "receive_ns": 1796726444120945950,
+      "command": "start"
+    },
+    {
+      "receive_ns": 1796726444164832510,
+      "command": "heartbeat"
+    }
+  ],
+  "parameter_events": [
+    {
+      "receive_ns": 1796726416807189437,
+      "header_ns": 1796726416804665636,
+      "node": "/ackermann_to_vesc_node",
+      "new": {
+        "use_sim_time": false
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416812254928,
+      "header_ns": 1796726416810755207,
+      "node": "/ackermann_to_vesc_node",
+      "new": {
+        "speed_to_erpm_gain": 3350.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416812745769,
+      "header_ns": 1796726416811252191,
+      "node": "/ackermann_to_vesc_node",
+      "new": {
+        "speed_to_erpm_offset": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416813124707,
+      "header_ns": 1796726416811294239,
+      "node": "/ackermann_to_vesc_node",
+      "new": {
+        "steering_angle_to_servo_gain": 1.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416813405823,
+      "header_ns": 1796726416811323262,
+      "node": "/ackermann_to_vesc_node",
+      "new": {
+        "steering_angle_to_servo_offset": 0.512
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416839459217,
+      "header_ns": 1796726416838517472,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.joystick.priority": 100
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416841329717,
+      "header_ns": 1796726416839458834,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.joystick.timeout": 0.2
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416842407013,
+      "header_ns": 1796726416840176295,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.joystick.topic": "teleop"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416843228824,
+      "header_ns": 1796726416842029002,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.navigation.priority": 10
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416843987340,
+      "header_ns": 1796726416842681760,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.navigation.timeout": 0.2
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416845961550,
+      "header_ns": 1796726416844366887,
+      "node": "/ackermann_mux",
+      "new": {
+        "topics.navigation.topic": "drive"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416848077742,
+      "header_ns": 1796726416847081661,
+      "node": "/ackermann_mux",
+      "new": {
+        "use_sim_time": false
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726416936047569,
+      "header_ns": 1796726416935042049,
+      "node": "/ackermann_mux",
+      "new": {
+        "diagnostic_updater.period": 1.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417170608789,
+      "header_ns": 1796726417084488264,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "use_sim_time": false
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417171031727,
+      "header_ns": 1796726417127407137,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/translation/x": 0.13
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417171328426,
+      "header_ns": 1796726417127901177,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/translation/y": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417171616038,
+      "header_ns": 1796726417129911643,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/translation/z": 0.153
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417171894978,
+      "header_ns": 1796726417129988410,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/rotation/x": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417172169246,
+      "header_ns": 1796726417130010777,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/rotation/y": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417172457817,
+      "header_ns": 1796726417130029049,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/rotation/z": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417172758549,
+      "header_ns": 1796726417130046233,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/rotation/w": 1.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417173151567,
+      "header_ns": 1796726417130091704,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/frame_id": "base_link"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726417173436650,
+      "header_ns": 1796726417130112600,
+      "node": "/static_baselink_to_laser",
+      "new": {
+        "/child_frame_id": "laser"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429723316280,
+      "header_ns": 1796726429722024585,
+      "node": "/agent_node",
+      "new": {
+        "project_root": "/home/team2/Autonomous-Driving-2026-team2"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429725231711,
+      "header_ns": 1796726429724239692,
+      "node": "/agent_node",
+      "new": {
+        "name": "imitation"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429728896014,
+      "header_ns": 1796726429727447905,
+      "node": "/agent_node",
+      "new": {
+        "algo_idx": 2
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429734260648,
+      "header_ns": 1796726429729811074,
+      "node": "/agent_node",
+      "new": {
+        "scan_topic": "/scan"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429735071901,
+      "header_ns": 1796726429731070642,
+      "node": "/agent_node",
+      "new": {
+        "drive_topic": "/drive"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429735357977,
+      "header_ns": 1796726429731734313,
+      "node": "/agent_node",
+      "new": {
+        "prediction_topic": "/agent/prediction"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429736659688,
+      "header_ns": 1796726429735507319,
+      "node": "/agent_node",
+      "new": {
+        "command_preview_topic": "/agent/command_preview"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429737962103,
+      "header_ns": 1796726429736922117,
+      "node": "/agent_node",
+      "new": {
+        "nominal_command_topic": "/agent/nominal_command"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429739135815,
+      "header_ns": 1796726429738264723,
+      "node": "/agent_node",
+      "new": {
+        "response_compensation_file": ""
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429743433711,
+      "header_ns": 1796726429740097723,
+      "node": "/agent_node",
+      "new": {
+        "response_compensation_mode": "shadow"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429745294006,
+      "header_ns": 1796726429741611975,
+      "node": "/agent_node",
+      "new": {
+        "response_compensation_experimental_max_speed": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429745560755,
+      "header_ns": 1796726429743022228,
+      "node": "/agent_node",
+      "new": {
+        "compensated_candidate_topic": "/agent/compensated_candidate"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429746467495,
+      "header_ns": 1796726429744247012,
+      "node": "/agent_node",
+      "new": {
+        "dry_run": false
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429746982688,
+      "header_ns": 1796726429745411605,
+      "node": "/agent_node",
+      "new": {
+        "device": "auto"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429748430445,
+      "header_ns": 1796726429746823234,
+      "node": "/agent_node",
+      "new": {
+        "laser_yaw_offset": 0.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429749000101,
+      "header_ns": 1796726429747580056,
+      "node": "/agent_node",
+      "new": {
+        "speed_limit": 8.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429750471186,
+      "header_ns": 1796726429749396672,
+      "node": "/agent_node",
+      "new": {
+        "scan_timeout": 0.2
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429752017534,
+      "header_ns": 1796726429751090762,
+      "node": "/agent_node",
+      "new": {
+        "max_acceleration": 4.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429754012899,
+      "header_ns": 1796726429751979710,
+      "node": "/agent_node",
+      "new": {
+        "max_deceleration": 7.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429754629531,
+      "header_ns": 1796726429753003089,
+      "node": "/agent_node",
+      "new": {
+        "enable_speed_limiter": true
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429757472502,
+      "header_ns": 1796726429754863320,
+      "node": "/agent_node",
+      "new": {
+        "keyboard_control": true
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429758889411,
+      "header_ns": 1796726429755597966,
+      "node": "/agent_node",
+      "new": {
+        "keyboard_timeout": 0.5
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429761520416,
+      "header_ns": 1796726429759131232,
+      "node": "/agent_node",
+      "new": {
+        "control_topic": "/agent/control"
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429764258268,
+      "header_ns": 1796726429761556160,
+      "node": "/agent_node",
+      "new": {
+        "left_turn_assist": false
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429766855866,
+      "header_ns": 1796726429763403944,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_steer": 0.45
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429767550737,
+      "header_ns": 1796726429766762011,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_speed": 0.8
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429769032701,
+      "header_ns": 1796726429768007307,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_front_distance": 2.6
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429771898968,
+      "header_ns": 1796726429769263770,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_left_distance": 3.0
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429772249651,
+      "header_ns": 1796726429770954852,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_front_min_distance": 1.5
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429774720786,
+      "header_ns": 1796726429772449680,
+      "node": "/agent_node",
+      "new": {
+        "left_assist_model_steer_max": 0.35
+      },
+      "changed": {},
+      "deleted": {}
+    },
+    {
+      "receive_ns": 1796726429775036750,
+      "header_ns": 1796726429773609473,
+      "node": "/agent_node",
+      "new": {
+        "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/driving_policy_99d_K9_A7_0039m_off.ts"
+      },
+      "changed": {},
+      "deleted": {}
+    }
+  ],
+  "relevant_logs": [
+    {
+      "receive_ns": 1796726416886782176,
+      "header_ns": 1796726416882293669,
+      "level": 20,
+      "name": "ackermann_mux",
+      "message": "Topic handler 'topics.joystick' subscribed to topic 'teleop': timeout = 0.200000s , priority = 100."
+    },
+    {
+      "receive_ns": 1796726416909883072,
+      "header_ns": 1796726416906539283,
+      "level": 20,
+      "name": "ackermann_mux",
+      "message": "Topic handler 'topics.navigation' subscribed to topic 'drive': timeout = 0.200000s , priority = 10."
+    },
+    {
+      "receive_ns": 1796726417056465422,
+      "header_ns": 1796726417053990964,
+      "level": 20,
+      "name": "vesc_driver_node",
+      "message": "Connected to VESC with firmware version 4.2"
+    },
+    {
+      "receive_ns": 1796726417105762215,
+      "header_ns": 1796726416609620097,
+      "level": 20,
+      "name": "urg_node",
+      "message": "Connected to network device with ID: B2232705"
+    },
+    {
+      "receive_ns": 1796726417106250208,
+      "header_ns": 1796726416719632052,
+      "level": 20,
+      "name": "urg_node",
+      "message": "Streaming data."
+    },
+    {
+      "receive_ns": 1796726417147004889,
+      "header_ns": 1796726417141004596,
+      "level": 20,
+      "name": "static_baselink_to_laser",
+      "message": "Spinning until killed publishing transform from 'base_link' to 'laser'"
+    },
+    {
+      "receive_ns": 1796726430470238157,
+      "header_ns": 1796726430468346981,
+      "level": 20,
+      "name": "agent_node",
+      "message": "Preparing policy and checking startup inference timing; wait for Policy ready before pressing l."
+    },
+    {
+      "receive_ns": 1796726440126800834,
+      "header_ns": 1796726440126215881,
+      "level": 20,
+      "name": "agent_node",
+      "message": "Policy ready: 12 warmup calls, last maximum 5.8ms (limit 50.0ms)."
+    },
+    {
+      "receive_ns": 1796726440176700452,
+      "header_ns": 1796726440175982252,
+      "level": 20,
+      "name": "agent_node",
+      "message": "Model loaded on cuda:0; dry_run=False; waiting for /scan. Predictions: /agent/prediction; speed_limit=8.00 m/s, acceleration=4.00, deceleration=7.00 m/s^2, enable_speed_limiter=True"
+    },
+    {
+      "receive_ns": 1796726440183416726,
+      "header_ns": 1796726440180966067,
+      "level": 20,
+      "name": "agent_node",
+      "message": "Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; l=start, s=stop. Keyboard heartbeat loss also stops autonomous drive."
+    },
+    {
+      "receive_ns": 1796726444137269835,
+      "header_ns": 1796726444136140088,
+      "level": 20,
+      "name": "agent_node",
+      "message": "Autonomous drive enabled by l"
+    },
+    {
+      "receive_ns": 1796726444170233123,
+      "header_ns": 1796726444166279311,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1 rays=1081 frame=laser steer=0.249 rad speed=3.429 m/s target_speed=3.429 command_speed=0.000 m/s dry_run=False command_steer=0.249 assist=off"
+    },
+    {
+      "receive_ns": 1796726445173361165,
+      "header_ns": 1796726445172255993,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=41 rays=1081 frame=laser steer=0.350 rad speed=2.727 m/s target_speed=2.727 command_speed=2.681 m/s dry_run=False command_steer=0.350 assist=off"
+    },
+    {
+      "receive_ns": 1796726446172014394,
+      "header_ns": 1796726446169291607,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=81 rays=1081 frame=laser steer=0.459 rad speed=3.272 m/s target_speed=3.272 command_speed=3.124 m/s dry_run=False command_steer=0.459 assist=off"
+    },
+    {
+      "receive_ns": 1796726447195737007,
+      "header_ns": 1796726447194422749,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=122 rays=1081 frame=laser steer=0.014 rad speed=7.085 m/s target_speed=7.085 command_speed=6.011 m/s dry_run=False command_steer=0.014 assist=off"
+    },
+    {
+      "receive_ns": 1796726448194824283,
+      "header_ns": 1796726448194008388,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=162 rays=1081 frame=laser steer=0.112 rad speed=6.688 m/s target_speed=6.688 command_speed=6.284 m/s dry_run=False command_steer=0.112 assist=off"
+    },
+    {
+      "receive_ns": 1796726449195716676,
+      "header_ns": 1796726449194726126,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=202 rays=1081 frame=laser steer=0.480 rad speed=2.431 m/s target_speed=2.431 command_speed=2.528 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726450227713060,
+      "header_ns": 1796726450225869046,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=243 rays=1081 frame=laser steer=0.407 rad speed=2.800 m/s target_speed=2.800 command_speed=2.800 m/s dry_run=False command_steer=0.407 assist=off"
+    },
+    {
+      "receive_ns": 1796726451228211347,
+      "header_ns": 1796726451226520036,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=283 rays=1081 frame=laser steer=-0.168 rad speed=2.752 m/s target_speed=2.752 command_speed=2.860 m/s dry_run=False command_steer=-0.168 assist=off"
+    },
+    {
+      "receive_ns": 1796726452244723221,
+      "header_ns": 1796726452242531018,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=324 rays=1081 frame=laser steer=-0.181 rad speed=2.380 m/s target_speed=2.380 command_speed=2.499 m/s dry_run=False command_steer=-0.181 assist=off"
+    },
+    {
+      "receive_ns": 1796726453256439286,
+      "header_ns": 1796726453255254722,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=364 rays=1081 frame=laser steer=0.206 rad speed=2.764 m/s target_speed=2.764 command_speed=3.093 m/s dry_run=False command_steer=0.206 assist=off"
+    },
+    {
+      "receive_ns": 1796726454280778865,
+      "header_ns": 1796726454278591045,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=405 rays=1081 frame=laser steer=0.336 rad speed=3.146 m/s target_speed=3.146 command_speed=2.455 m/s dry_run=False command_steer=0.336 assist=off"
+    },
+    {
+      "receive_ns": 1796726455304200903,
+      "header_ns": 1796726455303574797,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=446 rays=1081 frame=laser steer=0.001 rad speed=5.482 m/s target_speed=5.482 command_speed=5.482 m/s dry_run=False command_steer=0.001 assist=off"
+    },
+    {
+      "receive_ns": 1796726456305921015,
+      "header_ns": 1796726456304521764,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=486 rays=1081 frame=laser steer=0.079 rad speed=5.929 m/s target_speed=5.929 command_speed=6.560 m/s dry_run=False command_steer=0.079 assist=off"
+    },
+    {
+      "receive_ns": 1796726457305984450,
+      "header_ns": 1796726457305394088,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=526 rays=1081 frame=laser steer=0.430 rad speed=3.085 m/s target_speed=3.085 command_speed=3.204 m/s dry_run=False command_steer=0.430 assist=off"
+    },
+    {
+      "receive_ns": 1796726458335834798,
+      "header_ns": 1796726458332821481,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=567 rays=1081 frame=laser steer=0.480 rad speed=2.534 m/s target_speed=2.534 command_speed=2.017 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726459335214104,
+      "header_ns": 1796726459333609287,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=607 rays=1081 frame=laser steer=-0.480 rad speed=1.701 m/s target_speed=1.701 command_speed=2.435 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726460336361021,
+      "header_ns": 1796726460335046792,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=647 rays=1081 frame=laser steer=-0.346 rad speed=3.524 m/s target_speed=3.524 command_speed=3.130 m/s dry_run=False command_steer=-0.346 assist=off"
+    },
+    {
+      "receive_ns": 1796726461341208267,
+      "header_ns": 1796726461338727425,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=687 rays=1081 frame=laser steer=0.431 rad speed=2.589 m/s target_speed=2.589 command_speed=2.270 m/s dry_run=False command_steer=0.431 assist=off"
+    },
+    {
+      "receive_ns": 1796726462350003395,
+      "header_ns": 1796726462348246481,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=727 rays=1081 frame=laser steer=0.188 rad speed=5.302 m/s target_speed=5.302 command_speed=5.107 m/s dry_run=False command_steer=0.188 assist=off"
+    },
+    {
+      "receive_ns": 1796726463369617131,
+      "header_ns": 1796726463368760722,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=768 rays=1081 frame=laser steer=0.163 rad speed=7.034 m/s target_speed=7.034 command_speed=6.926 m/s dry_run=False command_steer=0.163 assist=off"
+    },
+    {
+      "receive_ns": 1796726464387994218,
+      "header_ns": 1796726464387411215,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=809 rays=1081 frame=laser steer=0.045 rad speed=5.035 m/s target_speed=5.035 command_speed=5.417 m/s dry_run=False command_steer=0.045 assist=off"
+    },
+    {
+      "receive_ns": 1796726465397358589,
+      "header_ns": 1796726465395315054,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=849 rays=1081 frame=laser steer=0.480 rad speed=2.694 m/s target_speed=2.694 command_speed=1.570 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726466420564173,
+      "header_ns": 1796726466417100552,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=890 rays=1081 frame=laser steer=-0.039 rad speed=4.144 m/s target_speed=4.144 command_speed=4.086 m/s dry_run=False command_steer=-0.039 assist=off"
+    },
+    {
+      "receive_ns": 1796726467451851882,
+      "header_ns": 1796726467444957279,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=931 rays=1081 frame=laser steer=-0.480 rad speed=2.853 m/s target_speed=2.853 command_speed=2.674 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726468446638826,
+      "header_ns": 1796726468444436058,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=971 rays=1081 frame=laser steer=0.144 rad speed=4.714 m/s target_speed=4.714 command_speed=4.714 m/s dry_run=False command_steer=0.144 assist=off"
+    },
+    {
+      "receive_ns": 1796726469478131835,
+      "header_ns": 1796726469475711277,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1012 rays=1081 frame=laser steer=0.480 rad speed=1.298 m/s target_speed=1.298 command_speed=1.413 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726470495343523,
+      "header_ns": 1796726470494395370,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1053 rays=1081 frame=laser steer=-0.057 rad speed=5.608 m/s target_speed=5.608 command_speed=5.108 m/s dry_run=False command_steer=-0.057 assist=off"
+    },
+    {
+      "receive_ns": 1796726471497199457,
+      "header_ns": 1796726471494745394,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1093 rays=1081 frame=laser steer=-0.189 rad speed=6.734 m/s target_speed=6.734 command_speed=7.102 m/s dry_run=False command_steer=-0.189 assist=off"
+    },
+    {
+      "receive_ns": 1796726472508639359,
+      "header_ns": 1796726472508132162,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1133 rays=1081 frame=laser steer=0.247 rad speed=3.887 m/s target_speed=3.887 command_speed=4.739 m/s dry_run=False command_steer=0.247 assist=off"
+    },
+    {
+      "receive_ns": 1796726473524296390,
+      "header_ns": 1796726473523485387,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1174 rays=1081 frame=laser steer=0.480 rad speed=1.567 m/s target_speed=1.567 command_speed=1.381 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726474554391568,
+      "header_ns": 1796726474553095097,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1215 rays=1081 frame=laser steer=-0.480 rad speed=2.421 m/s target_speed=2.421 command_speed=3.508 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726475557546360,
+      "header_ns": 1796726475555678021,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1255 rays=1081 frame=laser steer=-0.409 rad speed=3.113 m/s target_speed=3.113 command_speed=2.842 m/s dry_run=False command_steer=-0.409 assist=off"
+    },
+    {
+      "receive_ns": 1796726476586058109,
+      "header_ns": 1796726476584803461,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1296 rays=1081 frame=laser steer=0.433 rad speed=1.885 m/s target_speed=1.885 command_speed=1.885 m/s dry_run=False command_steer=0.433 assist=off"
+    },
+    {
+      "receive_ns": 1796726477605262821,
+      "header_ns": 1796726477602416599,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1337 rays=1081 frame=laser steer=-0.053 rad speed=4.768 m/s target_speed=4.768 command_speed=4.346 m/s dry_run=False command_steer=-0.053 assist=off"
+    },
+    {
+      "receive_ns": 1796726478635122991,
+      "header_ns": 1796726478634544626,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1378 rays=1081 frame=laser steer=-0.092 rad speed=7.359 m/s target_speed=7.359 command_speed=7.136 m/s dry_run=False command_steer=-0.092 assist=off"
+    },
+    {
+      "receive_ns": 1796726479636294544,
+      "header_ns": 1796726479634027582,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1418 rays=1081 frame=laser steer=0.140 rad speed=7.205 m/s target_speed=7.205 command_speed=5.903 m/s dry_run=False command_steer=0.140 assist=off"
+    },
+    {
+      "receive_ns": 1796726480638467500,
+      "header_ns": 1796726480637108372,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1458 rays=1081 frame=laser steer=0.480 rad speed=1.204 m/s target_speed=1.204 command_speed=1.449 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726481667274633,
+      "header_ns": 1796726481665449620,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1499 rays=1081 frame=laser steer=-0.055 rad speed=4.025 m/s target_speed=4.025 command_speed=4.025 m/s dry_run=False command_steer=-0.055 assist=off"
+    },
+    {
+      "receive_ns": 1796726482687642940,
+      "header_ns": 1796726482685446185,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1540 rays=1081 frame=laser steer=-0.476 rad speed=2.546 m/s target_speed=2.546 command_speed=2.541 m/s dry_run=False command_steer=-0.476 assist=off"
+    },
+    {
+      "receive_ns": 1796726483693898370,
+      "header_ns": 1796726483693269734,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1580 rays=1081 frame=laser steer=-0.030 rad speed=4.397 m/s target_speed=4.397 command_speed=4.397 m/s dry_run=False command_steer=-0.030 assist=off"
+    },
+    {
+      "receive_ns": 1796726484714579607,
+      "header_ns": 1796726484713034432,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1621 rays=1081 frame=laser steer=0.480 rad speed=1.347 m/s target_speed=1.347 command_speed=1.642 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726485744130398,
+      "header_ns": 1796726485742667750,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1662 rays=1081 frame=laser steer=0.033 rad speed=5.507 m/s target_speed=5.507 command_speed=4.147 m/s dry_run=False command_steer=0.033 assist=off"
+    },
+    {
+      "receive_ns": 1796726486746339225,
+      "header_ns": 1796726486745780860,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1702 rays=1081 frame=laser steer=0.024 rad speed=7.875 m/s target_speed=7.875 command_speed=7.677 m/s dry_run=False command_steer=0.024 assist=off"
+    },
+    {
+      "receive_ns": 1796726487776252865,
+      "header_ns": 1796726487774275851,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1743 rays=1081 frame=laser steer=0.008 rad speed=5.202 m/s target_speed=5.202 command_speed=5.086 m/s dry_run=False command_steer=0.008 assist=off"
+    },
+    {
+      "receive_ns": 1796726488794696901,
+      "header_ns": 1796726488793577067,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1784 rays=1081 frame=laser steer=0.480 rad speed=1.506 m/s target_speed=1.506 command_speed=1.938 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726489794808675,
+      "header_ns": 1796726489792748781,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1824 rays=1081 frame=laser steer=-0.019 rad speed=4.520 m/s target_speed=4.520 command_speed=3.510 m/s dry_run=False command_steer=-0.019 assist=off"
+    },
+    {
+      "receive_ns": 1796726490804070318,
+      "header_ns": 1796726490803465649,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1864 rays=1081 frame=laser steer=-0.480 rad speed=3.618 m/s target_speed=3.618 command_speed=2.899 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726491806604566,
+      "header_ns": 1796726491804042242,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1904 rays=1081 frame=laser steer=0.480 rad speed=1.626 m/s target_speed=1.626 command_speed=1.626 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726492810217586,
+      "header_ns": 1796726492806538050,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1944 rays=1081 frame=laser steer=0.309 rad speed=3.364 m/s target_speed=3.364 command_speed=3.364 m/s dry_run=False command_steer=0.309 assist=off"
+    },
+    {
+      "receive_ns": 1796726493810615094,
+      "header_ns": 1796726493808090945,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=1984 rays=1081 frame=laser steer=-0.059 rad speed=6.535 m/s target_speed=6.535 command_speed=6.278 m/s dry_run=False command_steer=-0.059 assist=off"
+    },
+    {
+      "receive_ns": 1796726494836466469,
+      "header_ns": 1796726494834792204,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2025 rays=1081 frame=laser steer=0.291 rad speed=6.012 m/s target_speed=6.012 command_speed=6.159 m/s dry_run=False command_steer=0.291 assist=off"
+    },
+    {
+      "receive_ns": 1796726495833908296,
+      "header_ns": 1796726495832612878,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2065 rays=1081 frame=laser steer=0.476 rad speed=2.831 m/s target_speed=2.831 command_speed=2.646 m/s dry_run=False command_steer=0.476 assist=off"
+    },
+    {
+      "receive_ns": 1796726496853071755,
+      "header_ns": 1796726496852142670,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2106 rays=1081 frame=laser steer=0.362 rad speed=3.542 m/s target_speed=3.542 command_speed=2.628 m/s dry_run=False command_steer=0.362 assist=off"
+    },
+    {
+      "receive_ns": 1796726497854761613,
+      "header_ns": 1796726497853850513,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2146 rays=1081 frame=laser steer=-0.354 rad speed=3.004 m/s target_speed=3.004 command_speed=3.004 m/s dry_run=False command_steer=-0.354 assist=off"
+    },
+    {
+      "receive_ns": 1796726498892403293,
+      "header_ns": 1796726498891222369,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2187 rays=1081 frame=laser steer=-0.032 rad speed=2.980 m/s target_speed=2.980 command_speed=2.887 m/s dry_run=False command_steer=-0.032 assist=off"
+    },
+    {
+      "receive_ns": 1796726499915329346,
+      "header_ns": 1796726499913613224,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2228 rays=1081 frame=laser steer=0.474 rad speed=2.194 m/s target_speed=2.194 command_speed=2.458 m/s dry_run=False command_steer=0.474 assist=off"
+    },
+    {
+      "receive_ns": 1796726500919911076,
+      "header_ns": 1796726500919423526,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2268 rays=1081 frame=laser steer=0.388 rad speed=3.345 m/s target_speed=3.345 command_speed=3.093 m/s dry_run=False command_steer=0.388 assist=off"
+    },
+    {
+      "receive_ns": 1796726501936379219,
+      "header_ns": 1796726501934378905,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2309 rays=1081 frame=laser steer=-0.002 rad speed=6.678 m/s target_speed=6.678 command_speed=6.423 m/s dry_run=False command_steer=-0.002 assist=off"
+    },
+    {
+      "receive_ns": 1796726502937796012,
+      "header_ns": 1796726502935049141,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2349 rays=1081 frame=laser steer=0.330 rad speed=5.472 m/s target_speed=5.472 command_speed=5.959 m/s dry_run=False command_steer=0.330 assist=off"
+    },
+    {
+      "receive_ns": 1796726503946461762,
+      "header_ns": 1796726503944991655,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2389 rays=1081 frame=laser steer=0.238 rad speed=2.884 m/s target_speed=2.884 command_speed=2.884 m/s dry_run=False command_steer=0.238 assist=off"
+    },
+    {
+      "receive_ns": 1796726504964000851,
+      "header_ns": 1796726504962446744,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2430 rays=1081 frame=laser steer=0.443 rad speed=2.675 m/s target_speed=2.675 command_speed=2.675 m/s dry_run=False command_steer=0.443 assist=off"
+    },
+    {
+      "receive_ns": 1796726505968077955,
+      "header_ns": 1796726505964624269,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2470 rays=1081 frame=laser steer=-0.480 rad speed=2.227 m/s target_speed=2.227 command_speed=2.685 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726506972226950,
+      "header_ns": 1796726506971659528,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2510 rays=1081 frame=laser steer=0.032 rad speed=4.749 m/s target_speed=4.749 command_speed=3.885 m/s dry_run=False command_steer=0.032 assist=off"
+    },
+    {
+      "receive_ns": 1796726507974397314,
+      "header_ns": 1796726507973093190,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2550 rays=1081 frame=laser steer=0.480 rad speed=1.911 m/s target_speed=1.911 command_speed=1.751 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726508993845795,
+      "header_ns": 1796726508992655558,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2591 rays=1081 frame=laser steer=-0.002 rad speed=6.077 m/s target_speed=6.077 command_speed=5.294 m/s dry_run=False command_steer=-0.002 assist=off"
+    },
+    {
+      "receive_ns": 1796726509995239239,
+      "header_ns": 1796726509993438891,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2631 rays=1081 frame=laser steer=-0.121 rad speed=7.004 m/s target_speed=7.004 command_speed=6.940 m/s dry_run=False command_steer=-0.121 assist=off"
+    },
+    {
+      "receive_ns": 1796726511005219048,
+      "header_ns": 1796726511004781129,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2671 rays=1081 frame=laser steer=0.164 rad speed=5.131 m/s target_speed=5.131 command_speed=5.131 m/s dry_run=False command_steer=0.164 assist=off"
+    },
+    {
+      "receive_ns": 1796726512023409034,
+      "header_ns": 1796726512022519372,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2712 rays=1081 frame=laser steer=0.406 rad speed=2.691 m/s target_speed=2.691 command_speed=1.935 m/s dry_run=False command_steer=0.406 assist=off"
+    },
+    {
+      "receive_ns": 1796726513032761266,
+      "header_ns": 1796726513032169716,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2752 rays=1081 frame=laser steer=-0.024 rad speed=3.923 m/s target_speed=3.923 command_speed=3.923 m/s dry_run=False command_steer=-0.024 assist=off"
+    },
+    {
+      "receive_ns": 1796726514054186741,
+      "header_ns": 1796726514053296247,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2793 rays=1081 frame=laser steer=-0.480 rad speed=2.532 m/s target_speed=2.532 command_speed=2.532 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726515058271116,
+      "header_ns": 1796726515055040402,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2832 rays=1081 frame=laser steer=0.219 rad speed=3.984 m/s target_speed=3.984 command_speed=4.155 m/s dry_run=False command_steer=0.219 assist=off"
+    },
+    {
+      "receive_ns": 1796726516113023128,
+      "header_ns": 1796726516112354842,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2873 rays=1081 frame=laser steer=0.480 rad speed=1.433 m/s target_speed=1.433 command_speed=1.433 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726517138881967,
+      "header_ns": 1796726517134435703,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2914 rays=1081 frame=laser steer=0.073 rad speed=6.562 m/s target_speed=6.562 command_speed=4.976 m/s dry_run=False command_steer=0.073 assist=off"
+    },
+    {
+      "receive_ns": 1796726518138609314,
+      "header_ns": 1796726518133824106,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2954 rays=1081 frame=laser steer=-0.163 rad speed=6.052 m/s target_speed=6.052 command_speed=6.817 m/s dry_run=False command_steer=-0.163 assist=off"
+    },
+    {
+      "receive_ns": 1796726519186632413,
+      "header_ns": 1796726519165508123,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=2995 rays=1081 frame=laser steer=0.206 rad speed=4.077 m/s target_speed=4.077 command_speed=4.077 m/s dry_run=False command_steer=0.206 assist=off"
+    },
+    {
+      "receive_ns": 1796726520187659374,
+      "header_ns": 1796726520184773457,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3036 rays=1081 frame=laser steer=0.480 rad speed=1.752 m/s target_speed=1.752 command_speed=1.574 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726521187916076,
+      "header_ns": 1796726521186285422,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3076 rays=1081 frame=laser steer=-0.480 rad speed=1.556 m/s target_speed=1.556 command_speed=2.259 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726522213905146,
+      "header_ns": 1796726522213057819,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3117 rays=1081 frame=laser steer=-0.472 rad speed=3.327 m/s target_speed=3.327 command_speed=2.936 m/s dry_run=False command_steer=-0.472 assist=off"
+    },
+    {
+      "receive_ns": 1796726523244015796,
+      "header_ns": 1796726523242272982,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3158 rays=1081 frame=laser steer=0.480 rad speed=1.890 m/s target_speed=1.890 command_speed=1.897 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726524245151035,
+      "header_ns": 1796726524243778012,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3198 rays=1081 frame=laser steer=0.125 rad speed=5.170 m/s target_speed=5.170 command_speed=4.677 m/s dry_run=False command_steer=0.125 assist=off"
+    },
+    {
+      "receive_ns": 1796726525265334525,
+      "header_ns": 1796726525263780831,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3239 rays=1081 frame=laser steer=-0.007 rad speed=7.090 m/s target_speed=7.090 command_speed=7.090 m/s dry_run=False command_steer=-0.007 assist=off"
+    },
+    {
+      "receive_ns": 1796726526271543000,
+      "header_ns": 1796726526268816634,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3279 rays=1081 frame=laser steer=0.028 rad speed=6.131 m/s target_speed=6.131 command_speed=5.721 m/s dry_run=False command_steer=0.028 assist=off"
+    },
+    {
+      "receive_ns": 1796726527276683455,
+      "header_ns": 1796726527276028927,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3319 rays=1081 frame=laser steer=0.332 rad speed=1.227 m/s target_speed=1.227 command_speed=1.227 m/s dry_run=False command_steer=0.332 assist=off"
+    },
+    {
+      "receive_ns": 1796726528295071209,
+      "header_ns": 1796726528294579626,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3360 rays=1081 frame=laser steer=-0.027 rad speed=4.084 m/s target_speed=4.084 command_speed=4.084 m/s dry_run=False command_steer=-0.027 assist=off"
+    },
+    {
+      "receive_ns": 1796726529325241053,
+      "header_ns": 1796726529323973469,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3401 rays=1081 frame=laser steer=-0.479 rad speed=2.268 m/s target_speed=2.268 command_speed=2.268 m/s dry_run=False command_steer=-0.479 assist=off"
+    },
+    {
+      "receive_ns": 1796726530353610304,
+      "header_ns": 1796726530352550816,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3442 rays=1081 frame=laser steer=-0.022 rad speed=4.940 m/s target_speed=4.940 command_speed=4.260 m/s dry_run=False command_steer=-0.022 assist=off"
+    },
+    {
+      "receive_ns": 1796726531355100309,
+      "header_ns": 1796726531354462805,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3482 rays=1081 frame=laser steer=0.480 rad speed=1.421 m/s target_speed=1.421 command_speed=1.746 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726532379140337,
+      "header_ns": 1796726532377342961,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3523 rays=1081 frame=laser steer=0.210 rad speed=5.326 m/s target_speed=5.326 command_speed=3.846 m/s dry_run=False command_steer=0.210 assist=off"
+    },
+    {
+      "receive_ns": 1796726533403731034,
+      "header_ns": 1796726533402846842,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3564 rays=1081 frame=laser steer=0.070 rad speed=7.960 m/s target_speed=7.960 command_speed=7.467 m/s dry_run=False command_steer=0.070 assist=off"
+    },
+    {
+      "receive_ns": 1796726534403784043,
+      "header_ns": 1796726534402090859,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3604 rays=1081 frame=laser steer=0.430 rad speed=4.225 m/s target_speed=4.225 command_speed=4.887 m/s dry_run=False command_steer=0.430 assist=off"
+    },
+    {
+      "receive_ns": 1796726535404042979,
+      "header_ns": 1796726535402481699,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3644 rays=1081 frame=laser steer=0.480 rad speed=1.248 m/s target_speed=1.248 command_speed=1.584 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726536404822337,
+      "header_ns": 1796726536404121025,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3684 rays=1081 frame=laser steer=-0.030 rad speed=4.391 m/s target_speed=4.391 command_speed=3.522 m/s dry_run=False command_steer=-0.030 assist=off"
+    },
+    {
+      "receive_ns": 1796726537417082827,
+      "header_ns": 1796726537415377770,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3724 rays=1081 frame=laser steer=-0.480 rad speed=3.241 m/s target_speed=3.241 command_speed=2.660 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726538434822463,
+      "header_ns": 1796726538433812991,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3765 rays=1081 frame=laser steer=0.478 rad speed=1.371 m/s target_speed=1.371 command_speed=2.029 m/s dry_run=False command_steer=0.478 assist=off"
+    },
+    {
+      "receive_ns": 1796726539464378244,
+      "header_ns": 1796726539461691842,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3806 rays=1081 frame=laser steer=0.177 rad speed=3.551 m/s target_speed=3.551 command_speed=3.255 m/s dry_run=False command_steer=0.177 assist=off"
+    },
+    {
+      "receive_ns": 1796726540462485851,
+      "header_ns": 1796726540461913403,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3846 rays=1081 frame=laser steer=-0.225 rad speed=7.478 m/s target_speed=7.478 command_speed=6.704 m/s dry_run=False command_steer=-0.225 assist=off"
+    },
+    {
+      "receive_ns": 1796726541493333459,
+      "header_ns": 1796726541492112113,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3887 rays=1081 frame=laser steer=-0.242 rad speed=6.472 m/s target_speed=6.472 command_speed=6.321 m/s dry_run=False command_steer=-0.242 assist=off"
+    },
+    {
+      "receive_ns": 1796726542496710746,
+      "header_ns": 1796726542493697751,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3927 rays=1081 frame=laser steer=0.480 rad speed=1.923 m/s target_speed=1.923 command_speed=1.947 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726543494568511,
+      "header_ns": 1796726543493694206,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=3967 rays=1081 frame=laser steer=0.221 rad speed=3.112 m/s target_speed=3.112 command_speed=2.560 m/s dry_run=False command_steer=0.221 assist=off"
+    },
+    {
+      "receive_ns": 1796726544497630957,
+      "header_ns": 1796726544495036906,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4007 rays=1081 frame=laser steer=-0.431 rad speed=2.682 m/s target_speed=2.682 command_speed=2.697 m/s dry_run=False command_steer=-0.431 assist=off"
+    },
+    {
+      "receive_ns": 1796726545516489042,
+      "header_ns": 1796726545513588718,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4048 rays=1081 frame=laser steer=-0.213 rad speed=3.791 m/s target_speed=3.791 command_speed=2.986 m/s dry_run=False command_steer=-0.213 assist=off"
+    },
+    {
+      "receive_ns": 1796726546524644622,
+      "header_ns": 1796726546521027146,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4088 rays=1081 frame=laser steer=0.480 rad speed=1.930 m/s target_speed=1.930 command_speed=2.347 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726547527762695,
+      "header_ns": 1796726547527210182,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4128 rays=1081 frame=laser steer=0.362 rad speed=2.964 m/s target_speed=2.964 command_speed=2.964 m/s dry_run=False command_steer=0.362 assist=off"
+    },
+    {
+      "receive_ns": 1796726548545093144,
+      "header_ns": 1796726548543383509,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4169 rays=1081 frame=laser steer=-0.006 rad speed=6.895 m/s target_speed=6.895 command_speed=6.575 m/s dry_run=False command_steer=-0.006 assist=off"
+    },
+    {
+      "receive_ns": 1796726549554284575,
+      "header_ns": 1796726549553344894,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4209 rays=1081 frame=laser steer=-0.019 rad speed=6.277 m/s target_speed=6.277 command_speed=6.364 m/s dry_run=False command_steer=-0.019 assist=off"
+    },
+    {
+      "receive_ns": 1796726550574556989,
+      "header_ns": 1796726550573905564,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4250 rays=1081 frame=laser steer=0.480 rad speed=1.815 m/s target_speed=1.815 command_speed=2.023 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726551582490248,
+      "header_ns": 1796726551581907527,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4290 rays=1081 frame=laser steer=0.173 rad speed=2.794 m/s target_speed=2.794 command_speed=2.538 m/s dry_run=False command_steer=0.173 assist=off"
+    },
+    {
+      "receive_ns": 1796726552604558128,
+      "header_ns": 1796726552603933871,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4331 rays=1081 frame=laser steer=-0.480 rad speed=2.626 m/s target_speed=2.626 command_speed=2.247 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726553604702511,
+      "header_ns": 1796726553603222892,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4371 rays=1081 frame=laser steer=0.072 rad speed=3.742 m/s target_speed=3.742 command_speed=3.535 m/s dry_run=False command_steer=0.072 assist=off"
+    },
+    {
+      "receive_ns": 1796726554632141959,
+      "header_ns": 1796726554631567878,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4412 rays=1081 frame=laser steer=0.307 rad speed=3.271 m/s target_speed=3.271 command_speed=2.436 m/s dry_run=False command_steer=0.307 assist=off"
+    },
+    {
+      "receive_ns": 1796726555632958025,
+      "header_ns": 1796726555631493093,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4452 rays=1081 frame=laser steer=-0.071 rad speed=5.804 m/s target_speed=5.804 command_speed=5.906 m/s dry_run=False command_steer=-0.071 assist=off"
+    },
+    {
+      "receive_ns": 1796726556634122921,
+      "header_ns": 1796726556633490760,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4492 rays=1081 frame=laser steer=-0.023 rad speed=7.018 m/s target_speed=7.018 command_speed=7.018 m/s dry_run=False command_steer=-0.023 assist=off"
+    },
+    {
+      "receive_ns": 1796726557666061138,
+      "header_ns": 1796726557662628874,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4533 rays=1081 frame=laser steer=0.469 rad speed=2.544 m/s target_speed=2.544 command_speed=3.214 m/s dry_run=False command_steer=0.469 assist=off"
+    },
+    {
+      "receive_ns": 1796726558665909839,
+      "header_ns": 1796726558663607465,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4573 rays=1081 frame=laser steer=0.472 rad speed=2.314 m/s target_speed=2.314 command_speed=2.314 m/s dry_run=False command_steer=0.472 assist=off"
+    },
+    {
+      "receive_ns": 1796726559684161976,
+      "header_ns": 1796726559680862960,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4614 rays=1081 frame=laser steer=-0.111 rad speed=3.314 m/s target_speed=3.314 command_speed=3.314 m/s dry_run=False command_steer=-0.111 assist=off"
+    },
+    {
+      "receive_ns": 1796726560692480104,
+      "header_ns": 1796726560691727014,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4654 rays=1081 frame=laser steer=-0.480 rad speed=2.895 m/s target_speed=2.895 command_speed=2.337 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726561712915478,
+      "header_ns": 1796726561710655600,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4695 rays=1081 frame=laser steer=0.177 rad speed=4.425 m/s target_speed=4.425 command_speed=4.077 m/s dry_run=False command_steer=0.177 assist=off"
+    },
+    {
+      "receive_ns": 1796726562712723914,
+      "header_ns": 1796726562711999752,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4735 rays=1081 frame=laser steer=0.441 rad speed=3.201 m/s target_speed=3.201 command_speed=2.038 m/s dry_run=False command_steer=0.441 assist=off"
+    },
+    {
+      "receive_ns": 1796726563715901572,
+      "header_ns": 1796726563715368482,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4775 rays=1081 frame=laser steer=-0.062 rad speed=5.522 m/s target_speed=5.522 command_speed=5.522 m/s dry_run=False command_steer=-0.062 assist=off"
+    },
+    {
+      "receive_ns": 1796726564723090630,
+      "header_ns": 1796726564722087171,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4815 rays=1081 frame=laser steer=-0.046 rad speed=6.736 m/s target_speed=6.736 command_speed=6.736 m/s dry_run=False command_steer=-0.046 assist=off"
+    },
+    {
+      "receive_ns": 1796726565746004629,
+      "header_ns": 1796726565723394958,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4855 rays=1081 frame=laser steer=0.100 rad speed=3.846 m/s target_speed=3.846 command_speed=3.824 m/s dry_run=False command_steer=0.100 assist=off"
+    },
+    {
+      "receive_ns": 1796726566725825337,
+      "header_ns": 1796726566723826482,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4895 rays=1081 frame=laser steer=0.463 rad speed=2.427 m/s target_speed=2.427 command_speed=1.990 m/s dry_run=False command_steer=0.463 assist=off"
+    },
+    {
+      "receive_ns": 1796726567725091539,
+      "header_ns": 1796726567724316273,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4935 rays=1081 frame=laser steer=-0.480 rad speed=2.531 m/s target_speed=2.531 command_speed=2.531 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726568753435339,
+      "header_ns": 1796726568752831561,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=4976 rays=1081 frame=laser steer=-0.183 rad speed=3.999 m/s target_speed=3.999 command_speed=3.455 m/s dry_run=False command_steer=-0.183 assist=off"
+    },
+    {
+      "receive_ns": 1796726569773819238,
+      "header_ns": 1796726569772970243,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5017 rays=1081 frame=laser steer=0.480 rad speed=1.913 m/s target_speed=1.913 command_speed=1.843 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726570783887641,
+      "header_ns": 1796726570783395575,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5057 rays=1081 frame=laser steer=0.226 rad speed=4.848 m/s target_speed=4.848 command_speed=3.977 m/s dry_run=False command_steer=0.226 assist=off"
+    },
+    {
+      "receive_ns": 1796726571786588043,
+      "header_ns": 1796726571786001129,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5097 rays=1081 frame=laser steer=0.091 rad speed=6.871 m/s target_speed=6.871 command_speed=6.871 m/s dry_run=False command_steer=0.091 assist=off"
+    },
+    {
+      "receive_ns": 1796726572804519664,
+      "header_ns": 1796726572802852010,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5138 rays=1081 frame=laser steer=-0.021 rad speed=5.636 m/s target_speed=5.636 command_speed=5.636 m/s dry_run=False command_steer=-0.021 assist=off"
+    },
+    {
+      "receive_ns": 1796726573812711115,
+      "header_ns": 1796726573812229129,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5178 rays=1081 frame=laser steer=0.480 rad speed=1.949 m/s target_speed=1.949 command_speed=1.518 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726574834626453,
+      "header_ns": 1796726574832539437,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5219 rays=1081 frame=laser steer=-0.070 rad speed=3.941 m/s target_speed=3.941 command_speed=3.823 m/s dry_run=False command_steer=-0.070 assist=off"
+    },
+    {
+      "receive_ns": 1796726575833537439,
+      "header_ns": 1796726575832474106,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5259 rays=1081 frame=laser steer=-0.474 rad speed=2.548 m/s target_speed=2.548 command_speed=2.442 m/s dry_run=False command_steer=-0.474 assist=off"
+    },
+    {
+      "receive_ns": 1796726576863219677,
+      "header_ns": 1796726576862286553,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5300 rays=1081 frame=laser steer=-0.168 rad speed=4.773 m/s target_speed=4.773 command_speed=4.041 m/s dry_run=False command_steer=-0.168 assist=off"
+    },
+    {
+      "receive_ns": 1796726577865774342,
+      "header_ns": 1796726577864002431,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5340 rays=1081 frame=laser steer=0.480 rad speed=1.810 m/s target_speed=1.810 command_speed=1.876 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726578883894697,
+      "header_ns": 1796726578883160422,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5381 rays=1081 frame=laser steer=0.236 rad speed=4.297 m/s target_speed=4.297 command_speed=3.622 m/s dry_run=False command_steer=0.236 assist=off"
+    },
+    {
+      "receive_ns": 1796726579891784376,
+      "header_ns": 1796726579891240374,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5421 rays=1081 frame=laser steer=-0.064 rad speed=7.367 m/s target_speed=7.367 command_speed=7.367 m/s dry_run=False command_steer=-0.064 assist=off"
+    },
+    {
+      "receive_ns": 1796726580893442979,
+      "header_ns": 1796726580892401950,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5461 rays=1081 frame=laser steer=0.004 rad speed=5.894 m/s target_speed=5.894 command_speed=5.641 m/s dry_run=False command_steer=0.004 assist=off"
+    },
+    {
+      "receive_ns": 1796726581913270326,
+      "header_ns": 1796726581912362162,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5502 rays=1081 frame=laser steer=0.480 rad speed=1.100 m/s target_speed=1.100 command_speed=1.100 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726582923752086,
+      "header_ns": 1796726582922101135,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5542 rays=1081 frame=laser steer=0.028 rad speed=3.745 m/s target_speed=3.745 command_speed=3.577 m/s dry_run=False command_steer=0.028 assist=off"
+    },
+    {
+      "receive_ns": 1796726583924052093,
+      "header_ns": 1796726583923525275,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5582 rays=1081 frame=laser steer=-0.480 rad speed=1.947 m/s target_speed=1.947 command_speed=1.947 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726584925270877,
+      "header_ns": 1796726584923992183,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5622 rays=1081 frame=laser steer=0.480 rad speed=2.626 m/s target_speed=2.626 command_speed=2.626 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726585942268735,
+      "header_ns": 1796726585941439515,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5663 rays=1081 frame=laser steer=0.362 rad speed=3.070 m/s target_speed=3.070 command_speed=2.836 m/s dry_run=False command_steer=0.362 assist=off"
+    },
+    {
+      "receive_ns": 1796726586944642926,
+      "header_ns": 1796726586942350179,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5703 rays=1081 frame=laser steer=0.049 rad speed=6.171 m/s target_speed=6.171 command_speed=6.063 m/s dry_run=False command_steer=0.049 assist=off"
+    },
+    {
+      "receive_ns": 1796726587955977151,
+      "header_ns": 1796726587953790356,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5743 rays=1081 frame=laser steer=-0.190 rad speed=6.295 m/s target_speed=6.295 command_speed=6.407 m/s dry_run=False command_steer=-0.190 assist=off"
+    },
+    {
+      "receive_ns": 1796726588958221078,
+      "header_ns": 1796726588954288226,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5783 rays=1081 frame=laser steer=0.262 rad speed=3.123 m/s target_speed=3.123 command_speed=3.159 m/s dry_run=False command_steer=0.262 assist=off"
+    },
+    {
+      "receive_ns": 1796726589956202506,
+      "header_ns": 1796726589955581191,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5823 rays=1081 frame=laser steer=0.479 rad speed=2.493 m/s target_speed=2.493 command_speed=2.460 m/s dry_run=False command_steer=0.479 assist=off"
+    },
+    {
+      "receive_ns": 1796726590973914233,
+      "header_ns": 1796726590973376887,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5864 rays=1081 frame=laser steer=-0.225 rad speed=3.167 m/s target_speed=3.167 command_speed=3.169 m/s dry_run=False command_steer=-0.225 assist=off"
+    },
+    {
+      "receive_ns": 1796726591983657747,
+      "header_ns": 1796726591981867337,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5904 rays=1081 frame=laser steer=-0.449 rad speed=2.916 m/s target_speed=2.916 command_speed=2.517 m/s dry_run=False command_steer=-0.449 assist=off"
+    },
+    {
+      "receive_ns": 1796726592985278291,
+      "header_ns": 1796726592983107783,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5944 rays=1081 frame=laser steer=0.469 rad speed=2.719 m/s target_speed=2.719 command_speed=3.873 m/s dry_run=False command_steer=0.469 assist=off"
+    },
+    {
+      "receive_ns": 1796726594004397031,
+      "header_ns": 1796726594003844900,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=5985 rays=1081 frame=laser steer=0.379 rad speed=2.911 m/s target_speed=2.911 command_speed=2.246 m/s dry_run=False command_steer=0.379 assist=off"
+    },
+    {
+      "receive_ns": 1796726595015620867,
+      "header_ns": 1796726595014999135,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6025 rays=1081 frame=laser steer=0.057 rad speed=6.129 m/s target_speed=6.129 command_speed=5.782 m/s dry_run=False command_steer=0.057 assist=off"
+    },
+    {
+      "receive_ns": 1796726596031817103,
+      "header_ns": 1796726596031223595,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6066 rays=1081 frame=laser steer=-0.075 rad speed=6.952 m/s target_speed=6.952 command_speed=6.864 m/s dry_run=False command_steer=-0.075 assist=off"
+    },
+    {
+      "receive_ns": 1796726597063855946,
+      "header_ns": 1796726597063336423,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6107 rays=1081 frame=laser steer=0.153 rad speed=3.195 m/s target_speed=3.195 command_speed=3.195 m/s dry_run=False command_steer=0.153 assist=off"
+    },
+    {
+      "receive_ns": 1796726598092705129,
+      "header_ns": 1796726598092181190,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6148 rays=1081 frame=laser steer=0.464 rad speed=2.807 m/s target_speed=2.807 command_speed=2.522 m/s dry_run=False command_steer=0.464 assist=off"
+    },
+    {
+      "receive_ns": 1796726599114242672,
+      "header_ns": 1796726599113545196,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6189 rays=1081 frame=laser steer=-0.480 rad speed=2.535 m/s target_speed=2.535 command_speed=2.535 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726600119202788,
+      "header_ns": 1796726600116965719,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6229 rays=1081 frame=laser steer=0.159 rad speed=3.783 m/s target_speed=3.783 command_speed=3.216 m/s dry_run=False command_steer=0.159 assist=off"
+    },
+    {
+      "receive_ns": 1796726601122545599,
+      "header_ns": 1796726601121939771,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6269 rays=1081 frame=laser steer=0.480 rad speed=2.025 m/s target_speed=2.025 command_speed=1.951 m/s dry_run=False command_steer=0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726602144546494,
+      "header_ns": 1796726602143983675,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6310 rays=1081 frame=laser steer=0.172 rad speed=6.047 m/s target_speed=6.047 command_speed=5.637 m/s dry_run=False command_steer=0.172 assist=off"
+    },
+    {
+      "receive_ns": 1796726603175080422,
+      "header_ns": 1796726603172961272,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6351 rays=1081 frame=laser steer=0.014 rad speed=7.706 m/s target_speed=7.706 command_speed=7.706 m/s dry_run=False command_steer=0.014 assist=off"
+    },
+    {
+      "receive_ns": 1796726604172847022,
+      "header_ns": 1796726604172109001,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6391 rays=1081 frame=laser steer=0.270 rad speed=3.449 m/s target_speed=3.449 command_speed=3.970 m/s dry_run=False command_steer=0.270 assist=off"
+    },
+    {
+      "receive_ns": 1796726605177882291,
+      "header_ns": 1796726605175272610,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6431 rays=1081 frame=laser steer=0.469 rad speed=2.175 m/s target_speed=2.175 command_speed=2.175 m/s dry_run=False command_steer=0.469 assist=off"
+    },
+    {
+      "receive_ns": 1796726606193305355,
+      "header_ns": 1796726606192728679,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6472 rays=1081 frame=laser steer=-0.140 rad speed=3.696 m/s target_speed=3.696 command_speed=3.686 m/s dry_run=False command_steer=-0.140 assist=off"
+    },
+    {
+      "receive_ns": 1796726607224928062,
+      "header_ns": 1796726607222422446,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6513 rays=1081 frame=laser steer=-0.480 rad speed=2.145 m/s target_speed=2.145 command_speed=2.145 m/s dry_run=False command_steer=-0.480 assist=off"
+    },
+    {
+      "receive_ns": 1796726608252148774,
+      "header_ns": 1796726608251480322,
+      "level": 20,
+      "name": "agent_node",
+      "message": "scan=6554 rays=1081 frame=laser steer=-0.077 rad speed=4.607 m/s target_speed=4.607 command_speed=4.374 m/s dry_run=False command_steer=-0.077 assist=off"
+    }
+  ],
+  "rejected_matched_scans": [],
+  "fixture_samples": 256,
+  "interpretation": "Recorded-input output reproducibility and observed telemetry only. No physical/trajectory equivalence or collision-free guarantee.",
+  "observed_command_slew_note": "Derivative uses rosbag receive times, includes DDS/recording jitter and gaps; not a direct measurement of configured monotonic-time limiter bounds or physical acceleration."
+}

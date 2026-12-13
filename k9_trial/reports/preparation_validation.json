@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-13T19:01:38.555666+09:00",
+  "tests": {
+    "command": "python -m pytest -q k9_trial/tests/test_deployment.py",
+    "passed": 24
+  },
+  "bash_syntax": "passed",
+  "bag_quick_check": "both ok",
+  "reference_replay_scored_frames": 7704,
+  "ros_foxy_build_on_jetson": "not_run_laptop_has_no_ROS",
+  "jetson_physical_trial": "not_run",
+  "laptop_preflight_reports": [
+    {
+      "device": "cuda:0",
+      "passed": true,
+      "runtime_digest": "7144897d63b71f5bc7a74be050644dccec948058d86624708a10f775f1b8a6f5",
+      "p95_ms": 7.162076999748024
+    },
+    {
+      "device": "cpu",
+      "passed": true,
+      "runtime_digest": "7144897d63b71f5bc7a74be050644dccec948058d86624708a10f775f1b8a6f5",
+      "p95_ms": 7.379010199792901
+    }
+  ]
+}

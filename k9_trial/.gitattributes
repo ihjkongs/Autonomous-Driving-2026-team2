@@ -1,0 +1,5 @@
+# Preserve received evidence and the calibration snapshot byte for byte.
+reference/teammate_laps.csv -text whitespace=cr-at-eol
+configs/vesc.yaml whitespace=-blank-at-eol
+models/*.ts -text
+reference/*.npz -text
