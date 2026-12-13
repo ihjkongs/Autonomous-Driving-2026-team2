@@ -1,0 +1,38 @@
+외부 v10b 계산시간 분해 — 2026-12-13
+
+Jetson의 실제 검사 결과
+- 전용 폴더·패키지 경로는 올바름.
+- 목표 상한3, NumPy CPU 실행.
+- 중앙값22.56ms / p95 33.53ms / 최대47.82ms.
+- 최초308.52ms는 초기8회 제외 대상이며 이번 실패를 결정한 수치가 아님.
+- 현재 검사 기준 p95<=25ms는 불충족. 정상 호출 단일100ms 한도는 만족.
+- 검사 합격 기록이 없으므로 drive 명령은 주행을 허용하지 않는다.
+
+한 번의 처리에는 지도 위치 추정, 관측 벡터 구성, 신경망, 제어 출력/상태 직렬화가 포함된다.
+어느 부분이 느린지 현재의 전체 시간만으로는 결정할 수 없다.
+속도 상한을 낮추더라도 매번 실행하는 계산이 비례해서 줄어들지는 않는다.
+
+새 diagnostics/profile_v10b_runtime.py는 원본 CarDriver의 t_loc와 신경망 parts() 타이머를
+읽어 위 시간을 분리한다. 모델 가중치, 위치 추정 알고리즘, 제어 설정, 검사 한도는 바꾸지 않는다.
+ROS를 실행하거나 모터 명령을 전송하지 않으며, 주행 허용용 합격 파일도 만들지 않는다.
+진단 파일은 실제 런타임 해시 대상 밖에 있어 이번 추가만으로 재빌드할 필요는 없다.
+
+Jetson에서 기존 주행 프로그램을 종료한 뒤 실행:
+
+cd ~/Autonomous-Driving-external-trial
+git pull --ff-only origin trial/external-racing-20261211
+
+env -u PYTHONPATH -u PYTHONHOME \
+  PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  .venv/bin/python diagnostics/profile_v10b_runtime.py \
+  --cap 3 --output "$HOME/v10b_runtime_breakdown_$(date +%Y%m%d_%H%M%S).json"
+
+약23초 분량의900프레임을40Hz로 재생한다. 처리에25ms가 넘게 걸리는 프레임이 있으면 더 오래 걸린다.
+components의total_ms/localization_ms/neural_ms/other_ms를 비교한다.
+dominant_component_by_mean은 평균 시간이 가장 큰 부분을 뜻한다.
+modes는 추적·재위치추정 등 처리 모드별 집계이며, slowest_frames에는 가장 느린12개 사례가 들어간다.
+성분별p95는 각각 계산하므로 합쳐서 전체p95로 해석하면 안 된다.
+
+노트북에서 얻은 수치로Jetson의 합격 여부를 대신 판단할 수 없다. 실차 주행 검증도 아니다.
+결과에 따라 계산이 무거운 부분을 최적화하고, 출력·위치추정의 동등성과Jetson의check를 다시 확인한다.
