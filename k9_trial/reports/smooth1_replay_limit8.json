@@ -1,0 +1,41 @@
+{
+  "source": "/home/jiwon/projects/drive_k9_limit8_a4_d7_auto_20261213_190939",
+  "source_database_sha256": {
+    "drive_k9_limit8_a4_d7_auto_20261213_190939_0.db3": "bc5f63a558f1cbd2181ec4eb9f4ba89ae77549ad4b992e4e021d47418db53c00"
+  },
+  "scope": "Fixed recorded inputs and original speed commands; no changed vehicle trajectory or lap-time prediction.",
+  "physical_vehicle_validated": false,
+  "samples": 2900,
+  "active_samples": 108,
+  "reasons": {
+    "startup_or_gap": 1,
+    "corridor_not_straight": 565,
+    "arming": 60,
+    "active": 108,
+    "building_turn": 45,
+    "large_steering": 40,
+    "rapid_turn_request": 32,
+    "low_command_speed": 2034,
+    "front_approach": 15
+  },
+  "active_by_estimated_section": {
+    "5": 53,
+    "1": 55
+  },
+  "held_out_active_by_estimated_section": {
+    "1": 22,
+    "5": 19
+  },
+  "max_abs_correction_rad": 0.010000000000000009,
+  "maximum_correction_degrees": 0.5729577951308238,
+  "issued_speed_modified": false,
+  "unchanged_when_inactive": true,
+  "raw_second_difference_rms_rad": 0.12687000820749514,
+  "filtered_second_difference_rms_rad": 0.12698820664782656,
+  "filter_and_status_timing_ms": {
+    "median": 0.2252570002383436,
+    "p95": 0.26774560083140375,
+    "maximum": 1.718089999485528
+  },
+  "section_label_note": "Old-map offline localization estimate, not actual live pose ground truth."
+}

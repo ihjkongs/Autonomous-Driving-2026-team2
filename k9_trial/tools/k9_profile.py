@@ -1,4 +1,4 @@
-"""Frozen K9 deployment identity. These checks never change vehicle settings."""
+"""Frozen K9 Smooth1 experiment identity; original K9 is in a separate worktree."""
 import hashlib
 import json
 import math
@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TRIAL = ROOT / 'k9_trial'
 POLICY = TRIAL / 'models/driving_policy_99d_K9_A7_0039m_off.ts'
 POLICY_SHA = '37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b'
+PROFILE = 'K9_smooth1_experimental'
 CALIBRATION = dict(speed_to_erpm_gain=3350., speed_to_erpm_offset=0.,
                    steering_angle_to_servo_gain=1., steering_angle_to_servo_offset=.512)
 
@@ -59,7 +60,10 @@ def check_agent(params, cap, require_live=True):
     expected = dict(speed_limit=checked_cap(cap), max_acceleration=4., max_deceleration=7.,
                     enable_speed_limiter=True, left_turn_assist=False, keyboard_control=True,
                     response_compensation_file='', laser_yaw_offset=0., policy_backend='torchscript',
-                    scan_timeout=.2, keyboard_timeout=.5)
+                    scan_timeout=.2, keyboard_timeout=.5,
+                    steering_smoothing_mode='active', steering_smoothing_tau=.020,
+                    steering_smoothing_max_correction=.010,
+                    steering_smoothing_gate_file='k9_trial/reference/straight_end_gate.npz')
     if require_live: expected['dry_run'] = False
     for key, value in expected.items():
         if type(params.get(key)) is not type(value) or params[key] != value:

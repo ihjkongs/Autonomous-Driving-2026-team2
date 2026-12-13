@@ -1,0 +1,22 @@
+{
+  "profile": "K9_smooth1_experimental",
+  "parent_commit": "161820759a86ce37a2c293731f8e620f43cd005f",
+  "original_worktree_clean": true,
+  "model_sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "neural_artifact_bit_identical": true,
+  "vehicle_sensor_mux_configs_bit_identical": true,
+  "speed_cap_mps": 8.0,
+  "command_acceleration_mps2": 4.0,
+  "command_deceleration_mps2": 7.0,
+  "max_steering_correction_rad": 0.01,
+  "test_count": 76,
+  "tests_passed": true,
+  "laptop_preflight_passed": true,
+  "laptop_receipt_matches_final_runtime": true,
+  "runtime_digest": "6901b6903d65a09e8ef4fe62276a3517e2a186dd0ea6f0719a4172533ab76f30",
+  "python38_syntax_checked": true,
+  "ros2_foxy_runtime_built_here": false,
+  "jetson_timing_validated": false,
+  "physical_vehicle_validated": false,
+  "scope": "Local software/stop/reset/parity/timing and fixed-input replay. Jetson build/check and physical five-lap evaluation remain."
+}

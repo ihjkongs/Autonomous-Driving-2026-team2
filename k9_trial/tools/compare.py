@@ -27,6 +27,7 @@ def compare(report, settings):
             speed_limit=8., max_acceleration=4., max_deceleration=7., enable_speed_limiter=True,
             left_turn_assist=False, response_compensation_file='', laser_yaw_offset=0.,
             dry_run=False, keyboard_control=True).items())
+        checks['reference_steering_pipeline_matches'] = params.get('steering_smoothing_mode', 'off') == 'off'
         vesc = yaml.safe_load((settings/'vesc.yaml').read_text())['/**']['ros__parameters']
         checks['calibration_matches'] = all(vesc.get(k) == v for k, v in CALIBRATION.items())
     return dict(checks=checks, parameters=params,

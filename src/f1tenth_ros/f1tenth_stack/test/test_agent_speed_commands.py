@@ -366,6 +366,49 @@ def test_standalone_policy_needs_no_training_directory_and_preserves_physical_un
     assert node.drive_pub.messages[-1].drive.speed == 0.
 
 
+@pytest.mark.parametrize('mode',['active','shadow'])
+def test_smoothing_keeps_speed_and_prediction_and_resets_on_s_and_watchdog(runner,monkeypatch,mode):
+    AgentNode,clock,_,scan=runner
+    module=sys.modules[AgentNode.__module__];base=AgentNode.__bases__[0];original=base.get_parameter
+    overrides=dict(policy_file='/model/K9.ts', steering_smoothing_mode=mode,
+                   speed_limit=8.,max_acceleration=4.,max_deceleration=7.,keyboard_control=True)
+    monkeypatch.setattr(base,'get_parameter',lambda self,key:
+        NS(value=overrides[key]) if key in overrides else original(self,key))
+    class Runtime:
+        metadata=dict(obs_dim=4320)
+        recurrent=False
+        def __init__(self,*args): pass
+        def predict(self,obs,now): return .06 if round(now/.025)%2 else -.06, 8.
+        def reset(self): pass
+    monkeypatch.setattr(module,'StandalonePolicy',Runtime)
+    node=AgentNode()
+    monkeypatch.setattr(node.steering_smoother,'corridor',lambda obs:
+        dict(valid=True,front_m=10.,heading_rad=0.,width_m=1.6,side_min_m=.8))
+    node.control_callback(NS(data='start'))
+    for i in range(90):
+        clock[0]=i*.025;node.control_callback(NS(data='heartbeat'));node.scan_callback(scan)
+    status=json.loads(node.smoothing_status_pub.messages[-1].data)
+    assert status['active']
+    assert node.drive_pub.messages[-1].drive.speed == node.nominal_pub.messages[-1].drive.speed
+    assert node.pred_pub.messages[-1].drive.speed == 8.
+    raw=node.pred_pub.messages[-1].drive.steering_angle
+    issued=node.drive_pub.messages[-1].drive.steering_angle
+    if mode=='active':
+        assert 0 < abs(issued-raw) <= .010000001
+    else:
+        assert issued == raw
+    node.control_callback(NS(data='stop'))
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    assert node.steering_smoother.previous_time is None
+    assert not json.loads(node.smoothing_status_pub.messages[-1].data)['active']
+    node.control_callback(NS(data='start'));clock[0]+=.025;node.scan_callback(scan)
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+    assert not json.loads(node.smoothing_status_pub.messages[-1].data)['active']
+    clock[0]+=.3;node.watchdog()
+    assert node.steering_smoother.previous_time is None
+    assert node.drive_pub.messages[-1].drive.speed == 0.
+
+
 def test_number_resolves_renamed_model_directory(runner):
     AgentNode, _, _, _ = runner
     # The fixture supplies a numeric directory, as on the existing Jetson.

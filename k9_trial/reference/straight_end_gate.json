@@ -1,0 +1,22 @@
+{
+  "policy_sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "source_bag": "/home/jiwon/projects/drive_k9_limit8_a4_d7_auto_20261213_190939",
+  "source_database_sha256": {
+    "drive_k9_limit8_a4_d7_auto_20261213_190939_0.db3": "bc5f63a558f1cbd2181ec4eb9f4ba89ae77549ad4b992e4e021d47418db53c00"
+  },
+  "training_interval_s": [
+    7.255310012,
+    37.415554961
+  ],
+  "held_out_complete_laps_interval_s": [
+    37.415554961,
+    67.755681127
+  ],
+  "counts": {
+    "0": 240,
+    "1": 13,
+    "5": 5
+  },
+  "sha256": "0fc01d537ab816a500ba860bfcb5c4f6c2a22a367ca8309b49b7c26aedf8713e",
+  "limitations": "Section labels are offline estimates from an older map. Shape matches do not certify a current pose or collision-free corridor. Held-out replay cannot predict the changed closed-loop trajectory."
+}

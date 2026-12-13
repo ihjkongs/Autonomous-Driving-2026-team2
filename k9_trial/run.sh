@@ -16,7 +16,7 @@ fi
 cd "$K9_ROOT"
 if [[ "$K9_ACTION" == help || "$K9_ACTION" == --help ]]; then
   cat <<'HELP'
-K9 qualifying-track trial (separate worktree; fixed acceleration4/deceleration7)
+K9 Smooth1 EXPERIMENT (original neural weights; weak straight-end filter; fixed4/7)
 bash k9_trial/run.sh build
 bash k9_trial/run.sh check [3|6|8] [auto|cpu|cuda:0]  # no motor commands
 bash k9_trial/run.sh dry-run [3|6|8] [device]        # prediction only
@@ -75,13 +75,13 @@ case "$K9_ACTION" in
     ;;
   keyboard) exec ros2 run f1tenth_stack agent_keyboard ;;
   record)
-    K9_BAG="$HOME/drive_k9_limit${K9_LABEL}_a4_d7_${K9_DEVICE_LABEL}_$(date +%Y%m%d_%H%M%S)"
+    K9_BAG="$HOME/drive_k9_smooth1_limit${K9_LABEL}_a4_d7_${K9_DEVICE_LABEL}_$(date +%Y%m%d_%H%M%S)"
     "$K9_PYTHON" k9_trial/tools/field.py --cap "$K9_CAP" --device "$K9_DEVICE" --snapshot "${K9_BAG}_settings"
     if [[ -f "$K9_RECEIPT" ]]; then cp "$K9_RECEIPT" "${K9_BAG}_settings/preflight.json"; fi
     printf 'Recording: %s\nSettings: %s_settings\n' "$K9_BAG" "$K9_BAG"
     exec ros2 bag record -o "$K9_BAG" /scan /agent/prediction /agent/nominal_command \
       /agent/command_preview /agent/compensated_candidate /agent/assist_status /agent/control \
-      /drive /ackermann_cmd /commands/motor/speed /commands/servo/position /sensors/core \
+      /agent/steering_filter_status /drive /ackermann_cmd /commands/motor/speed /commands/servo/position /sensors/core \
       /sensors/servo_position_command /odom /tf /tf_static /rosout /parameter_events /diagnostics
     ;;
 esac

@@ -23,6 +23,7 @@ from f1tenth_stack.speed_limiter import SpeedLimiter
 from f1tenth_stack.standalone_policy import StandalonePolicy
 from f1tenth_stack.left_turn_assist import LeftTurnAssist
 from f1tenth_stack.response_compensation import ResponseCompensator
+from f1tenth_stack.straight_steering_smoother import StraightSteeringSmoother
 
 
 def experiment_run(sim_path, name, index):
@@ -59,11 +60,28 @@ class AgentNode(Node):
             'left_assist_front_min_distance': 1.5,
             'left_assist_model_steer_max': .35,
             'policy_file': '',
+            'steering_smoothing_mode': 'off',
+            'steering_smoothing_tau': .020,
+            'steering_smoothing_max_correction': .010,
+            'steering_smoothing_gate_file': '',
         }
         for key, value in defaults.items():
             self.declare_parameter(key, value)
         self.params = {key: self.get_parameter(key).value for key in defaults}
         self.dry_run = self.params['dry_run']
+        smoothing_mode = self.params['steering_smoothing_mode']
+        if smoothing_mode not in ('off', 'shadow', 'active'):
+            raise ValueError('steering_smoothing_mode must be off, shadow or active')
+        if smoothing_mode != 'off' and (self.params['left_turn_assist'] or
+                                        self.params['response_compensation_file']):
+            raise ValueError('Steering smoothing trial requires assist/response compensation off')
+        smoothing_gate = self.params['steering_smoothing_gate_file']
+        if smoothing_gate and not Path(smoothing_gate).is_absolute():
+            smoothing_gate = str(Path(self.params['project_root']).expanduser()/smoothing_gate)
+        self.steering_smoother = (StraightSteeringSmoother(
+            self.params['steering_smoothing_tau'], self.params['steering_smoothing_max_correction'],
+            smoothing_gate)
+            if smoothing_mode != 'off' else None)
         if self.params['policy_backend'] not in ('torchscript', 'split'):
             raise ValueError('policy_backend must be torchscript or split')
         if self.params['response_compensation_mode'] not in ('shadow', 'active'):
@@ -155,6 +173,11 @@ class AgentNode(Node):
             with torch.no_grad():
                 self.actor(torch.zeros((1, OBS_DIM), device=self.device)).loc
         # No publisher to the vehicle command topic exists in dry-run mode.
+        if self.steering_smoother is not None and (self.policy_runtime is None or
+                                                  self.policy_runtime.recurrent):
+            raise ValueError('Steering smoothing requires a stateless standalone policy')
+        self.smoothing_status_pub = (self.create_publisher(String, '/agent/steering_filter_status', 1)
+                                     if self.steering_smoother is not None else None)
         self.pred_pub = self.create_publisher(
             AckermannDriveStamped, self.params['prediction_topic'], 1)
         self.preview_pub = self.create_publisher(
@@ -216,6 +239,10 @@ class AgentNode(Node):
             self.get_logger().info(
                 'Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; '
                 'l=start, s=stop. Keyboard heartbeat loss also stops autonomous drive.')
+        if self.steering_smoother is not None:
+            self.get_logger().info('K9 steering smoothing: mode=%s tau=%.3fs max correction=%.3frad; '
+                                   'speed command unchanged; experimental physical behaviour' % (
+                smoothing_mode, self.steering_smoother.tau, self.steering_smoother.max_correction))
 
     def control_callback(self, msg):
         if not self.params['keyboard_control']:
@@ -260,6 +287,10 @@ class AgentNode(Node):
 
     def stop(self):
         # Stops bypass ordinary deceleration limiting, including in dry-run.
+        had_smoothing_state = False
+        if self.steering_smoother is not None:
+            had_smoothing_state = self.steering_smoother.previous_time is not None
+            self.steering_smoother.reset()
         self.speed_limiter.reset()
         if self.response_compensator is not None:
             self.response_compensator.reset()
@@ -276,6 +307,12 @@ class AgentNode(Node):
         self.candidate_pub.publish(msg)
         if self.drive_pub is not None:
             self.drive_pub.publish(msg)
+        if had_smoothing_state:
+            report = String()
+            report.data = json.dumps(dict(active=False, applied=False, reason='stop',
+                mode=self.params['steering_smoothing_mode'], raw_steer_rad=0.,
+                candidate_steer_rad=0., issued_steer_rad=0., correction_rad=0., scan_stamp_ns=0))
+            self.smoothing_status_pub.publish(report)
 
     def watchdog(self):
         if not self.keyboard_ready(time.monotonic()):
@@ -343,6 +380,20 @@ class AgentNode(Node):
             self.candidate_pub.publish(candidate)
             if self.params['response_compensation_mode'] == 'active':
                 command_steer, command_speed = candidate_steer, candidate_speed
+            if self.steering_smoother is not None:
+                filtered_steer, status = self.steering_smoother.update(
+                    obs, command_steer, command_speed, now)
+                if time.monotonic()-started > self.params['scan_timeout']:
+                    raise ValueError('Policy plus steering filter exceeded scan_timeout')
+                status.update(mode=self.params['steering_smoothing_mode'],
+                              applied=self.params['steering_smoothing_mode'] == 'active' and status['active'],
+                              scan_stamp_ns=scan.header.stamp.sec*10**9+scan.header.stamp.nanosec)
+                if self.params['steering_smoothing_mode'] == 'active':
+                    command_steer = filtered_steer
+                status['issued_steer_rad'] = command_steer
+                report = String()
+                report.data = json.dumps(status, allow_nan=False)
+                self.smoothing_status_pub.publish(report)
             if self.policy_runtime is not None and getattr(self.policy_runtime, 'recurrent', False):
                 self.policy_runtime.record_command(command_steer, command_speed)
             self.last_valid_scan = now

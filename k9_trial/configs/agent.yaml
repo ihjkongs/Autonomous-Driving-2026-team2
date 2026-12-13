@@ -23,3 +23,7 @@ agent_node:
     control_topic: /agent/control
     left_turn_assist: false
     scan_timeout: 0.2
+    steering_smoothing_mode: active
+    steering_smoothing_tau: 0.020
+    steering_smoothing_max_correction: 0.010
+    steering_smoothing_gate_file: k9_trial/reference/straight_end_gate.npz

@@ -2,6 +2,7 @@
 """Verify isolated ROS packages and snapshot actual K9 launch parameters."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 import importlib.util
 import os
@@ -13,7 +14,7 @@ import subprocess
 import yaml
 
 from k9_profile import (ROOT, TRIAL, POLICY, POLICY_SHA, CALIBRATION, verify_files,
-                     checked_cap, check_agent, check_vehicle, runtime_digest)
+                     checked_cap, check_agent, check_vehicle, runtime_digest, PROFILE)
 
 
 def run(args):
@@ -39,7 +40,7 @@ def check_environment(no_running=False):
         print('%s: %s' % (pkg, prefix))
     frozen = json.loads((TRIAL/'runtime_base.json').read_text())['files']
     from k9_profile import digest
-    for name in ('agent_node', 'standalone_policy', 'policy_input', 'speed_limiter'):
+    for name in ('agent_node', 'standalone_policy', 'policy_input', 'speed_limiter', 'straight_steering_smoother'):
         spec = importlib.util.find_spec('f1tenth_stack.'+name)
         actual = Path(spec.origin).resolve()
         relative = 'src/f1tenth_ros/f1tenth_stack/f1tenth_stack/'+name+'.py'
@@ -93,8 +94,12 @@ def snapshot(cap, device, output):
     (output/'nodes.txt').write_text(nodes+'\n')
     (output/'git_commit.txt').write_text(run(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'])+'\n')
     (output/'git_status.txt').write_text(run(['git', '-C', str(ROOT), 'status', '--short'])+'\n')
-    (output/'runtime.json').write_text(json.dumps(dict(profile='K9_A7_0039m', policy_sha256=POLICY_SHA,
+    (output/'runtime.json').write_text(json.dumps(dict(profile=PROFILE, policy_sha256=POLICY_SHA,
         runtime_digest=runtime_digest(), cap_mps=cap, acceleration_mps2=4., deceleration_mps2=7.,
+        smoothing_mode=agent['steering_smoothing_mode'],
+        smoothing_tau_s=agent['steering_smoothing_tau'],
+        smoothing_max_correction_rad=agent['steering_smoothing_max_correction'],
+        gate_sha256=hashlib.sha256((TRIAL/'reference/straight_end_gate.npz').read_bytes()).hexdigest(),
         limiter=True, requested_device=device, observed_agent_device_parameter=agent.get('device'),
         ros_domain_id=os.environ.get('ROS_DOMAIN_ID', '0'), created_at=datetime.now(timezone.utc).isoformat()), indent=2)+'\n')
     # Read-only system evidence; failure to read a privileged query is recorded.

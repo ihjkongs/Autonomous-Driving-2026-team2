@@ -78,7 +78,7 @@ def test_stale_or_wrong_runtime_receipt_rejected(tmp_path, monkeypatch, changed)
 def test_baseline_compares_to_itself_but_is_not_physical_qualification(tmp_path):
     from compare import compare
     params = yaml.safe_load((TRIAL/'configs/agent.yaml').read_text())
-    params['agent_node']['ros__parameters'].update(speed_limit=8., dry_run=False)
+    params['agent_node']['ros__parameters'].update(speed_limit=8., dry_run=False, steering_smoothing_mode='off')
     (tmp_path/'agent_node.actual.yaml').write_text(yaml.safe_dump(params))
     (tmp_path/'runtime.json').write_text(json.dumps({'policy_sha256': POLICY_SHA}))
     (tmp_path/'vesc.yaml').write_bytes((TRIAL/'configs/vesc.yaml').read_bytes())
@@ -86,6 +86,9 @@ def test_baseline_compares_to_itself_but_is_not_physical_qualification(tmp_path)
     result = compare(baseline, tmp_path)
     assert all(result['checks'].values())
     assert result['physical_equivalence'].startswith('UNDETERMINED')
+    params['agent_node']['ros__parameters']['steering_smoothing_mode'] = 'active'
+    (tmp_path/'agent_node.actual.yaml').write_text(yaml.safe_dump(params))
+    assert compare(baseline, tmp_path)['checks']['reference_steering_pipeline_matches'] is False
     params['agent_node']['ros__parameters']['max_deceleration'] = 4.
     (tmp_path/'agent_node.actual.yaml').write_text(yaml.safe_dump(params))
     assert compare(baseline, tmp_path)['checks']['reference_node_combination_matches'] is False
