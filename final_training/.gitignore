@@ -1,0 +1,6 @@
+upstream/
+runs/
+maps/
+maps_draft*/
+__pycache__/
+*.pyc
