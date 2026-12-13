@@ -21,7 +21,7 @@ import json,sys,time
 print(max(1,int(json.load(open(sys.argv[1]))['deadline_unix']-time.time())))
 PY
 )
-    systemd-run --user --unit="$TASK_UNIT" --collect \
+    if systemd-run --user --unit="$TASK_UNIT" --collect \
       --property=Type=exec --property=KillMode=control-group \
       --property=TimeoutStopSec=30 --property="RuntimeMaxSec=$TASK_REMAINING" \
       --property="WorkingDirectory=$TASK_ROOT/.." \
@@ -29,10 +29,16 @@ PY
       --property="StandardError=append:$TASK_RUN/controller.log" \
       /usr/bin/systemd-inhibit --what=sleep:idle --mode=block \
       --why='Team2 authorized48h simulation training, checkpoints and evaluation' \
-      "$TASK_PY" "$TASK_ROOT/pipeline.py" --run "$TASK_RUN"
+      "$TASK_PY" "$TASK_ROOT/background.py" --run "$TASK_RUN"; then
+      echo "Started systemd user service."
+    else
+      echo "User-service creation unavailable; using a detached supervised process with the same deadline and sleep lock."
+      "$TASK_PY" "$TASK_ROOT/background.py" --run "$TASK_RUN" --detach
+    fi
     ;;
   status)
     systemctl --user status "$TASK_UNIT" --no-pager || true
+    if test -f "$TASK_RUN/supervisor.json"; then cat "$TASK_RUN/supervisor.json"; fi
     if test -f "$TASK_RUN/STATUS.md"; then cat "$TASK_RUN/STATUS.md"; fi
     ;;
   log) tail -n 60 "$TASK_RUN/controller.log" ;;

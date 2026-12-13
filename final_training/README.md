@@ -65,7 +65,9 @@ bash final_training/control.sh stop
 - `runs/final_20261213_48h/results/`: 에피소드별 원자료
 - `maps/gallery_train.png`, `maps/gallery_dev.png`, `maps/gallery_test.png`: 지도 모음
 
-systemd 사용자 서비스로 실행하며, 절전 방지 잠금은 해당 작업 동안만 유지된다.
+systemd 사용자 서비스를 우선 사용한다. 서비스 생성 권한이 없으면 동일한 종료시각과 절전 방지 잠금을
+가진 독립 백그라운드 supervisor로 실행한다. 채팅 연결 종료와 독립적으로 실행되며,
+일시적 프로세스 오류는 체크포인트에서 최대2회 재시도한다. 절전 방지 잠금은 해당 작업 동안만 유지된다.
 프로세스와 최종 판정은 정해진48시간을 넘겨 자동 연장하지 않는다.
 PC 전원 종료·재부팅까지 견디는 자동 시작을 설치하지 않았다. 전원이 꺼지면 승인 종료시각 전에
 `control.sh resume`으로 이어갈 수 있다. 완성된 에피소드와 체크포인트는 재사용한다.
