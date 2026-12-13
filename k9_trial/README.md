@@ -41,14 +41,14 @@
 기존 작업 폴더에서 브랜치를 전환하지 않고 별도 worktree를 만든다.
 
 ```bash
-cd ~/Autonomous-Driving-k9-trial
-git fetch origin trial/k9-smooth-20261213
+cd ~/Autonomous-Driving-k9-trial &&
+git fetch origin trial/k9-smooth-20261213 &&
 git worktree add -b trial/k9-smooth-20261213 \
-  ~/Autonomous-Driving-k9-smooth-trial origin/trial/k9-smooth-20261213
+  ~/Autonomous-Driving-k9-smooth-trial origin/trial/k9-smooth-20261213 &&
 
-cd ~/Autonomous-Driving-k9-smooth-trial
-export ROS_DOMAIN_ID=2
-bash k9_trial/run.sh build
+cd ~/Autonomous-Driving-k9-smooth-trial &&
+export ROS_DOMAIN_ID=2 &&
+bash k9_trial/run.sh build &&
 bash k9_trial/run.sh check 8 cpu
 ```
 
