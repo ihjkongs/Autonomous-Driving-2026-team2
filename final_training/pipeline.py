@@ -238,7 +238,8 @@ def main():
             covered={r['map'] for r in base}
             if len(covered)!=50:raise RuntimeError('Expert has no complete demonstration on%d training maps'%(50-len(covered)))
         init=str(INITIAL_WEIGHTS);recent=[];full_candidates=[]
-        for round_index in range(40):
+        # An iteration cap must not prematurely end a still-improving authorized48h search.
+        for round_index in range(200):
             remaining=cfg['deadline_unix']-time.time()
             if remaining<6*3600:break
             stage='round_%02d'%round_index;stage_dir=run/'stages'/stage
@@ -250,6 +251,13 @@ def main():
                 recent.append([r for r in rows if r['outcome'] not in ('error','deadline')])
                 recent=recent[-3:]
             episodes=base+[r for chunk in recent for r in chunk]
+            if round_index>=5 and round_index%5==0 and candidates:
+                qualified=[c for c in candidates if c.get('five_lap',{}).get('all_tests_complete_without_contact')]
+                if qualified:
+                    restart=max(qualified,key=lambda c:rank(c['five_lap']))
+                else:
+                    restart=max(candidates,key=lambda c:rank(c['screen']))
+                init=restart['weights']
             specification=dict(run=str(run),output=str(stage_dir),episodes=episodes,initialization=init,
                                updates=16000 if round_index==0 else 10000,
                                lr=1e-4 if round_index<5 else 5e-5,seed=5100000+round_index)
@@ -274,8 +282,12 @@ def main():
                     rows=batch(run,stage+'_5lap',eval_jobs(run,stage+'_5lap',names['dev'],trained['policy'],laps=5,seeds=2,full=True))
                     c['five_lap']=summarize(rows);atomic_json(run/'candidates.json',candidates)
                 full_candidates.append(c)
-                if c['five_lap']['all_tests_complete_without_contact'] and c['five_lap']['successful_pass_opportunities']>0:
-                    break
+            qualified=[c0 for c0 in candidates if c0.get('five_lap',{}).get('all_tests_complete_without_contact')
+                       and c0['five_lap']['successful_pass_opportunities']>0]
+            # Preserve a safe candidate and still compare faster successors before final selection.
+            if qualified:
+                first=min(q['round'] for q in qualified)
+                if round_index>=first+6 and len(qualified)>=2:break
         if not candidates:raise RuntimeError('No trained candidate produced')
         evaluated=[c for c in candidates if 'five_lap' in c]
         selected=max(evaluated or candidates,key=lambda c:rank(c.get('five_lap',c['screen'])))
