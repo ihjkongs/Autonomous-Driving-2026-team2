@@ -89,3 +89,32 @@ env -u PYTHONPATH -u PYTHONHOME \
   .venv/bin/python diagnostics/profile_v10b_runtime.py --cap 3 --backend numpy \
   --output "$HOME/v10b_numpy_comparison.json"
 --backend native_wallmap으로 바꾸면 가속 버전을 진단한다. 이 인수는 주행 설정을 변경하지 않는다.
+
+2026-12-13 현장 후속 결과와 실시간 메시지 관찰
+
+이후 Jetson의 가속 검사900프레임 값 비교가 통과했고 계산시간 검사도 통과했다.
+ad3bec9 적용 후 검사 중앙값12.762ms, p95 18.869ms, 최대98.285ms였다.
+그러나 실제 ROS 런치의 정지 대기 상태에서는 최근 계산시간p95 28.781ms로 출발이 거부됐다.
+그때 위치추정 품질0.942, 추정위치(4.600,-3.873), yaw0.138rad,
+차량 드라이버3개의 설정 검증은 모두true였다. 추정된 출발 위치/방향도 허용 범위 안이다.
+이 관측의 현재 출발 차단 사유는 compute_budget_exceeded이다.
+원인(현장 입력에 따른 탐색 작업량, CPU 실행 부하 등)은 이 상태 한 건만으로 확정하지 않는다.
+reason은 마지막 정지 사유가 남을 수 있다. 현재 출발 조건은 readiness_reason을 확인한다.
+
+주행 런치는 유지하고 별도 SSH 터미널에서 아래를 실행한다.
+이 진단 파일은 검사 대상 실행 코드와 분리돼 있어, 이 파일만 받은 뒤 런치를 유지할 수 있다.
+
+cd ~/Autonomous-Driving-external-trial
+git pull --ff-only origin trial/external-racing-20261211
+source /opt/ros/foxy/setup.bash
+source ros2_ws/install/setup.bash
+PYTHONNOUSERSITE=1 .venv/bin/python diagnostics/watch_v10b_live.py \
+  --seconds 15 --output "$HOME/v10b_live_timing.json"
+
+기존 /external_trial/candidate와 /external_trial/status 메시지만15초 수집한다.
+정책/지도 계산을 추가로 실행하거나 차량 명령을 발행하지 않는다.
+policy_compute_ms와 by_localization_mode는 기존 정책이 보고한 계산시간을 집계한다.
+input_stamp_to_listener_ms와 candidate_listener_interarrival_ms에는 ROS 전달/관찰 프로세스 대기도 포함된다.
+두 값을 실제 차량 구동 지연이나 순수 계산시간으로 해석하지 않는다.
+모드별 계산시간은 연관성을 보여주며 단독으로 원인을 증명하지 않는다.
+이 결과는 주행 허용 검사 기록을 만들거나 기준을 변경하지 않는다.
