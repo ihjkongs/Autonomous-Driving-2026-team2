@@ -25,7 +25,13 @@ class FakeNode:
         self.params = dict(project_root=str(ROOT), speed_cap=3., live=self.live)
         self.publishers = {}
         self.timers = []
+        self._clients = []
         self.logger = Mock()
+
+    @property
+    def clients(self):
+        # rclpy.Node exposes this as a read-only property in ROS2 Foxy.
+        return iter(self._clients)
 
     def declare_parameter(self, k, default):
         self.params.setdefault(k, default)
@@ -52,7 +58,9 @@ class FakeNode:
         return NS(now=lambda: NS(nanoseconds=100_000_000_000, to_msg=lambda: NS(sec=100, nanosec=0)))
 
     def create_client(self, *args):
-        return NS(service_is_ready=lambda: False)
+        client = NS(service_is_ready=lambda: False)
+        self._clients.append(client)
+        return client
 
 
 @pytest.fixture
@@ -80,6 +88,9 @@ def test_shadow_has_no_motor_command_publisher(ros):
     node.tick()
     assert '/drive' not in node.publishers
     assert node.publishers['/external_trial/armed'].messages[-1].data is False
+    assert len(list(node.clients)) == 3
+    status = json.loads(node.publishers['/external_trial/status'].messages[-1].data)
+    assert status['armed'] is False and status['ready'] is False
     node.gate.armed = True
     node.gate.vehicle_verified = False  # It still disarms without verified drivers.
     node.tick()
@@ -135,7 +146,8 @@ def test_guard_services_verify_exact_vehicle_types_and_values(ros):
         values = [NS(type=4, string_value=v) if isinstance(v, str) else NS(type=3, double_value=v)
                   for v in expected.values()]
         node.pending[name] = (NS(done=lambda: True, result=lambda values=values: NS(values=values)), time.monotonic())
-        node.clients[name] = NS(service_is_ready=lambda: True, call_async=lambda r: NS(done=lambda: False))
+        node._vehicle_parameter_clients[name] = NS(
+            service_is_ready=lambda: True, call_async=lambda r: NS(done=lambda: False))
     node.query_vehicle()
     assert node.gate.vehicle_verified
     for name in node.queries:

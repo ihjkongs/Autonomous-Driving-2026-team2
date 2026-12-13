@@ -34,7 +34,10 @@ class TrialGuard(Node):
             '/vesc_to_odom_node': {k: vehicle[k] for k in ['speed_to_erpm_gain', 'speed_to_erpm_offset']},
             '/vesc_driver_node': {'port': vehicle['port']},
         }
-        self.clients = {n: self.create_client(GetParameters, n+'/get_parameters') for n in self.queries}
+        # Node.clients is a read-only ROS property; keep our lookup separate.
+        self._vehicle_parameter_clients = {
+            n: self.create_client(GetParameters, n+'/get_parameters') for n in self.queries
+        }
         self.pending = {}
         self.verified = {n: False for n in self.queries}
         self.runtime_hash = self.profile.runtime_digest()
@@ -68,7 +71,7 @@ class TrialGuard(Node):
         self.tick()  # S does not wait for the next LiDAR callback.
 
     def query_vehicle(self):
-        for name, client in self.clients.items():
+        for name, client in self._vehicle_parameter_clients.items():
             if name in self.pending:
                 future, started = self.pending[name]
                 if not future.done():
