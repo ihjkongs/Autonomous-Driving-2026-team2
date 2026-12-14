@@ -291,6 +291,13 @@ def main():
     p.add_argument('--maps-per-split', type=int, default=2, help='collect/evaluate map count; full geometry is20/5/5')
     p.add_argument('--branches-per-map', type=int, default=2)
     p.add_argument('--updates', type=int, default=1200)
+    p.add_argument('--seed', type=int, default=1, help='GPU training RNG seed')
+    p.add_argument('--collection-seed', type=int, help='Alternative first seed for train collection')
+    p.add_argument('--reverse-focus', action='store_true', help='Weight learned steering at invalid wall fits')
+    p.add_argument('--adaptation-policy', type=Path, help='Export a learned recovery adaptation for the pace anchor')
+    p.add_argument('--adaptation-mode', choices=['steering', 'clearance', 'transition'], default='steering')
+    p.add_argument('--reverse-crawl', type=float, default=.19)
+    p.add_argument('--clearance-stop', type=float, default=.025)
     p.add_argument('--device', default='cuda:0')
     p.add_argument('--split', choices=['train', 'dev', 'test'], default='train')
     p.add_argument('--laps', type=int, default=0)
@@ -350,7 +357,12 @@ def main():
         if a.policy is None or a.forward_scale is None:
             p.error('Exporting a pace variant requires --policy and --forward-scale')
         from recovery.policy import export_forward_pace
-        result = export_forward_pace(a.policy, dest/'candidate', a.forward_scale, a.replace_forward_scale)
+        if a.adaptation_policy:
+            from recovery.adaptation import export_adaptation
+            result = export_adaptation(a.policy, a.adaptation_policy.resolve(), dest/'candidate',
+                a.forward_scale, a.adaptation_mode, a.reverse_crawl, a.clearance_stop)
+        else:
+            result = export_forward_pace(a.policy, dest/'candidate', a.forward_scale, a.replace_forward_scale)
         print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2))
         return
     if a.action == 'train':
@@ -383,7 +395,7 @@ def main():
         else:
             result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
                            check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions,
-                           stabilize_feedback=a.stabilize_feedback)
+                           stabilize_feedback=a.stabilize_feedback, reverse_focus=a.reverse_focus, seed=a.seed)
         print(json.dumps({k:v for k,v in result.items() if not k.endswith('source_datasets')}, indent=2)); return
     if a.action == 'collect' and a.split != 'train':
         p.error('Only training maps may generate datasets')
@@ -439,7 +451,9 @@ def main():
     else:
         seed_base = (44000 if a.offset_recovery_starts
                      else 14000 if not a.augmented else 34000 if a.policy else 24000)
-        jobs = [dict(id=f"{m['name']}_{branch}_{scenario}{suffix}", map=m['name'], branch=branch,
+        if a.action == 'collect' and a.collection_seed is not None:
+            seed_base = a.collection_seed
+        jobs = [dict(id=f"{m['name']}_{branch}_{scenario}{suffix}" , map=m['name'], branch=branch,
                      scenario=scenario, seed=seed_base+idx, cap=6. if idx % 2 == 0 else 8.,
                      laps=a.laps, seconds=a.seconds, augmented=a.augmented,
                      offset_recovery_starts=a.offset_recovery_starts)

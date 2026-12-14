@@ -207,7 +207,7 @@ class Sequences:
 
 
 def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, check_storage=None,
-          initialization=None, focus_transitions=False, stabilize_feedback=False):
+          initialization=None, focus_transitions=False, stabilize_feedback=False, reverse_focus=False):
     require_gpu_training(device)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -229,7 +229,7 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
         architecture_version=2, rate_hz=40, observation='current LiDAR and own selected previous command',
         labels='privileged brake/backtrack/stop/rejoin teacher',
         initialization=str(initialization) if initialization else None,
-        focus_transitions=focus_transitions,
+        focus_transitions=focus_transitions, reverse_focus=reverse_focus,
         stabilize_feedback=stabilize_feedback,
         steering_feedback_noise_std_rad=.06 if stabilize_feedback else 0.,
         augmentation='mirror LiDAR and steering about actuator neutral for the complete episode;5mm range noise',
@@ -239,8 +239,13 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
     started = time.monotonic()
     last_loss = None
     step = 0
+    completed = 0
     memory = torch.zeros(1, 6, 96, device=device)
     mode_weights = torch.tensor([1., 2., 2.], device=device)
+    corridor = None
+    if reverse_focus:
+        from recovery.reverse_steering import RobustCorridorFeatures
+        corridor = RobustCorridorFeatures().to(device)
     with (output/'loss.jsonl').open('w') as log:
         for step in range(1, updates+1):
             if step % 50 == 0:
@@ -272,6 +277,12 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
                 steering_squared_error = steering_squared_error*(1.+sharp_forward_turn)
             if stabilize_feedback:
                 steering_squared_error = steering_squared_error*(1.+(target_mode == 2))
+            if corridor is not None:
+                with torch.no_grad():
+                    _, wall_valid = corridor(x)
+                fallback = (target_mode == 2) & ~wall_valid.reshape_as(mask)
+                steering_squared_error = steering_squared_error*(1.+4.*fallback)
+                frame_ce = frame_ce*(1.+2.*((target_mode == 1) & (c[..., 1] < -.02)))
             ce = (frame_ce*mask).sum()/mask.sum().clamp(min=1.)
             active_speed = torch.where(target_mode == 2, speed[..., 1], speed[..., 0])
             target_speed = torch.where(target_mode == 2, -y[..., 1]/REVERSE_CAP, y[..., 1]/8.)
@@ -281,6 +292,7 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
             loss = ce+6.*steering_loss+3.*speed_loss
             opt.zero_grad(set_to_none=True)
             loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.); opt.step()
+            completed = step
             last_loss = float(loss.detach())
             if step % 100 == 0 or step == updates:
                 r = dict(update=step, loss=last_loss, mode_loss=float(ce.detach()),
@@ -289,8 +301,10 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
                 tmp = output/'checkpoint.tmp.pt'
                 torch.save(dict(network=model.state_dict(), optimizer=opt.state_dict(), update=step, protocol=protocol), str(tmp))
                 os.replace(str(tmp), str(output/'checkpoint.pt'))
+    if completed != updates:
+        raise RuntimeError(f'Stopped after {completed} updates; periodic checkpoint retained')
     artifact = torch.jit.script(RecoveryPolicy(model.cpu().eval()).eval())
-    metadata = dict(protocol, updates_completed=step, hidden_size=96, scan_rays=1080,
+    metadata = dict(protocol, updates_completed=completed, hidden_size=96, scan_rays=1080,
         output='steering radians, signed target m/s', min_speed=-REVERSE_CAP, max_speed=8.,
         forward_command_acceleration_mps2=4., reverse_command_acceleration_mps2=.6,
         command_deceleration_mps2=7., reversal_rest_dwell_s=.25,
