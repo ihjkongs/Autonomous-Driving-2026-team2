@@ -115,7 +115,7 @@ def run_plan(research, initial, bases):
     structural_trials = set()
     for name in bases.values():
         fixed.append(score(name))
-    evaluate_full(research, 'base80_paired', ANCHOR, fixed)
+    baseline_pending = True
     most_recent = [initial] if initial else []
     warm_checkpoint = INITIALIZATION
     last_progress = time.monotonic()
@@ -143,6 +143,9 @@ def run_plan(research, initial, bases):
             '--seed',60000+number,'--updates',updates,'--initialization',warm_checkpoint,
             '--focus-transitions','--stabilize-feedback','--reverse-focus',*collections(used), limit=510)
         if not fit:
+            if baseline_pending:
+                evaluate_full(research, 'base80_paired', ANCHOR, fixed)
+                baseline_pending = False
             continue
         warm_checkpoint = WORK/fit/'candidate/checkpoint.pt'
         trained = policy(fit)
@@ -159,6 +162,9 @@ def run_plan(research, initial, bases):
                 print(stamp(), 'short', n, normal, recovery, flush=True)
                 if normal == 10 and recovery >= 22:
                     quick.append((recovery, i, mode, floor, stop, ch))
+        if baseline_pending:
+            evaluate_full(research, 'base80_paired', ANCHOR, fixed)
+            baseline_pending = False
         for rec, i, mode, floor, stop, ch in sorted(quick, key=lambda e: e[0], reverse=True)[:2]:
             if research.work_end-time.time() < 780:
                 break
