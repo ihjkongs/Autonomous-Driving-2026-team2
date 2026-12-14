@@ -1,5 +1,6 @@
 """Summarize verified lab results and publish only research documentation."""
 import collections
+import csv
 import hashlib
 import json
 import os
@@ -10,7 +11,8 @@ import time
 
 import numpy as np
 
-from recovery.supervise import BRANCH, PROJECT, ROOT, WORK, stamp
+from recovery.supervise import BASES, BRANCH, PROJECT, ROOT, WORK, policy, stamp
+from common import sha
 
 
 def rows_for(name, split='dev'):
@@ -19,6 +21,10 @@ def rows_for(name, split='dev'):
     rows = [json.loads(Path(path).read_text()) for path in summary['results']]
     if len(rows) != summary['planned'] or len(rows) != summary['measured']:
         raise ValueError(f'Incomplete evaluation {name}')
+    if (len({r['id'] for r in rows}) != len(rows) or not rows
+            or any(r['policy_sha256'] != summary['policy_sha256'] for r in rows)
+            or sha(Path(summary['policy'])) != summary['policy_sha256']):
+        raise ValueError(f'Inconsistent or modified evaluation artifact: {name}')
     return rows
 
 
@@ -65,6 +71,42 @@ def speed_peaks(name, split='dev', scenario=None):
             for i, value in enumerate((z['control'][:, 2], z['trace'][:, 6], z['trace'][:, 4])):
                 peaks[i] = max(peaks[i], float(np.max(value, initial=0.)))
     return peaks
+
+
+def write_lap_times(research, trials):
+    out = research.root/'lap_times.csv'
+    tmp = out.with_suffix('.tmp')
+    with tmp.open('w', newline='') as fh:
+        writer = csv.writer(fh)
+        writer.writerow(['trial','split','scenario','map','branch','cap_mps','lap','seconds',
+                         'first_lap_after_rejoin','outcome','run_minimum_clearance_m'])
+        for trial in trials:
+            for row in rows_for(trial['name'], trial['split']):
+                if not row.get('rejoined_at_s') and row['scenario'] != 'normal':
+                    continue
+                trace = Path(row['trace'])
+                if row.get('alternate_layout'):
+                    map_root = trace.parents[1]/'alternate_maps'
+                elif row.get('stress_profile') == 'walls':
+                    map_root = trace.parents[1]/'wall_maps'
+                else:
+                    map_root = WORK/'maps'
+                name = row['map']
+                center = np.loadtxt(map_root/name/(name+'_centerline.csv'),delimiter=',')[:,:2]
+                length = np.linalg.norm(np.diff(np.r_[center,center[:1]],axis=0),axis=1).sum()
+                with np.load(trace) as f:
+                    frames = f['trace']
+                previous = float(row.get('rejoined_at_s') or 0.)
+                for lap in range(1, 6):
+                    crossing = np.flatnonzero(frames[:,10] >= lap*length-1e-5)
+                    if not len(crossing):
+                        break
+                    end = (int(crossing[0])+1)*.025
+                    writer.writerow([trial['name'],trial['split'],row['scenario'],name,row['branch'],row['cap'],
+                                     lap,round(end-previous,3),int(lap==1 and row['scenario']=='recovery'),
+                                     row['outcome'],row['minimum_clearance_m']])
+                    previous = end
+    tmp.replace(out)
 
 
 def data_digest(name):
@@ -147,6 +189,11 @@ def report(research, final=True):
         if best['failures']:
             detail.append('고정 dev에서 남은 실패는 '+', '.join(f'{f["id"]} {f["outcome"]} {f["seconds"]:.3f}초'
                                                                for f in best['failures'])+'다.')
+    if final:
+        intact = all(sha(policy(v)) == research.baselines[k] for k, v in BASES.items())
+        detail.append(f'기준 0.80·0.85·0.90 해시 재검증 결과 {"일치" if intact else "불일치"}.')
+        write_lap_times(research, outcomes)
+        detail.append(f'개별 랩 시간은 `{research.root.relative_to(PROJECT)}/lap_times.csv`에 보존했다.')
     detail.extend(['', '단계별 argv·코드 커밋·시각·산출물·측정치는 연구 폴더 `stages.jsonl`에 있다.',
                    '실차 후진 보정·후방 교통 안전·Jetson 배포는 이 실행에서 검증하지 않았다.'])
     for r in research.records:
