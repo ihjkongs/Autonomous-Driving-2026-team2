@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "tests_passed": 49,
+  "shell_syntax_passed": true,
+  "original_runtime_unchanged": true,
+  "original_vehicle_configs_unchanged": true,
+  "policy_sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+  "hardware_integration_tested": false,
+  "ros2_live_execution_tested": false,
+  "scope": "Local supervisor, process cleanup, device diagnosis and receipt-cache regression checks. Jetson startup/readiness must still be observed on the vehicle."
+}
