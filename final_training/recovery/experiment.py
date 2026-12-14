@@ -292,6 +292,7 @@ def main():
                    help='Supervise reset frames, perturb steering feedback and weight reverse steering')
     p.add_argument('--fit-reverse-steering', action='store_true',
                    help='Fit a reverse-only LiDAR steering head for --policy from train collections')
+    p.add_argument('--robust-walls', action='store_true', help='Use robust side-sector fits for reverse steering')
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
@@ -299,6 +300,8 @@ def main():
     a = p.parse_args()
     if a.action != 'maps':
         require_lab()
+    if a.robust_walls and (a.action != 'train' or not a.fit_reverse_steering):
+        p.error('Robust wall fitting requires train --fit-reverse-steering')
     a.root = a.root.resolve()
     if a.policy is not None:
         a.policy = a.policy.resolve()
@@ -354,7 +357,7 @@ def main():
             if a.policy is None:
                 p.error('A reverse steering fit requires a base --policy')
             from recovery.reverse_steering import fit_reverse_steering
-            result = fit_reverse_steering(rows, a.policy, dest/a.candidate_name, a.device)
+            result = fit_reverse_steering(rows, a.policy, dest/a.candidate_name, a.device, a.robust_walls)
         else:
             result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
                            check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions,

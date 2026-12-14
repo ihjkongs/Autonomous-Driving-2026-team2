@@ -39,11 +39,49 @@ class CorridorFeatures(nn.Module):
         return features, valid
 
 
+class RobustCorridorFeatures(nn.Module):
+    """Fit each near side wall over an angular sector, then reject outliers."""
+    def __init__(self):
+        super().__init__()
+        angles = torch.linspace(-2.35, 2.35, 1080)
+        left = torch.nonzero((angles > .96) & (angles < 2.25)).flatten()[::3]
+        rays = torch.stack((left, 1079-left))
+        self.register_buffer('rays', rays.flatten())
+        self.register_buffer('cosines', angles[rays].cos())
+        self.register_buffer('sines', angles[rays].sin())
+
+    def line(self, x: torch.Tensor, y: torch.Tensor, mask: torch.Tensor):
+        count = mask.sum(dim=-1).clamp_min(1.)
+        mean_x = (x*mask).sum(dim=-1)/count
+        mean_y = (y*mask).sum(dim=-1)/count
+        dx = x-mean_x.unsqueeze(-1)
+        spread = (dx.square()*mask).sum(dim=-1)/count
+        slope = (dx*(y-mean_y.unsqueeze(-1))*mask).sum(dim=-1)/count/spread.clamp_min(.001)
+        return mean_y-slope*mean_x, slope, spread
+
+    def forward(self, scans: torch.Tensor):
+        ranges = scans.reshape(-1, 1080).index_select(1, self.rays).reshape(-1, 2, self.cosines.shape[1])
+        x = ranges*self.cosines+.155
+        y = ranges*self.sines
+        nearby = (x > -.29) & (x < .56) & (y.abs() > .07) & (y.abs() < 1.20)
+        intercept, slope, _ = self.line(x, y, nearby)
+        residual = y-(intercept.unsqueeze(-1)+slope.unsqueeze(-1)*x)
+        inliers = nearby & (residual.abs() < .065)
+        intercept, slope, spread = self.line(x, y, inliers)
+        width = intercept[:, 0]-intercept[:, 1]
+        valid = ((inliers.sum(dim=-1) >= 12).all(dim=1) & (spread > .008).all(dim=1)
+                 & (intercept[:, 0] > .08) & (intercept[:, 1] < -.08)
+                 & (width > .72) & (width < 1.5) & (slope.abs() < .65).all(dim=1)
+                 & ((slope[:, 0]-slope[:, 1]).abs() < .25))
+        center = intercept.mean(dim=1)
+        return torch.stack((center, slope.mean(dim=1), torch.ones_like(center)), dim=1), valid
+
+
 class ReverseSteeringPolicy(nn.Module):
-    def __init__(self, policy, weights):
+    def __init__(self, policy, weights, corridor=None):
         super().__init__()
         self.policy = policy
-        self.corridor = CorridorFeatures()
+        self.corridor = CorridorFeatures() if corridor is None else corridor
         self.register_buffer('weights', weights)
 
     @torch.jit.export
@@ -63,14 +101,14 @@ class ReverseSteeringPolicy(nn.Module):
         return action
 
 
-def fit_reverse_steering(rows, source, output, device):
+def fit_reverse_steering(rows, source, output, device, robust_walls=False):
     require_gpu_training(device)
     output.mkdir(parents=True, exist_ok=True)
     path = output/'policy.ts'
     if path.exists() or (output/'result.json').exists():
         raise ValueError('Use a new candidate directory for a reverse steering fit')
     sequences = Sequences(rows)
-    corridor = CorridorFeatures().to(device)
+    corridor = (RobustCorridorFeatures() if robust_walls else CorridorFeatures()).to(device)
     gram = torch.zeros((3, 3), device=device)
     cross = torch.zeros(3, device=device)
     frames = usable_frames = 0
@@ -91,11 +129,12 @@ def fit_reverse_steering(rows, source, output, device):
     original = torch.jit.load(str(source), map_location='cpu', _extra_files=extra).eval()
     metadata = json.loads(extra['metadata.json'])
     metadata.update(reverse_steering_fit='ridge regression on visible side-wall center and heading',
+                    reverse_wall_fit='robust sectors' if robust_walls else 'paired medians',
                     reverse_steering_device=device, reverse_steering_source_datasets=sequences.paths,
                     reverse_steering_train_frames=frames, reverse_steering_used_frames=usable_frames,
                     reverse_steering_weights=weights.tolist(),
                     source_policy=str(source), source_policy_sha256=sha(source))
-    artifact = torch.jit.script(ReverseSteeringPolicy(original, weights.cpu()).eval())
+    artifact = torch.jit.script(ReverseSteeringPolicy(original, weights.cpu(), corridor.cpu()).eval())
     torch.jit.save(artifact, str(path), _extra_files={'metadata.json': json.dumps(metadata)})
     result = dict(metadata, policy=str(path), policy_sha256=sha(path), closed_loop_validated=False)
     atomic_json(output/'result.json', result)
