@@ -42,10 +42,12 @@ def make_monitor(monkeypatch, **profile):
     class Node:
         def __init__(self, name):
             self.subscribed = []
+            self.subscription_depths = []
         def create_publisher(self, *args):
             return SimpleNamespace(publish=lambda *a: None)
         def create_subscription(self, kind, topic, callback, qos):
             self.subscribed.append(topic)
+            self.subscription_depths.append(qos.depth)
             return callback
         def create_client(self, *args):
             return object()
@@ -55,7 +57,8 @@ def make_monitor(monkeypatch, **profile):
             return 1
     exports = {
         'rclpy': {}, 'rclpy.node': {'Node': Node},
-        'rclpy.qos': {'qos_profile_sensor_data': object()},
+        'rclpy.qos': {'qos_profile_sensor_data': SimpleNamespace(reliability=2, durability=2),
+                      'QoSProfile': lambda **kwargs: SimpleNamespace(**kwargs)},
         'sensor_msgs': {}, 'sensor_msgs.msg': {'LaserScan': object},
         'vesc_msgs': {}, 'vesc_msgs.msg': {'VescStateStamped': object},
         'ackermann_msgs': {}, 'ackermann_msgs.msg': {'AckermannDriveStamped': object},
@@ -82,6 +85,65 @@ def test_monitor_ready_with_zero_commands_and_no_prediction_or_recorder(monkeypa
     assert '/agent/prediction' not in node.subscribed
     assert node.health(ready=phase == 'after_S') == []
     assert node.endpoints_ready() is True
+
+
+def test_delayed_startup_zero_command_does_not_latch_failure(monkeypatch):
+    node = make_monitor(monkeypatch)
+    stale = SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=99, nanosec=754_000_000)),
+                            drive=SimpleNamespace(speed=0.))
+    node.drive(stale)
+    assert node.issue is None
+    assert '/drive' not in node.received
+    assert node.discarded_stale['/drive'] == 1
+    header = SimpleNamespace(stamp=SimpleNamespace(sec=100, nanosec=0))
+    for _ in range(4):
+        node.scan(SimpleNamespace(header=header, ranges=[1.]*1081))
+        node.core(SimpleNamespace(header=header, state=SimpleNamespace(voltage_input=16., fault_code=0)))
+        node.drive(SimpleNamespace(header=header, drive=SimpleNamespace(speed=0.)))
+    assert node.health(ready=True) == []
+    assert node.subscription_depths == [1, 1, 1]
+
+
+def test_stale_commands_cannot_keep_watchdog_alive(monkeypatch):
+    node = make_monitor(monkeypatch)
+    monkeypatch.setattr(race.time, 'monotonic', lambda: 0.)
+    fresh = SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=100, nanosec=0)))
+    for _ in range(4):
+        node.drive(fresh)
+    monkeypatch.setattr(race.time, 'monotonic', lambda: .246)
+    node.received.update({'/scan': .246, '/sensors/core': .246})
+    node.counts.update({'/scan': 4, '/sensors/core': 4})
+    stale = SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=99, nanosec=754_000_000)))
+    node.drive(stale)
+    assert node.received['/drive'] == 0.
+    with pytest.raises(RuntimeError, match='/drive'):
+        node.health(ready=True)
+
+
+def test_vesc_fault_still_stops_monitor(monkeypatch):
+    node = make_monitor(monkeypatch)
+    node.core(SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=100, nanosec=0)),
+                             state=SimpleNamespace(voltage_input=16., fault_code=3)))
+    with pytest.raises(RuntimeError, match='VESC fault_code=3'):
+        node.health()
+
+
+def test_queued_fresh_topics_drained_before_watchdog_check(monkeypatch):
+    node = make_monitor(monkeypatch)
+    node.received = {'/scan': 0., '/drive': 0., '/sensors/core': 0.}
+    node.counts = {'/scan': 4, '/drive': 4, '/sensors/core': 4}
+    monkeypatch.setattr(race.time, 'monotonic', lambda: .246)
+    header = SimpleNamespace(stamp=SimpleNamespace(sec=100, nanosec=0))
+    queued = [lambda: node.scan(SimpleNamespace(header=header, ranges=[1.]*1081)),
+              lambda: node.drive(SimpleNamespace(header=header)),
+              lambda: node.core(SimpleNamespace(header=header, state=SimpleNamespace(voltage_input=16., fault_code=0)))]
+    def spin_once(node, timeout_sec):
+        if queued:
+            queued.pop(0)()
+    with pytest.raises(RuntimeError):
+        node.health(ready=True)
+    race.spin_latest(SimpleNamespace(spin_once=spin_once), node)
+    assert node.health(ready=True) == []
 
 
 @pytest.mark.parametrize('speed,acceleration,deceleration', [(8.,4.,7.), (8.,4.,8.), (8.,3.,8.), (6.,2.5,6.5)])

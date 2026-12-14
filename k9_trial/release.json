@@ -14,7 +14,7 @@
   "physical_validation_on_this_setup": false,
   "files": {
     "k9_trial/.gitattributes": "c1914f25ad0e45b3565e8f9648f4c633c05d49262376691393684587e7fad1be",
-    "k9_trial/RACE_DAY.md": "a74de970ea96338c79f1599cc126b1f4258af80cd7d272e517ee9837bb6b5244",
+    "k9_trial/RACE_DAY.md": "aa81e0c8c66cebc9e5ba2819efeb7f987e8e926f4b3db494bc92e28ca50ddfd7",
     "k9_trial/configs/agent.yaml": "e7177fc2302689b4659506000b72de25f1649fabd1283bee5ef6792b10963930",
     "k9_trial/configs/mux.yaml": "ba2a7119a13c8aa9f734c08422cad2cee888d5400f6bb4da33b2c8432a104991",
     "k9_trial/configs/sensors.yaml": "26694592cf90f1b4b727977678fb582e4cdf8de3fb1c9daf444a69c6609d5216",
@@ -41,7 +41,7 @@
     "k9_trial/tools/freeze_release.py": "c55b737e086f5a36ab98ffbce90c2e4668096e3e4cc5c4dd9ac8ea8cbb7ce2a8",
     "k9_trial/tools/k9_profile.py": "39230d3400db79d8615edafb4248084d513e90e86d59115b3fcf47ce4f837400",
     "k9_trial/tools/preflight.py": "ff404f9987c2d72fa1c8424e2809291391a92d7af2668397420367a6de1aab75",
-    "k9_trial/tools/race.py": "c5e9db09c82f285669d92b1a58df7dab4c90d7348a8e3dc4fe56195bfb4de9c4",
+    "k9_trial/tools/race.py": "1f99d62414bcb0552507fad472dd92470e1f882a504595226fdcbce0b0a3507f",
     "k9_trial/upstream_docs/AGENT_README.md": "f30431e8e25c86a5d0ec2faa517013d7bdd36b6ecf5487029e8ac0f5837565bb",
     "k9_trial/upstream_docs/CHANGES_vs_261209.md": "6087d3b12a4c7747732b4fbe2d278aec5f5700a1eba86a60c4e0fddfbff72be7",
     "k9_trial/upstream_docs/K9_training_cfg.json": "b994dc3bb0c0978b9dd63e1e1858cba9390b34e2e93b6a57c36bdbda24b79d52",

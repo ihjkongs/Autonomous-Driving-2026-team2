@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "tests_passed": 84,
+  "tests_passed": 88,
   "shell_syntax_passed": true,
   "original_runtime_unchanged": true,
   "original_vehicle_configs_unchanged": true,
@@ -27,5 +27,12 @@
     "deceleration_mps2": 8.0,
     "physical_vehicle_validated": false
   },
-  "custom_profile_scope": "Named start --speed/--accel/--decel options; same original K9 CPU model and vehicle calibration. Shell argument forwarding, requested-vs-live values and decimal recording names verified locally. Default remains8/4/7."
+  "custom_profile_scope": "Named start --speed/--accel/--decel options; same original K9 CPU model and vehicle calibration. Shell argument forwarding, requested-vs-live values and decimal recording names verified locally. Default remains8/4/7.",
+  "stale_monitor_fix": "Depth1 observer queues; discard stale samples without refreshing healthy-data watchdog; drain queued fresh topics before health checks. No change to 0.2s scan/drive or1s VESC receive thresholds.",
+  "stale_fix_regressions": [
+    "Startup zero command aged0.246s then fresh samples recovers",
+    "Continuing stale commands cannot keep watchdog alive",
+    "Fresh queued topics drained before watchdog check",
+    "VESC fault remains fatal"
+  ]
 }

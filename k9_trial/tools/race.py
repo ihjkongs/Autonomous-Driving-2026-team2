@@ -197,7 +197,7 @@ def monitor_type():
     """ROS imports stay lazy so USB diagnostics work even before build/setup."""
     import rclpy
     from rclpy.node import Node
-    from rclpy.qos import qos_profile_sensor_data
+    from rclpy.qos import QoSProfile, qos_profile_sensor_data
     from sensor_msgs.msg import LaserScan
     from vesc_msgs.msg import VescStateStamped
     from ackermann_msgs.msg import AckermannDriveStamped
@@ -213,14 +213,18 @@ def monitor_type():
             self.speed, self.acceleration = speed, acceleration
             self.received = {}
             self.counts = {}
+            self.discarded_stale = {}
+            self.last_source_age = {}
             self.issue = None
             self.voltage = None
             self.scan_samples = deque(maxlen=80)
             self.stop_publisher = self.create_publisher(String, '/agent/control', 1)
+            latest_qos = QoSProfile(depth=1, reliability=qos_profile_sensor_data.reliability,
+                                   durability=qos_profile_sensor_data.durability)
             self.subscriptions_kept = [
-                self.create_subscription(LaserScan, '/scan', self.scan, qos_profile_sensor_data),
-                self.create_subscription(VescStateStamped, '/sensors/core', self.core, qos_profile_sensor_data),
-                self.create_subscription(AckermannDriveStamped, '/drive', self.drive, qos_profile_sensor_data)]
+                self.create_subscription(LaserScan, '/scan', self.scan, latest_qos),
+                self.create_subscription(VescStateStamped, '/sensors/core', self.core, latest_qos),
+                self.create_subscription(AckermannDriveStamped, '/drive', self.drive, latest_qos)]
             agent = yaml.safe_load((TRIAL/'configs/agent.yaml').read_text())['agent_node']['ros__parameters']
             agent.update(device='cpu', speed_limit=float(speed), dry_run=False, policy_file=str(POLICY),
                          max_deceleration=float(deceleration), max_acceleration=float(acceleration))
@@ -234,11 +238,16 @@ def monitor_type():
             self.actual = {}
 
         def seen(self, topic, msg, max_age):
+            age = (self.get_clock().now().nanoseconds-msg.header.stamp.sec*10**9-msg.header.stamp.nanosec)/1e9
+            self.last_source_age[topic] = age
+            if not -.1 <= age <= max_age:
+                # An old queued sample must not poison the entire session,
+                # and must never refresh the healthy-data watchdog either.
+                self.discarded_stale[topic] = self.discarded_stale.get(topic, 0)+1
+                return False
             self.received[topic] = time.monotonic()
             self.counts[topic] = self.counts.get(topic, 0)+1
-            age = (self.get_clock().now().nanoseconds-msg.header.stamp.sec*10**9-msg.header.stamp.nanosec)/1e9
-            if not -.1 <= age <= max_age:
-                self.issue = '%s 데이터 시각이 오래됐습니다 (%.3fs)'%(topic, age)
+            return True
 
         def scan(self, msg):
             self.seen('/scan', msg, .2)
@@ -307,6 +316,14 @@ def monitor_type():
     return rclpy, Monitor
 
 
+def spin_latest(rclpy, node):
+    # Drain the three latest topic samples and parameter replies before checking
+    # health. A paused observer must not check one topic while others are queued.
+    rclpy.spin_once(node, timeout_sec=.05)
+    for _ in range(7):
+        rclpy.spin_once(node, timeout_sec=0.)
+
+
 def start(deceleration=7., speed=CAP, acceleration=4.):
     speed, acceleration, deceleration = checked_cap(speed), checked_rate(acceleration), checked_rate(deceleration)
     command = launch_command(deceleration, speed, acceleration)
@@ -368,7 +385,7 @@ def start(deceleration=7., speed=CAP, acceleration=4.):
                 last_log_check = beginning-1
                 ready = False
                 while rclpy.ok():
-                    rclpy.spin_once(node, timeout_sec=.05)
+                    spin_latest(rclpy, node)
                     if launch.poll() is not None:
                         raise RuntimeError('주행 런치 종료. '+str(settings/'launch.log'))
                     missing = node.health(ready)
@@ -403,7 +420,9 @@ def start(deceleration=7., speed=CAP, acceleration=4.):
                             last_notice = now
                     if now-last_save > .5:
                         state.update(ready=ready, updated_unix=time.time(), voltage=node.voltage,
-                                     message_counts=node.counts, actual_parameters=node.actual)
+                                     message_counts=node.counts, actual_parameters=node.actual,
+                                     discarded_stale_samples=getattr(node, 'discarded_stale', {}),
+                                     last_source_age_s=getattr(node, 'last_source_age', {}))
                         save(session, state)
                         last_save = now
         except BaseException as exc:

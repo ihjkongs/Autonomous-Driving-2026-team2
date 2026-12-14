@@ -206,7 +206,7 @@ def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, fail
     spins = []
     def spin(*args, **kwargs):
         spins.append(1)
-        if len(spins) == 2 and not failure:
+        if len(spins) == 10 and not failure:
             raise KeyboardInterrupt
     monkeypatch.setattr(race, 'monitor_type', lambda: (
         SimpleNamespace(init=lambda: None, spin_once=spin, ok=lambda: True, shutdown=lambda: None), lambda *profile: node))
