@@ -5,6 +5,7 @@ Does not resume the stopped experiment or communicate with a vehicle.
 """
 import argparse
 from collections import deque, Counter
+import fcntl
 import json
 import math
 from pathlib import Path
@@ -457,6 +458,16 @@ def main():
                 raise RuntimeError('Training wall limit reached; last periodic checkpoint retained')
         if Path(a.candidate_name).name != a.candidate_name or a.candidate_name in ('.', '..'):
             p.error('Candidate name must be a single directory name')
+        gpu_lock = (ROOT/'recovery_work'/'.cuda-train.lock').open('a')
+        while True:
+            try:
+                fcntl.flock(gpu_lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                check()
+                if (dest/'STOP').exists():
+                    raise RuntimeError('STOP while waiting for exclusive GPU training slot')
+                time.sleep(2.)
         if a.fit_reverse_steering:
             if a.policy is None:
                 p.error('A reverse steering fit requires a base --policy')
