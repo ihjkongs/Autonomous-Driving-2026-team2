@@ -93,9 +93,12 @@ def export_adaptation(source, correction, output, scale, mode, reverse_floor, cl
     network = torch.jit.load(str(correction), map_location='cpu', _extra_files=correction_extra).eval()
     correction_metadata = json.loads(correction_extra['metadata.json'])
     variant = RecoveryAdaptation(anchor, network, mode, reverse_floor, clearance_stop).eval()
+    anchor_updates = metadata.pop('updates_completed', None)
     metadata.update(forward_speed_scale=scale, max_speed=scale*8., source_policy=str(source),
                     source_policy_sha256=sha(source), adaptation_policy=str(correction),
                     adaptation_policy_sha256=sha(correction),
+                    anchor_updates_completed=anchor_updates,
+                    adaptation_updates_completed=correction_metadata['updates_completed'],
                     adaptation_train_datasets=correction_metadata['source_datasets'],
                     adaptation_mode=mode, reverse_crawl_mps=reverse_floor,
                     visible_side_clearance_stop_m=clearance_stop,
