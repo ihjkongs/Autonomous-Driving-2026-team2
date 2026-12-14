@@ -10,6 +10,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recovery.control import SignedLimiter, SignedResponse, arc_increment, mirror_steering
 from recovery.policy import ForwardPacePolicy, RecoveryNetwork, RecoveryPolicy, Sequences
+from recovery.reverse_steering import CorridorFeatures, ReverseSteeringPolicy
 from recovery.experiment import Budget
 from recovery.maps import freeze_assets
 
@@ -151,6 +152,23 @@ def test_reset_supervision_preserves_zero_selected_command_after_mirroring(tmp_p
     assert reset[0] and valid[0, :16].all()
     np.testing.assert_array_equal(feedback[0, 0], [0., 0.])
     assert feedback[0, 1, 0] == pytest.approx(mirror_steering(.2, .025/1.30))
+
+
+def test_reverse_steering_uses_visible_side_walls_only_in_reverse():
+    angles = torch.linspace(-2.35, 2.35, 1080)
+    wall = torch.where(angles > 0., .62, -.42)
+    scan = (wall/angles.sin()).clamp(max=30.)
+    features, valid = CorridorFeatures()(scan)
+    assert valid[0] and features[0, 0] == pytest.approx(.10, abs=1.e-5)
+    net = RecoveryNetwork().eval()
+    with torch.no_grad():
+        net.mode.weight.zero_()
+        net.mode.bias.copy_(torch.tensor([-20., -20., 20.]))
+    model = torch.jit.script(ReverseSteeringPolicy(RecoveryPolicy(net), torch.tensor([1., 0., .02])))
+    with torch.inference_mode():
+        assert model(scan)[0, 0] == pytest.approx(.12, abs=1.e-5)
+        open_scan = torch.full((1080,), 30.)
+        assert not CorridorFeatures()(open_scan)[1][0]
 
 
 def test_budget_does_not_delete_to_make_space(tmp_path):

@@ -278,6 +278,8 @@ def main():
     p.add_argument('--focus-transitions', action='store_true', help='Weight reverse braking and large forward steering errors')
     p.add_argument('--stabilize-feedback', action='store_true',
                    help='Supervise reset frames, perturb steering feedback and weight reverse steering')
+    p.add_argument('--fit-reverse-steering', action='store_true',
+                   help='Fit a reverse-only LiDAR steering head for --policy from train collections')
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
@@ -334,10 +336,16 @@ def main():
                 raise RuntimeError('Training wall limit reached; last periodic checkpoint retained')
         if Path(a.candidate_name).name != a.candidate_name or a.candidate_name in ('.', '..'):
             p.error('Candidate name must be a single directory name')
-        result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
-                       check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions,
-                       stabilize_feedback=a.stabilize_feedback)
-        print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2)); return
+        if a.fit_reverse_steering:
+            if a.policy is None:
+                p.error('A reverse steering fit requires a base --policy')
+            from recovery.reverse_steering import fit_reverse_steering
+            result = fit_reverse_steering(rows, a.policy, dest/a.candidate_name, a.device)
+        else:
+            result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
+                           check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions,
+                           stabilize_feedback=a.stabilize_feedback)
+        print(json.dumps({k:v for k,v in result.items() if not k.endswith('source_datasets')}, indent=2)); return
     if a.action == 'collect' and a.split != 'train':
         p.error('Only training maps may generate datasets')
     if a.augmented and a.action != 'collect':
