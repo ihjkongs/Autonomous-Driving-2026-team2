@@ -122,6 +122,7 @@ def episode(job, map_root):
                 raise ValueError('Signed-speed artifact required')
             model.reset()
         trace_reverse = job.get('trace_reverse', False)
+        trace_controls = job.get('trace_controls', False)
         if trace_reverse and (model is None or not hasattr(model, 'corridor')):
             raise ValueError('Reverse tracing requires a corridor steering policy')
         geometry_rejoin = model is not None or job.get('expert_replay', False)
@@ -134,7 +135,7 @@ def episode(job, map_root):
         lag = 0.
         selected = np.zeros(2, np.float32)
         samples, commands, labels, traces = [], [], [], []
-        reverse_trace = []
+        reverse_trace, control_trace = [], []
         progress, reverse_distance, total_distance = 0., 0., 0.
         previous_phase = route.project(position)[0]
         last_xy = position.copy()
@@ -189,13 +190,17 @@ def episode(job, map_root):
                 lag += min(1., DT/pl['tau'])*(transformed-lag); transformed = lag
             actual_steer = math.atan(math.tan(transformed)*(1+.008*state[3]**2)/(1+pl['Ku']*state[3]**2))
             before = np.array([state[0], state[1], state[4]])
+            speed_before = float(state[3])
             raw, _, _, truncated, _ = core.step(np.array([[actual_steer, command*pl['s']]]))
             after = np.asarray(agent.state)
             after_pose = np.array([after[0], after[1], after[4]])
             middle = (before+after_pose)/2
             middle[2] = before[2]+.5*wrap(after_pose[2]-before[2])
             margins, body_inside = guard.measure([middle, after_pose])
-            min_clearance = min(min_clearance, float(margins.min()))
+            step_clearance = float(margins.min())
+            min_clearance = min(min_clearance, step_clearance)
+            if trace_controls:
+                control_trace.append([step, action[0], action[1], speed_target, speed_before, actual_steer, step_clearance])
             distance = float(np.linalg.norm(after[:2]-last_xy)); last_xy = after[:2].copy()
             total_distance += distance
             if after[3] < -.03:
@@ -256,6 +261,10 @@ def episode(job, map_root):
             if trace_reverse:
                 arrays['reverse_steering'] = np.asarray(reverse_trace, np.float32).reshape(-1, 4)
                 row['reverse_trace_columns'] = ['step', 'wall_fit_valid', 'center_offset_m', 'slope']
+            if trace_controls:
+                arrays['control'] = np.asarray(control_trace, np.float64).reshape(-1, 7)
+                row['control_trace_columns'] = ['step', 'requested_steering_rad', 'requested_speed_mps',
+                    'speed_after_cap_mps', 'actual_speed_before_mps', 'actual_steering_rad', 'step_clearance_m']
             np.savez_compressed(path, **arrays)
             row['trace'] = str(path)
         row['wall_s'] = time.monotonic()-t0
@@ -284,6 +293,7 @@ def main():
     p.add_argument('--budget-gb', type=float, default=5.)
     p.add_argument('--policy', type=Path)
     p.add_argument('--forward-scale', type=float, help='Scale positive speed output in a separate policy artifact')
+    p.add_argument('--replace-forward-scale', action='store_true', help='Replace only the inner forward pace of a reverse steering policy')
     p.add_argument('--reference', type=Path, help='Dev student evaluation summary for expert failure replay')
     p.add_argument('--augmented', action='store_true', help='Collect varied train starts at conservative forward pace')
     p.add_argument('--collection', action='append', default=[], help='Additional train collection name for fitting')
@@ -297,6 +307,10 @@ def main():
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
     p.add_argument('--trace-reverse', action='store_true', help='Record corridor fit validity in evaluation traces')
+    p.add_argument('--trace-controls', action='store_true', help='Record requested and applied control measurements in evaluation traces')
+    p.add_argument('--scenario', choices=['normal', 'recovery'], help='Filter evaluation after assigning the original seeds')
+    p.add_argument('--evaluate-cap', type=float, choices=[6., 8.], action='append',
+                   help='Evaluate each selected start at each specified cap without reseeding')
     a = p.parse_args()
     if a.action != 'maps':
         require_lab()
@@ -328,7 +342,7 @@ def main():
         if a.policy is None or a.forward_scale is None:
             p.error('Exporting a pace variant requires --policy and --forward-scale')
         from recovery.policy import export_forward_pace
-        result = export_forward_pace(a.policy, dest/'candidate', a.forward_scale)
+        result = export_forward_pace(a.policy, dest/'candidate', a.forward_scale, a.replace_forward_scale)
         print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2))
         return
     if a.action == 'train':
@@ -371,8 +385,8 @@ def main():
         p.error('Student label collection requires --augmented')
     if a.action == 'evaluate' and a.policy is None:
         p.error('Evaluate requires a student policy; expert collection is not student qualification')
-    if a.trace_reverse and a.action != 'evaluate':
-        p.error('Reverse tracing is for student evaluation only')
+    if (a.trace_reverse or a.trace_controls or a.scenario or a.evaluate_cap) and a.action != 'evaluate':
+        p.error('Scenario filters, paired caps and diagnostic traces are for student evaluation only')
     if a.action == 'diagnose' and (a.split != 'dev' or a.reference is None or a.policy is not None):
         p.error('Expert diagnosis requires --split dev and --reference, without a policy')
     output = dest/({'collect': 'collection', 'diagnose': 'expert_diagnosis'}.get(a.action, 'evaluation_'+a.split))
@@ -386,7 +400,7 @@ def main():
     for m in subset:
         for branch in m['branches'][:a.branches_per_map]:
             jobs.append((m, branch['id'], 'recovery', ''))
-        if a.include_normal:
+        if a.include_normal or a.scenario == 'normal':
             jobs.append((m, 'D1', 'normal', ''))
             if a.augmented and a.policy is None:
                 jobs.append((m, 'D1', 'normal', '_second'))
@@ -418,6 +432,11 @@ def main():
                      scenario=scenario, seed=seed_base+idx, cap=6. if idx % 2 == 0 else 8.,
                      laps=a.laps, seconds=a.seconds, augmented=a.augmented)
                 for idx, (m, branch, scenario, suffix) in enumerate(jobs)]
+        if a.scenario:
+            jobs = [job for job in jobs if job['scenario'] == a.scenario]
+        if a.evaluate_cap:
+            jobs = [dict(job, id=f"{job['id']}_cap{cap:g}", cap=cap, paired_scenario=job['id'])
+                    for job in jobs for cap in dict.fromkeys(a.evaluate_cap)]
     source_policy_sha256 = sha(a.policy) if a.policy else None
     for job in jobs:
         budget()
@@ -426,7 +445,7 @@ def main():
         ident = job['id']
         job.update(map_assets_sha256=map_digest,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
-            trace_reverse=a.trace_reverse,
+            trace_reverse=a.trace_reverse, trace_controls=a.trace_controls,
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)

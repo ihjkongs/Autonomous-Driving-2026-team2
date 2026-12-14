@@ -92,7 +92,7 @@ class ForwardPacePolicy(nn.Module):
         return torch.cat((action[:, :1], torch.where(speed > 0., self.scale*speed, speed)), dim=1)
 
 
-def export_forward_pace(source, output, scale):
+def export_forward_pace(source, output, scale, replace=False):
     if not 0. < scale < 1.:
         raise ValueError('Forward pace scale must be strictly between zero and one')
     output.mkdir(parents=True, exist_ok=True)
@@ -102,9 +102,22 @@ def export_forward_pace(source, output, scale):
     extra = {'metadata.json': ''}
     original = torch.jit.load(str(source), map_location='cpu', _extra_files=extra).eval()
     metadata = json.loads(extra['metadata.json'])
+    if replace:
+        from recovery.reverse_steering import ReverseSteeringPolicy
+        old_scale = metadata.get('forward_speed_scale')
+        if (not isinstance(old_scale, (float, int)) or not 0. < old_scale < 1.
+                or not hasattr(original, 'corridor') or not hasattr(original, 'weights')
+                or not hasattr(original.policy, 'scale') or original.policy.scale != old_scale):
+            raise ValueError('Replacing pace requires a reverse steering policy with a direct forward pace wrapper')
+        pace = ForwardPacePolicy(original.policy.policy, scale)
+        variant = ReverseSteeringPolicy(pace, original.weights, original.corridor)
+        base_max_speed = metadata['max_speed']/old_scale
+    else:
+        variant = ForwardPacePolicy(original, scale)
+        base_max_speed = metadata['max_speed']
     metadata.update(source_policy=str(source), source_policy_sha256=sha(source), forward_speed_scale=scale,
-                    max_speed=metadata['max_speed']*scale)
-    artifact = torch.jit.script(ForwardPacePolicy(original, scale).eval())
+                    max_speed=base_max_speed*scale)
+    artifact = torch.jit.script(variant.eval())
     torch.jit.save(artifact, str(path), _extra_files={'metadata.json': json.dumps(metadata)})
     result = dict(metadata, policy=str(path), policy_sha256=sha(path), closed_loop_validated=False)
     atomic_json(output/'result.json', result)
