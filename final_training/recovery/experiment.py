@@ -51,6 +51,7 @@ def episode(job, map_root):
     sim.MAPS = Path(map_root)
     patch_track_lookup(Path(map_root))
     env = None
+    traffic = None
     row = dict(job, outcome='error', physical_vehicle_validated=False,
         reverse_dynamics_calibrated=False, rear_space='controlled clear static simulation',
         opponents_during_recovery_validated=False, intervention_frames=0)
@@ -72,7 +73,8 @@ def episode(job, map_root):
         route = sim.Route(name, cap)
         cfg = sim.config_for(job['seed'], 12000)
         sim.apply_experiment(cfg, sim.ENV)
-        cfg.update(num_agents=1, min_speed=-REVERSE_CAP, max_speed=8., v_min=-1.,
+        traffic_mode = job.get('traffic')
+        cfg.update(num_agents=2 if traffic_mode else 1, min_speed=-REVERSE_CAP, max_speed=8., v_min=-1.,
             lidar_frames=4, obs_dim=4320, reset_config={'type': 'cl_grid_static'},
             max_episode_steps=12000, longitudinal_response=None)
         env = sim.F1Wrapper(cfg, [name])
@@ -119,10 +121,22 @@ def episode(job, map_root):
                 initial_v = float(stress_rng.uniform(.15,.48))
             yaw += stress_rng.uniform(-.11,.11)
             row['lidar_extra_noise_std_m'] = .012
-        _, info = env.reset(seed=job['seed'], options={'map': name, 'poses': np.array([[*position, yaw]])})
+        poses = np.array([[*position, yaw]])
+        if traffic_mode:
+            from recovery.research_advanced import Traffic
+            traffic = Traffic(sim, route, traffic_mode, rng)
+            poses, _ = traffic.poses(position, yaw)
+            position, yaw = poses[0,:2], poses[0,2]
+            row.update(traffic=traffic_mode, visible_opponent_shape=sim.hj_tacar.install(),
+                       collision_car_dimensions_m=[.57,.29], pass_space_checked=traffic.pass_space)
+        _, info = env.reset(seed=job['seed'], options={'map': name, 'poses': poses})
         agent = core.sim.agents[0]
         agent.longitudinal_response = SignedResponse(pl)
         agent.state[3] = initial_v
+        if traffic:
+            opponent = core.sim.agents[1]
+            opponent.longitudinal_response = SignedResponse(sim.PLANTS['nominal'])
+            opponent.state[3] = traffic.speed
         guard = RasterBodyClearance(core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
         clear, inside = guard.measure([[*position, yaw]])
         row['initial_state'] = dict(xy=position.tolist(), yaw_rad=float(yaw),
@@ -216,7 +230,10 @@ def episode(job, map_root):
             actual_steer = math.atan(math.tan(transformed)*(1+.008*state[3]**2)/(1+pl['Ku']*state[3]**2))
             before = np.array([state[0], state[1], state[4]])
             speed_before = float(state[3])
-            raw, _, _, truncated, _ = core.step(np.array([[actual_steer, command*pl['s']]]))
+            actions = [[actual_steer, command*pl['s']]]
+            if traffic:
+                actions.append(traffic.command(np.asarray(opponent.state),step*DT))
+            raw, _, _, truncated, _ = core.step(np.array(actions))
             after = np.asarray(agent.state)
             after_pose = np.array([after[0], after[1], after[4]])
             middle = (before+after_pose)/2
@@ -253,8 +270,14 @@ def episode(job, map_root):
             stage_counts[oracle.stage] += 1
             traces.append([step*DT, after[0], after[1], after[4], after[3], *selected, *label,
                 min_clearance, progress, reverse_distance])
-            if not body_inside.all() or bool(np.asarray(raw['collisions']).any()):
-                row['outcome'] = 'collision'; break
+            car_contact = False
+            if traffic:
+                car_contact = traffic.measure(after,np.asarray(opponent.state),progress)<=1e-7
+            if not body_inside.all() or car_contact or bool(np.asarray(raw['collisions']).any()):
+                row['outcome'] = 'collision'
+                if traffic:
+                    row['collision_kind'] = 'car_body' if car_contact else ('wall' if not body_inside.all() else 'native')
+                break
             new_scan = np.nan_to_num(np.asarray(raw['scans']).reshape(-1, 1080)[0], nan=30., posinf=30., neginf=0.)
             if profile == 'pose_sensor':
                 new_scan = np.clip(new_scan+stress_rng.normal(0.,.012,new_scan.shape),0.,30.)
@@ -275,6 +298,8 @@ def episode(job, map_root):
             student_command_frames=student_commands,
             recovery_success=(mode == 'recovery' and row['outcome'] in ('recovered', 'complete')),
             inference_scenarios='clear static rear corridor only; no rear traffic qualification')
+        if traffic:
+            row.update(minimum_car_clearance_m=traffic.best_margin, pass_achieved=traffic.passed)
         if job.get('collect'):
             path = Path(job['dataset_output']); path.parent.mkdir(parents=True, exist_ok=True)
             # Failed pure-teacher rollouts remain diagnostic; Sequences excludes them.
@@ -302,6 +327,8 @@ def episode(job, map_root):
     finally:
         if env is not None:
             env.close()
+        if traffic:
+            sim.hj_tacar.uninstall()
 
 
 def main():
@@ -348,6 +375,7 @@ def main():
     p.add_argument('--stress-profile', choices=['pose_sensor','vehicle','walls'], help='Separate dev robustness evaluation')
     p.add_argument('--stress-seed', type=int, default=88000)
     p.add_argument('--alternate-layout', action='store_true', help='Separate alternate loop dev geometry')
+    p.add_argument('--traffic', choices=['follow','brake','stop','pass'], help='Separate normal dev traffic diagnostic')
     p.add_argument('--evaluate-cap', type=float, choices=[6., 8.], action='append',
                    help='Evaluate each selected start at each specified cap without reseeding')
     a = p.parse_args()
@@ -437,6 +465,8 @@ def main():
         p.error('Expert diagnosis requires --split dev and --reference, without a policy')
     if (a.stress_profile or a.alternate_layout) and (a.action != 'evaluate' or a.split != 'dev'):
         p.error('Stress fixtures and alternate layouts are reserved for dev evaluation')
+    if a.traffic and (a.action != 'evaluate' or a.split != 'dev' or a.scenario != 'normal'):
+        p.error('Traffic probes use normal starts on dev only')
     output = dest/({'collect': 'collection', 'diagnose': 'expert_diagnosis'}.get(a.action, 'evaluation_'+a.split))
     output.mkdir(exist_ok=True)
     if any(output.glob('*.json')):
@@ -508,7 +538,7 @@ def main():
         ident = job['id']
         job.update(map_assets_sha256=map_digest, base_map_assets_sha256=base_map_digest,
             stress_profile=a.stress_profile, stress_seed=a.stress_seed if a.stress_profile else None,
-            alternate_layout=a.alternate_layout,
+            alternate_layout=a.alternate_layout, traffic=a.traffic,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
             trace_reverse=a.trace_reverse, trace_controls=a.trace_controls,
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
@@ -530,6 +560,10 @@ def main():
         summary.update(stress_profile=a.stress_profile, stress_seed=a.stress_seed,
                        alternate_layout=a.alternate_layout, map_assets_sha256=map_digest,
                        base_map_assets_sha256=base_map_digest)
+    if a.traffic:
+        summary.update(traffic=a.traffic, traffic_passes=sum(bool(r.get('pass_achieved')) for r in rows),
+                       traffic_minimum_car_clearance_m=min((r['minimum_car_clearance_m'] for r in rows
+                                                          if 'minimum_car_clearance_m' in r),default=None))
     if a.action == 'collect':
         summary.update(label_source='guided student' if a.policy else 'expert',
                        student_command_frames=sum(r.get('student_command_frames', 0) for r in rows),
