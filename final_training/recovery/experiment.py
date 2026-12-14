@@ -61,6 +61,13 @@ def episode(job, map_root):
         design = json.loads((Path(map_root)/name/'design.json').read_text())
         branch = next(b for b in design['branches'] if b['id'] == job.get('branch', 'D1'))
         pl = dict(sim.PLANTS[job.get('plant', 'PF')])
+        profile = job.get('stress_profile')
+        stress_rng = None
+        if profile:
+            stress_rng = np.random.default_rng(np.random.SeedSequence([job['stress_seed'], job['seed']]))
+        if profile == 'vehicle':
+            from recovery.stress import vary_vehicle
+            pl = vary_vehicle(pl, stress_rng)
         row['plant_parameters'] = pl
         route = sim.Route(name, cap)
         cfg = sim.config_for(job['seed'], 12000)
@@ -102,6 +109,16 @@ def episode(job, map_root):
             initial_v = 0.
         else:
             raise ValueError('Supported scenarios: recovery, normal. Unobservable rear obstacles are not certified.')
+        if profile == 'pose_sensor':
+            if mode == 'normal':
+                position, yaw, _ = route.at(stress_rng.uniform(-.35,.35), stress_rng.uniform(-.09,.09))
+                initial_v = float(stress_rng.uniform(0., .55))
+            else:
+                position = position-direction*stress_rng.uniform(.02,.14)
+                position = position+np.array([-direction[1],direction[0]])*stress_rng.uniform(-.10,.10)
+                initial_v = float(stress_rng.uniform(.15,.48))
+            yaw += stress_rng.uniform(-.11,.11)
+            row['lidar_extra_noise_std_m'] = .012
         _, info = env.reset(seed=job['seed'], options={'map': name, 'poses': np.array([[*position, yaw]])})
         agent = core.sim.agents[0]
         agent.longitudinal_response = SignedResponse(pl)
@@ -136,6 +153,8 @@ def episode(job, map_root):
             row['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
         raw = info['obs_dict']
         scan = np.asarray(raw['scans']).reshape(-1, 1080)[0].astype(np.float32)
+        if profile == 'pose_sensor':
+            scan = np.clip(scan+stress_rng.normal(0.,.012,scan.shape).astype(np.float32),0.,30.)
         scan_delay = deque([scan.copy()]*(pl['scan_delay']+1), maxlen=pl['scan_delay']+1)
         steer_queue = deque([0.]*(pl['delay']+1), maxlen=pl['delay']+1)
         lag = 0.
@@ -237,6 +256,8 @@ def episode(job, map_root):
             if not body_inside.all() or bool(np.asarray(raw['collisions']).any()):
                 row['outcome'] = 'collision'; break
             new_scan = np.nan_to_num(np.asarray(raw['scans']).reshape(-1, 1080)[0], nan=30., posinf=30., neginf=0.)
+            if profile == 'pose_sensor':
+                new_scan = np.clip(new_scan+stress_rng.normal(0.,.012,new_scan.shape),0.,30.)
             scan_delay.append(new_scan.astype(np.float32).copy()); scan = scan_delay[0]
             recovered = mode == 'normal' or (reverse_distance > .4 and rejoined_at is not None)
             if recovered and progress >= (laps*route.length if laps else 3.):
@@ -324,6 +345,9 @@ def main():
     p.add_argument('--trace-reverse', action='store_true', help='Record corridor fit validity in evaluation traces')
     p.add_argument('--trace-controls', action='store_true', help='Record requested and applied control measurements in evaluation traces')
     p.add_argument('--scenario', choices=['normal', 'recovery'], help='Filter evaluation after assigning the original seeds')
+    p.add_argument('--stress-profile', choices=['pose_sensor','vehicle','walls'], help='Separate dev robustness evaluation')
+    p.add_argument('--stress-seed', type=int, default=88000)
+    p.add_argument('--alternate-layout', action='store_true', help='Separate alternate loop dev geometry')
     p.add_argument('--evaluate-cap', type=float, choices=[6., 8.], action='append',
                    help='Evaluate each selected start at each specified cap without reseeding')
     a = p.parse_args()
@@ -411,6 +435,8 @@ def main():
         p.error('Scenario filters, paired caps and diagnostic traces are for student evaluation only')
     if a.action == 'diagnose' and (a.split != 'dev' or a.reference is None or a.policy is not None):
         p.error('Expert diagnosis requires --split dev and --reference, without a policy')
+    if (a.stress_profile or a.alternate_layout) and (a.action != 'evaluate' or a.split != 'dev'):
+        p.error('Stress fixtures and alternate layouts are reserved for dev evaluation')
     output = dest/({'collect': 'collection', 'diagnose': 'expert_diagnosis'}.get(a.action, 'evaluation_'+a.split))
     output.mkdir(exist_ok=True)
     if any(output.glob('*.json')):
@@ -418,6 +444,17 @@ def main():
     deadline = time.monotonic()+a.max_wall_seconds
     rows = []
     subset = [r for r in manifest['maps'] if r['split'] == a.split][:a.maps_per_split]
+    map_root = a.root/'maps'
+    base_map_digest = map_digest
+    if a.stress_profile == 'walls':
+        from recovery.stress import shifted_walls
+        variant_root = dest/'wall_maps'
+        map_digest = shifted_walls(map_root, variant_root, subset, a.stress_seed)
+        map_root = variant_root
+    if a.alternate_layout:
+        from recovery.research_advanced import alternate_maps
+        map_root = dest/'alternate_maps'
+        subset, map_digest = alternate_maps(a.root/'maps', map_root, a.maps_per_split, a.stress_seed)
     jobs = []
     for m in subset:
         for branch in m['branches'][:a.branches_per_map]:
@@ -469,13 +506,15 @@ def main():
         if time.monotonic() > deadline or (dest/'STOP').exists():
             break
         ident = job['id']
-        job.update(map_assets_sha256=map_digest,
+        job.update(map_assets_sha256=map_digest, base_map_assets_sha256=base_map_digest,
+            stress_profile=a.stress_profile, stress_seed=a.stress_seed if a.stress_profile else None,
+            alternate_layout=a.alternate_layout,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
             trace_reverse=a.trace_reverse, trace_controls=a.trace_controls,
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
-        row = episode(job, a.root/'maps')
+        row = episode(job, map_root)
         atomic_json(output/(ident+'.json'), row)
         rows.append(row)
         print(ident, row['outcome'], 'reverse_m=', round(row.get('reverse_distance_m', 0.), 2), flush=True)
@@ -487,6 +526,10 @@ def main():
         rear_traffic_validated=False, full_final_task_qualified=False,
         storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
         output_bytes=budget(), policy_sha256=source_policy_sha256)
+    if a.stress_profile or a.alternate_layout:
+        summary.update(stress_profile=a.stress_profile, stress_seed=a.stress_seed,
+                       alternate_layout=a.alternate_layout, map_assets_sha256=map_digest,
+                       base_map_assets_sha256=base_map_digest)
     if a.action == 'collect':
         summary.update(label_source='guided student' if a.policy else 'expert',
                        student_command_frames=sum(r.get('student_command_frames', 0) for r in rows),
