@@ -79,8 +79,8 @@ class Sequences:
         self.paths = []
         self.streams = None
         self.neutrals = []
-        # Pure-expert failures are not positive demonstrations. DAgger datasets
-        # can be admitted later with an explicit valid mask and provenance.
+        # Keep successful demonstrations and guided student drives with their
+        # original episode boundaries and actual selected command history.
         for row in rows:
             if row.get('outcome') not in ('recovered', 'complete') or not row.get('dataset'):
                 continue
@@ -150,7 +150,8 @@ class Sequences:
                 np.asarray(masks), np.asarray(resets))
 
 
-def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, check_storage=None, initialization=None):
+def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, check_storage=None,
+          initialization=None, focus_transitions=False):
     require_gpu_training(device)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -171,6 +172,7 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
         architecture_version=2, rate_hz=40, observation='current LiDAR and own selected previous command',
         labels='privileged brake/backtrack/stop/rejoin teacher',
         initialization=str(initialization) if initialization else None,
+        focus_transitions=focus_transitions,
         augmentation='mirror LiDAR and steering about actuator neutral for the complete episode;5mm range noise',
         augmentation_version=3,
         source_episode_boundaries_preserved=True, physical_vehicle_validated=False)
@@ -179,6 +181,7 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
     last_loss = None
     step = 0
     memory = torch.zeros(1, 6, 96, device=device)
+    mode_weights = torch.tensor([1., 2., 2.], device=device)
     with (output/'loss.jsonl').open('w') as log:
         for step in range(1, updates+1):
             if step % 50 == 0:
@@ -195,13 +198,19 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
             memory = next_memory.detach()
             target_mode = torch.where(y[..., 1] > .08, 0, torch.where(y[..., 1] < -.08, 2, 1))
             frame_ce = F.cross_entropy(mode.reshape(-1, 3), target_mode.reshape(-1), reduction='none',
-                                 weight=torch.tensor([1., 2., 2.], device=device)).reshape_as(mask)
+                                 weight=mode_weights).reshape_as(mask)
+            steering_squared_error = (steering-y[..., 0]/.48).square()
+            if focus_transitions:
+                braking_reverse = (target_mode == 1) & (c[..., 1] < -.02)
+                sharp_forward_turn = (target_mode == 0) & (y[..., 0].abs() > .25)
+                frame_ce = frame_ce*(1.+3.*braking_reverse)
+                steering_squared_error = steering_squared_error*(1.+sharp_forward_turn)
             ce = (frame_ce*mask).sum()/mask.sum().clamp(min=1.)
             active_speed = torch.where(target_mode == 2, speed[..., 1], speed[..., 0])
             target_speed = torch.where(target_mode == 2, -y[..., 1]/REVERSE_CAP, y[..., 1]/8.)
             moving = (target_mode != 1).float()*mask
             speed_loss = ((active_speed-target_speed).square()*moving).sum()/moving.sum().clamp(min=1.)
-            steering_loss = ((steering-y[..., 0]/.48).square()*mask).sum()/mask.sum().clamp(min=1.)
+            steering_loss = (steering_squared_error*mask).sum()/mask.sum().clamp(min=1.)
             loss = ce+6.*steering_loss+3.*speed_loss
             opt.zero_grad(set_to_none=True)
             loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.); opt.step()

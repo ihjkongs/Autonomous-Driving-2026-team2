@@ -72,7 +72,18 @@ def episode(job, map_root):
         core = env.unwrapped
         mode = job.get('scenario', 'recovery')
         mouth, direction = np.asarray(branch['mouth']), np.asarray(branch['direction'])
-        if mode == 'recovery':
+        if job.get('augmented') and mode == 'recovery':
+            yaw = math.atan2(direction[1], direction[0])+rng.uniform(-.15, .15)
+            depth = max(1.20, branch['length_m']+rng.uniform(-.42, .01))
+            position = mouth+direction*depth+np.array([-direction[1], direction[0]])*rng.uniform(-.15, .15)
+            initial_v = float(rng.uniform(.10, .60))
+        elif job.get('augmented') and mode == 'normal':
+            corners = np.flatnonzero(np.abs(route.curvature) > .55)
+            phase = route.s[rng.choice(corners)]-rng.uniform(.12, .6)
+            position, yaw, _ = route.at(phase, rng.uniform(-.15, .15))
+            yaw += rng.uniform(-.18, .18)
+            initial_v = float(rng.uniform(0., .65))
+        elif mode == 'recovery':
             yaw = math.atan2(direction[1], direction[0])+rng.uniform(-.05, .05)
             # A true wrong-entry state beyond the main turn, close to its closed
             # end. Shallow junction states can still take the correct turn and
@@ -101,6 +112,9 @@ def episode(job, map_root):
             oracle.stage, oracle.rejoined = 'forward', True
         limiter = SignedLimiter()
         model = None
+        guided = job.get('label_student', False)
+        if job.get('collect') and (design['split'] != 'train' or bool(job.get('policy')) != guided):
+            raise ValueError('Only train episodes may collect, with explicit guidance for a student rollout')
         if job.get('policy'):
             metadata = {'metadata.json': ''}
             model = torch.jit.load(job['policy'], map_location='cpu', _extra_files=metadata).eval()
@@ -123,6 +137,7 @@ def episode(job, map_root):
         min_clearance = float(clear[0])
         rejoined_at = 0. if mode == 'normal' else None
         stage_counts = Counter()
+        student_commands = 0
         row['seconds_limit'] = float(job.get('seconds', 65.))
         max_steps = int(row['seconds_limit']/DT)
         laps = int(job.get('laps', 0))
@@ -135,6 +150,8 @@ def episode(job, map_root):
                 row['outcome'] = 'stopped'; break
             state = np.asarray(agent.state)
             label = np.asarray(oracle.act(state), np.float32)
+            if job.get('augmented') and label[1] > 0:
+                label[1] *= .82
             action = label.copy()
             if model is not None:
                 model.observe_command(torch.from_numpy(selected.copy()).reshape(1, 2))
@@ -142,6 +159,17 @@ def episode(job, map_root):
                     action = model(torch.from_numpy(scan.copy()).reshape(1, 1080)).numpy().reshape(2)
             if not np.isfinite(action).all() or not -REVERSE_CAP-1e-5 <= action[1] <= 8.+1e-5:
                 raise ValueError('Invalid signed policy output')
+            if guided:
+                turning_tolerance = .075 if label[1] < 0 else .14
+                different_mode = (np.sign(action[1]) != np.sign(label[1]))
+                if (abs(action[0]-label[0]) > turning_tolerance or abs(action[1]-label[1]) > .85
+                        or (mode == 'recovery' and different_mode)):
+                    action = label.copy()
+                    row['intervention_frames'] += 1
+                else:
+                    student_commands += 1
+            elif model is not None:
+                student_commands += 1
             if job.get('collect'):
                 samples.append(scan.astype(np.float16)); commands.append(selected.copy()); labels.append(label)
             speed_target = float(np.clip(action[1], -REVERSE_CAP, cap))
@@ -203,7 +231,9 @@ def episode(job, map_root):
             travel_distance_m=total_distance, forward_progress_after_rejoin_m=progress,
             rejoined_at_s=rejoined_at, laps_done=int(progress/route.length),
             minimum_clearance_m=min_clearance, teacher_stage_counts=dict(stage_counts),
-            student_controlled=model is not None, recovery_success=(mode == 'recovery' and row['outcome'] in ('recovered', 'complete')),
+            student_controlled=model is not None and not guided,
+            student_command_frames=student_commands,
+            recovery_success=(mode == 'recovery' and row['outcome'] in ('recovered', 'complete')),
             inference_scenarios='clear static rear corridor only; no rear traffic qualification')
         if job.get('collect'):
             path = Path(job['dataset_output']); path.parent.mkdir(parents=True, exist_ok=True)
@@ -242,6 +272,9 @@ def main():
     p.add_argument('--budget-gb', type=float, default=5.)
     p.add_argument('--policy', type=Path)
     p.add_argument('--reference', type=Path, help='Dev student evaluation summary for expert failure replay')
+    p.add_argument('--augmented', action='store_true', help='Collect varied train starts at conservative forward pace')
+    p.add_argument('--collection', action='append', default=[], help='Additional train collection name for fitting')
+    p.add_argument('--focus-transitions', action='store_true', help='Weight reverse braking and large forward steering errors')
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
@@ -249,6 +282,10 @@ def main():
     if a.action != 'maps':
         require_lab()
     a.root = a.root.resolve()
+    if a.policy is not None:
+        a.policy = a.policy.resolve()
+    if a.reference is not None:
+        a.reference = a.reference.resolve()
     if any(a.root == old or old in a.root.parents for old in (ROOT/'runs', ROOT/'maps', ROOT/'upstream')):
         p.error('Use a separate output root; frozen inputs must remain unchanged')
     if a.max_wall_seconds <= 0 or a.max_wall_seconds > 1800:
@@ -270,7 +307,15 @@ def main():
         if a.split != 'train':
             p.error('Only training-split demonstrations may train a model')
         from recovery.policy import train
-        rows = [json.loads(f.read_text()) for f in sorted((dest/'collection').glob('*.json'))]
+        collections = [dest/'collection']
+        for name in dict.fromkeys(a.collection):
+            if not name or Path(name).name != name or name in ('.', '..', a.name):
+                p.error('Additional collection names must be distinct existing trial names')
+            folder = a.root/name/'collection'
+            if not (folder/'summary.json').is_file():
+                p.error(f'No finished collection in {folder}')
+            collections.append(folder)
+        rows = [json.loads(f.read_text()) for folder in collections for f in sorted(folder.glob('recovery_*.json'))]
         # Independent wall bound is checked alongside storage every50updates.
         deadline = time.monotonic()+a.max_wall_seconds
         def check():
@@ -280,10 +325,14 @@ def main():
         if Path(a.candidate_name).name != a.candidate_name or a.candidate_name in ('.', '..'):
             p.error('Candidate name must be a single directory name')
         result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
-                       check_storage=check, initialization=a.initialization)
+                       check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions)
         print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2)); return
-    if a.action == 'collect' and a.split == 'test':
-        p.error('Final test geometry may not generate training data')
+    if a.action == 'collect' and a.split != 'train':
+        p.error('Only training maps may generate datasets')
+    if a.augmented and a.action != 'collect':
+        p.error('Augmented starting states are reserved for train collection')
+    if a.action == 'collect' and a.policy is not None and not a.augmented:
+        p.error('Student label collection requires --augmented')
     if a.action == 'evaluate' and a.policy is None:
         p.error('Evaluate requires a student policy; expert collection is not student qualification')
     if a.action == 'diagnose' and (a.split != 'dev' or a.reference is None or a.policy is not None):
@@ -297,10 +346,12 @@ def main():
     subset = [r for r in manifest['maps'] if r['split'] == a.split][:a.maps_per_split]
     jobs = []
     for m in subset:
-        for i, branch in enumerate(m['branches'][:a.branches_per_map]):
-            jobs.append((m, branch['id'], 'recovery', i))
+        for branch in m['branches'][:a.branches_per_map]:
+            jobs.append((m, branch['id'], 'recovery', ''))
         if a.include_normal:
-            jobs.append((m, 'D1', 'normal', 100))
+            jobs.append((m, 'D1', 'normal', ''))
+            if a.augmented and a.policy is None:
+                jobs.append((m, 'D1', 'normal', '_second'))
     if a.action == 'diagnose':
         # Reuse the original row's seed and reset parameters, not the replay order.
         reference = json.loads(a.reference.read_text())
@@ -320,10 +371,12 @@ def main():
                            reference_result=str(Path(path).resolve()))
                 jobs.append(job)
     else:
-        jobs = [dict(id='%s_%s_%s' % (m['name'], branch, scenario), map=m['name'], branch=branch,
-                     scenario=scenario, seed=14000+idx, cap=6. if idx % 2 == 0 else 8.,
-                     laps=a.laps, seconds=a.seconds)
-                for idx, (m, branch, scenario, _) in enumerate(jobs)]
+        seed_base = 14000 if not a.augmented else (34000 if a.policy else 24000)
+        jobs = [dict(id=f"{m['name']}_{branch}_{scenario}{suffix}", map=m['name'], branch=branch,
+                     scenario=scenario, seed=seed_base+idx, cap=6. if idx % 2 == 0 else 8.,
+                     laps=a.laps, seconds=a.seconds, augmented=a.augmented)
+                for idx, (m, branch, scenario, suffix) in enumerate(jobs)]
+    source_policy_sha256 = sha(a.policy) if a.policy else None
     for job in jobs:
         budget()
         if time.monotonic() > deadline or (dest/'STOP').exists():
@@ -331,6 +384,7 @@ def main():
         ident = job['id']
         job.update(map_assets_sha256=map_digest,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
+            label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
         row = episode(job, a.root/'maps')
@@ -344,7 +398,11 @@ def main():
         policy=str(a.policy.resolve()) if a.policy else None, physical_vehicle_validated=False,
         rear_traffic_validated=False, full_final_task_qualified=False,
         storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
-        output_bytes=budget())
+        output_bytes=budget(), policy_sha256=source_policy_sha256)
+    if a.action == 'collect':
+        summary.update(label_source='guided student' if a.policy else 'expert',
+                       student_command_frames=sum(r.get('student_command_frames', 0) for r in rows),
+                       intervention_frames=sum(r['intervention_frames'] for r in rows))
     if a.action in ('evaluate', 'diagnose'):
         summary['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
     if a.action == 'diagnose':
