@@ -298,11 +298,18 @@ def episode(job, map_root):
                 row['outcome'] = 'timeout'; break
         else:
             row['outcome'] = 'timeout'
+        stationary_tail = 0
+        if row['outcome'] == 'timeout':
+            for frame in reversed(traces):
+                if abs(frame[4]) >= .035:
+                    break
+                stationary_tail += 1
         row.update(steps=step+1, seconds=(step+1)*DT, reverse_distance_m=reverse_distance,
             scenario=mode, requested_laps=laps,
             travel_distance_m=total_distance, forward_progress_after_rejoin_m=progress,
             rejoined_at_s=rejoined_at, laps_done=int(progress/route.length),
             minimum_clearance_m=min_clearance, teacher_stage_counts=dict(stage_counts),
+            timeout_stationary_tail_s=stationary_tail*DT, stalled=stationary_tail*DT >= 10.,
             student_controlled=model is not None and not guided,
             student_command_frames=student_commands,
             clearance_label_frames=clearance_label_frames,
