@@ -12,3 +12,6 @@ venv/
 # 에디터
 .vscode/
 .idea/
+
+# Current-machine survey receipts and recording pointers
+survey/local/

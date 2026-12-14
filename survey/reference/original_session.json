@@ -1,0 +1,141 @@
+{
+  "profile": "model5_mapping_v1_reproduction",
+  "original_runtime_commit": "55f7d09772a063b04cf213812dff6b3bbbfd43df",
+  "base_commit": "609ef2ac9dc048de07cc880e7b56e377f257f310",
+  "original_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+  "original_bag_duration_s": 604.370021689,
+  "original_scan_count": 23256,
+  "original_drive_interval_bag_s": [
+    56.045795757,
+    592.028708182
+  ],
+  "runtime_startup_logs": [
+    [
+      41.168719186,
+      20,
+      "agent_node",
+      "Model loaded on cuda:0; dry_run=False; waiting for /scan. Predictions: /agent/prediction; speed_limit=1.50 m/s, acceleration=1.00, deceleration=3.00 m/s^2, enable_speed_limiter=True"
+    ],
+    [
+      41.170913284,
+      20,
+      "agent_node",
+      "Left-turn assist enabled: steer=0.450 rad, speed cap=0.80 m/s"
+    ],
+    [
+      41.17276012,
+      20,
+      "agent_node",
+      "Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; l=start, s=stop. Keyboard heartbeat loss also stops autonomous drive."
+    ]
+  ],
+  "lap_count": {
+    "user_estimate": 10,
+    "method": "Directed geometric gate on original loop-closed LiDAR trajectory: lateral distance <0.6m, yaw difference <0.6rad, minimum separation20s",
+    "gate_laser_pose": [
+      5.681974032613326,
+      -3.81958426345311,
+      6.318189890095985
+    ],
+    "gate_times_bag_s": [
+      70.49128232185446,
+      109.954419371,
+      148.50982397860432,
+      186.43120885787368,
+      223.9286248656828,
+      261.09833976203635,
+      298.02494142073425,
+      334.7838460424624,
+      371.4354897763458,
+      407.9831900241139,
+      444.44033700237856,
+      480.82985596966057,
+      517.2075633624626,
+      553.5632575878994,
+      589.8572002134786
+    ],
+    "complete_gate_to_gate_intervals": 14,
+    "lap_times_s": [
+      39.463137049145544,
+      38.555404607604316,
+      37.92138487926937,
+      37.49741600780911,
+      37.169714896353554,
+      36.926601658697905,
+      36.75890462172816,
+      36.65164373388336,
+      36.54770024776815,
+      36.45714697826463,
+      36.389518967282015,
+      36.377707392801995,
+      36.35569422543688,
+      36.29394262557912
+    ],
+    "partial_start_and_end_excluded": true,
+    "new_survey_target_complete_laps": 14
+  },
+  "static_tf": [
+    {
+      "parent": "base_link",
+      "child": "laser",
+      "translation": [
+        0.13,
+        0.0,
+        0.153
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "parameters": {
+    "name": "imitation",
+    "algo_idx": 5,
+    "scan_topic": "/scan",
+    "drive_topic": "/drive",
+    "prediction_topic": "/agent/prediction",
+    "command_preview_topic": "/agent/command_preview",
+    "dry_run": true,
+    "device": "cuda:0",
+    "laser_yaw_offset": 0.0,
+    "speed_limit": 1.5,
+    "max_acceleration": 1.0,
+    "max_deceleration": 3.0,
+    "enable_speed_limiter": true,
+    "keyboard_control": true,
+    "keyboard_timeout": 0.5,
+    "control_topic": "/agent/control",
+    "left_turn_assist": true,
+    "left_assist_steer": 0.45,
+    "left_assist_speed": 0.8,
+    "left_assist_front_distance": 2.6,
+    "left_assist_left_distance": 3.0,
+    "left_assist_front_min_distance": 1.5,
+    "left_assist_model_steer_max": 0.2,
+    "scan_timeout": 0.2
+  },
+  "hashes": {
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py": "1b776bfd457d194b0b30b0c4c7d30dc19c28e748bcb6d4dd9452cf58c3f6cb38",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "0cfe7c8a9b08636d4fbc942f6a8bb45809a011001a7528082fda336756f37817",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/left_turn_assist.py": "99e127a2afbb42c01c7cfc86d02dd7f71e0acb8a4e674d5ff7e03aa51957871e",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/speed_limiter.py": "48625ec3e01df1891d2f001b3fef2dc0f475dc9f8806b6e48b488cd593ef1462",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/policy_input.py": "3e63f15e5d194efa9d4bba27c672b357a01d1a35424cfa76f799e62d1146f4b9",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_keyboard.py": "807ec5599e8983eb1edabc5570511310eb6227ca43c7ea8fe7961de0bcfb6285",
+    "src/f1tenth_ros/f1tenth_stack/launch/bringup_launch.py": "71e9638a9709f6397213ec9d8912682be2eb94e8944e35cf9fe66a943719ff96",
+    "src/f1tenth/results/imitation/5_bc_cnn_6mps_dagger_avgpool4_270pts/sim2real/driving_policy.ts": "7e3d2eef75cc1a651cc7baa0f8e0c330f75e3e83517409cfced0733482ca7417",
+    "maps/qualifying_20261201/map.pgm": "d41ad1f070ad36a7930f5033b3e6f11cde0359c3f12a392d78e1281ddfb5ecb9",
+    "maps/qualifying_20261201/map.yaml": "105c44c99fc5ba5135bdd427ae4cb80fe4a7186b05f1b8fc81dcc785772ef04f",
+    "survey/configs/agent.yaml": "b235bd51289012cb97578d619743772b124bcc227579317d8c3bb18ee34cc277",
+    "survey/configs/vesc.yaml": "72bcd579107ee7589d32924f66b05d397941e9f5c12092864c3b1b3874911ad4",
+    "survey/configs/sensors.yaml": "26694592cf90f1b4b727977678fb582e4cdf8de3fb1c9daf444a69c6609d5216",
+    "survey/configs/mux.yaml": "ba2a7119a13c8aa9f734c08422cad2cee888d5400f6bb4da33b2c8432a104991"
+  },
+  "limitations": [
+    "Exact original full parameter dump was not recorded. Speed/acceleration/deceleration/device/assist angle/speed are confirmed by runtime logs. Assist thresholds come from the contemporaneous Git defaults; historical command replay is checked separately.",
+    "New clock, battery, wall locations and physical vehicle response cannot be made identical by a software snapshot.",
+    "14 complete directed gate-to-gate intervals are reconstructed from the old estimated trajectory, not an independently measured race lap counter."
+  ]
+}

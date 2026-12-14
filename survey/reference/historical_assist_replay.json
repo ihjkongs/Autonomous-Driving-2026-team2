@@ -1,0 +1,22 @@
+{
+  "scope": "Historical recorded scans and recorded neural predictions through untouched v1 assist. No new policy trajectory.",
+  "matched_predictions": 21408,
+  "assist_turn_entries": 14,
+  "maximum_steering_command_difference_rad": 1.1920928966180355e-08,
+  "commands_differing_over_1e5_rad": 0,
+  "source_clock": "ROS recorder receipt times; exact callback monotonic times were not recorded",
+  "calibration_pairing": {
+    "motor": {
+      "matched": 22697,
+      "median_abs_residual": 0.0,
+      "p95_abs_residual": 0.0,
+      "exact_fraction": 1.0
+    },
+    "servo": {
+      "matched": 22695,
+      "median_abs_residual": 0.0,
+      "p95_abs_residual": 0.0,
+      "exact_fraction": 0.9999559374311522
+    }
+  }
+}
