@@ -91,6 +91,8 @@ def episode(job, map_root):
         agent.state[3] = initial_v
         guard = RasterBodyClearance(core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
         clear, inside = guard.measure([[*position, yaw]])
+        row['initial_state'] = dict(xy=position.tolist(), yaw_rad=float(yaw),
+                                    speed_mps=initial_v, body_clearance_m=float(clear[0]))
         if not inside[0] or clear[0] < .02:
             raise ValueError('Invalid initial full-body pose')
         forward = sim.Teacher(route, pl, cap)
@@ -105,6 +107,8 @@ def episode(job, map_root):
             if json.loads(metadata['metadata.json'])['min_speed'] != -REVERSE_CAP:
                 raise ValueError('Signed-speed artifact required')
             model.reset()
+        geometry_rejoin = model is not None or job.get('expert_replay', False)
+        if geometry_rejoin:
             row['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
         raw = info['obs_dict']
         scan = np.asarray(raw['scans']).reshape(-1, 1080)[0].astype(np.float32)
@@ -119,7 +123,8 @@ def episode(job, map_root):
         min_clearance = float(clear[0])
         rejoined_at = 0. if mode == 'normal' else None
         stage_counts = Counter()
-        max_steps = int(float(job.get('seconds', 65.))/DT)
+        row['seconds_limit'] = float(job.get('seconds', 65.))
+        max_steps = int(row['seconds_limit']/DT)
         laps = int(job.get('laps', 0))
         if mode == 'normal':
             laps = max(1, laps)
@@ -163,7 +168,7 @@ def episode(job, map_root):
             if rejoined_at is None:
                 # The shadow teacher supplies diagnostic labels on student runs.
                 # Its brake and reverse stages can diverge from the actual drive.
-                if model is None:
+                if not geometry_rejoin:
                     rejoined = oracle.rejoined
                 else:
                     downstream = arc_increment(current_phase, oracle.merge_phase, route.length)
@@ -223,7 +228,7 @@ def episode(job, map_root):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate'])
+    p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate', 'diagnose'])
     p.add_argument('--root', type=Path, default=ROOT/'recovery_work')
     p.add_argument('--name', default='pilot')
     p.add_argument('--maps-per-split', type=int, default=2, help='collect/evaluate map count; full geometry is20/5/5')
@@ -236,6 +241,7 @@ def main():
     p.add_argument('--max-wall-seconds', type=float, default=600.)
     p.add_argument('--budget-gb', type=float, default=5.)
     p.add_argument('--policy', type=Path)
+    p.add_argument('--reference', type=Path, help='Dev student evaluation summary for expert failure replay')
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
@@ -280,7 +286,9 @@ def main():
         p.error('Final test geometry may not generate training data')
     if a.action == 'evaluate' and a.policy is None:
         p.error('Evaluate requires a student policy; expert collection is not student qualification')
-    output = dest/('collection' if a.action == 'collect' else 'evaluation_'+a.split)
+    if a.action == 'diagnose' and (a.split != 'dev' or a.reference is None or a.policy is not None):
+        p.error('Expert diagnosis requires --split dev and --reference, without a policy')
+    output = dest/({'collect': 'collection', 'diagnose': 'expert_diagnosis'}.get(a.action, 'evaluation_'+a.split))
     output.mkdir(exist_ok=True)
     if any(output.glob('*.json')):
         p.error('Use a new trial name; existing scored results are immutable')
@@ -293,14 +301,35 @@ def main():
             jobs.append((m, branch['id'], 'recovery', i))
         if a.include_normal:
             jobs.append((m, 'D1', 'normal', 100))
-    for idx, (m, branch, scenario, variant) in enumerate(jobs):
+    if a.action == 'diagnose':
+        # Reuse the original row's seed and reset parameters, not the replay order.
+        reference = json.loads(a.reference.read_text())
+        dev_maps = {m['name'] for m in manifest['maps'] if m['split'] == 'dev'}
+        jobs = []
+        for path in reference['results']:
+            row = json.loads(Path(path).read_text())
+            if (row['map'] not in dev_maps or row['map_assets_sha256'] != map_digest
+                    or not row.get('student_controlled') or row.get('intervention_frames', 0)):
+                p.error('Reference rows must be unassisted student drives on the frozen dev maps')
+            if row['outcome'] not in ('complete', 'recovered'):
+                keys = ('id', 'map', 'branch', 'scenario', 'seed', 'cap', 'laps', 'plant',
+                        'depth', 'initial_speed', 'start_phase')
+                job = {key: row[key] for key in keys if key in row}
+                # The row's seconds is elapsed time, while the source job budget was --seconds.
+                job.update(seconds=row.get('seconds_limit', a.seconds), expert_replay=True,
+                           reference_result=str(Path(path).resolve()))
+                jobs.append(job)
+    else:
+        jobs = [dict(id='%s_%s_%s' % (m['name'], branch, scenario), map=m['name'], branch=branch,
+                     scenario=scenario, seed=14000+idx, cap=6. if idx % 2 == 0 else 8.,
+                     laps=a.laps, seconds=a.seconds)
+                for idx, (m, branch, scenario, _) in enumerate(jobs)]
+    for job in jobs:
         budget()
         if time.monotonic() > deadline or (dest/'STOP').exists():
             break
-        ident = '%s_%s_%s' % (m['name'], branch, scenario)
-        job = dict(id=ident, map=m['name'], branch=branch, scenario=scenario, seed=14000+idx,
-            map_assets_sha256=map_digest,
-            cap=6. if idx % 2 == 0 else 8., laps=a.laps, seconds=a.seconds,
+        ident = job['id']
+        job.update(map_assets_sha256=map_digest,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
@@ -316,8 +345,10 @@ def main():
         rear_traffic_validated=False, full_final_task_qualified=False,
         storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
         output_bytes=budget())
-    if a.action == 'evaluate':
+    if a.action in ('evaluate', 'diagnose'):
         summary['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
+    if a.action == 'diagnose':
+        summary.update(reference=str(a.reference.resolve()), role='expert diagnostic replay', datasets_written=False)
     atomic_json(output/'summary.json', summary)
     print(json.dumps({k:v for k,v in summary.items() if k != 'results'}, indent=2))
 

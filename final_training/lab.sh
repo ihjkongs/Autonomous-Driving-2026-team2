@@ -5,7 +5,7 @@ TASK_PY="${LAB_PYTHON:-$HOME/venv/final/bin/python}"
 TASK_ACTION="${1:-help}"
 if test "$#" -gt 0; then shift; fi
 if test "$TASK_ACTION" = help; then
-  echo 'Lab WSL only: bash final_training/lab.sh {import-assets ARCHIVE|setup|check|space|collect ARGS|train ARGS|evaluate ARGS|stop NAME|status}'
+  echo 'Lab WSL only: bash final_training/lab.sh {import-assets ARCHIVE|setup|check|space|collect ARGS|train ARGS|evaluate ARGS|diagnose ARGS|stop NAME|status}'
   exit 0
 fi
 # Pure-stdlib location check runs before importing torch or the simulator.
@@ -37,7 +37,7 @@ case "$TASK_ACTION" in
   check|space)
     "$TASK_PY" "$TASK_ROOT/lab_support.py" "$TASK_ACTION"
     ;;
-  collect|train|evaluate)
+  collect|train|evaluate|diagnose)
     "$TASK_PY" "$TASK_ROOT/lab_support.py" check
     "$TASK_PY" -m recovery.experiment "$TASK_ACTION" "$@"
     ;;
