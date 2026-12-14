@@ -258,7 +258,7 @@ def episode(job, map_root):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate', 'diagnose'])
+    p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate', 'diagnose', 'pace'])
     p.add_argument('--root', type=Path, default=ROOT/'recovery_work')
     p.add_argument('--name', default='pilot')
     p.add_argument('--maps-per-split', type=int, default=2, help='collect/evaluate map count; full geometry is20/5/5')
@@ -271,6 +271,7 @@ def main():
     p.add_argument('--max-wall-seconds', type=float, default=600.)
     p.add_argument('--budget-gb', type=float, default=5.)
     p.add_argument('--policy', type=Path)
+    p.add_argument('--forward-scale', type=float, help='Scale positive speed output in a separate policy artifact')
     p.add_argument('--reference', type=Path, help='Dev student evaluation summary for expert failure replay')
     p.add_argument('--augmented', action='store_true', help='Collect varied train starts at conservative forward pace')
     p.add_argument('--collection', action='append', default=[], help='Additional train collection name for fitting')
@@ -305,6 +306,13 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     if (dest/'STOP').exists():
         raise RuntimeError('STOP present; use a new trial name')
+    if a.action == 'pace':
+        if a.policy is None or a.forward_scale is None:
+            p.error('Exporting a pace variant requires --policy and --forward-scale')
+        from recovery.policy import export_forward_pace
+        result = export_forward_pace(a.policy, dest/'candidate', a.forward_scale)
+        print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2))
+        return
     if a.action == 'train':
         if a.split != 'train':
             p.error('Only training-split demonstrations may train a model')

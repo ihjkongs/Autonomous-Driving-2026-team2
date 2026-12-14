@@ -9,7 +9,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recovery.control import SignedLimiter, SignedResponse, arc_increment, mirror_steering
-from recovery.policy import RecoveryNetwork, RecoveryPolicy, Sequences
+from recovery.policy import ForwardPacePolicy, RecoveryNetwork, RecoveryPolicy, Sequences
 from recovery.experiment import Budget
 from recovery.maps import freeze_assets
 
@@ -96,6 +96,11 @@ def test_export_has_an_explicit_stop_and_limited_reverse(mode, expected):
         result = model(torch.zeros(1, 1080))
     assert result[0, 1] == pytest.approx(expected, abs=1e-6)
     assert -.48 <= result[0, 0] <= .48
+    slower = torch.jit.script(ForwardPacePolicy(model, .65))
+    slower.reset()
+    with torch.inference_mode():
+        paced = slower(torch.zeros(1, 1080))
+    assert paced[0, 1] == pytest.approx(expected*.65 if expected > 0. else expected, abs=1e-6)
 
 
 def test_sequence_sampling_cannot_cross_episode_or_split(tmp_path):
@@ -132,6 +137,20 @@ def test_recurrent_training_keeps_state_until_real_episode_end(tmp_path):
     assert second[3][:, :20].all() and not second[3][:, 20:].any()
     # Mirroring cannot change halfway through a remembered episode.
     assert np.array_equal(first[1][:, 0], second[1][:, 0])
+
+
+def test_reset_supervision_preserves_zero_selected_command_after_mirroring(tmp_path):
+    path = tmp_path/'episode.npz'
+    commands = np.tile([.2, -.5], (100, 1)).astype(np.float32)
+    commands[0] = 0.
+    np.savez_compressed(path, scans=np.ones((100, 1080), np.float16), commands=commands,
+        actions=np.tile([.1, -.5], (100, 1)).astype(np.float32), valid=np.ones(100, bool))
+    data = Sequences([dict(map='recovery_train_01', outcome='recovered', dataset=str(path))],
+                     seed=0, burn_in_frames=0)
+    _, feedback, _, valid, reset = data.stream(batch=1)
+    assert reset[0] and valid[0, :16].all()
+    np.testing.assert_array_equal(feedback[0, 0], [0., 0.])
+    assert feedback[0, 1, 0] == pytest.approx(mirror_steering(.2, .025/1.30))
 
 
 def test_budget_does_not_delete_to_make_space(tmp_path):

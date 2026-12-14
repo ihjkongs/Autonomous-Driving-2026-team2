@@ -72,6 +72,45 @@ class RecoveryPolicy(nn.Module):
         return torch.stack([steer*.48, target], dim=-1).reshape(1, 2)
 
 
+class ForwardPacePolicy(nn.Module):
+    def __init__(self, policy, scale: float):
+        super().__init__()
+        self.policy = policy
+        self.scale = scale
+
+    @torch.jit.export
+    def reset(self):
+        self.policy.reset()
+
+    @torch.jit.export
+    def observe_command(self, selected: torch.Tensor):
+        self.policy.observe_command(selected)
+
+    def forward(self, scan: torch.Tensor) -> torch.Tensor:
+        action = self.policy(scan)
+        speed = action[:, 1:]
+        return torch.cat((action[:, :1], torch.where(speed > 0., self.scale*speed, speed)), dim=1)
+
+
+def export_forward_pace(source, output, scale):
+    if not 0. < scale < 1.:
+        raise ValueError('Forward pace scale must be strictly between zero and one')
+    output.mkdir(parents=True, exist_ok=True)
+    path = output/'policy.ts'
+    if path.exists() or (output/'result.json').exists():
+        raise ValueError('Use a new candidate directory for a forward pace variant')
+    extra = {'metadata.json': ''}
+    original = torch.jit.load(str(source), map_location='cpu', _extra_files=extra).eval()
+    metadata = json.loads(extra['metadata.json'])
+    metadata.update(source_policy=str(source), source_policy_sha256=sha(source), forward_speed_scale=scale,
+                    max_speed=metadata['max_speed']*scale)
+    artifact = torch.jit.script(ForwardPacePolicy(original, scale).eval())
+    torch.jit.save(artifact, str(path), _extra_files={'metadata.json': json.dumps(metadata)})
+    result = dict(metadata, policy=str(path), policy_sha256=sha(path), closed_loop_validated=False)
+    atomic_json(output/'result.json', result)
+    return result
+
+
 class Sequences:
     def __init__(self, rows, seed=1, burn_in_frames=16):
         self.episodes = []
