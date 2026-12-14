@@ -1,4 +1,4 @@
-"""Two-terminal frozen K9 operation, automatic recording and USB diagnostics.
+"""Two-terminal frozen K9 operation, optional recording and USB diagnostics.
 
 This supervisor sends only stop controls. Policy inference and all vehicle
 commands remain in the unchanged deployed K9 runtime.
@@ -210,7 +210,7 @@ def monitor_type():
             self.subscriptions_kept = [
                 self.create_subscription(LaserScan, '/scan', self.scan, qos_profile_sensor_data),
                 self.create_subscription(VescStateStamped, '/sensors/core', self.core, qos_profile_sensor_data),
-                self.create_subscription(AckermannDriveStamped, '/agent/prediction', self.prediction, qos_profile_sensor_data)]
+                self.create_subscription(AckermannDriveStamped, '/drive', self.drive, qos_profile_sensor_data)]
             agent = yaml.safe_load((TRIAL/'configs/agent.yaml').read_text())['agent_node']['ros__parameters']
             agent.update(device='cpu', speed_limit=CAP, dry_run=False, policy_file=str(POLICY))
             vehicle = yaml.safe_load((TRIAL/'configs/vesc.yaml').read_text())['/**']['ros__parameters']
@@ -241,8 +241,10 @@ def monitor_type():
             if msg.state.fault_code:
                 self.issue = 'VESC fault_code='+str(msg.state.fault_code)
 
-        def prediction(self, msg):
-            self.seen('/agent/prediction', msg, .2)
+        def drive(self, msg):
+            # The frozen K9 publishes zero commands, but no predictions, before
+            # L and after S. Command heartbeat proves the warmed-up node runs.
+            self.seen('/drive', msg, .2)
 
         def get_parameters_once(self):
             for name, client in self.parameter_clients.items():
@@ -275,18 +277,18 @@ def monitor_type():
             if not PORT.exists():
                 raise RuntimeError('VESC USB 연결이 끊겼습니다: /dev/sensors/vesc 없음')
             now = time.monotonic()
-            missing = [topic for topic, timeout in (('/scan', .2), ('/sensors/core', 1.), ('/agent/prediction', .2))
+            missing = [topic for topic, timeout in (('/scan', .2), ('/sensors/core', 1.), ('/drive', .2))
                        if now-self.received.get(topic, -1e9) > timeout or self.counts.get(topic, 0) < 4]
             if missing and ready:
                 raise RuntimeError('실제 데이터 수신 끊김: '+', '.join(missing))
             return missing
 
-        def recorded(self):
-            for topic in ('/scan', '/sensors/core', '/agent/prediction', '/drive'):
+        def endpoints_ready(self):
+            for topic in ('/scan', '/sensors/core', '/drive'):
                 count = self.count_publishers(topic)
                 if count > 1:
                     raise RuntimeError('중복 publisher: '+topic)
-                if count != 1 or not any('rosbag2_recorder' in i.node_name for i in self.get_subscriptions_info_by_topic(topic)):
+                if count != 1:
                     return False
             return True
 
@@ -309,19 +311,16 @@ def start():
         if not PYTHON.is_file():
             raise RuntimeError('PyTorch 실행기 없음: '+str(PYTHON))
         receipt = preflight()
-        name = 'drive_k9_limit8_a4_d7_cpu_'+datetime.now().strftime('%Y%m%d_%H%M%S')
-        bag = Path.home()/name
-        settings = Path(str(bag)+'_settings')
-        if bag.exists() or settings.exists():
-            raise RuntimeError('같은 시각의 기록 폴더가 이미 있습니다. 잠시 후 재실행하세요.')
-        settings.mkdir()
+        session_name = datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+str(os.getpid())
+        settings = LOCAL/'sessions'/session_name
+        settings.mkdir(parents=True)
         for file in ('agent.yaml', 'vesc.yaml', 'sensors.yaml', 'mux.yaml'):
             shutil.copy2(TRIAL/'configs'/file, settings/file)
         for file in ('release.json', 'runtime_base.json'):
             shutil.copy2(TRIAL/file, settings/file)
         shutil.copy2(receipt, settings/'preflight.json')
         command = launch_command()
-        state = dict(pid=os.getpid(), boot_id=boot_id(), ready=False, bag=str(bag), settings=str(settings),
+        state = dict(pid=os.getpid(), boot_id=boot_id(), ready=False, bag=None, settings=str(settings),
                      cap_mps=CAP, requested_device=DEVICE, ros_domain_id=2,
                      policy_sha256=json.loads(receipt.read_text())['policy_sha256'],
                      runtime_digest=json.loads(receipt.read_text())['runtime_digest'],
@@ -341,26 +340,23 @@ def start():
         save(session, state)
         rclpy, Monitor = monitor_type()
         node = None
-        launch = recorder = None
+        launch = None
         reason = 'operator_interrupt'
         try:
             rclpy.init()
             node = Monitor()
-            with (settings/'recorder.log').open('w') as recording_log, (settings/'launch.log').open('w') as launch_log:
-                recorder = subprocess.Popen(['ros2', 'bag', 'record', '-o', str(bag)]+TOPICS,
-                    cwd=str(ROOT), stdout=recording_log, stderr=subprocess.STDOUT, start_new_session=True)
+            with (settings/'launch.log').open('w') as launch_log:
                 launch = subprocess.Popen(command, cwd=str(ROOT), stdout=launch_log,
                     stderr=subprocess.STDOUT, start_new_session=True)
-                say('[WAIT] VESC 통신 / 라이다 / K9 로딩 / 녹화 연결 확인 중...')
+                say('[WAIT] VESC 통신 / 라이다 / K9 로딩 확인 중... (녹화 없음)')
                 say('로그: '+str(settings/'launch.log'))
                 beginning = last_notice = last_save = time.monotonic()
                 last_log_check = beginning-1
                 ready = False
                 while rclpy.ok():
                     rclpy.spin_once(node, timeout_sec=.05)
-                    for child, label in ((launch, '주행 런치'), (recorder, '녹화')):
-                        if child.poll() is not None:
-                            raise RuntimeError(label+' 프로세스 종료. '+str(settings)+' 의 로그를 확인하세요.')
+                    if launch.poll() is not None:
+                        raise RuntimeError('주행 런치 종료. '+str(settings/'launch.log'))
                     missing = node.health(ready)
                     now = time.monotonic()
                     if now-last_log_check >= 1:
@@ -370,14 +366,17 @@ def start():
                         last_log_check = now
                     if not ready:
                         node.get_parameters_once()
-                        if not missing and len(node.actual) == 4 and node.recorded() and any(bag.glob('*.db3')):
+                        if not missing and len(node.actual) == 4 and node.endpoints_ready():
                             ready = True
                             for name, params in node.actual.items():
                                 import yaml
                                 (settings/(name.strip('/')+'.actual.yaml')).write_text(yaml.safe_dump({name.strip('/'): {'ros__parameters': params}}))
-                            say('[READY] VESC %.1fV · 라이다 수신 · K9 CPU · 8/4/7 · 녹화 연결 확인'%node.voltage)
+                            state.update(ready=True, updated_unix=time.time(), voltage=node.voltage,
+                                         message_counts=node.counts, actual_parameters=node.actual)
+                            save(session, state)
+                            say('[READY] VESC %.1fV · 라이다 수신 · K9 CPU · 8/4/7 · L 입력 대기'%node.voltage)
                             say('다른 SSH 창: bash k9_trial/race.sh key  →  L 출발 / S 정지')
-                            say('기록: '+str(bag))
+                            say('녹화는 선택: 별도 SSH 창에서 bash k9_trial/race.sh record')
                         elif now-beginning > 10 and '/sensors/core' in missing:
                             raise RuntimeError('VESC 실제 통신 없음 (10초). USB가 보여도 펌웨어 통신은 실패할 수 있습니다. '+str(settings/'launch.log'))
                         elif now-beginning > 10 and '/scan' in missing:
@@ -413,23 +412,46 @@ def start():
             except Exception as exc:
                 say('ROS 정지 요청 전송 실패; 런치 프로세스를 종료합니다: '+str(exc))
             terminate_group(launch)
-            terminate_group(recorder)
             if node is not None:
                 node.destroy_node()
             if rclpy.ok():
                 rclpy.shutdown()
             save(settings/'runtime.json', dict(state, profile='K9_A7_0039m', acceleration_mps2=4.,
                  deceleration_mps2=7., limiter=True, physical_vehicle_validated=False))
-            say('[SAVED] '+str(bag))
+            say('[STOPPED] 주행 런치 종료. 별도 녹화 창은 Ctrl+C로 마쳐 주세요.')
             say('설정·런치 로그: '+str(settings))
 
 
-def key():
+def live_session():
     state = json.loads((LOCAL/'race_session.json').read_text())
     if (state.get('boot_id') != boot_id() or not state.get('ready')
             or not 0 <= time.time()-state.get('updated_unix', 0) < 3):
-        raise RuntimeError('start 창의 [READY]를 먼저 확인하세요. 키보드는 아직 열지 않았습니다.')
+        raise RuntimeError('start 창의 [READY]를 먼저 확인하세요.')
     os.kill(state['pid'], 0)
+    return state
+
+
+def record():
+    state = live_session()
+    name = 'drive_k9_limit8_a4_d7_cpu_'+datetime.now().strftime('%Y%m%d_%H%M%S')
+    bag = Path.home()/name
+    settings = Path(str(bag)+'_settings')
+    if bag.exists() or settings.exists():
+        raise RuntimeError('같은 시각의 기록 폴더가 있습니다. 잠시 후 재실행하세요.')
+    source = Path(state['settings'])
+    shutil.copytree(source, settings)
+    save(settings/'runtime.json', dict(state, settings=str(settings), bag=str(bag),
+         source_session_directory=str(source), recording_started_unix=time.time(),
+         profile='K9_A7_0039m', acceleration_mps2=4., deceleration_mps2=7., limiter=True,
+         physical_vehicle_validated=False))
+    say('[RECORD] '+str(bag))
+    say('이 창에서 녹화 시작·topic 구독 메시지를 확인한 뒤 키보드 창에서 L을 누르세요.')
+    say('녹화 종료는 이 창에서 Ctrl+C. 주행 준비/키보드와 독립된 명령입니다.')
+    os.execvp('ros2', ['ros2', 'bag', 'record', '-o', str(bag)]+TOPICS)
+
+
+def key():
+    live_session()
     if any('agent_keyboard' in p['command'] for p in conflicts()):
         raise RuntimeError('키보드가 이미 실행 중입니다. 기존 키보드 창에서 L/S를 누르세요.')
     # Match the frozen environment/interpreter used by the existing console script.
@@ -438,7 +460,7 @@ def key():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['start', 'key', 'vesc', 'list'])
+    p.add_argument('action', choices=['start', 'key', 'record', 'vesc', 'list'])
     args = p.parse_args()
     previous_signals = {}
     if args.action == 'start':
@@ -452,6 +474,8 @@ def main():
             start()
         elif args.action == 'key':
             key()
+        elif args.action == 'record':
+            record()
         elif args.action == 'vesc':
             say('[OK] VESC USB 경로/권한: '+vesc_check())
             say('USB 확인 완료. VESC 실제 통신은 start의 /sensors/core 수신으로 확인합니다.')

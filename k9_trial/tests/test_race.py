@@ -145,7 +145,7 @@ def test_suspended_process_group_can_exit_without_kill9():
 
 @pytest.mark.parametrize('failure', [False, True])
 @pytest.mark.parametrize('stop_error', [False, True])
-def test_start_records_before_launch_and_finalizes_both(tmp_path, monkeypatch, failure, stop_error):
+def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, failure, stop_error):
     home = tmp_path/'home'
     home.mkdir()
     local = tmp_path/'local'
@@ -161,11 +161,8 @@ def test_start_records_before_launch_and_finalizes_both(tmp_path, monkeypatch, f
     monkeypatch.setattr(subprocess, 'run', lambda *a, **k: SimpleNamespace(stdout='read-only evidence'))
     children = []
     def spawn(args, **kwargs):
-        if 'record' in args:
-            bag = Path(args[args.index('-o')+1])
-            bag.mkdir()
-            (bag/'test_0.db3').touch()
-        child = SimpleNamespace(pid=100+len(children), poll=lambda: 1 if failure and 'record' in args else None)
+        assert args[:2] == ['ros2', 'launch']
+        child = SimpleNamespace(pid=100, poll=lambda: 1 if failure else None)
         children.append(child)
         return child
     monkeypatch.setattr(subprocess, 'Popen', spawn)
@@ -178,7 +175,7 @@ def test_start_records_before_launch_and_finalizes_both(tmp_path, monkeypatch, f
         stop_calls = 0
         def get_parameters_once(self): pass
         def health(self, ready=False): return []
-        def recorded(self): return True
+        def endpoints_ready(self): return True
         def stop(self):
             self.stop_calls += 1
             if stop_error:
@@ -193,11 +190,12 @@ def test_start_records_before_launch_and_finalizes_both(tmp_path, monkeypatch, f
     monkeypatch.setattr(race, 'monitor_type', lambda: (
         SimpleNamespace(init=lambda: None, spin_once=spin, ok=lambda: True, shutdown=lambda: None), lambda: node))
     if failure:
-        with pytest.raises(RuntimeError, match='녹화 프로세스 종료'):
+        with pytest.raises(RuntimeError, match='주행 런치 종료'):
             race.start()
     else:
         race.start()
-    assert len(children) == 2 and set(c.pid for c in stopped) == {100, 101}
+    assert len(children) == 1 and [c.pid for c in stopped] == [100]
+    assert not list(home.glob('drive_k9_*'))
     state = json.loads((local/'race_session.json').read_text())
     assert state['ready'] is False
     assert Path(state['settings'], 'runtime.json').is_file()
