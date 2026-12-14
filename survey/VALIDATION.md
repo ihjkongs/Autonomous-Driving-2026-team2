@@ -22,3 +22,9 @@ PYTHONPATH="$PWD/src/f1tenth_ros/f1tenth_stack" \
   src/f1tenth_ros/f1tenth_stack/test/test_agent_launch_parameters.py \
   src/f1tenth_ros/f1tenth_stack/test/test_agent_speed_commands.py
 ```
+
+## 녹화 준비 대기 보완
+
+센서는 스트리밍하지만 agent의 정책 로딩이 진행 중일 때, 최초5초 파라미터 응답 대기가 만료될 수 있었다. 녹화 도구가 `/drive` 발행자 생성까지 최대90초 대기하고, 일시정지된 agent(`T`/`t`)와 중복 발행자를 별도로 표시하도록 수정했다. 파라미터 응답 대기는10초로 조정했다. 주행 코드·모델·센서 설정·주행 중 timeout과 속도 제한은 변경하지 않았다.
+
+수집 도구 테스트8개 통과. 실제 Foxy 서비스와 Jetson 통합 동작은 현장 확인 대상이다.

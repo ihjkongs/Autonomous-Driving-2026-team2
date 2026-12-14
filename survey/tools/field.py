@@ -22,6 +22,53 @@ TOPICS = ['/scan', '/sensors/core', '/odom', '/tf', '/tf_static', '/drive',
           '/rosout', '/parameter_events', '/diagnostics']
 
 
+def agent_processes():
+    """Find this workspace's real agent processes, including stopped jobs."""
+    result = []
+    for proc in Path('/proc').glob('[0-9]*/cmdline'):
+        try:
+            arguments = proc.read_bytes().decode(errors='replace').split('\0')
+            owned = any(str(ROOT) in a and Path(a).name == 'agent_node'
+                        for a in arguments if a)
+            if not owned:
+                continue
+            status = (proc.parent/'status').read_text().splitlines()
+            state = next(line.split()[1] for line in status if line.startswith('State:'))
+            parent = next(line.split()[1] for line in status if line.startswith('PPid:'))
+            result.append(dict(pid=int(proc.parent.name), ppid=int(parent), state=state))
+        except (OSError, ProcessLookupError, StopIteration):
+            continue
+    return result
+
+
+def wait_for_agent_ready(node, spin_once, timeout=90.):
+    """The historical agent creates /drive only after policy loading/warmup."""
+    start = time.monotonic()
+    last_notice = -10.
+    while time.monotonic()-start < timeout:
+        agents = agent_processes()
+        stopped = [p for p in agents if p['state'] in ('T', 't')]
+        if stopped:
+            raise ValueError('Agent is suspended (not exited): %s. '
+                             'Return to the launch terminal and use fg; '
+                             'keep launch in its own foreground SSH terminal.' % stopped)
+        publishers = node.count_publishers('/drive')
+        if publishers > 1:
+            raise ValueError('More than one /drive publisher; close duplicate launches.')
+        if publishers == 1:
+            return
+        elapsed = time.monotonic()-start
+        if elapsed > 5. and not agents:
+            raise ValueError('Survey agent process is missing. Inspect the launch terminal logs.')
+        if elapsed-last_notice >= 5.:
+            print('Waiting for Model5 loading/warmup and /drive readiness (%.0fs/%.0fs)...'
+                  % (elapsed, timeout), flush=True)
+            last_notice = elapsed
+        spin_once(node, timeout_sec=.1)
+    raise ValueError('Model5 did not become ready within%.0fs. '
+                     'Inspect the launch terminal; no recording was started.' % timeout)
+
+
 def package_check():
     from ament_index_python.packages import get_package_prefix
     for package in ('f1tenth_stack', 'vesc_driver', 'vesc_ackermann', 'vesc_msgs', 'ackermann_mux'):
@@ -95,17 +142,19 @@ def live_snapshot():
     def request(service, typ, req):
         client = node.create_client(typ, service)
         try:
-            if not client.wait_for_service(timeout_sec=5.):
+            if not client.wait_for_service(timeout_sec=10.):
                 raise ValueError('ROS parameter service not found: '+service)
             future = client.call_async(req)
-            rclpy.spin_until_future_complete(node, future, timeout_sec=5.)
+            rclpy.spin_until_future_complete(node, future, timeout_sec=10.)
             if not future.done() or future.exception():
-                raise ValueError('ROS parameter request failed: '+service)
+                raise ValueError('ROS parameter response timed out: '+service+
+                                 '; agent processes='+str(agent_processes()))
             return future.result()
         finally:
             node.destroy_client(client)
 
     try:
+        wait_for_agent_ready(node, rclpy.spin_once)
         # Inspect actual endpoint discovery and real messages, without a ROS CLI daemon.
         start = time.monotonic()
         while time.monotonic()-start < 15.:
