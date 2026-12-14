@@ -5,9 +5,12 @@ Does not resume the stopped experiment or communicate with a vehicle.
 """
 import argparse
 from collections import deque, Counter
+from concurrent.futures import ProcessPoolExecutor
 import fcntl
+from itertools import repeat
 import json
 import math
+import multiprocessing
 from pathlib import Path
 import shutil
 import time
@@ -349,6 +352,23 @@ def episode(job, map_root):
             sim.hj_tacar.uninstall()
 
 
+def dispatch_episodes(jobs, map_root, budget, deadline, stop_file, workers):
+    if workers == 1:
+        for job in jobs:
+            if time.monotonic() > deadline or stop_file.exists():
+                break
+            budget()
+            yield episode(job, map_root)
+        return
+    # Each simulator owns mutable scan and track state, so use isolated processes.
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn')) as pool:
+        for index in range(0, len(jobs), workers):
+            if time.monotonic() > deadline or stop_file.exists():
+                break
+            budget()
+            yield from pool.map(episode, jobs[index:index+workers], repeat(map_root))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate', 'diagnose', 'pace'])
@@ -563,9 +583,6 @@ def main():
                     for job in jobs for cap in dict.fromkeys(a.evaluate_cap)]
     source_policy_sha256 = sha(a.policy) if a.policy else None
     for job in jobs:
-        budget()
-        if time.monotonic() > deadline or (dest/'STOP').exists():
-            break
         ident = job['id']
         job.update(map_assets_sha256=map_digest, base_map_assets_sha256=base_map_digest,
             stress_profile=a.stress_profile, stress_seed=a.stress_seed if a.stress_profile else None,
@@ -576,7 +593,9 @@ def main():
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
-        row = episode(job, map_root)
+    workers = 2 if a.action == 'evaluate' and a.laps >= 5 and len(set(a.evaluate_cap or [])) == 2 else 1
+    for row in dispatch_episodes(jobs, map_root, budget, deadline, dest/'STOP', workers):
+        ident = row['id']
         atomic_json(output/(ident+'.json'), row)
         rows.append(row)
         print(ident, row['outcome'], 'reverse_m=', round(row.get('reverse_distance_m', 0.), 2), flush=True)
@@ -587,7 +606,7 @@ def main():
         policy=str(a.policy.resolve()) if a.policy else None, physical_vehicle_validated=False,
         rear_traffic_validated=False, full_final_task_qualified=False,
         storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
-        output_bytes=budget(), policy_sha256=source_policy_sha256)
+        output_bytes=budget(), policy_sha256=source_policy_sha256, simulation_workers=workers)
     if a.stress_profile or a.alternate_layout:
         summary.update(stress_profile=a.stress_profile, stress_seed=a.stress_seed,
                        alternate_layout=a.alternate_layout, map_assets_sha256=map_digest,
