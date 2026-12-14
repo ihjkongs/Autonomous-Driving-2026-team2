@@ -327,7 +327,8 @@ def main():
             if not (folder/'summary.json').is_file():
                 p.error(f'No finished collection in {folder}')
             collections.append(folder)
-        rows = [json.loads(f.read_text()) for folder in collections for f in sorted(folder.glob('recovery_*.json'))]
+        rows = [json.loads(f.read_text()) for folder in collections for f in sorted(folder.glob('*.json'))
+                if f.name != 'summary.json']
         # Independent wall bound is checked alongside storage every50updates.
         deadline = time.monotonic()+a.max_wall_seconds
         def check():
@@ -374,11 +375,15 @@ def main():
     if a.action == 'diagnose':
         # Reuse the original row's seed and reset parameters, not the replay order.
         reference = json.loads(a.reference.read_text())
-        dev_maps = {m['name'] for m in manifest['maps'] if m['split'] == 'dev'}
+        dev_branches = {m['name']: {b['id'] for b in m['branches']}
+                        for m in manifest['maps'] if m['split'] == 'dev'}
         jobs = []
         for path in reference['results']:
             row = json.loads(Path(path).read_text())
-            if (row['map'] not in dev_maps or row['map_assets_sha256'] != map_digest
+            if (row['branch'] not in dev_branches.get(row['map'], set())
+                    or row['scenario'] not in ('normal', 'recovery')
+                    or row['id'] != f"{row['map']}_{row['branch']}_{row['scenario']}"
+                    or row['map_assets_sha256'] != map_digest
                     or not row.get('student_controlled') or row.get('intervention_frames', 0)):
                 p.error('Reference rows must be unassisted student drives on the frozen dev maps')
             if row['outcome'] not in ('complete', 'recovered'):
