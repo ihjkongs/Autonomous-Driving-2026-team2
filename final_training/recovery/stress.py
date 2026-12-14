@@ -1,5 +1,6 @@
 """Deterministic, separate stress fixtures for the frozen dev geometry."""
 import shutil
+import math
 
 import cv2
 import numpy as np
@@ -62,3 +63,22 @@ def vary_vehicle(plant, rng):
                 ld=plant['ld']+rng.uniform(.015,.045), tc=plant['tc']+rng.uniform(.015,.055),
                 acc=plant['acc']*rng.uniform(.90,.98), dec=plant['dec']*rng.uniform(.88,.98),
                 scan_delay=plant['scan_delay']+int(rng.integers(0,2)))
+
+
+def clearance_speed_label(state, steering, reverse_speed, guard, plant):
+    """Privileged training label using swept-pose samples of the reference raster."""
+    x, y, speed, yaw = state[0], state[1], state[3], state[4]
+    at_rest = abs(speed)<.035
+    distance = -.025 if at_rest else -max(.045, abs(speed)*.22)
+    curvature = math.tan(plant['k']*steering+plant['b'])/.35
+    poses = [(x, y, yaw)]
+    for fraction in (.5, 1.):
+        d = distance*fraction
+        heading = yaw+curvature*d/2
+        poses.append((x+d*math.cos(heading), y+d*math.sin(heading), yaw+curvature*d))
+    clearance, inside = guard.measure(poses)
+    if not inside.all() or min(clearance[1:])<.035:
+        return 0.
+    if min(clearance)<.085:
+        return max(float(reverse_speed), -.17)
+    return float(reverse_speed)

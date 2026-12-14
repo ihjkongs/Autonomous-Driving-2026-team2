@@ -51,6 +51,8 @@ def acquire(research, number, source, *, offset):
         args += ['--offset-recovery-starts']
     else:
         args += ['--include-normal']
+    if number % 3 == 2:
+        args += ['--clearance-labels']
     name, result = research.stage(f'r{number:02d}_dagger', 'collect', *args, limit=450)
     if name:
         print(stamp(), 'train dataset', name, data_digest(name), result['outcomes'], flush=True)

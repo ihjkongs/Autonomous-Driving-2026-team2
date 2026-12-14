@@ -182,6 +182,11 @@ def episode(job, map_root):
         rejoined_at = 0. if mode == 'normal' else None
         stage_counts = Counter()
         student_commands = 0
+        clearance_label_frames = 0
+        if job.get('clearance_labels'):
+            if not job.get('collect') or design['split'] != 'train':
+                raise ValueError('Privileged clearance labels are train collection only')
+            from recovery.stress import clearance_speed_label
         row['seconds_limit'] = float(job.get('seconds', 65.))
         max_steps = int(row['seconds_limit']/DT)
         laps = int(job.get('laps', 0))
@@ -194,6 +199,10 @@ def episode(job, map_root):
                 row['outcome'] = 'stopped'; break
             state = np.asarray(agent.state)
             label = np.asarray(oracle.act(state), np.float32)
+            if job.get('clearance_labels') and label[1]<0.:
+                safety_speed = clearance_speed_label(state, float(label[0]), float(label[1]), guard, pl)
+                clearance_label_frames += int(safety_speed>float(label[1]))
+                label[1] = safety_speed
             if job.get('augmented') and label[1] > 0:
                 label[1] *= .82
             action = label.copy()
@@ -296,6 +305,7 @@ def episode(job, map_root):
             minimum_clearance_m=min_clearance, teacher_stage_counts=dict(stage_counts),
             student_controlled=model is not None and not guided,
             student_command_frames=student_commands,
+            clearance_label_frames=clearance_label_frames,
             recovery_success=(mode == 'recovery' and row['outcome'] in ('recovered', 'complete')),
             inference_scenarios='clear static rear corridor only; no rear traffic qualification')
         if traffic:
@@ -341,6 +351,7 @@ def main():
     p.add_argument('--updates', type=int, default=1200)
     p.add_argument('--seed', type=int, default=1, help='GPU training RNG seed')
     p.add_argument('--collection-seed', type=int, help='Alternative first seed for train collection')
+    p.add_argument('--clearance-labels', action='store_true', help='Use privileged raster clearance for train brake labels')
     p.add_argument('--reverse-focus', action='store_true', help='Weight learned steering at invalid wall fits')
     p.add_argument('--adaptation-policy', type=Path, help='Export a learned recovery adaptation for the pace anchor')
     p.add_argument('--adaptation-mode', choices=['steering', 'clearance', 'transition'], default='steering')
@@ -455,6 +466,8 @@ def main():
         p.error('Augmented starting states are reserved for train collection')
     if a.offset_recovery_starts and (a.action != 'collect' or not a.augmented or a.include_normal):
         p.error('Offset recovery starts require augmented train recovery collection')
+    if a.clearance_labels and a.action != 'collect':
+        p.error('Clearance-informed labels are reserved for train collection')
     if a.action == 'collect' and a.policy is not None and not a.augmented:
         p.error('Student label collection requires --augmented')
     if a.action == 'evaluate' and a.policy is None:
@@ -541,6 +554,7 @@ def main():
             alternate_layout=a.alternate_layout, traffic=a.traffic,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
             trace_reverse=a.trace_reverse, trace_controls=a.trace_controls,
+            clearance_labels=a.clearance_labels,
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
@@ -567,7 +581,8 @@ def main():
     if a.action == 'collect':
         summary.update(label_source='guided student' if a.policy else 'expert',
                        student_command_frames=sum(r.get('student_command_frames', 0) for r in rows),
-                       intervention_frames=sum(r['intervention_frames'] for r in rows))
+                       intervention_frames=sum(r['intervention_frames'] for r in rows),
+                       clearance_label_frames=sum(r.get('clearance_label_frames',0) for r in rows))
     if a.action in ('evaluate', 'diagnose'):
         summary['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
     if a.action == 'diagnose':
