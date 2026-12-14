@@ -499,7 +499,7 @@ def main():
     if a.stress_profile == 'walls':
         from recovery.stress import shifted_walls
         variant_root = dest/'wall_maps'
-        map_digest = shifted_walls(map_root, variant_root, subset, a.stress_seed)
+        subset, map_digest = shifted_walls(map_root, variant_root, subset, a.stress_seed)
         map_root = variant_root
     if a.alternate_layout:
         from recovery.research_advanced import alternate_maps

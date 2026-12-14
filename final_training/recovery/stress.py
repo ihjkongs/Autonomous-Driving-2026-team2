@@ -1,5 +1,4 @@
 """Deterministic, separate stress fixtures for the frozen dev geometry."""
-import shutil
 import math
 
 import cv2
@@ -17,12 +16,12 @@ def shifted_walls(source, output, maps, seed):
     rng = np.random.default_rng(seed)
     records = []
     for m in maps:
-        name = m['name']
-        sd, dest = source/name, output/name
-        yml, png, csv = f'{name}_map.yaml', f'{name}_map.png', f'{name}_centerline.csv'
-        md = yaml.safe_load((sd/yml).read_text())
-        image = cv2.imread(str(sd/png), cv2.IMREAD_GRAYSCALE)
-        centerline = np.loadtxt(sd/csv, delimiter=',')
+        base_name = m['name']
+        name = f'recovery_dev_wall_{base_name.rsplit("_",1)[-1]}'
+        sd, dest = source/base_name, output/name
+        md = yaml.safe_load((sd/f'{base_name}_map.yaml').read_text())
+        image = cv2.imread(str(sd/md['image']), cv2.IMREAD_GRAYSCALE)
+        centerline = np.loadtxt(sd/f'{base_name}_centerline.csv', delimiter=',')
         route = pixels(centerline[:, :2], md, len(image))
         preferred = int(rng.integers(1, 3))
         result = None
@@ -45,16 +44,17 @@ def shifted_walls(source, output, maps, seed):
             raise ValueError(f'Neither 5 nor 10 cm wall shift preserved usable geometry: {name}')
         changed, rw = result
         dest.mkdir()
+        yml, png, csv = f'{name}_map.yaml', f'{name}_map.png', f'{name}_centerline.csv'
         cv2.imwrite(str(dest/png), changed)
-        shutil.copyfile(sd/yml, dest/yml)
+        (dest/yml).write_text(yaml.safe_dump(dict(md,image=png),sort_keys=False))
         np.savetxt(dest/csv, np.c_[centerline[:, :2], rw, rw], delimiter=',', fmt='%.6f')
-        row = dict(m, image_sha256=sha(dest/png), source_image_sha256=m['image_sha256'],
+        row = dict(m, name=name, source_map=base_name, image_sha256=sha(dest/png), source_image_sha256=m['image_sha256'],
                    wall_shift_m=step*md['resolution'], wall_seed=seed,
                    minimum_width_m=float(2*rw.min()), branch_axes_open=True)
         atomic_json(dest/'design.json', row)
         records.append(row)
     atomic_json(output/'manifest.json', dict(seed=seed, maps=records, profile='inward raster walls'))
-    return freeze_assets(output)
+    return records, freeze_assets(output)
 
 
 def vary_vehicle(plant, rng):

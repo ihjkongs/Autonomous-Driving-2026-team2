@@ -81,7 +81,7 @@ def alternate_maps(source, output, count, seed):
             break
         else:
             raise ValueError(f'Alternate cycle #{i+1} failed geometry validation')
-        name=f'recovery_dev_{i+1:02d}'
+        name=f'recovery_dev_alternate_{i+1:02d}'
         d=output/name
         d.mkdir()
         png=d/f'{name}_map.png'
