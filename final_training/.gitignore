@@ -2,5 +2,11 @@ upstream/
 runs/
 maps/
 maps_draft*/
+map_design_v2/
+recovery_work/
+lab_transfer/
+lab_assets_installed.json
+lab_preflight*.json
+lab_storage*.json
 __pycache__/
 *.pyc

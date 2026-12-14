@@ -36,13 +36,14 @@ def sha(path):
     return h.hexdigest()
 
 
-def patch_track_lookup():
+def patch_track_lookup(map_root=None):
     import f1tenth_gym.envs.track.track as track
     import f1tenth_gym.envs.track.utils as utils
     original = utils.find_track_dir
+    selected_root = Path(map_root) if map_root is not None else MAPS
     def lookup(name):
-        if (MAPS / name).is_dir():
-            return MAPS / name
+        if (selected_root / name).is_dir():
+            return selected_root / name
         return original(name)
     track.find_track_dir = lookup
     utils.find_track_dir = lookup

@@ -1,0 +1,15 @@
+{
+  "archive": "final_training_assets_20261214.tar.gz",
+  "asset_files": 891,
+  "bytes": 1663960,
+  "manifest_sha256": "499dc3b3e388abd7e7e65a15e693c1af0f73e2524a999c8a5af1a2cbce52daa3",
+  "maps": {
+    "dev": 5,
+    "test": 5,
+    "train": 20
+  },
+  "schema": 1,
+  "scope": "Supporting sources/config/qualifying reference/30 maps; no training rollouts or model checkpoints",
+  "sha256": "46cd39e075f38a685898b30b310bbad36264082148acd7de7beb16c0431c0173",
+  "unpacked_asset_bytes": 5371629
+}

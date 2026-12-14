@@ -1,0 +1,313 @@
+"""Bounded simulation-only recovery collection, recurrent BC and honest evaluation.
+
+Run as PYTHONPATH=final_training python -m recovery.experiment --help.
+Does not resume the stopped experiment or communicate with a vehicle.
+"""
+import argparse
+from collections import deque, Counter
+import json
+import math
+from pathlib import Path
+import shutil
+import time
+import traceback
+
+import numpy as np
+import torch
+
+from common import ROOT, atomic_json, patch_track_lookup, sha
+from recovery.control import DT, REVERSE_CAP, SignedLimiter, SignedResponse, RecoveryTeacher, wrap, arc_increment
+from recovery.location import require_lab
+
+
+class Budget:
+    def __init__(self, output, limit_gb):
+        if not 0 < limit_gb <= 40:
+            raise ValueError('Experiment storage budget must be positive and at most40GB; reserve space within project50GB')
+        self.output, self.limit = Path(output), int(limit_gb*10**9)
+
+    def __call__(self):
+        # WSL virtual free space is insufficient: check its Windows backing volume
+        # and the complete project/environment budget at most once per minute.
+        from recovery.location import LAB_HOSTNAME
+        import socket
+        if socket.gethostname().split('.')[0].casefold() == LAB_HOSTNAME.casefold():
+            from lab_support import guard_storage
+            guard_storage()
+        used = sum(p.stat().st_size for p in self.output.rglob('*') if p.is_file())
+        if used+100_000_000 > self.limit:
+            raise RuntimeError('Experiment storage limit reached; no files automatically deleted')
+        if shutil.disk_usage(self.output).free < 2_000_000_000:
+            raise RuntimeError('Filesystem has less than2GB free; checkpoint and stop')
+        return used
+
+
+def episode(job, map_root):
+    require_lab()
+    import simulation as sim
+    from utils.racing_clearance import RasterBodyClearance
+    sim.MAPS = Path(map_root)
+    patch_track_lookup(Path(map_root))
+    env = None
+    row = dict(job, outcome='error', physical_vehicle_validated=False,
+        reverse_dynamics_calibrated=False, rear_space='controlled clear static simulation',
+        opponents_during_recovery_validated=False, intervention_frames=0)
+    t0 = time.monotonic()
+    try:
+        rng = np.random.default_rng(job['seed'])
+        name, cap = job['map'], float(job.get('cap', 6.))
+        design = json.loads((Path(map_root)/name/'design.json').read_text())
+        branch = next(b for b in design['branches'] if b['id'] == job.get('branch', 'D1'))
+        pl = dict(sim.PLANTS[job.get('plant', 'PF')])
+        row['plant_parameters'] = pl
+        route = sim.Route(name, cap)
+        cfg = sim.config_for(job['seed'], 12000)
+        sim.apply_experiment(cfg, sim.ENV)
+        cfg.update(num_agents=1, min_speed=-REVERSE_CAP, max_speed=8., v_min=-1.,
+            lidar_frames=4, obs_dim=4320, reset_config={'type': 'cl_grid_static'},
+            max_episode_steps=12000, longitudinal_response=None)
+        env = sim.F1Wrapper(cfg, [name])
+        core = env.unwrapped
+        mode = job.get('scenario', 'recovery')
+        mouth, direction = np.asarray(branch['mouth']), np.asarray(branch['direction'])
+        if mode == 'recovery':
+            yaw = math.atan2(direction[1], direction[0])+rng.uniform(-.05, .05)
+            # A true wrong-entry state beyond the main turn, close to its closed
+            # end. Shallow junction states can still take the correct turn and
+            # must not receive contradictory mandatory-reverse labels.
+            depth = min(float(job.get('depth', branch['length_m']+rng.uniform(-.15, .02))), branch['length_m']+.02)
+            position = mouth+direction*depth+np.array([-direction[1], direction[0]])*rng.uniform(-.04, .04)
+            initial_v = float(job.get('initial_speed', .35))
+        elif mode == 'normal':
+            position, yaw, _ = route.at(float(job.get('start_phase', 0.)))
+            initial_v = 0.
+        else:
+            raise ValueError('Supported scenarios: recovery, normal. Unobservable rear obstacles are not certified.')
+        _, info = env.reset(seed=job['seed'], options={'map': name, 'poses': np.array([[*position, yaw]])})
+        agent = core.sim.agents[0]
+        agent.longitudinal_response = SignedResponse(pl)
+        agent.state[3] = initial_v
+        guard = RasterBodyClearance(core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
+        clear, inside = guard.measure([[*position, yaw]])
+        if not inside[0] or clear[0] < .02:
+            raise ValueError('Invalid initial full-body pose')
+        forward = sim.Teacher(route, pl, cap)
+        oracle = RecoveryTeacher(branch, route, pl, cap, forward)
+        if mode == 'normal':
+            oracle.stage, oracle.rejoined = 'forward', True
+        limiter = SignedLimiter()
+        model = None
+        if job.get('policy'):
+            metadata = {'metadata.json': ''}
+            model = torch.jit.load(job['policy'], map_location='cpu', _extra_files=metadata).eval()
+            if json.loads(metadata['metadata.json'])['min_speed'] != -REVERSE_CAP:
+                raise ValueError('Signed-speed artifact required')
+            model.reset()
+        raw = info['obs_dict']
+        scan = np.asarray(raw['scans']).reshape(-1, 1080)[0].astype(np.float32)
+        scan_delay = deque([scan.copy()]*(pl['scan_delay']+1), maxlen=pl['scan_delay']+1)
+        steer_queue = deque([0.]*(pl['delay']+1), maxlen=pl['delay']+1)
+        lag = 0.
+        selected = np.zeros(2, np.float32)
+        samples, commands, labels, traces = [], [], [], []
+        progress, reverse_distance, total_distance = 0., 0., 0.
+        previous_phase = route.project(position)[0]
+        last_xy = position.copy()
+        min_clearance = float(clear[0])
+        rejoined_at = 0. if mode == 'normal' else None
+        stage_counts = Counter()
+        max_steps = int(float(job.get('seconds', 65.))/DT)
+        laps = int(job.get('laps', 0))
+        if mode == 'normal':
+            laps = max(1, laps)
+        for step in range(max_steps):
+            if time.monotonic() > job.get('monotonic_deadline', float('inf')):
+                row['outcome'] = 'deadline'; break
+            if job.get('stop_path') and Path(job['stop_path']).exists():
+                row['outcome'] = 'stopped'; break
+            state = np.asarray(agent.state)
+            label = np.asarray(oracle.act(state), np.float32)
+            action = label.copy()
+            if model is not None:
+                model.observe_command(torch.from_numpy(selected.copy()).reshape(1, 2))
+                with torch.inference_mode():
+                    action = model(torch.from_numpy(scan.copy()).reshape(1, 1080)).numpy().reshape(2)
+            if not np.isfinite(action).all() or not -REVERSE_CAP-1e-5 <= action[1] <= 8.+1e-5:
+                raise ValueError('Invalid signed policy output')
+            if job.get('collect'):
+                samples.append(scan.astype(np.float16)); commands.append(selected.copy()); labels.append(label)
+            speed_target = float(np.clip(action[1], -REVERSE_CAP, cap))
+            command = limiter.step(speed_target, float(state[3]))
+            selected = np.array([np.clip(action[0], -.48, .48), command], np.float32)
+            transformed = selected[0]*pl['k']+pl['b']
+            steer_queue.append(transformed); transformed = steer_queue[0]
+            if pl['tau'] > 0:
+                lag += min(1., DT/pl['tau'])*(transformed-lag); transformed = lag
+            actual_steer = math.atan(math.tan(transformed)*(1+.008*state[3]**2)/(1+pl['Ku']*state[3]**2))
+            before = np.array([state[0], state[1], state[4]])
+            raw, _, _, truncated, _ = core.step(np.array([[actual_steer, command*pl['s']]]))
+            after = np.asarray(agent.state)
+            after_pose = np.array([after[0], after[1], after[4]])
+            middle = (before+after_pose)/2
+            middle[2] = before[2]+.5*wrap(after_pose[2]-before[2])
+            margins, body_inside = guard.measure([middle, after_pose])
+            min_clearance = min(min_clearance, float(margins.min()))
+            distance = float(np.linalg.norm(after[:2]-last_xy)); last_xy = after[:2].copy()
+            total_distance += distance
+            if after[3] < -.03:
+                reverse_distance += distance
+            current_phase, lateral, route_yaw = route.project(after[:2], previous_phase)
+            if oracle.rejoined:
+                if rejoined_at is None:
+                    rejoined_at = (step+1)*DT
+                    progress = 0.
+                else:
+                    # Signed arc progress: reversing/wandering never earns completed laps.
+                    delta = arc_increment(current_phase, previous_phase, route.length)
+                    if abs(delta) > .8:
+                        row['outcome'] = 'progress_discontinuity'; break
+                    progress += delta
+            previous_phase = current_phase
+            stage_counts[oracle.stage] += 1
+            traces.append([step*DT, after[0], after[1], after[4], after[3], *selected, *label,
+                min_clearance, progress, reverse_distance])
+            if not body_inside.all() or bool(np.asarray(raw['collisions']).any()):
+                row['outcome'] = 'collision'; break
+            new_scan = np.nan_to_num(np.asarray(raw['scans']).reshape(-1, 1080)[0], nan=30., posinf=30., neginf=0.)
+            scan_delay.append(new_scan.astype(np.float32).copy()); scan = scan_delay[0]
+            recovered = mode == 'normal' or (reverse_distance > .4 and oracle.rejoined)
+            if recovered and progress >= (laps*route.length if laps else 3.):
+                row['outcome'] = 'complete' if laps else 'recovered'; break
+            if truncated:
+                row['outcome'] = 'timeout'; break
+        else:
+            row['outcome'] = 'timeout'
+        row.update(steps=step+1, seconds=(step+1)*DT, reverse_distance_m=reverse_distance,
+            scenario=mode, requested_laps=laps,
+            travel_distance_m=total_distance, forward_progress_after_rejoin_m=progress,
+            rejoined_at_s=rejoined_at, laps_done=int(progress/route.length),
+            minimum_clearance_m=min_clearance, teacher_stage_counts=dict(stage_counts),
+            student_controlled=model is not None, recovery_success=(mode == 'recovery' and row['outcome'] in ('recovered', 'complete')),
+            inference_scenarios='clear static rear corridor only; no rear traffic qualification')
+        if job.get('collect'):
+            path = Path(job['dataset_output']); path.parent.mkdir(parents=True, exist_ok=True)
+            # Failed pure-teacher rollouts remain diagnostic; Sequences excludes them.
+            np.savez_compressed(path, scans=np.asarray(samples, np.float16), commands=np.asarray(commands, np.float32),
+                actions=np.asarray(labels, np.float32), valid=np.ones(len(labels), bool))
+            row['dataset'] = str(path)
+            row['dataset_sha256'] = sha(path)
+        if job.get('trace_output'):
+            path = Path(job['trace_output']); path.parent.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(path, trace=np.asarray(traces, np.float32))
+            row['trace'] = str(path)
+        row['wall_s'] = time.monotonic()-t0
+        return row
+    except Exception:
+        row.update(traceback=traceback.format_exc(), wall_s=time.monotonic()-t0)
+        return row
+    finally:
+        if env is not None:
+            env.close()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action', choices=['maps', 'collect', 'train', 'evaluate'])
+    p.add_argument('--root', type=Path, default=ROOT/'recovery_work')
+    p.add_argument('--name', default='pilot')
+    p.add_argument('--maps-per-split', type=int, default=2, help='collect/evaluate map count; full geometry is20/5/5')
+    p.add_argument('--branches-per-map', type=int, default=2)
+    p.add_argument('--updates', type=int, default=1200)
+    p.add_argument('--device', default='cuda:0')
+    p.add_argument('--split', choices=['train', 'dev', 'test'], default='train')
+    p.add_argument('--laps', type=int, default=0)
+    p.add_argument('--seconds', type=float, default=65.)
+    p.add_argument('--max-wall-seconds', type=float, default=600.)
+    p.add_argument('--budget-gb', type=float, default=5.)
+    p.add_argument('--policy', type=Path)
+    p.add_argument('--initialization', type=Path)
+    p.add_argument('--candidate-name', default='candidate')
+    p.add_argument('--include-normal', action='store_true')
+    a = p.parse_args()
+    if a.action != 'maps':
+        require_lab()
+    a.root = a.root.resolve()
+    if any(a.root == old or old in a.root.parents for old in (ROOT/'runs', ROOT/'maps', ROOT/'upstream')):
+        p.error('Use a separate output root; frozen inputs must remain unchanged')
+    if a.max_wall_seconds <= 0 or a.max_wall_seconds > 1800:
+        p.error('This preparation CLI permits bounded jobs of at most30minutes')
+    a.root.mkdir(parents=True, exist_ok=True)
+    budget = Budget(a.root, a.budget_gb); budget()
+    from recovery.maps import generate, freeze_assets
+    manifest = generate(a.root/'maps')
+    map_digest = freeze_assets(a.root/'maps')
+    if a.action == 'maps':
+        print(json.dumps(dict(counts=manifest['counts'], maps=str(a.root/'maps')), indent=2)); return
+    dest = a.root/a.name
+    if not a.name or Path(a.name).name != a.name or a.name in ('.', '..'):
+        p.error('Trial name must be a single new directory name')
+    dest.mkdir(parents=True, exist_ok=True)
+    if (dest/'STOP').exists():
+        raise RuntimeError('STOP present; use a new trial name')
+    if a.action == 'train':
+        if a.split != 'train':
+            p.error('Only training-split demonstrations may train a model')
+        from recovery.policy import train
+        rows = [json.loads(f.read_text()) for f in sorted((dest/'collection').glob('*.json'))]
+        # Independent wall bound is checked alongside storage every50updates.
+        deadline = time.monotonic()+a.max_wall_seconds
+        def check():
+            budget()
+            if time.monotonic() > deadline:
+                raise RuntimeError('Training wall limit reached; last periodic checkpoint retained')
+        if Path(a.candidate_name).name != a.candidate_name or a.candidate_name in ('.', '..'):
+            p.error('Candidate name must be a single directory name')
+        result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
+                       check_storage=check, initialization=a.initialization)
+        print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2)); return
+    if a.action == 'collect' and a.split == 'test':
+        p.error('Final test geometry may not generate training data')
+    if a.action == 'evaluate' and a.policy is None:
+        p.error('Evaluate requires a student policy; expert collection is not student qualification')
+    output = dest/('collection' if a.action == 'collect' else 'evaluation_'+a.split)
+    output.mkdir(exist_ok=True)
+    if any(output.glob('*.json')):
+        p.error('Use a new trial name; existing scored results are immutable')
+    deadline = time.monotonic()+a.max_wall_seconds
+    rows = []
+    subset = [r for r in manifest['maps'] if r['split'] == a.split][:a.maps_per_split]
+    jobs = []
+    for m in subset:
+        for i, branch in enumerate(m['branches'][:a.branches_per_map]):
+            jobs.append((m, branch['id'], 'recovery', i))
+        if a.include_normal:
+            jobs.append((m, 'D1', 'normal', 100))
+    for idx, (m, branch, scenario, variant) in enumerate(jobs):
+        budget()
+        if time.monotonic() > deadline or (dest/'STOP').exists():
+            break
+        ident = '%s_%s_%s' % (m['name'], branch, scenario)
+        job = dict(id=ident, map=m['name'], branch=branch, scenario=scenario, seed=14000+idx,
+            map_assets_sha256=map_digest,
+            cap=6. if idx % 2 == 0 else 8., laps=a.laps, seconds=a.seconds,
+            policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
+            dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
+            stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
+        row = episode(job, a.root/'maps')
+        atomic_json(output/(ident+'.json'), row)
+        rows.append(row)
+        print(ident, row['outcome'], 'reverse_m=', round(row.get('reverse_distance_m', 0.), 2), flush=True)
+        if row['outcome'] == 'error':
+            print(row.get('traceback'), flush=True)
+    summary = dict(planned=len(jobs), measured=len(rows), outcomes=dict(Counter(r['outcome'] for r in rows)),
+        results=[str(output/(r['id']+'.json')) for r in rows],
+        policy=str(a.policy.resolve()) if a.policy else None, physical_vehicle_validated=False,
+        rear_traffic_validated=False, full_final_task_qualified=False,
+        storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
+        output_bytes=budget())
+    atomic_json(output/'summary.json', summary)
+    print(json.dumps({k:v for k,v in summary.items() if k != 'results'}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
