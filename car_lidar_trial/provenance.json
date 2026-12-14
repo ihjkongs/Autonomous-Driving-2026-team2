@@ -1,0 +1,34 @@
+{
+  "archive": "car_lidar_1214.zip",
+  "archive_sha256": "62047f384c587d01b86cf79987664c83d21b2e183a19d1e8d9a64ba365095d67",
+  "files": {
+    "car_lidar_trial/upstream/README_car_lidar.md": "2bd304a541c15225f1c3c123c626ed77aa2be2286db938943b6818a2120a7a60",
+    "car_lidar_trial/upstream/rollback/car_driver_lidar_nogate.py": "4475eacc778c45c7616ea1b79033da33166838e2832ff95510d38558c670d106",
+    "car_lidar_trial/upstream/rollback/car_driver_p1_1213.py": "9a3561e7bcc45eb41e39029006dea173940a1a2e4853a083f33e287c0124d2b9",
+    "car_lidar_trial/upstream/rollback/car_driver_v10j.py": "273489b94d4ac92bd2ccf64dddbeb95e23e40a45642382dc6c05430dc7a5056b",
+    "car_lidar_trial/upstream/rollback/race_node_lidar_nogate.py": "cfebc4ccc8ad7cecd2975191134f6e58e847f66f50d7cb1474a980ec21fe29fc",
+    "car_lidar_trial/upstream/rollback/race_node_v10j.py": "f934706bd7c71fb45edaa5839b480de55e488d63e4c286f6505618a317138da4",
+    "car_lidar_trial/upstream/src/f1tenth/racing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "car_lidar_trial/upstream/src/f1tenth/racing/bench_scans_1207.npz": "4f13e90aff1a197216b12d79be91a653158df71c30f94428642a2a37f3a70e18",
+    "car_lidar_trial/upstream/src/f1tenth/racing/car_driver.py": "0e214e5c941638c7eac389c02a4eb049b8c7ebe70cf37062df178be78e266d78",
+    "car_lidar_trial/upstream/src/f1tenth/racing/lidar_bench.py": "92639199667514a96bd22fdf55d855526b493d8508630ea4b66719a2294641b3",
+    "car_lidar_trial/upstream/src/f1tenth/racing/numpy_policy.py": "10e8d6c2ac10ef0890a859e2d550cc5c1b53f3af968d2a88f01cd7279bc3f279",
+    "car_lidar_trial/upstream/src/f1tenth/racing/obs.py": "4dd0f51b8905d99b539cc7d66fad756522da3412206740a91da43ddbe592d400",
+    "car_lidar_trial/upstream/src/f1tenth/racing/opp_gate.py": "86f301bc8821accdc1c3e068f66f0dbd2f98a735ded328d25369ca9fae39afa6",
+    "car_lidar_trial/upstream/src/f1tenth/runs/bc_QUAL1201_lidar/res_mpc_w/ckpt/it0650/policy.npz": "59195561be8ebc8ebde951090929da9846ffc63c37e2760ee015ea42fc5f06d5",
+    "car_lidar_trial/upstream/src/f1tenth/runs/bc_QUAL1201_lidar/res_rl_w_ns/ckpt/it0850/policy.npz": "63fa573c6d1d15298c130ab77ab6fa38881ed3d38c2618b4d3b1a6b3c002d949",
+    "car_lidar_trial/upstream/src/f1tenth/runs/h2h/res2_0850/ckpt/it2100/policy.npz": "07a1dfecedd4c83e4e6a72f73dad375fe683b61fb890d3e4d09593ce41280551",
+    "car_lidar_trial/upstream/src/f1tenth/runs/h2h/selfplay/stage1b/ab/ckpt/it2000/A/policy.npz": "5814b409bb25c1b19bf74fd07db4f0f99d662235ac5b25edc451c75b03a6989e",
+    "car_lidar_trial/upstream/src/f1tenth/runs/h2h/selfplay/stage1b/ab/ckpt/it2600/B/policy.npz": "a811a5ed4fdfcc3aeee22c65c8677b4ca291f2874b28e029604b5a80a19c67fc",
+    "car_lidar_trial/upstream/src/f1tenth/runs/h2h/selfplay/stage1b/r/ckpt/it2700/A/policy.npz": "a2b7b1098bd75fa8b41a29455b52fa23c9ec740a5b6cd6a90e46c72a192d5cb5",
+    "car_lidar_trial/upstream/src/f1tenth_ros/f1tenth_stack/config/race_lidar.yaml": "3a0e7b59f3939f4345ddc0ace441052d630268443e6981f2631def9b1a5ee64c",
+    "car_lidar_trial/upstream/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/race_node.py": "291d23e665fb12fa166f377c58720afa3f11f629b3dc39677c374f97a3922da6",
+    "car_lidar_trial/upstream/src/f1tenth/tools/mapping/loc_filter.py": "51659d43252f52e8ed5e2b247b2b3b35a45bc48d517dfa4ecaff1a9841de97e0"
+  },
+  "support": {
+    "source_commit": "d2cc27a",
+    "source_path": "ros2_ws/src/f1tenth/tools/mapping/loc_filter.py",
+    "sha256": "51659d43252f52e8ed5e2b247b2b3b35a45bc48d517dfa4ecaff1a9841de97e0",
+    "reason": "Unconditional import by upstream CarDriver; no localizer is constructed or called in LiDAR mode"
+  }
+}

@@ -1,0 +1,24 @@
+# LiDAR-only policy (12/13): no map, no localizer. Same car settings as race.yaml.
+#   ros2 launch f1tenth_stack race_launch.py race_config:=$(ros2 pkg prefix f1tenth_stack)/share/f1tenth_stack/config/race_lidar.yaml
+# Before driving, on the car: cd src/f1tenth && python3 -m racing.lidar_bench   (compute time per scan; PC: p99 0.07 ms)
+race_node:
+  ros__parameters:
+    sim_path: src/f1tenth                            # f1tenth project, relative to where ros2 launch is run (ws root)
+    obs_mode: lidar                                  # LiDAR-only policy: map, raceline, hits, start pose and localizer settings are not used
+    policy: runs/bc_QUAL1201_lidar/res_mpc_w/ckpt/it0650/policy.npz    # it0650 (solo, qualifying); it0850: runs/bc_QUAL1201_lidar/res_rl_w_ns/ckpt/it0850/policy.npz;
+                                                     # head-to-head residual r850_2100: runs/h2h/res2_0850/ckpt/it2100/policy.npz
+    v_limit: 8.0                                     # cap on the real target speed (m/s); 8.0 = sim training top speed; lower for first tests
+    autostart: false                                 # false: wait for `ros2 topic pub --once /race_enable std_msgs/Bool "{data: true}"`
+    erpm_per_mps: 2950.0                             # measured ERPM per real m/s
+    speed_to_erpm_gain: 3350.0                       # must equal vesc.yaml
+    scan_queue: 1
+    # other-car gate (12/14, P1): '' = off. On: r850_2100 drives while a moving car is seen ahead, with a speed cap
+    # from its range and a stop closer than gate_d_stop. Test first without a car, then behind a moving object (README).
+    gate_policy: ''                                  # on: runs/h2h/res2_0850/ckpt/it2100/policy.npz
+    gate_d_stop: 1.2                                 # 0 = stop off (keep the cap)
+    gate_a_cap: 3.0
+    gate_d0: 1.0
+    gate_vthr: 1.0
+    gate_hold: 1.0
+    gate_mem: 0.5
+    gate_ramp: 8.0                                   # cap braking at most 8 m/s^2 below the current speed (sim: neutral); 0 = off

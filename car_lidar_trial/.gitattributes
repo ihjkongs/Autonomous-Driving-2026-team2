@@ -1,0 +1,2 @@
+# Preserve supplier bytes (including CRLF) for provenance hashes.
+upstream/** -text whitespace=-blank-at-eol,-blank-at-eof

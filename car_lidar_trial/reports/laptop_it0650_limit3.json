@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "profile": "car_lidar_1214_it0650_gate_off",
+  "solo": "it0650",
+  "gate": "off",
+  "machine": "x86_64",
+  "node": "jiwon-16Z90SP-ED7BK",
+  "boot_id": "16fe82e3-1a88-4774-b4a6-afe3e562e6fe",
+  "created_unix": 1797230547.9934802,
+  "speed_cap_mps": 3.0,
+  "backend": "numpy_cpu",
+  "observation_dim": 177,
+  "localization_used": false,
+  "runtime_digest": "bb9c958d99824d21dff3bb4c371793221b430f9976ef92b39207796fbb5169a9",
+  "model": {
+    "policy": "runs/bc_QUAL1201_lidar/res_mpc_w/ckpt/it0650/policy.npz",
+    "policy_sha256": "59195561be8ebc8ebde951090929da9846ffc63c37e2760ee015ea42fc5f06d5",
+    "gate_policy": null,
+    "gate_policy_sha256": null
+  },
+  "vehicle": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512,
+    "erpm_per_mps": 3350.0,
+    "port": "/dev/sensors/vesc"
+  },
+  "frames": 2396,
+  "measured_calls": 2388,
+  "discard_initial": 8,
+  "timing": {
+    "paced_at_hz": null,
+    "p50_ms": 0.33958350104512647,
+    "p95_ms": 0.454334950336488,
+    "p99_ms": 0.6409086882195004,
+    "max_ms": 1.9849670061375946,
+    "first_call_ms": 0.6951140094315633,
+    "budget_ms": 25.0
+  },
+  "output": {
+    "min_speed": 1.1518188416957855,
+    "max_speed": 3.0,
+    "max_abs_steer": 0.48,
+    "disabled_command": [
+      0.0,
+      0.0
+    ],
+    "gate_use_frames": 0,
+    "gate_stop_frames": 0
+  },
+  "physical_vehicle_validated": false,
+  "simulation_rollout_performed": false,
+  "scope": "Fixed recorded LiDAR/core/steering open-loop replay only; no ROS scheduling or changed trajectory"
+}
