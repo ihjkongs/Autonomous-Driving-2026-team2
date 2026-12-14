@@ -10,7 +10,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recovery.control import SignedLimiter, SignedResponse, arc_increment, mirror_steering
 from recovery.policy import ForwardPacePolicy, RecoveryNetwork, RecoveryPolicy, Sequences
-from recovery.reverse_steering import CorridorFeatures, ReverseSteeringPolicy
+from recovery.reverse_steering import CorridorFeatures, ReverseSteeringPolicy, RobustCorridorFeatures
 from recovery.experiment import Budget
 from recovery.maps import freeze_assets
 
@@ -169,6 +169,17 @@ def test_reverse_steering_uses_visible_side_walls_only_in_reverse():
         assert model(scan)[0, 0] == pytest.approx(.12, abs=1.e-5)
         open_scan = torch.full((1080,), 30.)
         assert not CorridorFeatures()(open_scan)[1][0]
+
+
+def test_robust_side_wall_fit_rejects_sparse_outliers_and_open_space():
+    fit = torch.jit.script(RobustCorridorFeatures())
+    angles = torch.linspace(-2.35, 2.35, 1080)
+    wall = torch.where(angles > 0., .62, -.42)
+    scan = (wall/angles.sin()).clamp(max=30.)
+    scan[fit.rays[::9]] = 2.5
+    features, valid = fit(scan)
+    assert valid[0] and features[0, 0] == pytest.approx(.10, abs=1.e-4)
+    assert not fit(torch.full((1080,), 30.))[1][0]
 
 
 def test_budget_does_not_delete_to_make_space(tmp_path):
