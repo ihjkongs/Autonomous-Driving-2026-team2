@@ -38,7 +38,7 @@ def test_real_k9_callback_does_not_infer_before_L_or_after_S():
     assert stops[-1] == 'zero'
 
 
-def make_monitor(monkeypatch):
+def make_monitor(monkeypatch, **profile):
     class Node:
         def __init__(self, name):
             self.subscribed = []
@@ -68,7 +68,7 @@ def make_monitor(monkeypatch):
         monkeypatch.setitem(sys.modules, name, module)
     monkeypatch.setattr(race, 'PORT', Path('/dev/null'))
     _, Monitor = race.monitor_type()
-    return Monitor()
+    return Monitor(**profile)
 
 
 @pytest.mark.parametrize('phase', ['before_L', 'after_S'])
@@ -84,13 +84,14 @@ def test_monitor_ready_with_zero_commands_and_no_prediction_or_recorder(monkeypa
     assert node.endpoints_ready() is True
 
 
-@pytest.mark.parametrize('deceleration', [7., 8.])
-def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch, deceleration):
+@pytest.mark.parametrize('speed,acceleration,deceleration', [(8.,4.,7.), (8.,4.,8.), (8.,3.,8.), (6.,2.5,6.5)])
+def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch, speed, acceleration, deceleration):
     source = tmp_path/'session'
     source.mkdir()
     (source/'vesc.yaml').write_text('speed_to_erpm_gain: 3350.0\n')
     state = dict(settings=str(source), ready=True, policy_sha256='frozen', deceleration_mps2=deceleration,
-                 actual_parameters={'/agent_node': {'max_deceleration': deceleration}})
+                 cap_mps=speed, acceleration_mps2=acceleration,
+                 actual_parameters={'/agent_node': {'max_deceleration': deceleration, 'max_acceleration': acceleration, 'speed_limit': speed}})
     monkeypatch.setattr(race, 'live_session', lambda: state)
     monkeypatch.setattr(Path, 'home', lambda: tmp_path)
     commands = []
@@ -98,6 +99,6 @@ def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch, dec
     race.record()
     assert len(commands) == 1 and commands[0][:3] == ['ros2', 'bag', 'record']
     settings = next(tmp_path.glob('drive_k9_*_settings'))
-    assert '_a4_d%.0f_cpu_'%deceleration in settings.name
+    assert 'limit%s_a%s_d%s_cpu_'%(race.number_label(speed), race.number_label(acceleration), race.number_label(deceleration)) in settings.name
     assert (settings/'vesc.yaml').read_bytes() == (source/'vesc.yaml').read_bytes()
     assert '/scan' in commands[0] and '/agent/prediction' in commands[0]

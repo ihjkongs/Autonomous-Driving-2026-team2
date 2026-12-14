@@ -7,6 +7,7 @@ case "$K9_RACE_ACTION" in
   help|--help)
     printf '%s\n' 'K9 원본 / CPU / 상한8 / 가속4 / 감속7 / ERPM3350 / ROS_DOMAIN_ID=2' \
       'bash k9_trial/race.sh start   # 주행 준비만 (대회용, 자동 녹화 없음)' \
+      'bash k9_trial/race.sh start --speed 8 --accel 3 --decel 8 # 속도/가속/감속 지정' \
       'bash k9_trial/race.sh start-d8 # 감속만8로 올린 비교 시험 (기본 start는7 유지)' \
       'bash k9_trial/race.sh key     # 다른 SSH 창: L 출발 / S 정지' \
       'bash k9_trial/race.sh record  # 시험할 때만 별도 SSH 창에서 녹화' \
@@ -14,7 +15,7 @@ case "$K9_RACE_ACTION" in
       'bash k9_trial/race.sh list    # 기준 K9 기록을 최신순으로 표시'
     exit 0;;
   vesc|list)
-    exec /usr/bin/python3 "$K9_RACE_ROOT/k9_trial/tools/race.py" "$K9_RACE_ACTION";;
+    exec /usr/bin/python3 "$K9_RACE_ROOT/k9_trial/tools/race.py" "$@";;
   start|start-d8|key|record) ;;
   *) echo '사용법: bash k9_trial/race.sh start|start-d8|key|record|vesc|list' >&2; exit 2;;
 esac
@@ -33,4 +34,4 @@ set +u
 source /opt/ros/foxy/setup.bash
 source install/setup.bash
 set -u
-exec /usr/bin/python3 k9_trial/tools/race.py "$K9_RACE_ACTION"
+exec /usr/bin/python3 k9_trial/tools/race.py "$@"

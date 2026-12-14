@@ -2,6 +2,8 @@
 
 **대회 당일 간단 실행은 [RACE_DAY.md](RACE_DAY.md)를 사용한다.** `bash k9_trial/race.sh start`로 주행만 준비하고, 다른 SSH 창의 `bash k9_trial/race.sh key`에서 L/S를 누른다. 시험 녹화는 별도 창의 `bash k9_trial/race.sh record`를 선택해서 실행한다. 대회에서는 녹화를 생략한다. 기준 K9 CPU·8/4/7·3350 설정이며 기존 개별 시험 명령은 아래에 보존한다.
 
+속도·가감속 직접 지정 예: `bash k9_trial/race.sh start --speed 8 --accel 3 --decel 8`. 생략한 항목은 기본8/4/7이며 녹화명·실제 설정 확인도 요청값에 맞춘다.
+
 오늘 시험 대상은 **K9 A7 39분 체크포인트**다. v10b와 별개이며 모델26의 이름 변경도 아니다. 팀원이 12/8 예선 코스에서 사용한 **TorchScript 파일 그대로** 배포한다. 기존 main/v10b 폴더에는 덮어쓰지 않는다.
 
 | 구분 | 값 |

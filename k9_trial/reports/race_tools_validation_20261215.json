@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "tests_passed": 60,
+  "tests_passed": 84,
   "shell_syntax_passed": true,
   "original_runtime_unchanged": true,
   "original_vehicle_configs_unchanged": true,
@@ -19,5 +19,13 @@
   "reference_deceleration": 7,
   "optional_trial_deceleration": 8,
   "d8_physical_vehicle_validated": false,
-  "d8_scope": "Same original K9 policy, CPU, cap8, acceleration4, ERPM3350 and steering; only command deceleration7->8. Recorded name/actual parameters distinguish d8."
+  "d8_scope": "Same original K9 policy, CPU, cap8, acceleration4, ERPM3350 and steering; only command deceleration7->8. Recorded name/actual parameters distinguish d8.",
+  "custom_speed_acceleration_deceleration": true,
+  "current_trial": {
+    "speed_cap_mps": 8.0,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 8.0,
+    "physical_vehicle_validated": false
+  },
+  "custom_profile_scope": "Named start --speed/--accel/--decel options; same original K9 CPU model and vehicle calibration. Shell argument forwarding, requested-vs-live values and decimal recording names verified locally. Default remains8/4/7."
 }

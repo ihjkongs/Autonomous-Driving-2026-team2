@@ -20,6 +20,13 @@ def checked_cap(value):
     return cap
 
 
+def checked_rate(value):
+    rate = float(value)
+    if not math.isfinite(rate) or rate <= 0:
+        raise ValueError('가속·감속 제한은 0보다 큰 유한한 숫자여야 합니다.')
+    return rate
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -55,10 +62,9 @@ def check_vehicle(config):
             raise ValueError('VESC ERPM command bound differs: '+key)
 
 
-def check_agent(params, cap, require_live=True, max_deceleration=7.):
-    if max_deceleration not in (7., 8.):
-        raise ValueError('K9 profiles allow reference deceleration7 or explicit trial8 only')
-    expected = dict(speed_limit=checked_cap(cap), max_acceleration=4., max_deceleration=float(max_deceleration),
+def check_agent(params, cap, require_live=True, max_deceleration=7., max_acceleration=4.):
+    expected = dict(speed_limit=checked_cap(cap), max_acceleration=checked_rate(max_acceleration),
+                    max_deceleration=checked_rate(max_deceleration),
                     enable_speed_limiter=True, left_turn_assist=False, keyboard_control=True,
                     response_compensation_file='', laser_yaw_offset=0., policy_backend='torchscript',
                     scan_timeout=.2, keyboard_timeout=.5)
