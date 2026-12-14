@@ -82,7 +82,39 @@ export PYTHONPATH="$PWD/final_training"
 학생의 복귀 판정은 궤적으로 계산한다. 전문가 단계와 명령은 궤적 진단에 남긴다.
 정상 주행 검사는 이 옵션에서도 최소 1랩을 요구한다. **복구 검사 통과를 5랩 완주로 표시하지 않는다.**
 후속 `--laps 5 --seconds 300` 검사는 복귀 이후부터 정상 루프 5랩을 요구한다.
-학생 평가 중 전문가 개입은 없다. 현재 학습은 BC이며 DAgger를 수행했다고 표시하지 않는다.
+학생 평가 중 전문가 개입은 없다. 위 기본 학습 절차는 전문가 시연을 사용한 BC다.
+
+## 실패 재현과 보강 학습
+
+`diagnose`는 dev 학생 평가에서 실패한 행의 지도, 분기, 시드, 속도상한과 시작 옵션을 그대로 사용한다.
+전문가가 조작하고 학생과 같은 기하 기준으로 복귀를 판정한다. 진단은 궤적과 점수만 저장한다.
+과거 결과에 시뮬레이션 시간 제한이 없으면 `--seconds`에 원래 평가 값을 지정한다.
+
+```bash
+bash final_training/lab.sh diagnose --name lab_dev_01_expert_replay --split dev --seconds 90 \
+  --reference final_training/recovery_work/lab_dev_01_rescore/evaluation_dev/summary.json
+```
+
+`collect --augmented`는 train에서만 자세와 속도를 바꾼 복구와 코너 출발을 수집한다.
+`--policy`를 함께 지정하면 학생의 실제 방문 상태에 전문가 라벨을 붙이는 DAgger 수집을 수행한다.
+조향·속도 오차 또는 복구 모드 불일치가 기준을 넘는 스텝에서 전문가 명령을 사용한다.
+학생이 선택한 스텝과 전문가 개입 스텝을 각각 기록하며, 성공한 연속 궤적만 학습에 사용한다.
+선택된 직전 명령은 개입 여부와 관계없이 실제 명령을 저장한다. dev와 test에서 데이터셋을 생성할 수 없다.
+
+```bash
+bash final_training/lab.sh collect --name lab_train_aug_02 --split train --augmented \
+  --maps-per-split 20 --branches-per-map 5 --include-normal --max-wall-seconds 480
+bash final_training/lab.sh collect --name lab_train_guided_02 --split train --augmented \
+  --maps-per-split 20 --branches-per-map 5 --include-normal --max-wall-seconds 480 \
+  --policy "$PWD/final_training/recovery_work/lab_expert_01/candidate/policy.ts"
+bash final_training/lab.sh train --name lab_fit_guided_02 --device cuda:0 --updates 4800 \
+  --collection lab_expert_01 --collection lab_train_aug_02 --collection lab_train_guided_02 \
+  --focus-transitions --initialization "$PWD/final_training/recovery_work/lab_expert_01/candidate/checkpoint.pt"
+```
+
+`--collection`을 반복해 같은 train 분할의 여러 수집을 합칠 수 있다. `--focus-transitions`는
+직전 선택이 후진이었던 정지 프레임의 모드 손실과 큰 정상 전진 조향의 손실을 강조한다.
+증강 수집에서도 학생 모델 입력과 평가에서의 속도·가감속 조건은 기존 규약을 따른다.
 
 출력은 `recovery_work/<실험명>/`에 저장한다. 같은 수집·평가 폴더나 완성된 후보를 덮어쓰지 않는다.
 해당 실험 폴더에 `STOP` 파일을 만들면 다음 시뮬 단계/학습 검사 때 중단한다.
