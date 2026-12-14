@@ -19,6 +19,8 @@ from common import ROOT, atomic_json, patch_track_lookup, sha
 from recovery.control import DT, REVERSE_CAP, SignedLimiter, SignedResponse, RecoveryTeacher, wrap, arc_increment
 from recovery.location import require_lab
 
+STUDENT_REJOIN_CRITERION = 'reverse distance then forward pose on the main route'
+
 
 class Budget:
     def __init__(self, output, limit_gb):
@@ -103,6 +105,7 @@ def episode(job, map_root):
             if json.loads(metadata['metadata.json'])['min_speed'] != -REVERSE_CAP:
                 raise ValueError('Signed-speed artifact required')
             model.reset()
+            row['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
         raw = info['obs_dict']
         scan = np.asarray(raw['scans']).reshape(-1, 1080)[0].astype(np.float32)
         scan_delay = deque([scan.copy()]*(pl['scan_delay']+1), maxlen=pl['scan_delay']+1)
@@ -156,17 +159,25 @@ def episode(job, map_root):
             total_distance += distance
             if after[3] < -.03:
                 reverse_distance += distance
-            current_phase, lateral, route_yaw = route.project(after[:2], previous_phase)
-            if oracle.rejoined:
-                if rejoined_at is None:
-                    rejoined_at = (step+1)*DT
-                    progress = 0.
+            current_phase, _, route_yaw = route.project(after[:2], previous_phase)
+            if rejoined_at is None:
+                # The shadow teacher supplies diagnostic labels on student runs.
+                # Its brake and reverse stages can diverge from the actual drive.
+                if model is None:
+                    rejoined = oracle.rejoined
                 else:
-                    # Signed arc progress: reversing/wandering never earns completed laps.
-                    delta = arc_increment(current_phase, previous_phase, route.length)
-                    if abs(delta) > .8:
-                        row['outcome'] = 'progress_discontinuity'; break
-                    progress += delta
+                    downstream = arc_increment(current_phase, oracle.merge_phase, route.length)
+                    rejoined = (reverse_distance > .4 and after[3] > .03 and downstream > 1.5
+                                and abs(wrap(after[4]-route_yaw)) < math.pi/4
+                                and np.linalg.norm(after[:2]-route.at(current_phase)[0]) < .20)
+                if rejoined:
+                    rejoined_at = (step+1)*DT
+            else:
+                # Signed arc progress: reversing/wandering never earns completed laps.
+                delta = arc_increment(current_phase, previous_phase, route.length)
+                if abs(delta) > .8:
+                    row['outcome'] = 'progress_discontinuity'; break
+                progress += delta
             previous_phase = current_phase
             stage_counts[oracle.stage] += 1
             traces.append([step*DT, after[0], after[1], after[4], after[3], *selected, *label,
@@ -175,7 +186,7 @@ def episode(job, map_root):
                 row['outcome'] = 'collision'; break
             new_scan = np.nan_to_num(np.asarray(raw['scans']).reshape(-1, 1080)[0], nan=30., posinf=30., neginf=0.)
             scan_delay.append(new_scan.astype(np.float32).copy()); scan = scan_delay[0]
-            recovered = mode == 'normal' or (reverse_distance > .4 and oracle.rejoined)
+            recovered = mode == 'normal' or (reverse_distance > .4 and rejoined_at is not None)
             if recovered and progress >= (laps*route.length if laps else 3.):
                 row['outcome'] = 'complete' if laps else 'recovered'; break
             if truncated:
@@ -305,6 +316,8 @@ def main():
         rear_traffic_validated=False, full_final_task_qualified=False,
         storage_scope='This experiment output, decimalGB; excludes separately budgeted environment',
         output_bytes=budget())
+    if a.action == 'evaluate':
+        summary['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
     atomic_json(output/'summary.json', summary)
     print(json.dumps({k:v for k,v in summary.items() if k != 'results'}, indent=2))
 
