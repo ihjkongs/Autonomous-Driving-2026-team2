@@ -121,6 +121,9 @@ def episode(job, map_root):
             if json.loads(metadata['metadata.json'])['min_speed'] != -REVERSE_CAP:
                 raise ValueError('Signed-speed artifact required')
             model.reset()
+        trace_reverse = job.get('trace_reverse', False)
+        if trace_reverse and (model is None or not hasattr(model, 'corridor')):
+            raise ValueError('Reverse tracing requires a corridor steering policy')
         geometry_rejoin = model is not None or job.get('expert_replay', False)
         if geometry_rejoin:
             row['rejoin_criterion'] = STUDENT_REJOIN_CRITERION
@@ -131,6 +134,7 @@ def episode(job, map_root):
         lag = 0.
         selected = np.zeros(2, np.float32)
         samples, commands, labels, traces = [], [], [], []
+        reverse_trace = []
         progress, reverse_distance, total_distance = 0., 0., 0.
         previous_phase = route.project(position)[0]
         last_xy = position.copy()
@@ -156,7 +160,11 @@ def episode(job, map_root):
             if model is not None:
                 model.observe_command(torch.from_numpy(selected.copy()).reshape(1, 2))
                 with torch.inference_mode():
-                    action = model(torch.from_numpy(scan.copy()).reshape(1, 1080)).numpy().reshape(2)
+                    observation = torch.from_numpy(scan.copy()).reshape(1, 1080)
+                    action = model(observation).numpy().reshape(2)
+                    if trace_reverse and action[1] < 0.:
+                        features, valid = model.corridor(observation)
+                        reverse_trace.append([step, bool(valid[0]), *features[0, :2].tolist()])
             if not np.isfinite(action).all() or not -REVERSE_CAP-1e-5 <= action[1] <= 8.+1e-5:
                 raise ValueError('Invalid signed policy output')
             if guided:
@@ -244,7 +252,11 @@ def episode(job, map_root):
             row['dataset_sha256'] = sha(path)
         if job.get('trace_output'):
             path = Path(job['trace_output']); path.parent.mkdir(parents=True, exist_ok=True)
-            np.savez_compressed(path, trace=np.asarray(traces, np.float32))
+            arrays = dict(trace=np.asarray(traces, np.float32))
+            if trace_reverse:
+                arrays['reverse_steering'] = np.asarray(reverse_trace, np.float32).reshape(-1, 4)
+                row['reverse_trace_columns'] = ['step', 'wall_fit_valid', 'center_offset_m', 'slope']
+            np.savez_compressed(path, **arrays)
             row['trace'] = str(path)
         row['wall_s'] = time.monotonic()-t0
         return row
@@ -283,6 +295,7 @@ def main():
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
+    p.add_argument('--trace-reverse', action='store_true', help='Record corridor fit validity in evaluation traces')
     a = p.parse_args()
     if a.action != 'maps':
         require_lab()
@@ -355,6 +368,8 @@ def main():
         p.error('Student label collection requires --augmented')
     if a.action == 'evaluate' and a.policy is None:
         p.error('Evaluate requires a student policy; expert collection is not student qualification')
+    if a.trace_reverse and a.action != 'evaluate':
+        p.error('Reverse tracing is for student evaluation only')
     if a.action == 'diagnose' and (a.split != 'dev' or a.reference is None or a.policy is not None):
         p.error('Expert diagnosis requires --split dev and --reference, without a policy')
     output = dest/({'collect': 'collection', 'diagnose': 'expert_diagnosis'}.get(a.action, 'evaluation_'+a.split))
@@ -408,6 +423,7 @@ def main():
         ident = job['id']
         job.update(map_assets_sha256=map_digest,
             policy=str(a.policy.resolve()) if a.policy else None, collect=a.action == 'collect',
+            trace_reverse=a.trace_reverse,
             label_student=a.action == 'collect' and a.policy is not None, policy_sha256=source_policy_sha256,
             dataset_output=str(dest/'datasets'/(ident+'.npz')), trace_output=str(dest/'traces'/(ident+'.npz')),
             stop_path=str(dest/'STOP'), monotonic_deadline=deadline)
