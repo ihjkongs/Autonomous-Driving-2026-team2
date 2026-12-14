@@ -72,7 +72,13 @@ def episode(job, map_root):
         core = env.unwrapped
         mode = job.get('scenario', 'recovery')
         mouth, direction = np.asarray(branch['mouth']), np.asarray(branch['direction'])
-        if job.get('augmented') and mode == 'recovery':
+        if job.get('offset_recovery_starts') and mode == 'recovery':
+            side = -1. if rng.integers(2) == 0 else 1.
+            yaw = math.atan2(direction[1], direction[0])-side*rng.uniform(.10, .24)
+            depth = max(1.20, branch['length_m']+rng.uniform(-.46, -.18))
+            position = mouth+direction*depth+np.array([-direction[1], direction[0]])*side*rng.uniform(.16, .25)
+            initial_v = float(rng.uniform(.10, .35))
+        elif job.get('augmented') and mode == 'recovery':
             yaw = math.atan2(direction[1], direction[0])+rng.uniform(-.15, .15)
             depth = max(1.20, branch['length_m']+rng.uniform(-.42, .01))
             position = mouth+direction*depth+np.array([-direction[1], direction[0]])*rng.uniform(-.15, .15)
@@ -296,6 +302,8 @@ def main():
     p.add_argument('--replace-forward-scale', action='store_true', help='Replace only the inner forward pace of a reverse steering policy')
     p.add_argument('--reference', type=Path, help='Dev student evaluation summary for expert failure replay')
     p.add_argument('--augmented', action='store_true', help='Collect varied train starts at conservative forward pace')
+    p.add_argument('--offset-recovery-starts', action='store_true',
+                   help='Collect train recovery from an offset and yaw toward a side wall while reversing')
     p.add_argument('--collection', action='append', default=[], help='Additional train collection name for fitting')
     p.add_argument('--focus-transitions', action='store_true', help='Weight reverse braking and large forward steering errors')
     p.add_argument('--stabilize-feedback', action='store_true',
@@ -381,6 +389,8 @@ def main():
         p.error('Only training maps may generate datasets')
     if a.augmented and a.action != 'collect':
         p.error('Augmented starting states are reserved for train collection')
+    if a.offset_recovery_starts and (a.action != 'collect' or not a.augmented or a.include_normal):
+        p.error('Offset recovery starts require augmented train recovery collection')
     if a.action == 'collect' and a.policy is not None and not a.augmented:
         p.error('Student label collection requires --augmented')
     if a.action == 'evaluate' and a.policy is None:
@@ -427,10 +437,12 @@ def main():
                            reference_result=str(Path(path).resolve()))
                 jobs.append(job)
     else:
-        seed_base = 14000 if not a.augmented else (34000 if a.policy else 24000)
+        seed_base = (44000 if a.offset_recovery_starts
+                     else 14000 if not a.augmented else 34000 if a.policy else 24000)
         jobs = [dict(id=f"{m['name']}_{branch}_{scenario}{suffix}", map=m['name'], branch=branch,
                      scenario=scenario, seed=seed_base+idx, cap=6. if idx % 2 == 0 else 8.,
-                     laps=a.laps, seconds=a.seconds, augmented=a.augmented)
+                     laps=a.laps, seconds=a.seconds, augmented=a.augmented,
+                     offset_recovery_starts=a.offset_recovery_starts)
                 for idx, (m, branch, scenario, suffix) in enumerate(jobs)]
         if a.scenario:
             jobs = [job for job in jobs if job['scenario'] == a.scenario]

@@ -9,7 +9,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from recovery.control import SignedLimiter, SignedResponse, arc_increment, mirror_steering
-from recovery.policy import ForwardPacePolicy, RecoveryNetwork, RecoveryPolicy, Sequences
+from recovery.policy import ForwardPacePolicy, RecoveryNetwork, RecoveryPolicy, Sequences, export_forward_pace
 from recovery.reverse_steering import CorridorFeatures, ReverseSteeringPolicy, RobustCorridorFeatures
 from recovery.experiment import Budget
 from recovery.maps import freeze_assets
@@ -180,6 +180,34 @@ def test_robust_side_wall_fit_rejects_sparse_outliers_and_open_space():
     features, valid = fit(scan)
     assert valid[0] and features[0, 0] == pytest.approx(.10, abs=1.e-4)
     assert not fit(torch.full((1080,), 30.))[1][0]
+
+
+@pytest.mark.parametrize('mode', [0, 1, 2])
+def test_replace_forward_pace_preserves_reverse_layer_and_unscaled_commands(tmp_path, mode):
+    net = RecoveryNetwork().eval()
+    with torch.no_grad():
+        net.mode.weight.zero_()
+        net.mode.bias.fill_(-20.)
+        net.mode.bias[mode] = 20.
+    pace = ForwardPacePolicy(RecoveryPolicy(net), .80)
+    weights = torch.tensor([.5, -.2, .02])
+    original = torch.jit.script(ReverseSteeringPolicy(pace, weights, RobustCorridorFeatures()))
+    source = tmp_path/'original.ts'
+    torch.jit.save(original, str(source), _extra_files={'metadata.json': json.dumps(
+        {'forward_speed_scale': .80, 'max_speed': 6.4})})
+    variant = export_forward_pace(source, tmp_path/'candidate', .85, replace=True)
+    new = torch.jit.load(variant['policy'])
+    assert new.policy.scale == .85 and variant['max_speed'] == pytest.approx(6.8)
+    assert torch.equal(new.weights, weights)
+    angles = torch.linspace(-2.35, 2.35, 1080)
+    scan = (torch.where(angles > 0., .62, -.42)/angles.sin()).clamp(max=30.)
+    with torch.inference_mode():
+        for model in (original, new):
+            model.reset()
+            model.observe_command(torch.tensor([[.03, -.45]]))
+        a, b = original(scan), new(scan)
+    assert a[0, 0] == b[0, 0]
+    assert b[0, 1] == pytest.approx(float(a[0, 1])*(.85/.80 if mode == 0 else 1.), abs=1.e-6)
 
 
 def test_budget_does_not_delete_to_make_space(tmp_path):
