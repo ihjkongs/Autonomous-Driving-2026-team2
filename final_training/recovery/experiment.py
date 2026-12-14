@@ -275,6 +275,8 @@ def main():
     p.add_argument('--augmented', action='store_true', help='Collect varied train starts at conservative forward pace')
     p.add_argument('--collection', action='append', default=[], help='Additional train collection name for fitting')
     p.add_argument('--focus-transitions', action='store_true', help='Weight reverse braking and large forward steering errors')
+    p.add_argument('--stabilize-feedback', action='store_true',
+                   help='Supervise reset frames, perturb steering feedback and weight reverse steering')
     p.add_argument('--initialization', type=Path)
     p.add_argument('--candidate-name', default='candidate')
     p.add_argument('--include-normal', action='store_true')
@@ -325,7 +327,8 @@ def main():
         if Path(a.candidate_name).name != a.candidate_name or a.candidate_name in ('.', '..'):
             p.error('Candidate name must be a single directory name')
         result = train(rows, dest/a.candidate_name, a.updates, a.device, stop_path=dest/'STOP',
-                       check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions)
+                       check_storage=check, initialization=a.initialization, focus_transitions=a.focus_transitions,
+                       stabilize_feedback=a.stabilize_feedback)
         print(json.dumps({k:v for k,v in result.items() if k != 'source_datasets'}, indent=2)); return
     if a.action == 'collect' and a.split != 'train':
         p.error('Only training maps may generate datasets')

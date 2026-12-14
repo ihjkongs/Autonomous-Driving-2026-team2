@@ -73,12 +73,13 @@ class RecoveryPolicy(nn.Module):
 
 
 class Sequences:
-    def __init__(self, rows, seed=1):
+    def __init__(self, rows, seed=1, burn_in_frames=16):
         self.episodes = []
         self.rng = np.random.default_rng(seed)
         self.paths = []
         self.streams = None
         self.neutrals = []
+        self.burn_in_frames = burn_in_frames
         # Keep successful demonstrations and guided student drives with their
         # original episode boundaries and actual selected command history.
         for row in rows:
@@ -142,7 +143,10 @@ class Sequences:
                 y[:, 0] = mirror_steering(y[:, 0], neutral)
             mask = np.arange(length) < n
             if reset:
-                mask[:16] = False  # short initial burn-in, never a mid-episode cold start
+                mask[:self.burn_in_frames] = False
+                if not self.burn_in_frames:
+                    # Reset feedback denotes no previously selected command.
+                    c[0] = 0.
             scans.append(x); commands.append(c); targets.append(y); masks.append(mask); resets.append(reset)
             state[1] += n
             self.streams[i] = state if state[1] < len(e['scans']) else None
@@ -151,7 +155,7 @@ class Sequences:
 
 
 def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, check_storage=None,
-          initialization=None, focus_transitions=False):
+          initialization=None, focus_transitions=False, stabilize_feedback=False):
     require_gpu_training(device)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -160,7 +164,8 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
     torch.manual_seed(seed)
     if device.startswith('cuda') and not torch.cuda.is_available():
         raise RuntimeError('Requested CUDA is unavailable; no silent CPU fallback')
-    data = Sequences(rows, seed)
+    burn_in_frames = 0 if stabilize_feedback else 16
+    data = Sequences(rows, seed, burn_in_frames=burn_in_frames)
     model = RecoveryNetwork().to(device)
     if initialization is not None:
         loaded = torch.load(str(initialization), map_location=device)
@@ -168,11 +173,13 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
     opt = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=1e-5)
     protocol = dict(profile='dead_end_recovery_rnn_pilot', seed=seed, device=device,
         updates_planned=updates, source_datasets=data.paths, batch=6, sequence_frames=80,
-        burn_in_frames=16, memory_training='contiguous episode streams; hidden state carried and detached between80-frame chunks',
+        burn_in_frames=burn_in_frames, memory_training='contiguous episode streams; hidden state carried and detached between80-frame chunks',
         architecture_version=2, rate_hz=40, observation='current LiDAR and own selected previous command',
         labels='privileged brake/backtrack/stop/rejoin teacher',
         initialization=str(initialization) if initialization else None,
         focus_transitions=focus_transitions,
+        stabilize_feedback=stabilize_feedback,
+        steering_feedback_noise_std_rad=.06 if stabilize_feedback else 0.,
         augmentation='mirror LiDAR and steering about actuator neutral for the complete episode;5mm range noise',
         augmentation_version=3,
         source_episode_boundaries_preserved=True, physical_vehicle_validated=False)
@@ -192,9 +199,15 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
             x, c, y, valid, reset = data.stream()
             x, c, y = (torch.from_numpy(a).to(device) for a in (x, c, y))
             mask = torch.from_numpy(valid).to(device).float()
-            memory = memory*torch.from_numpy(~reset).to(device).reshape(1, -1, 1)
+            episode_reset = torch.from_numpy(reset).to(device)
+            memory = memory*(~episode_reset).reshape(1, -1, 1)
             x = (x+.005*torch.randn_like(x)).clamp(0., 30.)
-            steering, mode, speed, next_memory = model(x, c, memory)
+            feedback = c
+            if stabilize_feedback:
+                steer_noise = .06*torch.randn_like(c[..., 0])
+                steer_noise[:, 0].masked_fill_(episode_reset, 0.)
+                feedback = torch.stack(((c[..., 0]+steer_noise).clamp(-.48, .48), c[..., 1]), dim=-1)
+            steering, mode, speed, next_memory = model(x, feedback, memory)
             memory = next_memory.detach()
             target_mode = torch.where(y[..., 1] > .08, 0, torch.where(y[..., 1] < -.08, 2, 1))
             frame_ce = F.cross_entropy(mode.reshape(-1, 3), target_mode.reshape(-1), reduction='none',
@@ -205,6 +218,8 @@ def train(rows, output, updates=1200, device='cuda:0', seed=1, stop_path=None, c
                 sharp_forward_turn = (target_mode == 0) & (y[..., 0].abs() > .25)
                 frame_ce = frame_ce*(1.+3.*braking_reverse)
                 steering_squared_error = steering_squared_error*(1.+sharp_forward_turn)
+            if stabilize_feedback:
+                steering_squared_error = steering_squared_error*(1.+(target_mode == 2))
             ce = (frame_ce*mask).sum()/mask.sum().clamp(min=1.)
             active_speed = torch.where(target_mode == 2, speed[..., 1], speed[..., 0])
             target_speed = torch.where(target_mode == 2, -y[..., 1]/REVERSE_CAP, y[..., 1]/8.)
