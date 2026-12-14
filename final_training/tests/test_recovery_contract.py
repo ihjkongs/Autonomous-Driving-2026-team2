@@ -182,6 +182,32 @@ def test_robust_side_wall_fit_rejects_sparse_outliers_and_open_space():
     assert not fit(torch.full((1080,), 30.))[1][0]
 
 
+def test_recovery_adaptation_only_changes_commands_during_recovery():
+    from recovery.adaptation import RecoveryAdaptation
+
+    def constant_policy(mode, steer):
+        net = RecoveryNetwork().eval()
+        with torch.no_grad():
+            net.mode.weight.zero_()
+            net.mode.bias.fill_(-20.)
+            net.mode.bias[mode] = 20.
+            net.steering.weight.zero_()
+            net.steering.bias.fill_(steer)
+        return RecoveryPolicy(net)
+
+    correction = constant_policy(2, .4)
+    scan = torch.full((1, 1080), 30.)
+    for mode in (0, 2):
+        anchor = ReverseSteeringPolicy(constant_policy(mode, -.4), torch.zeros(3), RobustCorridorFeatures())
+        adapted = torch.jit.script(RecoveryAdaptation(anchor, correction, 'steering', .19, .025).eval())
+        with torch.inference_mode():
+            adapted.reset()
+            result = adapted(scan)
+        expected_steer = .48*torch.tanh(torch.tensor(.4 if mode==2 else -.4)).item()
+        assert float(result[0, 0]) == pytest.approx(expected_steer, abs=1.e-6)
+        assert bool(result[0, 1]<0.) == (mode==2)
+
+
 @pytest.mark.parametrize('mode', [0, 1, 2])
 def test_replace_forward_pace_preserves_reverse_layer_and_unscaled_commands(tmp_path, mode):
     net = RecoveryNetwork().eval()

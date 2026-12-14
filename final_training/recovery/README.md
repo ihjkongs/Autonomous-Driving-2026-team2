@@ -128,6 +128,26 @@ bash final_training/lab.sh train --name lab_fit_guided_02 --device cuda:0 --upda
 
 ## 용량과 결과 확인
 
+장시간 연구는 `recovery.supervise`가 개별 `lab.sh` 실행을 순서대로 관리한다. 연구실에서 이미 실행 중인 학습이나 평가가 없는지 확인한 뒤, 새 이름을 지정해 분리된 세션에서 시작한다.
+
+```bash
+name=lab_research_new
+out="$PWD/final_training/recovery_work/$name"
+mkdir -- "$out" && nohup setsid env PYTHONPATH="$PWD/final_training" \
+  "$HOME/venv/final/bin/python" -m recovery.supervise "$name" --hours 6 \
+  > "$out/supervisor.log" 2>&1 < /dev/null &
+cat "final_training/recovery_work/$name/STATUS.md"
+bash final_training/lab.sh stop "$name"
+```
+
+위 `stop`은 중지할 때만 실행한다. 작업 시작 시각의 절대 종료 선에서 30분을 빼고 시뮬레이션과 학습을 중지하며, 보고와 Git 푸시에 예약한다. 실행기는 유일한 세션 락을 잡고 GPU 학습을 하나씩 실행한다. 단계마다 새 출력 경로, `lab.sh` 사전 검사, 소프트웨어 공간 한도, 내부 중지 파일과 벽시계 제한을 사용한다. 학습이 멈추면 주기적으로 쓴 체크포인트를 보존한다. 새 학습은 기록된 가중치 초기화부터 진행한다.
+
+`STATUS.json`, `STATUS.md`, `supervisor.log`, `stages.jsonl`, `REPORT.md`는 실험 폴더 안에 기록한다. 연구 종료 시 추적 문서만 연구 브랜치로 푸시한다. test는 전체 고정 dev 및 지정한 강건성 검사를 모두 통과한 후보가 있을 때, 선택 내역을 `SELECTION.json`에 고정한 뒤 한 번만 실행한다. 별도 구조 및 상대차 평가는 기본 고정 dev 조건을 통과한 경우에 진행한다.
+
+새 후보는 기준 정책의 정상 조향을 사용한다. `steering`은 측벽 추정이 불확실한 후진 프레임에만 train 자료의 보조 GRU 조향을 적용한다. `clearance`는 보이는 측벽과 차체의 추정 여유로 후진 목표를 낮추며 크롤링 하한 0의 후보도 포함한다. `transition`은 보조 GRU의 정지·전진 판단을 결합하되 방향 전환은 시뮬레이터의 기존 제한기가 제어한다. 모델과 보정은 현재 LiDAR, 직전 선택 명령과 내부 상태를 사용한다. 지도·자세·미래 궤적은 추론 입력에 넣지 않는다.
+
+독립 강건성 평가는 시작 위치·방향·속도와 추가 LiDAR 잡음, PF 지연·응답 변화, 또는 별도 경로에 저장된 5–10cm 벽 이동을 각각 사용한다. 변동의 시드, 실제 초기 자세, PF 설정 및 지도 해시는 결과에 남는다. 상대차 탐지용 LiDAR 외형은 전체 충돌 차체와 별도로 적용된다.
+
 거리값은 float16, 시연은 압축 NPZ로 저장하며 전체 회차의 비압축 복제 캐시는 만들지 않는다.
 기본 출력 예산은 5GB이고, `--budget-gb`로 변경해도 최대 40GB까지만 허용한다.
 한도 접근 시 자동으로 자료를 지우지 않고 작업을 중단한다. 이 한도는 새 실험 출력에 대한 것이며,
