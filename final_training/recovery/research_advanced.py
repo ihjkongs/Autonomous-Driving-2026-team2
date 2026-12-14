@@ -31,6 +31,8 @@ def alternate_maps(source, output, count, seed):
             vertices = [(x0,top),(a,top),(a,high),(b,high),(b,top),(x1,top),
                         (x1,bot),(c,bot),(c,low),(d,low),(d,bot),(x0,bot)]
             radius = float(rng.uniform(.69,.81))
+            if min(math.dist(v, vertices[j-1]) for j, v in enumerate(vertices)) <= 2*radius+.06:
+                continue
             route, corners = rounded_loop(vertices,radius)
             base = np.zeros(shape,np.uint8)
             draw_tube(base,np.r_[route,route[:1]],float(rng.uniform(1.03,1.13)),md)

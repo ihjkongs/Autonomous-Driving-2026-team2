@@ -13,6 +13,7 @@ ANCHOR = policy(BASES['0.80'])
 PROFILES = (
     ('steering', .19, .025),
     ('clearance', .19, .025),
+    ('clearance', .00, .025),
     ('transition', .19, .025),
     ('clearance', .14, .045),
     ('clearance', .24, .020),
@@ -123,10 +124,10 @@ def run_plan(research, initial, bases):
         if research.work_end-time.time() < 780:
             break
         if number > 1:
-            if eligible:
+            stable = [v for v in fixed if v['complete']==42 and v['total']==42]
+            if stable:
                 from recovery.research_advanced import advanced_trial
-                advanced = advanced_trial(research, max(eligible, key=lambda item: rank(item[0]))[0]['path'],
-                                          number, structural_trials)
+                advanced = advanced_trial(research, max(stable, key=rank)['path'], number, structural_trials)
                 if advanced and research.work_end-time.time() < 780:
                     break
             winner = max(fixed, key=rank)['path'] if fixed else ANCHOR
@@ -145,7 +146,7 @@ def run_plan(research, initial, bases):
             continue
         warm_checkpoint = WORK/fit/'candidate/checkpoint.pt'
         trained = policy(fit)
-        profiles = PROFILES[:3] if number == 1 else (
+        profiles = PROFILES[:4] if number == 1 else (
             PROFILES[(number-1) % len(PROFILES)], PROFILES[(number+1) % len(PROFILES)])
         quick = []
         for i, (mode, floor, stop) in enumerate(profiles):

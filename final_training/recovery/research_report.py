@@ -35,7 +35,8 @@ def score(name, split='dev'):
         all_done.extend(done)
         groups[scenario] = dict(done=len(done), total=len(cases),
                                 mean=mean(r['seconds'] for r in done) if done else None,
-                                min_clearance=min((r['minimum_clearance_m'] for r in done), default=None))
+                                min_clearance=min((r['minimum_clearance_m'] for r in done), default=None),
+                                worst_clearance=min((r['minimum_clearance_m'] for r in cases), default=None))
     failed = [r for r in rows if r not in all_done]
     cap_groups = {(r['map'], r['branch'], r['scenario']): set() for r in rows}
     for r in rows:
@@ -106,7 +107,7 @@ def report(research, final=True):
         except (ValueError, OSError, KeyError):
             continue
     fixed = [s for s in outcomes if s['split']=='dev' and s['paired'] and s['total']==42
-             and not any('_stress' in s['name'] or '_wall' in s['name'] or '_alternate' in s['name'] for _ in [0])]
+             and not any(token in s['name'] for token in ('_stress', '_wall', '_alternate'))]
     fixed.sort(key=rank, reverse=True)
     best = fixed[0] if fixed else None
     research.best = best
