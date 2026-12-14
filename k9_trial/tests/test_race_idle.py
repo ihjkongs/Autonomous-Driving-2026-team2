@@ -84,11 +84,13 @@ def test_monitor_ready_with_zero_commands_and_no_prediction_or_recorder(monkeypa
     assert node.endpoints_ready() is True
 
 
-def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch):
+@pytest.mark.parametrize('deceleration', [7., 8.])
+def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch, deceleration):
     source = tmp_path/'session'
     source.mkdir()
     (source/'vesc.yaml').write_text('speed_to_erpm_gain: 3350.0\n')
-    state = dict(settings=str(source), ready=True, policy_sha256='frozen')
+    state = dict(settings=str(source), ready=True, policy_sha256='frozen', deceleration_mps2=deceleration,
+                 actual_parameters={'/agent_node': {'max_deceleration': deceleration}})
     monkeypatch.setattr(race, 'live_session', lambda: state)
     monkeypatch.setattr(Path, 'home', lambda: tmp_path)
     commands = []
@@ -96,5 +98,6 @@ def test_record_is_separate_and_uses_current_settings(tmp_path, monkeypatch):
     race.record()
     assert len(commands) == 1 and commands[0][:3] == ['ros2', 'bag', 'record']
     settings = next(tmp_path.glob('drive_k9_*_settings'))
+    assert '_a4_d%.0f_cpu_'%deceleration in settings.name
     assert (settings/'vesc.yaml').read_bytes() == (source/'vesc.yaml').read_bytes()
     assert '/scan' in commands[0] and '/agent/prediction' in commands[0]

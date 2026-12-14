@@ -55,6 +55,23 @@ def test_fixed_reference_launch_parameters():
     assert all('smooth' not in arg and 'G3' not in arg for arg in cmd)
 
 
+def test_d8_launch_changes_only_deceleration():
+    reference, trial = race.launch_command(), race.launch_command(8.)
+    assert [(a, b) for a, b in zip(reference, trial) if a != b] == [('max_deceleration:=7.0', 'max_deceleration:=8.0')]
+
+
+def test_d8_agent_check_is_explicit_and_reference_stays_7():
+    import yaml
+    params = yaml.safe_load((race.TRIAL/'configs/agent.yaml').read_text())['agent_node']['ros__parameters']
+    params.update(policy_file=str(k9_profile.POLICY), speed_limit=8., dry_run=False, max_deceleration=8.)
+    with pytest.raises(ValueError, match='max_deceleration'):
+        k9_profile.check_agent(params, 8.)
+    k9_profile.check_agent(params, 8., max_deceleration=8.)
+    params['max_acceleration'] = 5.
+    with pytest.raises(ValueError, match='max_acceleration'):
+        k9_profile.check_agent(params, 8., max_deceleration=8.)
+
+
 def test_driver_death_detected_even_if_ros2_launch_stays_alive(tmp_path):
     log = tmp_path/'launch.log'
     log.write_text('[vesc_driver_node-4] Connected to VESC\n')
@@ -145,7 +162,8 @@ def test_suspended_process_group_can_exit_without_kill9():
 
 @pytest.mark.parametrize('failure', [False, True])
 @pytest.mark.parametrize('stop_error', [False, True])
-def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, failure, stop_error):
+@pytest.mark.parametrize('deceleration', [7., 8.])
+def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, failure, stop_error, deceleration):
     home = tmp_path/'home'
     home.mkdir()
     local = tmp_path/'local'
@@ -162,6 +180,7 @@ def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, fail
     children = []
     def spawn(args, **kwargs):
         assert args[:2] == ['ros2', 'launch']
+        assert 'max_deceleration:=%.1f'%deceleration in args
         child = SimpleNamespace(pid=100, poll=lambda: 1 if failure else None)
         children.append(child)
         return child
@@ -188,15 +207,16 @@ def test_start_without_recording_and_finalize_launch(tmp_path, monkeypatch, fail
         if len(spins) == 2 and not failure:
             raise KeyboardInterrupt
     monkeypatch.setattr(race, 'monitor_type', lambda: (
-        SimpleNamespace(init=lambda: None, spin_once=spin, ok=lambda: True, shutdown=lambda: None), lambda: node))
+        SimpleNamespace(init=lambda: None, spin_once=spin, ok=lambda: True, shutdown=lambda: None), lambda deceleration: node))
     if failure:
         with pytest.raises(RuntimeError, match='주행 런치 종료'):
-            race.start()
+            race.start(deceleration)
     else:
-        race.start()
+        race.start(deceleration)
     assert len(children) == 1 and [c.pid for c in stopped] == [100]
     assert not list(home.glob('drive_k9_*'))
     state = json.loads((local/'race_session.json').read_text())
     assert state['ready'] is False
+    assert state['deceleration_mps2'] == deceleration
     assert Path(state['settings'], 'runtime.json').is_file()
     assert node.stop_calls == (1 if stop_error else 3)

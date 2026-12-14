@@ -7,6 +7,7 @@ case "$K9_RACE_ACTION" in
   help|--help)
     printf '%s\n' 'K9 원본 / CPU / 상한8 / 가속4 / 감속7 / ERPM3350 / ROS_DOMAIN_ID=2' \
       'bash k9_trial/race.sh start   # 주행 준비만 (대회용, 자동 녹화 없음)' \
+      'bash k9_trial/race.sh start-d8 # 감속만8로 올린 비교 시험 (기본 start는7 유지)' \
       'bash k9_trial/race.sh key     # 다른 SSH 창: L 출발 / S 정지' \
       'bash k9_trial/race.sh record  # 시험할 때만 별도 SSH 창에서 녹화' \
       'bash k9_trial/race.sh vesc    # USB·장치 경로·권한 확인, 모터 명령 없음' \
@@ -14,8 +15,8 @@ case "$K9_RACE_ACTION" in
     exit 0;;
   vesc|list)
     exec /usr/bin/python3 "$K9_RACE_ROOT/k9_trial/tools/race.py" "$K9_RACE_ACTION";;
-  start|key|record) ;;
-  *) echo '사용법: bash k9_trial/race.sh start|key|record|vesc|list' >&2; exit 2;;
+  start|start-d8|key|record) ;;
+  *) echo '사용법: bash k9_trial/race.sh start|start-d8|key|record|vesc|list' >&2; exit 2;;
 esac
 if [[ ${K9_RACE_CLEAN_ENV:-0} != 1 ]]; then
   exec env -i HOME="$HOME" USER="$(id -un)" LOGNAME="$(id -un)" \

@@ -133,7 +133,9 @@ def preflight():
     return receipt
 
 
-def launch_command():
+def launch_command(deceleration=7.):
+    if deceleration not in (7., 8.):
+        raise ValueError('허용 감속: 기준7 또는 시험8')
     return ['ros2', 'launch', 'f1tenth_stack', 'bringup_launch.py',
         'project_root:='+str(ROOT), 'agent_python:='+str(PYTHON),
         'agent_device:=cpu', 'agent_backend:=torchscript',
@@ -142,7 +144,7 @@ def launch_command():
         'vesc_config:='+str(TRIAL/'configs/vesc.yaml'),
         'sensors_config:='+str(TRIAL/'configs/sensors.yaml'),
         'mux_config:='+str(TRIAL/'configs/mux.yaml'),
-        'speed_limit:=8.0', 'max_acceleration:=4.0', 'max_deceleration:=7.0',
+        'speed_limit:=8.0', 'max_acceleration:=4.0', 'max_deceleration:=%.1f'%deceleration,
         'enable_agent:=true', 'enable_speed_limiter:=true',
         'left_turn_assist:=false', 'keyboard_control:=true', 'dry_run:=false']
 
@@ -199,8 +201,9 @@ def monitor_type():
     from k9_profile import POLICY, check_agent
 
     class Monitor(Node):
-        def __init__(self):
+        def __init__(self, deceleration=7.):
             super().__init__('k9_race_monitor_'+uuid.uuid4().hex[:8])
+            self.deceleration = deceleration
             self.received = {}
             self.counts = {}
             self.issue = None
@@ -212,7 +215,8 @@ def monitor_type():
                 self.create_subscription(VescStateStamped, '/sensors/core', self.core, qos_profile_sensor_data),
                 self.create_subscription(AckermannDriveStamped, '/drive', self.drive, qos_profile_sensor_data)]
             agent = yaml.safe_load((TRIAL/'configs/agent.yaml').read_text())['agent_node']['ros__parameters']
-            agent.update(device='cpu', speed_limit=CAP, dry_run=False, policy_file=str(POLICY))
+            agent.update(device='cpu', speed_limit=CAP, dry_run=False, policy_file=str(POLICY),
+                         max_deceleration=float(deceleration))
             vehicle = yaml.safe_load((TRIAL/'configs/vesc.yaml').read_text())['/**']['ros__parameters']
             self.expected = {'/agent_node': agent,
                 '/ackermann_to_vesc_node': {k: vehicle[k] for k in ('speed_to_erpm_gain', 'speed_to_erpm_offset', 'steering_angle_to_servo_gain', 'steering_angle_to_servo_offset')},
@@ -263,7 +267,7 @@ def monitor_type():
                     if type(actual.get(key)) is not type(expected) or actual[key] != expected:
                         raise RuntimeError('실제 설정 불일치: %s/%s=%r (기준 %r)'%(name, key, actual.get(key), expected))
                 if name == '/agent_node':
-                    check_agent(actual, CAP)
+                    check_agent(actual, CAP, max_deceleration=self.deceleration)
                 self.actual[name] = actual
 
         def stop(self):
@@ -295,7 +299,8 @@ def monitor_type():
     return rclpy, Monitor
 
 
-def start():
+def start(deceleration=7.):
+    command = launch_command(deceleration)
     LOCAL.mkdir(parents=True, exist_ok=True)
     with (LOCAL/'race.lock').open('w') as lock:
         try:
@@ -319,9 +324,9 @@ def start():
         for file in ('release.json', 'runtime_base.json'):
             shutil.copy2(TRIAL/file, settings/file)
         shutil.copy2(receipt, settings/'preflight.json')
-        command = launch_command()
         state = dict(pid=os.getpid(), boot_id=boot_id(), ready=False, bag=None, settings=str(settings),
                      cap_mps=CAP, requested_device=DEVICE, ros_domain_id=2,
+                     acceleration_mps2=4., deceleration_mps2=float(deceleration),
                      policy_sha256=json.loads(receipt.read_text())['policy_sha256'],
                      runtime_digest=json.loads(receipt.read_text())['runtime_digest'],
                      observed_agent_device_parameter=DEVICE,
@@ -344,7 +349,7 @@ def start():
         reason = 'operator_interrupt'
         try:
             rclpy.init()
-            node = Monitor()
+            node = Monitor(deceleration)
             with (settings/'launch.log').open('w') as launch_log:
                 launch = subprocess.Popen(command, cwd=str(ROOT), stdout=launch_log,
                     stderr=subprocess.STDOUT, start_new_session=True)
@@ -374,7 +379,7 @@ def start():
                             state.update(ready=True, updated_unix=time.time(), voltage=node.voltage,
                                          message_counts=node.counts, actual_parameters=node.actual)
                             save(session, state)
-                            say('[READY] VESC %.1fV · 라이다 수신 · K9 CPU · 8/4/7 · L 입력 대기'%node.voltage)
+                            say('[READY] VESC %.1fV · 라이다 수신 · K9 CPU · 상한8/가속4/감속%.0f · L 입력 대기'%(node.voltage, deceleration))
                             say('다른 SSH 창: bash k9_trial/race.sh key  →  L 출발 / S 정지')
                             say('녹화는 선택: 별도 SSH 창에서 bash k9_trial/race.sh record')
                         elif now-beginning > 10 and '/sensors/core' in missing:
@@ -417,7 +422,7 @@ def start():
             if rclpy.ok():
                 rclpy.shutdown()
             save(settings/'runtime.json', dict(state, profile='K9_A7_0039m', acceleration_mps2=4.,
-                 deceleration_mps2=7., limiter=True, physical_vehicle_validated=False))
+                 deceleration_mps2=float(deceleration), limiter=True, physical_vehicle_validated=False))
             say('[STOPPED] 주행 런치 종료. 별도 녹화 창은 Ctrl+C로 마쳐 주세요.')
             say('설정·런치 로그: '+str(settings))
 
@@ -433,7 +438,11 @@ def live_session():
 
 def record():
     state = live_session()
-    name = 'drive_k9_limit8_a4_d7_cpu_'+datetime.now().strftime('%Y%m%d_%H%M%S')
+    deceleration = state.get('deceleration_mps2', 7.)
+    actual = state.get('actual_parameters', {}).get('/agent_node', {}).get('max_deceleration', deceleration)
+    if deceleration not in (7., 8.) or actual != deceleration:
+        raise RuntimeError('기록용 감속 설정이 실제 주행과 다릅니다.')
+    name = ('drive_k9_limit8_a4_d%.0f_cpu_'%deceleration)+datetime.now().strftime('%Y%m%d_%H%M%S')
     bag = Path.home()/name
     settings = Path(str(bag)+'_settings')
     if bag.exists() or settings.exists():
@@ -442,7 +451,7 @@ def record():
     shutil.copytree(source, settings)
     save(settings/'runtime.json', dict(state, settings=str(settings), bag=str(bag),
          source_session_directory=str(source), recording_started_unix=time.time(),
-         profile='K9_A7_0039m', acceleration_mps2=4., deceleration_mps2=7., limiter=True,
+         profile='K9_A7_0039m', acceleration_mps2=4., deceleration_mps2=float(deceleration), limiter=True,
          physical_vehicle_validated=False))
     say('[RECORD] '+str(bag))
     say('이 창에서 녹화 시작·topic 구독 메시지를 확인한 뒤 키보드 창에서 L을 누르세요.')
@@ -460,10 +469,10 @@ def key():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=['start', 'key', 'record', 'vesc', 'list'])
+    p.add_argument('action', choices=['start', 'start-d8', 'key', 'record', 'vesc', 'list'])
     args = p.parse_args()
     previous_signals = {}
-    if args.action == 'start':
+    if args.action in ('start', 'start-d8'):
         def stop_signal(signum, frame):
             raise KeyboardInterrupt
         # Never leave a foreground supervisor suspended while its launch lives.
@@ -472,6 +481,8 @@ def main():
     try:
         if args.action == 'start':
             start()
+        elif args.action == 'start-d8':
+            start(8.)
         elif args.action == 'key':
             key()
         elif args.action == 'record':
@@ -480,7 +491,7 @@ def main():
             say('[OK] VESC USB 경로/권한: '+vesc_check())
             say('USB 확인 완료. VESC 실제 통신은 start의 /sensors/core 수신으로 확인합니다.')
         else:
-            bags = sorted((v for v in Path.home().glob('drive_k9_limit*_a4_d7_*')
+            bags = sorted((v for v in Path.home().glob('drive_k9_limit*_a4_d[78]_*')
                           if v.is_dir() and not v.name.endswith('_settings')), key=lambda v: v.stat().st_mtime, reverse=True)
             for bag in bags[:5]:
                 say(str(bag))
