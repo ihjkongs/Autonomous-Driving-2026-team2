@@ -73,6 +73,19 @@ def speed_peaks(name, split='dev', scenario=None):
     return peaks
 
 
+def cap_effect(name, split):
+    cap_frames = 0
+    pairs = collections.defaultdict(dict)
+    for row in rows_for(name, split):
+        with np.load(row['trace']) as z:
+            if 'control' in z:
+                c = z['control']
+                cap_frames += int(np.count_nonzero(c[:,2] > c[:,3]+1.e-6))
+            pairs[(row['map'], row['branch'], row['scenario'])][row['cap']] = z['trace'][:,4].copy()
+    matched = [p for p in pairs.values() if {6., 8.} <= p.keys()]
+    return cap_frames, sum(np.array_equal(p[6.],p[8.]) for p in matched), len(matched)
+
+
 def write_lap_times(research, trials):
     out = research.root/'lap_times.csv'
     tmp = out.with_suffix('.tmp')
@@ -176,13 +189,15 @@ def report(research, final=True):
         '정상 5랩 기준 평균은 각각 127.430초, 118.320초, 110.455초다. 0.80 기존 복구 5랩은 11/16이다.',
         '동일한 시작마다 6/8m/s 상한을 시험했으며 기본 전진 가속 4, 감속 7, 후진 가속 0.6m/s² 및 정지 후 방향 전환 조건을 사용했다.',
         '선택은 고정 dev 성공률을 우선하고 동일 성공률에서 완료 시간 평균을 비교한다. 복구 시간은 출발과 정지·후진·정상 경로 복귀를 포함한다.',
-        '', '| 실행 | 정상 성공 | 정상 평균 초 / 최소 여유 m | 복구 성공 | 복구 평균 초 / 최소 여유 m | 요청 / 제한 후 / 실제 최고 m/s |',
-        '| --- | --- | --- | --- | --- | --- |']
+        '', '| 실행 | 정상 성공 | 정상 평균 초 / 최소 여유 m | 복구 성공 | 복구 평균 초 / 최소 여유 m | 정상 요청 / 제한 후 / 실제 최고 m/s | 상한 작동 프레임 / 같은 실제 속도 쌍 |',
+        '| --- | --- | --- | --- | --- | --- | --- |']
     for s in outcomes:
         n, r = s['groups']['normal'], s['groups']['recovery']
         peaks = ' / '.join(display(x) for x in speed_peaks(s['name'], s['split'], 'normal'))
+        cut, same, total_pairs = cap_effect(s['name'], s['split'])
         detail.append(f'| `{s["name"]}` | {n["done"]}/{n["total"]} | {display(n["mean"])} / {display(n["min_clearance"])} | '
-                      f'{r["done"]}/{r["total"]} | {display(r["mean"])} / {display(r["min_clearance"])} | {peaks} |')
+                      f'{r["done"]}/{r["total"]} | {display(r["mean"])} / {display(r["min_clearance"])} | {peaks} | '
+                      f'{cut} / {same}/{total_pairs} |')
     if best:
         detail.extend(['', f'고정 dev 최상위 모델 `{best["path"]}`의 SHA256은 `{best["sha256"]}`.',
             f'기준 지도·정상 경로·분기 버전 SHA256 `{best["map_assets_sha256"]}`.'])
