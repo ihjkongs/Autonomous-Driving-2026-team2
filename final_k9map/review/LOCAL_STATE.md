@@ -475,3 +475,19 @@
 - 한 일: MORNING_BRIEF 갱신 시각, W009 승인 권장 시한(08:30, 실차 09:00 전 결과 확보) 추가
 - 변경 파일: `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 모르는 것: W009 승인 여부, 토큰 노출 대응(사용자 결정), Jetson 실제 동작
+
+## 2026-12-16 05:30 KST 사용자 승인 처리(05:21–05:28) + 루프 틱 21 (노트북 Claude)
+
+- 요청(05:21 사용자): "다음 작업 진행하자. 승인. 이후 작업도 계속 진행. 오전 11시까지는 기존처럼 자동화로 계속 뭔가 작업하면서 높은 성능의 모델을 만들도록."
+  - 해석: W009 승인. 11:00까지 다음 지시서를 승인본으로 계속 낸다. 토큰 재발급·공개 이력 정리는 이 말로 승인된 것으로 보지 않았다(되돌리기 어려운 작업, 사용자 결정으로 남김).
+- 한 일:
+  - W009 상태 줄 `승인(사용자, 2026-12-16 05:21 KST)`(커밋 46e9f70)
+  - `overlay/files/src/f1tenth/mzK_opp.py`: 학습 앞차 `wait`(`p_wait`, `at_rel` 7–40m, `trig` 3–5m), `drive_opp`의 `at_rel` 배치, `SETS['dev2']`(정지 차 s 15.2·21.6·27.5·39.0 + none·pp2·pp3·pp45·sg3a)(커밋 24a1a1c, 주석 시각 정정 3339450)
+    - 노트북 시험(시뮬 없음, scratchpad 사본): `p_wait` 0이면 기존 샘플러와 시드 2,000+500개에서 같음, `p_wait` 0.5 → wait 49%, `dev2` 작업 36개(운전자 2)
+  - `orders/W010_out_dagger_wait.md`(승인, 커밋 7b1c46c): B에서 이어서 DAgger 8회차(p_opp 0.6, p_wait 0.5, 시드 301700000대) → dev(D1 + dev2 2대) → C 판정(단독 + 2대 309941–42) → 기본 모델 규칙(gate2 통과 또는 완주 18 초과·벽 0·거짓 정지 0·D1 랩 ≤ 10.66초면 C)
+    - 가짜 결과 시험에서 선택 규칙 버그(벽 접촉 후보가 1등이면 선택 없음)를 찾아 벽 0 후보만 정렬하도록 고침. 기본 모델 규칙 네 경우 확인, bash -n 10블록 통과
+- pull(05:30): 새 보고 없음(마지막 W008). 연구실이 W009를 받았는지는 모름
+- 변경 파일: `orders/W009_out_cap_sweep.md`, `orders/W010_out_dagger_wait.md`(새), `overlay/files/src/f1tenth/mzK_opp.py`, `PLAN.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 미변경: Jetson, `k9_trial/`, `src/`, `deploy/` 등록 내용(기본 B 유지)
+- 다음: W011(빠른 교사 vmax 상향 → C 또는 B에서 DAgger) 초안·승인본 작성, W009·W010 보고 검토
+- 모르는 것: 연구실 수신 시각, W009·W010 결과, 토큰 노출 대응(사용자 결정), Jetson 실제 동작
