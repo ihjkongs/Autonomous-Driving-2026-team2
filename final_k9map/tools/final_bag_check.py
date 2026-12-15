@@ -17,6 +17,13 @@ Per bag it reports
             The car has no track position here, so a stretch is "straight-like" when |0.525 s average steer| <= 0.06 rad and
             command speed >= 1.5 m/s for >= 1.5 s (the sim uses the top straight by arc length). Compare bags with each
             other (e.g. the new model against a K9 bag on the same tape), not 1:1 with the sim numbers.
+  laps      lap times without a map: LiDAR scene recurrence. Each /scan becomes a 135-value descriptor (log range, every 8th
+            beam); a reference scene is taken 2-12 s after the car starts moving (tried every 0.5 s, the one whose revisits are
+            most clearly separated from look-alike places wins); passes = minima of the 0.5 s window distance to it; a lap is the
+            time between passes at that same place. Checked on qualifying bags against the scan-matched trajectory
+            (k9_847_vs_838_20261215): every lap within 0.08 s. Laps 1.4x longer or 0.7x shorter than the median are flagged
+            (stop, hand restart or a missed pass). separation < 2 means the reference scene was not distinctive: do not trust.
+            Times are seconds from the first message in the bag.
 No ROS needed. Nothing is written except --json.
 """
 import argparse, glob, json, os, sqlite3, struct, sys
@@ -99,13 +106,85 @@ def wobble(t, steer, speed):
                 f += state > 0
                 state = -1
         flips += f
-        passes.append(dict(t0=round(float(g[seg[0]] - t[0]), 2), dur_s=round(len(hp) / HZ, 2),
+        passes.append(dict(t0=round(float(g[seg[0]]), 2), dur_s=round(len(hp) / HZ, 2),
                            hp_rms=round(float(np.sqrt(np.mean(hp ** 2))), 5), v_mean=round(float(v[seg].mean()), 2)))
     if not H:
         return dict(n_pass=0)
     h = np.concatenate(H)
     return dict(n_pass=len(H), dur_s=round(dur, 2), hp_rms=round(float(np.sqrt(np.mean(h ** 2))), 5),
                 sign_rate=round(flips / dur, 3), passes=passes)
+
+
+def parse_scan_desc(b):
+    """LaserScan CDR -> 135-value descriptor log1p(clip(range, 0.05, 12))[::8] of the first 1080 beams."""
+    _, o = cdr_string(b, 4 + 8)
+    o = (o + 3) & ~3
+    o += 28
+    n = struct.unpack_from('<I', b, o)[0]
+    r = np.frombuffer(b, '<f4', min(n, 1080), o + 4).astype(np.float32)
+    r = np.nan_to_num(r, nan=12, posinf=12, neginf=0.05)
+    return np.log1p(np.clip(r, 0.05, 12))[::8]
+
+
+def window_dist(desc, ref, W=10, step=2):
+    n = len(desc)
+    out = np.zeros(n)
+    cnt = 0
+    for k in range(-W, W + 1, step):
+        if ref + k < 0 or ref + k >= n:
+            continue
+        d = np.full(n, np.nan)
+        lo, hi = max(0, -k), min(n, n - k)
+        d[lo:hi] = np.abs(desc[lo + k:hi + k] - desc[ref + k]).mean(1)
+        out += d
+        cnt += 1
+    return out / cnt
+
+
+def pass_minima(ts, dist, gap=2.0, pct=30):
+    ok = np.isfinite(dist)
+    thr = np.percentile(dist[ok], pct)
+    cand = np.flatnonzero(ok & (dist < thr))
+    P = []
+    for grp in np.split(cand, np.flatnonzero(np.diff(ts[cand]) > gap) + 1):
+        if len(grp):
+            P.append(grp[np.argmin(dist[grp])])
+    return np.array(P, int)
+
+
+def laps(ts, desc, v, ref_from=2.0, ref_span=10.0, ref_step=0.5):
+    mov = np.flatnonzero(v > 1.0)
+    if len(mov) < 200:
+        return dict(error='too little motion')
+    best = None
+    for tr in np.arange(ts[mov[0]] + ref_from, ts[mov[0]] + ref_from + ref_span, ref_step):
+        ref = int(np.argmin(np.abs(ts - tr)))
+        if v[ref] < 1.0:
+            continue
+        dist = window_dist(desc, ref)
+        dist[v < 0.5] = np.nan
+        P = pass_minima(ts, dist)
+        P = P[P != ref]
+        if len(P) < 2:
+            continue
+        d = np.sort(dist[P])
+        r = d[1:] / np.maximum(d[:-1], 1e-6)
+        k = int(np.argmax(r))
+        if k + 1 < 2:
+            continue
+        if best is None or r[k] > best[0]:
+            best = (r[k], ref, P[dist[P] <= d[k]], d[k], d[k + 1])
+    if best is None:
+        return dict(error='no recurring scene found (fewer than 2 laps?)')
+    sep, ref, P, lo, hi = best
+    pt = ts[np.sort(np.r_[ref, P])]
+    lt = np.diff(pt)
+    med = float(np.median(lt))
+    flags = ['%.1f-%.1f s: %.2f s (median x%.2f)' % (pt[i], pt[i + 1], lt[i], lt[i] / med)
+             for i in range(len(lt)) if lt[i] > 1.4 * med or lt[i] < 0.7 * med]
+    return dict(ref_t=round(float(ts[ref]), 2), separation=round(float(sep), 2), match_max=round(float(lo), 4),
+                next_nonmatch=round(float(hi), 4), pass_t=[round(float(x), 2) for x in pt],
+                lap_s=[round(float(x), 2) for x in lt], flags=flags)
 
 
 def check(bag):
@@ -115,7 +194,7 @@ def check(bag):
         return dict(bag=bag, error='no /drive messages')
     t = np.array([r[0] for r in d], float) * 1e-9
     sv = np.array([parse_drive(r[1]) for r in d], float)
-    t0 = t[0]
+    t0 = c.execute('select min(timestamp) from messages').fetchone()[0] * 1e-9
     steer, speed = sv[:, 0], sv[:, 1]
     run = speed > 0.3
     out = dict(bag=os.path.basename(os.path.normpath(bag)), duration_s=round(float(t[-1] - t0), 1),
@@ -156,7 +235,14 @@ def check(bag):
     out['closestop_status'] = status
     out['closestop_engaged'] = sum(1 for _, s in status if s == 'blocked_close')
     out['closestop_logs'] = stops
-    out['wobble'] = wobble(t, steer, speed)
+    out["wobble"] = wobble(t - t0, steer, speed)
+    sc = rows(c, '/scan')
+    if sc:
+        tsc = np.array([r[0] for r in sc], float) * 1e-9 - t0
+        desc = np.array([parse_scan_desc(r[1]) for r in sc])
+        out['laps'] = laps(tsc, desc, np.interp(tsc, t - t0, speed))
+    else:
+        out['laps'] = dict(error='no /scan messages')
     out['rosout_notes'] = notes[:30]
     return out
 
@@ -183,6 +269,17 @@ def show(r):
             w['hp_rms'], w['sign_rate'], w['n_pass'], w['dur_s']))
     else:
         print('  직선 흔들림: 직선 추정 구간 없음')
+    L = r['laps']
+    if 'error' in L:
+        print('  랩: 계산 못 함(%s)' % L['error'])
+    else:
+        lt = L['lap_s']
+        print('  랩(LiDAR 재방문, 기준 %.1f s, 구분 %.1f%s): %d랩 %s' % (
+            L['ref_t'], L['separation'], '' if L['separation'] >= 2 else ' 약함: 믿지 말 것', len(lt), ' '.join('%.2f' % x for x in lt)))
+        if lt:
+            print('    최소 %.2f / 중앙 %.2f / 최대 %.2f s' % (min(lt), float(np.median(lt)), max(lt)))
+        for f in L['flags']:
+            print('    확인: %s (정지·손으로 재출발·통과 놓침)' % f)
     for n in r['rosout_notes'][:8]:
         print('  log %s' % n)
 
