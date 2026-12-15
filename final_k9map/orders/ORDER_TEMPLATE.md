@@ -30,3 +30,5 @@
 AGENTS.md 8절 + 이 작업 고유 항목.
 
 ## 하지 않는 것
+
+- 자원 확인에 명령줄 전체를 출력하지 않는다. `ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8`처럼 `comm`만 쓴다(`cmd`·`args`·`/proc/*/cmdline`·환경변수 금지). 토큰이 보고서에 섞인다.

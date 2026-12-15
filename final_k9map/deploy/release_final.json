@@ -28,11 +28,21 @@
    "max_speed": 8.0,
    "min_speed": 1.0,
    "max_steer": 0.48,
-   "status": "W007 판정 통과(D1 5/5 랩 10.35초 여유 15.1cm, D2 24/24, TM6 6/6, 직선 진동 기준 초과 hp 0.063) · 2대 판정(W008) 전 · 앞차 학습 없음(W005b2 dev 2대 완주 4/28, 앞차 접촉 22): 앞차가 있으면 부적합",
+   "status": "단독 대체. 단독 판정 통과: D1 5/5 랩 10.35초 여유 15.1cm, D2 24/24, TM6 6/6. 앞차 학습 없음: 2대 4/40(앞차가 있으면 모두 접촉). 앞차가 있으면 쓰지 않는다",
+   "cap_max": 8.0
+  },
+  "B": {
+   "file": "final_k9map/deploy/models/final_out_B_S_r7.ts",
+   "sha256": "bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b",
+   "source": "final_k9map/lab/reports/W008_files/models/final_out_B_S_r7.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "기본 모델(2대 관문 미통과 최선 후보). 단독 판정 통과: D1 5/5 랩 10.35초 여유 15.4cm, D2 23/24, TM6 6/6. 2대(근접정지 켬) 18/40: 느린 앞차 3·4m/s와 5m/s 앞차는 완주, 서 있는 차 5종 전부와 TM 2m/s 앞차에서 접촉(2–5m/s). 직선 진동 X9의 1.6배",
    "cap_max": 8.0
   }
  },
- "default_model": null,
+ "default_model": "B",
  "notes": [
   {
    "t": "2026-12-16 00:20:23 KST",
@@ -45,6 +55,10 @@
   {
    "t": "2026-12-16 02:51:48 KST",
    "note": "A2 = W005c S_r7 (W007 judge seeds passed); registered before W008 so the car can run it if W008 is late; no default; register_from_lab after W008 updates status/default"
+  },
+  {
+   "t": "2026-12-16 03:07:43 KST",
+   "note": "register_from_lab: DEPLOY B best_effort_2car_failed"
   }
  ],
  "closestop": {

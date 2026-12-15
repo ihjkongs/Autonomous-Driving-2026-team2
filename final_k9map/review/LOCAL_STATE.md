@@ -370,3 +370,22 @@
 - 변경 파일: `deploy/release_final.json`(A2 추가, default null 유지), `deploy/models/final_out_A2_S_r7.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/FINAL_DAY.md`(0절 A2 등록, 1절 check A2), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 지시서, 배포 실행 코드(해시 대상), Jetson
 - 모르는 것: W008 결과와 W008이 개정판으로 실행됐는지, Jetson에서 A2 계산시간
+
+## 2026-12-16 03:13 KST 루프 틱 12 (노트북 Claude): W008 보고 검토, B 등록·기본 모델 B
+
+- 요청: 15분 루프(W008 보고가 오면 실차 후보 선택 규칙대로 B·A2 등록, 기본 모델, FINAL_DAY 수정)
+- pull 결과(03:06): 새 보고 `lab/reports/W008.md`(연구실 02:58 작성, 커밋 b98976e). 연구실은 02:39 개정판(커밋 3bee1bd)으로 실행했다.
+- W008 결과(판정 시드: 2대 309941–42 첫 사용, 2b 단독은 W007과 같은 judge 시드):
+  - 2b: W005b2 S_r7을 B로 보충(sha bd0f841a…, 계약 ok 속도 1.10–7.92). JUDGE_PASS B: D1 5/5 10.35초 여유 15.4cm, D2 23/24(TM 309913 s 16.1), TM6 6/6, hp 0.0652(판정 제외)
+  - 2대(40회): B@lidar·@none 완주 18 접촉 22, A2@lidar·@none 완주 4 접촉 36. 벽·정체·거짓 정지 0, 랩 손실 0. JUDGE2_PASS 없음 → `DEPLOY B best_effort_2car_failed`
+  - B 접촉: 정지 차 5종 20회 전부(아래 직선 s 5.9 2.5–3.4m/s, 첫 코너 출구 s 10.0 4.3–5.1m/s, 왼쪽 끝 회전부 출구 s 42.9 1.9–2.1m/s 정지 0.2초 작동 후) + TM slow2 2회(s 24.9, 2.3–3.0m/s). 근접 정지 켬/끔 결과 같음
+  - info_behind(판정 제외): 네 라벨 모두 뒤차가 우리를 침
+- 한 일:
+  - `register_from_lab.py` 다시 계산 → 연구실과 같은 `DEPLOY B best_effort_2car_failed`. `--apply`로 B 추가(`deploy/models/final_out_B_S_r7.ts`, 상한 8), default_model = B. 이어서 `freeze_final.py --status`로 B·A2 상태 문구를 읽기 쉽게 다시 적음
+  - 노트북 `preflight_final.py --model B --cap 8`: passed. 출력 속도 1.10–7.29, 조향 0.48, 근접 정지 자체시험 통과, 노트북 CPU p95 7.5ms(Jetson 아님)
+  - `deploy/FINAL_DAY.md` 03:11 개정: 0절 B 기본·A2 단독 대체, 1절 check B, 2절, 4.2 흔들림 문구, 4.3 서 있는 차 표·순서(상한 3부터), 4.4, 7절 상한
+  - `review/W008_review.md` 새 파일, `PLAN.md` W008 행 결과
+  - **보안:** 연구실 보고에 따르면 노트북 지시서 0단계 `ps -eo …,cmd` 출력에 VS Code 서버 `--connection-token`이 들어가 W005a2–W007 보고 커밋(9bf4006, 03fa980, 0538c96, 1746ff4, c49cfed)에 남았다. 저장소는 GitHub PUBLIC(gh로 확인). 현재 트리는 연구실이 가림. `AGENTS.md`(자원 규칙)와 `orders/ORDER_TEMPLATE.md`에 `comm`만 쓰라는 규칙 추가. 이력 정리·토큰 교체(VS Code 서버 재시작)는 사용자 결정으로 남김
+- 변경 파일: `deploy/release_final.json`, `deploy/models/final_out_B_S_r7.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/FINAL_DAY.md`, `review/W008_review.md`(새 파일), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`, `PLAN.md`, `AGENTS.md`, `orders/ORDER_TEMPLATE.md`
+- 바꾸지 않은 것: 끝난 지시서(W000–W008), 배포 실행 코드(해시 대상), git 이력, Jetson, 연구실 실행 폴더. 새 지시서 없음(연구실 대기)
+- 모르는 것: 실차에서 B가 서 있는 차에 닿는지와 상한별 차이, 경기 중 수동 S 정지 허용 여부, Jetson에서 B 계산시간, 토큰 노출 대응(사용자 결정)

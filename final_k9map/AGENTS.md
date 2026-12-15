@@ -62,6 +62,7 @@
 - **자원:** GPU는 `cuda:0`만 쓰고 CPU로 자동 전환하지 않는다. 시뮬 워커는 4개 이하(6코어 − 2), 학습 프로세스는 1개, GPU 프로세스당 2.5GB 이하로 한다. `OMP/OPENBLAS/MKL/NUMBA_NUM_THREADS=1`.
 - **저장공간:** `final_k9map_runs`와 `final_k9map_inputs`를 합쳐 15GB를 넘지 않는다. Windows 실제 볼륨 여유가 20GB 미만이면 새 작업을 시작하지 않는다. 자동 삭제는 하지 않는다.
 - **온도:** 측정할 수 있으면 CPU 85°C 이상에서 워커를 줄인다.
+- **보고에 넣는 출력(2026-12-16 03:12 KST 추가):** 프로세스 목록은 `ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8`처럼 명령 이름(`comm`)만 남긴다. 명령줄 전체(`cmd`, `args`, `/proc/*/cmdline`), 환경변수, 토큰·키는 보고서와 `lab/`에 넣지 않는다. 지난 지시서의 `ps … cmd` 줄도 `comm`으로 바꿔 실행한다(W005a2–W007 보고 커밋의 0단계 출력에 VS Code 서버 연결 토큰이 들어갔다).
 - **시드:** dev는 3011xx–3019xx, 판정은 3099xx를 쓴다. 판정 시드는 학습·dev·선택에 쓰지 않는다. 관문(`GATE.md`)과 선택 규칙은 결과를 보기 전에 고정한다.
 - **판정 대상:** 내보낸 TorchScript 그대로 판정한다. PyTorch 가중치로 판정하지 않는다.
 - **작업 종료 후:** 실행 폴더에서 `pkg/k9_knowhow_pkg`의 `sha256sum -c --quiet MANIFEST.sha256`으로 원본 파일이 바뀌지 않았는지 확인한다(새 파일은 허용).
