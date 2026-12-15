@@ -86,3 +86,58 @@
   - 교사선 직선의 곡률 물결(±0.14–0.18, 지도상 필요 없음)이 학생 직선 진동에 주는 영향
   - 연구실 Claude가 push 권한이 없어, 결과는 사용자가 VS Code 새 터미널에서 push해야 노트북이 본다.
 - 다음: 사용자가 연구실 Claude에 W004b→W005a2 한 줄 프롬프트를 넣는다. 노트북은 L-E(앞차 DAgger 코드)와 W005b를 쓴다.
+
+## 2026-12-16 00:22 KST 갱신 (Claude Code) — 앞차 코드·W005b, 판정 규칙, 근접 정지 개정, W007·W008, 실차 배포 사본
+- 정정: 직전 항목 제목의 "23:55"는 실제로는 23:45 무렵에 썼다. 이번 세션에서 코드·지시서에 미래 시각(12-16 00:10–01:05)을 적었다가 고쳤다(db6a0d4, a1b51c8, 48beeaf 이전 수정). 시각은 `date`로 확인한 뒤 적는다.
+- 요청: 사용자 귀가 후 작업 계속(12/15 23:33 "집에 옴"). 이후 사용자 메시지는 없다.
+- 변경(브랜치 `research/final-k9map-20261215`, push 70229b5):
+  - cc5e742·db6a0d4 (L-E): overlay `mzK_opp.py`(새 파일)
+    - 2대 drive, 교사 추종 속도 `FollowT`, 하네스 근접 정지 `priv`, 2대 점검·관문
+    - `mzK_dagger`에 `p_opp` 앞차 에피소드를 추가했다.
+  - 3588d20·a1b51c8: `orders/W005b_out_dagger_opp.md`(승인, 코드 db6a0d4)
+  - 48beeaf:
+    - `mzK_closestop.py`(새 파일, 근접 정지 규칙)
+    - `mzK_opp`: `stop='lidar'`, `wait`·`polite` 앞차, `SETS['judge2']`, `gate2`, `jobs ... STOP=lidar,none`
+    - `mzK_select judge`(W007 규칙, 23:59 고정)
+    - `tools/closestop_bag_replay.py`, `review/closestop_replay_20261216.md`
+  - fc5fe29:
+    - `orders/W007_out_judge.md`: 계약 → 판정 3099xx → 실차 TS를 `lab/reports/W007_files/models/`에
+    - `orders/W008_out_judge2.md`: 11시나리오 × PF·TM × 309941–42 × `lidar`/`none` → `gate2` → 실차 후보 선택. 둘 다 승인, 코드 48beeaf, overlay 21
+    - PLAN 1.2·3절
+  - 70229b5: `final_k9map/deploy/` 실차 배포 사본(L-D)
+    - `final.sh` / `tools/race_final.py`(`k9_trial/tools/race.py` 사본)
+    - `preflight_final.py`, `final_profile.py`, `freeze_final.py`
+    - 근접 정지 래퍼 `agent_closestop.{sh,py}`, `closestop_assist.py`
+    - `release_final.json`(K9ref만 등록, 기본 모델 없음)
+    - 실차 명령서 `FINAL_DAY.md`
+    - `final_k9map/.gitattributes`(`*.ts -text`)
+- 근접 정지 개정(bag 재생, 노트북, 주행 시뮬 없음):
+  - **직선 상자는 쓸 수 없다.** PLAN 초안(0.8m)과 0.5m 직선 상자 모두 예선 K9 단독 bag에서 느린 코너 정면 벽에 섰다. 220304에서 43회, 1.4–2.7m/s, 벽은 범퍼 앞 0.33–0.48m였다.
+  - **새 규칙:** 조향 원호를 따라 휜 0.5m·±0.15m 상자, 빔 8개 이상 × 3프레임, 속도 ≤ 2m/s일 때 정지
+    - K9 bag 6개(948초)에서 주행 중 짧은 정지 0회. 남은 것은 충돌 뒤 벽에 붙은 장면뿐이다.
+    - 조교차 0.5m 뒷면에서 정지, 1m·옆·45°·앞면에서는 서지 않음
+  - 실차 범퍼는 LiDAR 앞 0.22m, 시뮬은 0.13m다.
+- 배포 방식:
+  - 바꾸지 않은 노드(`src/`)의 left-assist 자리에 근접 정지를 넣는다. launch 인자 `agent_python:=final_k9map/deploy/agent_closestop.sh`로 켠다.
+  - `k9_trial/`·`src/`는 수정하지 않았다. 시작할 때 K9 runtime_base·configs 해시를 검사한다.
+- 검증(노트북):
+  - 판정 규칙(`judge`, `gate2`), 작업 생성(88개), 시나리오 위치, W007/W008 지시서의 셸·파이썬 조각을 가짜 입력으로 확인했다.
+  - `env_check` 기대 출력을 같은 명령으로 확인했다.
+  - `preflight_final`을 K9 파일로 실행해 통과했다(p95 10ms, 자체시험 통과).
+  - 가짜 노드로 래퍼 동작(정지·상태 발행·해제)을 확인했다.
+- **확인 못 한 것:** 2대 주행(`wait` 앞차, `stop='lidar'`)은 시뮬에서 돌려 보지 않았다. 배포 사본은 ROS·Jetson에서 실행해 보지 않았다.
+- 연구실 결과(push 1a752e6, 23:24 작성): W005a는 23:07–23:20에 10회차를 다 돌았다.
+  - 모든 회차의 빠른 점검이 0/6이었다. 교사와 같은 코너 출구에서 충돌했고 `choice null`이다.
+  - W004 교사 결함에서 예상한 결과이고, W004b가 이를 고친다.
+  - W004b·W005a2 결과는 아직 없다.
+- 바꾸지 않은 것: K 패키지 원본, k9_trial, src, Jetson, 연구실 실행 폴더
+- 모르는 것:
+  - W004b 교사가 통과하는지
+  - 본선 트랙 실차에서 근접 정지 오탐(본선 K9 계열 bag 없음)
+  - 실차 범퍼 위치 0.22m 실측
+  - W008 소요 시간
+  - `wait` 시나리오 시작 간격(`gap0`)은 결과에 기록된다.
+- 다음:
+  - 연구실 W004b → W005a2 → W005b → W007 → W008 결과를 검토하고, 지시서를 필요하면 고친다.
+  - W008 뒤 `freeze_final.py --add B=… --add A2=… --default …`로 모델을 등록하고 push한다.
+  - 사용자는 아침에 `FINAL_DAY.md` 1–4.1절(K9ref로 실행 경로와 근접 정지 바퀴 띄움 시험)을 먼저 할 수 있다.
