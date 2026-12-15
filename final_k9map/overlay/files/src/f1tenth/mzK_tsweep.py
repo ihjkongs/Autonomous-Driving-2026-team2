@@ -4,6 +4,11 @@ hj_tsim99da), plus an X9 baseline job and the fixed teacher selection rule of W0
   python mzK_tsweep.py jobs OUT.json COMBO PLANTS BASE_TEACHER.json 'GRID json' [X9=path.ts]
         GRID: {"path": {"tag": "/abs/line.npz", ...}, "fdec0": [...], "facc": [...], ...}; PLANTS comma list or 'all' (8 gate plants)
         tp = hj_tsim99da.tp_combo(base tp with path, COMBO, fdec0) then the other grid keys override (as 99d)
+        "plan": ["ep", "PF", "PF_Ku0.12"] (W004b) sets tp plan_plant: 'ep' = 'episode' (Teacher97 default: the speed plan uses
+        the episode plant's steering limit); a gate plant name = that plant's fixed k/b/Ku for every episode (one speed plan for
+        all plants; the steering inverse stays per episode); '_Ku0.12' / '_k1.25' / '_b-0.03' override single values
+        (Ku above the plant's = planned steering margin that grows with speed, straights keep vmax)
+        "var": {"name": {"gamma": 0.9, "plan": "ep"}, ...} (W004b): named override sets instead of a full product
   python mzK_tsweep.py pick OUT.json SCREEN.json [GATE.json PF10.json X9PF10.json]
         screen only (one file): rank = completions desc, then min clearance >= 3 cm, then PF lap; prints the ranking
         full (3 files after the screen): pass = 8 plants x 2 seeds x 3 laps all complete AND PF 10 laps x 2 seeds complete
@@ -19,6 +24,18 @@ import sys
 from pathlib import Path
 
 
+def _plan_plant(tag, H):
+    if tag == 'ep': return 'episode'
+    name, *mods = tag.split('_')
+    if name not in H.GATE: raise SystemExit('[STOP] unknown plan %r (ep or a gate plant name)' % tag)
+    pk = {k: float(H.GATE[name][k]) for k in ('k', 'b', 'Ku')}
+    for m in mods:
+        k = 'Ku' if m.startswith('Ku') else m[:1]
+        if k not in pk: raise SystemExit('[STOP] unknown plan override %r in %r' % (m, tag))
+        pk[k] = float(m[len(k):])
+    return pk
+
+
 def jobs(out, combo, plants, base, grid, x9=None):
     import hj_sim99da as S98
     import hj_tsim99da as T98
@@ -30,7 +47,10 @@ def jobs(out, combo, plants, base, grid, x9=None):
     for tag, path in paths.items():
         assert Path(path).is_file(), path
         for vals in itertools.product(*[grid[k] for k in keys]):
-            ov = dict(zip(keys, vals)); fd0 = ov.pop('fdec0', None)
+            ov = dict(zip(keys, vals))
+            if 'var' in ov: ov.update(grid['var'][ov['var']]); ov.pop('var')
+            fd0 = ov.pop('fdec0', None)
+            if 'plan' in ov: ov['plan_plant'] = _plan_plant(ov.pop('plan'), H)
             tp = T98.tp_combo(dict(tp0, path=str(path)), combo, fdec0=fd0); tp.update(ov)
             lab = tag + '_' + '_'.join(f'{k}{v}' for k, v in zip(keys, vals))
             for pn in plants:

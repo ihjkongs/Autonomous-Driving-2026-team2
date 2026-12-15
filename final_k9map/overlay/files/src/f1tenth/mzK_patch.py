@@ -9,8 +9,11 @@ ONLY the exact text replacements below (each pattern must occur exactly once, el
 module's own namespace. Windows per map are in WIN; on Q the window is (2, 13) and every patched function computes
 exactly what the original computes (checked in W004 step 1 by re-running W001's Q dev and comparing results).
 
-Out route (FinalIsland_20261215_out): the long bottom straight, sof >= 42.2 or sof <= 6.8 (about 15.5 m incl. a mild
-0.25 m S at sof 4-5.5). sof = hj_eval_qual88 centreline arc - 0.46 m, as in sim.sof.
+Out route (FinalIsland_20261215_out): the long bottom straight, sof >= 43.3 or sof <= 5.2 (about 12.8 m; Q window 11 m).
+W004b (2026-12-15 23:55 KST) narrowed it from 42.2 / 6.8: the old ends held the hairpin exit (line curvature 0.48 -> 0.16 1/m
+at sof 42.2-42.8) and the corner entry (0.18 -> 0.33 at sof 5.6-6.8), so the X9 baseline hp_rms was 0.066 (Q K9: 0.011).
+A pass is one time-contiguous run across sof 0 (>= 60 samples: >= 64 at 8 m/s). sof = hj_eval_qual88 centreline arc - 0.46 m,
+as in sim.sof.
 """
 import inspect
 import os
@@ -22,7 +25,7 @@ MAP = os.environ.get('MZK_MAP') or 'Qualifying_20261201'
 
 WIN = {
     'Qualifying_20261201': ((2., 13.),),
-    'FinalIsland_20261215_out': ((42.2, 1e9), (-1e9, 6.8)),
+    'FinalIsland_20261215_out': ((43.3, 1e9), (-1e9, 5.2)),
     'FinalIsland_20261215_sc': (),          # not used for training; no oscillation window
 }
 
