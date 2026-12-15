@@ -1,0 +1,6 @@
+B judge from W008 2b (judgeB/judge.json)
+B W007 True d1_lap 10.35 | @lidar False | @none False
+A2 W007 True d1_lap 10.35 | @lidar False | @none False
+BEST_EFFORT B done 18 n 40 contact 22 wall 0
+BEST_EFFORT A2 done 4 n 40 contact 36 wall 0
+DEPLOY B best_effort_2car_failed

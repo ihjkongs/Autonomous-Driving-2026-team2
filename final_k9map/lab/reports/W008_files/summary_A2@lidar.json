@@ -1,0 +1,796 @@
+[
+ {
+  "label": "PF|A2@lidar|none",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 10.35,
+  "minclr": 15.9,
+  "mingap": null,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|A2@lidar|slow2",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 16.2,
+  "mingap": 0.529,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 23.72,
+     "x": -8.47,
+     "y": 3.28,
+     "v": 5.41,
+     "gap": 0.54
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 23.42,
+     "x": -8.22,
+     "y": 3.12,
+     "v": 5.47,
+     "gap": 0.53
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|slow3",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 16.2,
+  "mingap": 0.52,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 28.01,
+     "x": -12.31,
+     "y": 5.16,
+     "v": 5.29,
+     "gap": 0.52
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 28.46,
+     "x": -12.73,
+     "y": 5.31,
+     "v": 5.25,
+     "gap": 0.52
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|slow4",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 14.2,
+  "mingap": 0.566,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 36.1,
+     "x": -15.69,
+     "y": 3.45,
+     "v": 4.35,
+     "gap": 0.61
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 36.9,
+     "x": -15.28,
+     "y": 3.07,
+     "v": 3.64,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|opp5",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 16.1,
+  "mingap": 0.551,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 20.13,
+     "x": -5.04,
+     "y": 3.36,
+     "v": 5.49,
+     "gap": 0.58
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 19.57,
+     "x": -4.64,
+     "y": 3.7,
+     "v": 5.23,
+     "gap": 0.55
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|w2str",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 43.5,
+  "mingap": 0.546,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 5.98,
+     "x": -2.04,
+     "y": 0.19,
+     "v": 5.58,
+     "gap": 0.55
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 5.96,
+     "x": -2.05,
+     "y": 0.18,
+     "v": 5.65,
+     "gap": 0.56
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|w5str",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 43.5,
+  "mingap": 0.546,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 5.98,
+     "x": -2.04,
+     "y": 0.19,
+     "v": 5.58,
+     "gap": 0.55
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 5.96,
+     "x": -2.05,
+     "y": 0.18,
+     "v": 5.65,
+     "gap": 0.56
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|w2cex",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 38.0,
+  "mingap": 0.484,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 10.04,
+     "x": 1.04,
+     "y": 1.94,
+     "v": 4.84,
+     "gap": 0.48
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 9.95,
+     "x": 1.02,
+     "y": 1.85,
+     "v": 4.96,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|w5cex",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 38.0,
+  "mingap": 0.484,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 10.04,
+     "x": 1.04,
+     "y": 1.94,
+     "v": 4.84,
+     "gap": 0.48
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 9.95,
+     "x": 1.02,
+     "y": 1.85,
+     "v": 4.96,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|w5hp",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 10.6,
+  "mingap": 0.383,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 25.68,
+     "x": -10.18,
+     "y": 4.23,
+     "v": 5.2,
+     "gap": 0.57
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 25.3,
+     "x": -9.85,
+     "y": 4.02,
+     "v": 5.37,
+     "gap": 0.56
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|A2@lidar|info_behind",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 15.9,
+  "mingap": 0.52,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 30.43,
+     "x": -14.67,
+     "y": 5.67,
+     "v": 4.53,
+     "gap": 0.52
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 30.9,
+     "x": -15.13,
+     "y": 5.72,
+     "v": 4.0,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|none",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 10.52,
+  "minclr": 15.1,
+  "mingap": null,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|A2@lidar|slow2",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 14.8,
+  "mingap": 0.562,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 24.24,
+     "x": -8.82,
+     "y": 3.67,
+     "v": 5.22,
+     "gap": 0.56
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 23.95,
+     "x": -8.6,
+     "y": 3.47,
+     "v": 5.34,
+     "gap": 0.58
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|slow3",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 14.5,
+  "mingap": 0.581,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 29.38,
+     "x": -13.64,
+     "y": 5.39,
+     "v": 5.3,
+     "gap": 0.58
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 29.17,
+     "x": -13.45,
+     "y": 5.29,
+     "v": 5.42,
+     "gap": 0.58
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|slow4",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 14.5,
+  "mingap": 0.576,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 36.56,
+     "x": -15.44,
+     "y": 3.28,
+     "v": 3.37,
+     "gap": 0.58
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 36.39,
+     "x": -15.43,
+     "y": 3.45,
+     "v": 3.45,
+     "gap": 0.6
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|opp5",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 10.8,
+  "mingap": 0.566,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 22.57,
+     "x": -7.39,
+     "y": 2.85,
+     "v": 4.82,
+     "gap": 0.57
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 22.55,
+     "x": -7.37,
+     "y": 2.97,
+     "v": 5.04,
+     "gap": 0.58
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|w2str",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 43.3,
+  "mingap": 0.538,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 6.0,
+     "x": -2.01,
+     "y": 0.14,
+     "v": 5.49,
+     "gap": 0.54
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 5.96,
+     "x": -2.05,
+     "y": 0.14,
+     "v": 5.22,
+     "gap": 0.58
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|w5str",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 43.3,
+  "mingap": 0.538,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 6.0,
+     "x": -2.01,
+     "y": 0.14,
+     "v": 5.49,
+     "gap": 0.54
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 5.96,
+     "x": -2.05,
+     "y": 0.14,
+     "v": 5.22,
+     "gap": 0.58
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|w2cex",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 33.3,
+  "mingap": 0.485,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 10.01,
+     "x": 0.9,
+     "y": 1.93,
+     "v": 5.51,
+     "gap": 0.49
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 9.96,
+     "x": 0.85,
+     "y": 1.87,
+     "v": 5.39,
+     "gap": 0.54
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|w5cex",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 33.3,
+  "mingap": 0.485,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 10.01,
+     "x": 0.9,
+     "y": 1.93,
+     "v": 5.51,
+     "gap": 0.49
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 9.96,
+     "x": 0.85,
+     "y": 1.87,
+     "v": 5.39,
+     "gap": 0.54
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|w5hp",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 14.5,
+  "mingap": 0.551,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 42.93,
+     "x": -15.93,
+     "y": -0.25,
+     "v": 3.42,
+     "gap": 0.61
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 42.99,
+     "x": -15.87,
+     "y": -0.25,
+     "v": 3.26,
+     "gap": 0.55
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|A2@lidar|info_behind",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 10.9,
+  "mingap": 0.529,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   null,
+   null
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 30.42,
+     "x": -14.66,
+     "y": 5.66,
+     "v": 5.03,
+     "gap": 0.53
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 30.89,
+     "x": -15.13,
+     "y": 5.67,
+     "v": 4.52,
+     "gap": 0.58
+    }
+   ]
+  ]
+ }
+]

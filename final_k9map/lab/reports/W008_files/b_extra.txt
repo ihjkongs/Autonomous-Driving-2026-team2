@@ -1,0 +1,5 @@
+CAND S_r7 done 22 n 28 contact 5 wall 1
+CAND S_r10 done 20 n 28 contact 6 wall 2
+CAND S_r9 done 19 n 28 contact 8 wall 1
+CAND S_r8 done 19 n 28 contact 9 wall 0
+BEXTRA /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts S_r7

@@ -1,0 +1,5 @@
+{"label": "PF|A2@lidar|slow3", "done": "0/1", "contact": 1, "wall": 0, "stalled": 0, "lap": null, "minclr": 16.2, "mingap": 0.522, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": [["collision_car", {"s": 28.46, "x": -12.73, "y": 5.31, "v": 5.25, "gap": 0.52}]]}
+{"label": "PF|A2@lidar|w2cex", "done": "0/1", "contact": 1, "wall": 0, "stalled": 0, "lap": null, "minclr": 38.0, "mingap": 0.484, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": [["collision_car", {"s": 10.04, "x": 1.04, "y": 1.94, "v": 4.84, "gap": 0.48}]]}
+{"label": "PF|A2@none|none", "done": "1/1", "contact": 0, "wall": 0, "stalled": 0, "lap": null, "minclr": 15.9, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": []}
+{"label": "PF|A2@none|w2str", "done": "0/1", "contact": 1, "wall": 0, "stalled": 0, "lap": null, "minclr": 45.0, "mingap": 0.546, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": [["collision_car", {"s": 5.98, "x": -2.04, "y": 0.19, "v": 5.58, "gap": 0.55}]]}
+wall 8

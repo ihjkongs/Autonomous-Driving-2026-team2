@@ -206,3 +206,16 @@
   - 결과: `JUDGE_PASS A2 X9f`
 - **5단계:** A2 TS 사본(sha 일치, max_speed 8). `MANIFEST_OK`
 - 보고: `reports/W007.md`
+
+## 2026-12-16 02:45–02:56 — W008 실행(커밋 `48beeaf`, 지시서 02:39 개정판, 실행 폴더 `~/projects/final_k9map_runs/W008`)
+
+- **0단계(02:45:09):** 조건을 모두 충족했다. W007 B none, A2 계약 True
+- **1–2단계:** stage `[OK]`, overlay 21. `env_check.txt`가 기대와 같다. `drivers.txt` A2 = W005c S_r7
+- **2b단계(02:45:42–02:50:05):** BEXTRA = W005b2 S_r7(기대와 같음). 계약 `ok`. 단독 판정 35회 → `JUDGE_PASS B`
+- **작동 확인(~02:50:23):** 88작업, 결과 4줄, Traceback 0
+- **3단계(02:50:32–02:54:33):** 4묶음 176회, 오류 0. `JUDGE2_PASS` 빈 값(B 18/40, A2 4/40)
+- **4단계(02:55:40):** `DEPLOY B best_effort_2car_failed`
+- **5단계:** `MANIFEST_OK`, 사본 2.6MB(B TS 포함)
+- **기타:** 0단계 `ps` 출력의 VS Code 서버 `--connection-token` 값이 W005a2–W007 보고로 push돼 있었다. lab 파일에서 `<REDACTED>`로 가렸다(이력에는 남음).
+- **판정:** 중단 기준에 해당하지 않는다. 사용자 지시 순서의 마지막 지시서다. 새 지시서를 기다린다.
+- 보고: `reports/W008.md`

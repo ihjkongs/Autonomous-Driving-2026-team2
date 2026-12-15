@@ -1,0 +1,1 @@
+A2=/home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger/dOut/ts/S_r7.ts
