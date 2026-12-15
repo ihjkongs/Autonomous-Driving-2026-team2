@@ -1,0 +1,6 @@
+out_d1_k9.jsonl 993901 collision laps 0 lap_times [] end_s 23.9 last_pose [-9.51, 3.22, 2.77] clr 0.0
+out_d1_k9.jsonl 993902 collision laps 0 lap_times [] end_s 23.9 last_pose [-9.53, 3.21, 2.75] clr 0.0
+out_d1_k9.jsonl 993903 collision laps 0 lap_times [] end_s 23.7 last_pose [-9.41, 3.12, 2.76] clr 0.0
+sc_d1_k9.jsonl 993901 collision laps 0 lap_times [] end_s 4.9 last_pose [-1.91, 0.2, 0.06] clr 0.0
+sc_d1_k9.jsonl 993902 collision laps 0 lap_times [] end_s 4.9 last_pose [-1.85, 0.16, 0.08] clr 0.0
+sc_d1_k9.jsonl 993903 collision laps 0 lap_times [] end_s 4.9 last_pose [-1.91, 0.2, 0.06] clr 0.0

@@ -1,0 +1,2 @@
+cp: cannot stat '/home/jiwonmoon/projects/final_k9map_runs/W001/out/bound_sc/path_g_c8_a4_d4.npz': No such file or directory
+cp: cannot stat '/home/jiwonmoon/projects/final_k9map_runs/W001/out/bound_sc/path_g_c8_a3_d4.npz': No such file or directory

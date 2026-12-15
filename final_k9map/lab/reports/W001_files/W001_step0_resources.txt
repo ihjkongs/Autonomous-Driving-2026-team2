@@ -1,0 +1,18 @@
+2026-12-15 22:44:13 KST
+ 22:44:13 up 1 day, 10:17,  1 user,  load average: 0.20, 0.14, 0.09
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.6Gi        27Gi        16Mi       2.6Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   15G  941G   2% /
+C:\             465G  354G  111G  77% /mnt/c
+pid, used_gpu_memory [MiB]
+    PID %CPU     ELAPSED CMD
+ 287592  1.7    03:15:12 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8
+ 185936  0.1    12:29:12 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 288353  0.1    03:13:48 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-js
+ 186111  0.0    12:29:09 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+    646  0.0  1-10:07:12 ./code tunnel --name team2-lab-wsl
+ 186067  0.0    12:29:10 /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d4
+ 287727  0.0    03:15:07 /home/jiwonmoon/.vscode-server/extensions/openai.chatgpt-26.1209.41427-linux-x64/bin/linux-x86_64/codex -c features.code_mode_host=true -c features.windows_sandbox_service=tru

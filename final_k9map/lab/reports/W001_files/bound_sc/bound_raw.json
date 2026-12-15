@@ -1,0 +1,78 @@
+{
+ "created": "2026-12-15 22:53:36",
+ "script": "mzK_boundK.py",
+ "map": "FinalIsland_20261215_sc",
+ "bound_module_file": "mzK_bound97b.py",
+ "bound_module_sha256": "ac98e97a4781b967beb9b1caad76b86c3c2cab88d10865c6f1282f80fa911be4",
+ "track": {
+  "centerline_m": 42.73,
+  "corridor_bad": 0,
+  "corridor_width_min_m": 0.09,
+  "corridor_width_median_m": 1.01,
+  "corridor_narrowest_xy": [
+   -2.59,
+   4.05
+  ],
+  "specks_1to5px": 8
+ },
+ "cases": [
+  {
+   "name": "g_c6_a2_d3",
+   "cls": "deployable",
+   "cap": 6.0,
+   "plant": "PF",
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "s": 1.07,
+   "acc": 2.0,
+   "dec": 3.0,
+   "lat": "gym",
+   "margin": 0.085,
+   "specks": true,
+   "vmax": 6.0,
+   "note": "98g grid cap 6 acc 2 dec 3; vehicle vmax min(s*cap, cap)",
+   "umax": 0.48,
+   "error": "Traceback (most recent call last):\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 498, in _job\n    try: return run_case(*a)\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 468, in run_case\n    T, nm, n0b, d = best; r['B0'] = dict(stats(d, V0), start=nm, starts=spread)\nTypeError: cannot unpack non-iterable NoneType object\n"
+  },
+  {
+   "name": "g_c8_a3_d4",
+   "cls": "deployable",
+   "cap": 8.0,
+   "plant": "PF",
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "s": 1.07,
+   "acc": 3.0,
+   "dec": 4.0,
+   "lat": "gym",
+   "margin": 0.085,
+   "specks": true,
+   "vmax": 8.0,
+   "note": "98g grid cap 8 acc 3 dec 4; vehicle vmax min(s*cap, cap)",
+   "umax": 0.48,
+   "error": "Traceback (most recent call last):\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 498, in _job\n    try: return run_case(*a)\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 468, in run_case\n    T, nm, n0b, d = best; r['B0'] = dict(stats(d, V0), start=nm, starts=spread)\nTypeError: cannot unpack non-iterable NoneType object\n"
+  },
+  {
+   "name": "g_c8_a4_d4",
+   "cls": "deployable",
+   "cap": 8.0,
+   "plant": "PF",
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "s": 1.07,
+   "acc": 4.0,
+   "dec": 4.0,
+   "lat": "gym",
+   "margin": 0.085,
+   "specks": true,
+   "vmax": 8.0,
+   "note": "98g grid cap 8 acc 4 dec 4; vehicle vmax min(s*cap, cap)",
+   "umax": 0.48,
+   "error": "Traceback (most recent call last):\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 498, in _job\n    try: return run_case(*a)\n  File \"/home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py\", line 468, in run_case\n    T, nm, n0b, d = best; r['B0'] = dict(stats(d, V0), start=nm, starts=spread)\nTypeError: cannot unpack non-iterable NoneType object\n"
+  }
+ ],
+ "wall_s": 21.7
+}

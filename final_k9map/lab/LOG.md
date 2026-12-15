@@ -26,3 +26,36 @@
 - 검증: `sha256sum -c final_k9map/transfer/k9_knowhow_pkg_261210.tar.gz.sha256`의 결과는 `OK`다.
   - SHA256: `a5d2c093053a79d13b6f6edf36c7fb9902283c2c66b51aa402cd8f423c5716c5`
   - 크기: 200,016,044 B
+
+## 2026-12-15 22:44 — W000 커밋, push 실패
+
+- 로컬 커밋: `d16abbf`(W000 기록, STATE, LOG)
+- `git pull --rebase`는 성공했다.
+- `git push`는 실패했다: `fatal: could not read Username for 'https://github.com': No such device or address`. 이 셸에는 HTTPS push 인증이 없다.
+
+## 2026-12-15 22:44–22:56 — W001 실행(커밋 `f56687e`, 실행 폴더 `~/projects/final_k9map_runs/W001`)
+
+- **0단계(22:44:08):** `COMMIT_OK`, `[OK] 연구실 WSL`, load 0.22. clone은 이미 했으므로 건너뛰었다.
+- **1단계:**
+  - 패키지 `sha256sum -c`의 결과는 `OK`다.
+  - `stage_job.sh W001 f56687ed9ef8caa3b7ba5c6dc129c0a1a5dd172a <inputs>/k9_knowhow_pkg_261210.tar.gz`의 결과는 `[OK]`, overlay 14다.
+- **2단계:**
+  - import 성공. `redirect.txt`는 기대 출력과 diff 결과가 같다.
+- **3단계:**
+  - K9 재내보내기의 max_abs_diff는 0.0이다.
+  - 재내보낸 파일의 SHA256은 `6bf4e201…`로 기준과 다르다. 메타데이터 경로 차이로 추정한다.
+- **4단계(22:45:04–22:53:05):**
+  - Q 하한 원본·mzK: 8/3/4 B1 12.59초
+  - 외곽 하한: 8/4/4 8.89, 8/3/4 9.095, 6/2/3 10.181초
+- **5단계(22:53:13–22:54:45):**
+  - Q D1 원본: 3/3, 12.18초, 5.79cm
+  - 지름길 하한: 3조합 모두 ERROR(`best is None`, 통로 최소 0.09m)
+- **6단계(22:54:51–22:56:09):**
+  - Q D1 mzK: 원본과 같다.
+  - K9를 새 지도에 그대로 넣으면 외곽 0/3(23.9초), 지름길 0/3(4.9초)이다.
+- **7단계:**
+  - `same_qbound` IDENTICAL, `same_q_d1` IDENTICAL, `MANIFEST_OK`
+  - 실행 폴더는 521MB다.
+  - 사본 복사에서 `bound_sc/path_*.npz`는 없어서 복사하지 못했다.
+- **판정:** 지름길 랩 하한을 뺀 모든 통과 기준을 충족했다. 중단 기준에는 해당하지 않았다.
+- 보고: `reports/W001.md`

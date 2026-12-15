@@ -1,0 +1,5 @@
+phase4 mid 2026-12-15 22:45:20
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.6Gi        25Gi        16Mi       3.2Gi        28Gi
+Swap:          8.0Gi          0B       8.0Gi
+ 22:45:20 up 1 day, 10:18,  1 user,  load average: 1.19, 0.40, 0.18

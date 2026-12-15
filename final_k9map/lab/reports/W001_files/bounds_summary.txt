@@ -1,0 +1,10 @@
+FinalIsland_20261215_out track {'centerline_m': 50.9, 'corridor_bad': 0, 'corridor_width_min_m': 0.595, 'corridor_width_median_m': 1.035, 'corridor_narrowest_xy': [-16.21, 1.79], 'specks_1to5px': 8} wall_s 479.3
+   g_c6_a2_d3 B0 9.934 B1 10.181 path_m 49.641 body_clr_min 0.1608 refpoint_edge_min 0.3163 wall_s 284.6
+   g_c8_a3_d4 B0 8.828 B1 9.095 path_m 49.643 body_clr_min 0.1608 refpoint_edge_min 0.3163 wall_s 280.0
+   g_c8_a4_d4 B0 8.66 B1 8.89 path_m 49.643 body_clr_min 0.1607 refpoint_edge_min 0.3163 wall_s 199.1
+FinalIsland_20261215_sc track {'centerline_m': 42.73, 'corridor_bad': 0, 'corridor_width_min_m': 0.09, 'corridor_width_median_m': 1.01, 'corridor_narrowest_xy': [-2.59, 4.05], 'specks_1to5px': 8} wall_s 21.7
+   g_c6_a2_d3 ERROR TypeError: cannot unpack non-iterable NoneType object
+   g_c8_a3_d4 ERROR TypeError: cannot unpack non-iterable NoneType object
+   g_c8_a4_d4 ERROR TypeError: cannot unpack non-iterable NoneType object
+Qualifying_20261201 track {'centerline_m': 57.99, 'corridor_bad': 0, 'corridor_width_min_m': 0.28, 'corridor_width_median_m': 0.815, 'corridor_narrowest_xy': [1.25, -2.39], 'specks_1to5px': 33} wall_s 383.9
+   g_c8_a3_d4 B0 12.567 B1 12.59 path_m 57.633 body_clr_min 0.0728 refpoint_edge_min 0.2348 wall_s 383.8

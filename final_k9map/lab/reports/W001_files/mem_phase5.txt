@@ -1,0 +1,10 @@
+phase5 mid 2026-12-15 22:53:15
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.3Gi        26Gi        16Mi       3.2Gi        28Gi
+Swap:          8.0Gi          0B       8.0Gi
+ 22:53:15 up 1 day, 10:26,  1 user,  load average: 1.58, 2.31, 1.37
+phase5 mid2 2026-12-15 22:53:45
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.2Gi        26Gi        16Mi       3.2Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+ 22:53:45 up 1 day, 10:27,  1 user,  load average: 2.29, 2.42, 1.44

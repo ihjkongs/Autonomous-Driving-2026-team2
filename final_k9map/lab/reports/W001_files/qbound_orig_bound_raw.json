@@ -1,0 +1,152 @@
+{
+ "created": "2026-12-15 22:51:30",
+ "script": "mzK_boundK.py",
+ "map": "Qualifying_20261201",
+ "bound_module_file": "hj_bound97b.py",
+ "bound_module_sha256": "eb2732009f749023ceeb4938f6289f043a94cd82a81947ea000fec14135ca530",
+ "track": {
+  "centerline_m": 57.99,
+  "corridor_bad": 0,
+  "corridor_width_min_m": 0.28,
+  "corridor_width_median_m": 0.815,
+  "corridor_narrowest_xy": [
+   1.25,
+   -2.39
+  ],
+  "specks_1to5px": 33
+ },
+ "cases": [
+  {
+   "name": "g_c8_a3_d4",
+   "cls": "deployable",
+   "cap": 8.0,
+   "plant": "PF",
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "s": 1.07,
+   "acc": 3.0,
+   "dec": 4.0,
+   "lat": "gym",
+   "margin": 0.085,
+   "specks": true,
+   "vmax": 8.0,
+   "note": "98g grid cap 8 acc 3 dec 4; vehicle vmax min(s*cap, cap)",
+   "umax": 0.48,
+   "req": 0.22999999999999998,
+   "corridor_bad": 0,
+   "B0_mincurv_lap_s": 12.945,
+   "B0_center_lap_s": 19.12,
+   "B0": {
+    "lap_s": 12.567,
+    "path_m": 58.86,
+    "v_mean": 4.683,
+    "v_max": 8.0,
+    "frac_time_accel_limited": 0.498,
+    "frac_time_brake_limited": 0.357,
+    "frac_time_at_vmax": 0.055,
+    "frac_time_lateral_limited": 0.215,
+    "corner_min_speeds": [
+     {
+      "s_path": 18.9,
+      "v": 2.76
+     },
+     {
+      "s_path": 24.29,
+      "v": 3.02
+     },
+     {
+      "s_path": 31.22,
+      "v": 2.21
+     },
+     {
+      "s_path": 50.82,
+      "v": 2.58
+     },
+     {
+      "s_path": 53.78,
+      "v": 2.43
+     },
+     {
+      "s_path": 57.68,
+      "v": 2.95
+     }
+    ],
+    "start": "mincurv",
+    "starts": [
+     [
+      "mincurv",
+      12.567
+     ],
+     [
+      "center",
+      12.591
+     ]
+    ],
+    "body_clearance_min_m": 0.0536
+   },
+   "B1": {
+    "lap_s": 12.59,
+    "path_m": 57.633,
+    "v_mean": 4.578,
+    "v_max": 8.0,
+    "frac_time_accel_limited": 0.474,
+    "frac_time_brake_limited": 0.355,
+    "frac_time_at_vmax": 0.036,
+    "frac_time_lateral_limited": 0.322,
+    "corner_min_speeds": [
+     {
+      "s_path": 17.67,
+      "v": 2.15
+     },
+     {
+      "s_path": 23.38,
+      "v": 2.77
+     },
+     {
+      "s_path": 29.87,
+      "v": 2.45
+     },
+     {
+      "s_path": 48.92,
+      "v": 2.27
+     },
+     {
+      "s_path": 52.81,
+      "v": 2.36
+     },
+     {
+      "s_path": 56.52,
+      "v": 2.71
+     }
+    ],
+    "body_clearance_min_m": 0.0728,
+    "refpoint_edge_min_m": 0.2348,
+    "start": "sigmoid_from_mincurv",
+    "candidates": [
+     [
+      "sigmoid_from_mincurv",
+      12.59
+     ],
+     [
+      "spline_from_mincurv",
+      13.374
+     ],
+     [
+      "B0_line",
+      17.827
+     ]
+    ]
+   },
+   "B2": {
+    "lap_s": null,
+    "profile_lap_s": NaN,
+    "max_constraint_violation": NaN,
+    "check_sim_lap_s": NaN,
+    "check_overspeed": NaN
+   },
+   "wall_s": 383.8
+  }
+ ],
+ "wall_s": 383.9
+}

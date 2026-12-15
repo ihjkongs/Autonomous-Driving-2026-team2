@@ -1,0 +1,5 @@
+sitecustomize /home/jiwonmoon/projects/final_k9map_runs/W001/pkg/k9_knowhow_pkg/files/src/f1tenth/sitecustomize.py
+- hj_eval_qual86.py Qualifying_20261201 Qualifying_20261201 386 57.99 hj_bound97b.py False
+Qualifying_20261201 mzK_eval_qual86.py Qualifying_20261201 Qualifying_20261201 386 57.99 mzK_bound97b.py False
+FinalIsland_20261215_out mzK_eval_qual86.py FinalIsland_20261215_out FinalIsland_20261215_out 340 50.9 mzK_bound97b.py True
+FinalIsland_20261215_sc mzK_eval_qual86.py FinalIsland_20261215_sc FinalIsland_20261215_sc 284 42.73 mzK_bound97b.py True
