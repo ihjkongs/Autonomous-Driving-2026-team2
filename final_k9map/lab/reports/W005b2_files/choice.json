@@ -1,0 +1,9 @@
+{
+ "stage": "no_opp_pass",
+ "choice": null,
+ "choice_osc": null,
+ "note": "D1_RANKING [] (all S_r failed only on hp_rms); rank_used.json RANK_MODE osc_fallback [S_r7, S_r8, S_r10, S_r9]; mzK_opp gate OPP_PASS empty -> TOP empty. Per W005b2 step 6: D2/TM6 skipped, choice null; choice_osc not computed because its block needs an S_r in opp_pass. Written by the lab, not by mzK_select.",
+ "rank_file": "out/dev/rank_d1.json",
+ "rank_used_file": "out/dev/rank_used.json",
+ "gate_file": "out/opp/dev_gate.json"
+}

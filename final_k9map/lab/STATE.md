@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 01:48 KST, 연구실 WSL Claude
+갱신: 2026-12-16 02:33 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | W005c 01:44 종료(선택 없음 — D1 3/3이나 직선 진동만 한계 초과). 다음은 W005b2(승인) → W007 → W008. 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 실행 중 작업 | W005b2 02:32 종료(choice null — 2대 관문 통과 0). 다음은 W007(승인, B 없음 → A2·X9f 판정) → W008. 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 107G(df, 00:28). `final_k9map_runs` 2.2GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), 모두 MANIFEST_OK, 합계 약 4.1GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), 모두 MANIFEST_OK, 합계 4.8GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -26,6 +26,7 @@
 | W005a2 | 완료 00:52(중단 기준 해당 없음). **choice null**(빠른 점검 전부 완주한 회차 없음, S_r9·S_r10 D1 0/3) | `reports/W005a2.md`, `reports/W005a2_files/` |
 | W005b | **중단 00:54(2단계).** A2 선택 규칙 4단계가 모두 비어 `[STOP] no W005a2 student`. 시뮬·학습 없음 | `reports/W005b.md`, `reports/W005b_files/` |
 | W005c | 완료 01:44(중단 기준 해당 없음). 교사 Ku12v6(vmax 6) `passed`. 학생 D1 3/3이나 hp만 초과 → 선택 없음 | `reports/W005c.md`, `reports/W005c_files/` |
+| W005b2 | 완료 02:32(중단 기준 해당 없음). A2 = W005c S_r7. 2대 관문 통과 0(최고 S_r7 22/28) → choice·choice_osc null | `reports/W005b2.md`, `reports/W005b2_files/` |
 
 ## W001 핵심 숫자
 
@@ -88,3 +89,11 @@
 - D1(S_r7–S_r10): 모두 3/3, 10.35–10.38초, 여유 12.5–15.2cm, 반전율 3.5. hp_rms 0.0633–0.0655 > 0.0603 → `D1_RANKING []`, 선택 없음
 - 자원: GPU used 최대 1946MiB, RAM used 최대 4144MiB
 - W005b2 A2는 진동 대체 규칙으로 S_r7(10.35초)이 될 것으로 보인다.
+
+## W005b2 핵심 숫자
+
+- A2 = W005c S_r7(진동 대체 첫 번째). 작동 확인 통과. 교사 2대 점검 T 28/28, 접촉 0 → `OPP_PASS T`
+- 앞차 DAgger 10회차(01:48:31–02:23:22), 회차당 139–278초. 빠른 점검 10회차 모두 6/6. `+opp` 앞차 접촉 비율 r1–r4 63–83% → r6–r10 8–38%
+- 단독 D1: S_r7–S_r10·A2 모두 3/3, 10.35–10.42초. hp 0.0633–0.0660 > 0.0603 → osc_fallback 순위
+- 2대 dev: S_r7 22/28(접촉 5), S_r10 20/28, S_r8·S_r9 19/28, A2 4/28(접촉 22) → 통과 0, choice·choice_osc null
+- 자원: GPU used 최대 1946MiB, RAM used 최대 4975MiB

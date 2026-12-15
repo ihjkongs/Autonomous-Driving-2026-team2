@@ -1,0 +1,1 @@
+{"outcome": "collision_car", "rows": 256, "opp": {"kind": "pp", "v": 2.88, "alat": 3.0, "frac": 0.304, "lat": 0.0, "shape": "dr", "shape_used": {"L": 0.4549272736235367, "W": 0.21890093777085284, "dx": -0.02813259661150659, "Wf": 0.2674221898689573}}, "contact": true, "n_stop": 1, "mingap": 0.566, "follow_lim_frac": 0.531, "progress_m": 28.5, "tb": null}

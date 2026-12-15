@@ -1,0 +1,113 @@
+{
+ "stage": "d1",
+ "osc": {
+  "source": "/home/jiwonmoon/projects/final_k9map_runs/W004b/out/dev/base_d1.jsonl",
+  "label": "X9",
+  "x9_hp_rms": 0.0402,
+  "x9_sign_rate": 7.138,
+  "hp_limit": 0.0603,
+  "sign_limit": 10.707,
+  "x9_d1": "3/3",
+  "x9_lap": 14.73
+ },
+ "d1_ranking": [
+  "S_r7",
+  "S_r8",
+  "S_r10",
+  "S_r9"
+ ],
+ "rows": [
+  {
+   "label": "A2",
+   "combo": "K9",
+   "d1": "3/3",
+   "d1_lap": 10.35,
+   "d1_clr": 15.15,
+   "d1_step_clr": 15.53,
+   "d1_audit": [],
+   "hp_rms": 0.06331,
+   "sign_rate": 3.577,
+   "alat_p99": 17.17,
+   "vmax": 6.11,
+   "d1_fail": [],
+   "d1_qualified": false,
+   "d1_why": [
+    "hp 0.06331 > 0.0603"
+   ]
+  },
+  {
+   "label": "S_r10",
+   "combo": "K9",
+   "d1": "3/3",
+   "d1_lap": 10.4,
+   "d1_clr": 15.14,
+   "d1_step_clr": 15.43,
+   "d1_audit": [],
+   "hp_rms": 0.06366,
+   "sign_rate": 3.642,
+   "alat_p99": 16.78,
+   "vmax": 6.11,
+   "d1_fail": [],
+   "d1_qualified": false,
+   "d1_why": [
+    "hp 0.06366 > 0.0603"
+   ]
+  },
+  {
+   "label": "S_r7",
+   "combo": "K9",
+   "d1": "3/3",
+   "d1_lap": 10.35,
+   "d1_clr": 15.17,
+   "d1_step_clr": 15.21,
+   "d1_audit": [],
+   "hp_rms": 0.06546,
+   "sign_rate": 3.766,
+   "alat_p99": 17.0,
+   "vmax": 6.15,
+   "d1_fail": [],
+   "d1_qualified": false,
+   "d1_why": [
+    "hp 0.06546 > 0.0603"
+   ]
+  },
+  {
+   "label": "S_r8",
+   "combo": "K9",
+   "d1": "3/3",
+   "d1_lap": 10.38,
+   "d1_clr": 15.93,
+   "d1_step_clr": 16.15,
+   "d1_audit": [],
+   "hp_rms": 0.06599,
+   "sign_rate": 3.636,
+   "alat_p99": 16.67,
+   "vmax": 6.11,
+   "d1_fail": [],
+   "d1_qualified": false,
+   "d1_why": [
+    "hp 0.06599 > 0.0603"
+   ]
+  },
+  {
+   "label": "S_r9",
+   "combo": "K9",
+   "d1": "3/3",
+   "d1_lap": 10.42,
+   "d1_clr": 14.33,
+   "d1_step_clr": 14.45,
+   "d1_audit": [],
+   "hp_rms": 0.06429,
+   "sign_rate": 4.058,
+   "alat_p99": 16.36,
+   "vmax": 6.07,
+   "d1_fail": [],
+   "d1_qualified": false,
+   "d1_why": [
+    "hp 0.06429 > 0.0603"
+   ]
+  }
+ ],
+ "mode": "osc_fallback",
+ "hp_fallback_cap": 0.1005
+}

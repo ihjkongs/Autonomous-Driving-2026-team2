@@ -1,0 +1,1 @@
+FinalIsland_20261215_out /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger (8.0, 4.0, 4.0) {'braking': 2.0, 'reaction': 0.6, 'standstill': 0.8, 'car_len': 0.57, 'horizon': 9.0, 'lat_max': 0.7, 'floor': 1.1} ((43.3, 1000000000.0), (-1000000000.0, 5.2))

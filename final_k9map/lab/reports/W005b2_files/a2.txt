@@ -1,0 +1,5 @@
+A2LABEL S_r7 d1_osc_only_first
+A2PT /home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger/dOut/students/S_r7.pt
+A2TS /home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger/dOut/ts/S_r7.ts
+2a28c18194d2d7a9da13a215bd083734619248cb302443d0ef8bbc72cba2df29  /home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger/dOut/students/S_r7.pt
+f2510afb94b5614a2d0dd58401ae2c0e60955ee177ec777d6e337b5126011cdb  /home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger/dOut/ts/S_r7.ts
