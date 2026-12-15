@@ -271,3 +271,9 @@
 - **5단계(07:08:49):** `MANIFEST_OK`, 실행 폴더 538MB, 사본 256KB
 - 판정 시드 안 씀. 보고: `reports/W012.md`. 다음은 W011c(선행 조건 `W012.md`)
 
+## 2026-12-16 07:11– — W011c 실행 중(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W011c`)
+
+- **0단계(07:11:37):** 조건 모두 충족(`COMMIT_OK`, `TOOLS_SAME`, `ladder_level.sh` sha `8373b0ec…22a8` 일치, `W011.md`·`W011b.md`·`W012.md` 있음, W011·W011b `NOT_RUNNING`, W011 입력 파일 모두 있음, 07:11 < 09:00, GPU 계산 프로세스 0)
+- **1–2단계(07:11–07:12):** stage `[OK]`, overlay 21. `env_check.txt`는 W011과 경로만 다름. `W011C_LADDER 6.5:Ku12v65 7.0:Ku12v70 7.5:Ku12v75 8.0:Ku12v80`, `REF B PREV B None 10.35`, B sha 일치, `EXTRA0 6 dirs [60, 60, 60, 60, 60, 60] episodes`, `OUTF` = `W011c_files`
+- **3단계:** 사다리 07:12:13 시작(PID 447580). 첫 줄 `LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 0900 gpu_frac 0.279 seed0 301500000 tm_share 0.7 tm_w 1.0 init0 …/W011/out/dagger/dL65/ts/S_r4.ts extra0 [6개]`. 연구실 감시(1분 자원 기록, DAgger 45분 STOP, 단계 결과 push, 200분 상한 10:32)
+
