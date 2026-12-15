@@ -643,3 +643,12 @@
 - 미변경: Jetson, `deploy/`(동결 파일 포함), 근접 정지 패치 미적용, `k9_trial/`, `src/`, ladder.py·w011_ladder.sh·ladder_level.sh, 실행 중 지시서 없음(W011c 끝난 뒤 수정)
 - 연구실 예상 순서: W014(~08:00–08:40) → W011d(~08:40–10:10, 09:30 뒤 새 단계 없음) → W013(~10:10–11:35)
 - 모르는 것: W014 결과(사전 감속의 접촉 감소·거짓 감속), 본선 빠른 주행에서의 사전 감속 거짓 작동, W011d 6.5 통과 여부, 근접 정지 1.0m 승인 여부(07:22 질문, 답 없음), 경기 시작 시각
+
+## 2026-12-16 08:01 KST — 31회차 이어서: 사전 감속 실차 노드 패치(적용 안 함)(노트북)
+
+- 연구실: W014 07:54 0단계 조건 충족, 07:55 시뮬 시작(lab/LOG.md). 보고 아직 없음.
+- 한 일(ee95f07): `review/approach_slow_deploy.patch`(지금 저장소에 git apply --check 통과), `review/approach_slow_deploy_after_gap10.patch`(closestop_gap10.patch 뒤), 설명 `review/approach_slow_20261216.md`. 내용: CloseStopAssist 안에서 mzK_approach.ApproachSlow(bumper 0.22) 실행, 상한 < 모델 속도면 목표 속도·SpeedLimiter.speed를 상한으로(시뮬 SlowWrap과 같음), 상태 slow_car, 작동 경고 로그, 동결 목록에 mzK_approach.py, release_final.json approach 항목, preflight 사전 감속 자체시험, final_bag_check approach_slow_engaged.
+- 확인(scratchpad apd, torch210 파이썬, ROS 없음): 기존 근접 정지 자체시험 그대로, 3m 앞 차 5m/s → 5.0, 5.0, 3.77, 3.77·제한기 3.77·slow_car, 빈 트랙·3m 가로 벽·옆 0.45m 차 그대로. gap10과 같이 적용해도 통과(0.90m 정지 포함). 노드 속도 경로 모의(실제 SpeedLimiter 4/7·3/8, 미끄러짐 없음): 2.7–6.5m/s, 2–5m 앞 서 있는 차 → 없으면 모두 접촉, 있으면 간격 0.25–0.30m 정지(지연 0.15초 0.17–0.20m). update 0.105ms 중앙값.
+- MORNING_BRIEF 머리·1·3·7절 갱신.
+- 미변경: 저장소 deploy/ 동결 파일(패치는 review/에만), Jetson, k9_trial/, src/, 지시서
+- 모르는 것: W014 결과, 본선 빠른 주행 거짓 감속, 실차 제동 거리, 사용자 승인(근접 정지 1.0m, 사전 감속 배포)
