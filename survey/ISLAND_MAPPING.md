@@ -1,110 +1,95 @@
-# 아일랜드·지름길 지도 수집 — 동시 방향키 조종
+# 아일랜드·지름길 지도 수집 — SSH 방향키 조종
 
-2026-12-15. 지름길을 매 랩 자유롭게 사용할 수 있는 새 본선 코스의 **전체 벽과 두 경로를 기록**한다. 지도 수집·재구성은 이 세션에서 진행하고, 본선 학습은 연구실 WSL에서 별도로 수행한다.
+2026-12-15. **조종도 Jetson SSH 터미널 안에서 한다.** `survey/run.sh control`은 브라우저나 포트 전달 없이 터미널 방향키를 읽는다. 이전 브라우저 안내는 이 문서로 대체한다.
 
-브라우저가 실제 `keydown`/`keyup`을 받아 ↑+← 같은 동시 입력을 전달한다. SSH 터미널의 일반 키 입력만으로는 키 해제를 정확히 알 수 없으므로, **노트북 브라우저의 조종 영역에서** 조작한다. Jetson에는 추가 pip 패키지나 GUI 설치가 필요 없다.
+## 조작 방식
 
-## 조작
+앞뒤 속도와 좌우 조향을 독립적으로 유지한다. **↑로 전진한 상태에서 ←를 추가하면 전진 속도를 유지하며 좌회전**한다. 반대로 ←로 조향을 먼저 정하고 ↑로 전진해도 된다.
 
 | 입력 | 동작 |
 |---|---|
-| ↑ | 저속 전진, 기본 최대 0.5m/s |
-| ↓ | 저속 후진, 최대 0.3m/s |
-| ↑+← / ↑+→ | 전진하며 좌회전 / 우회전 |
-| ↓+← / ↓+→ | 앞바퀴를 해당 방향으로 꺾어 후진; 차 뒷부분의 이동 방향은 전진 때와 다름 |
-| ← / → | 누르는 동안 조향각 증가, 최대 ±0.45rad |
-| 좌우 키 해제 | 조향을 서서히 중앙으로 복귀 |
-| 앞뒤 키 해제 | 속도 명령을 즉시 0으로 변경 |
-| S 또는 Space | 정지. 누른 키를 놓은 뒤 새로 눌러야 재출발 |
-| L | 혼합 모드에서만 Model5 자율주행으로 전환 |
+| ↑ | 전진 목표 설정, 기본 최대 0.5m/s. 조향 목표 유지 |
+| ↓ | 후진 목표 설정, 최대 0.3m/s. 조향 목표 유지 |
+| ← / → | 조향 목표를 0.04rad(약2.3도)씩 좌/우 조절. 속도 유지 |
+| C | 조향 목표를 중앙으로. 속도 유지 |
+| S / Space | 정지하고 조향 중앙. 키를 놓은 뒤 새로 조작 |
+| L | 혼합 모드에서 정지 후 Model5 자율주행으로 전환 |
+| Q / Ctrl+C | 정지 후 조종 프로그램 종료 |
 
-수동 전환 시 Model5에 정지를 보내고 최소 0.6초 기다린다. 전후진 전환은 바퀴 환산 속도 0.15m/s 이하가 0.5초 지속되는 것도 확인한다. **키를 놓았다고 자율주행이 자동 재개되지 않는다.** 정지한 뒤 L로 명시적으로 복귀한다.
+**일반 SSH 방향키는 키 해제 정보를 보내지 않는다.** 따라서 키를 뗀 즉시 조향 복귀/정지를 하는 방식이 아니다. 좌우 키를 놓아도 조향 목표가 남으므로 C로 중앙을 맞춘다. 수동 방향키/C 입력이 **0.8초 없으면 정지·중앙 복귀**한다. 전진 중에는 ↑를 누르고 있다가 ←/→로 조절하고, 직진으로 돌아오면 C를 누른 뒤 ↑를 다시 누른다. OS 키 반복은 마지막에 누른 키만 반복할 수 있다.
 
-입력 연결이 0.3초 넘게 끊기거나 조종 영역 포커스가 빠지면 정지한다. 라이다·VESC 상태가 오래되거나 VESC fault, 중복 제어기가 확인돼도 정지한다. 이 수치는 소프트웨어 명령 정지 조건이며 실제 차체가 즉시 정지한다는 뜻은 아니다. 수동 조종에는 자동 장애물 회피 기능이 없다.
+- Model5에서 수동으로 전환할 때 정지를 보내고 최소0.6초 기다린다. 수동에서 손을 떼어도 Model5가 자동 재개되지 않는다.
+- 전후진 전환은 정지 명령과 바퀴 환산 속도0.15m/s 이하가0.5초 지속되는 것을 확인한다. 실제 차체 정지·슬립을 보장하는 지면 속도 센서는 아니다.
+- 자율주행은 방향키 무입력0.8초로 멈추지 않는다. 기존 L/S 방식처럼 동작하며 S로 멈춘다.
+- SSH 터미널 상태 질의 응답이1초 이상 없으면 두 모드 모두 정지한다. 지원되는 터미널의 포커스 이탈 보고도 정지로 처리한다. 재연결/포커스 복귀만으로 출발하지 않는다.
+- 라이다·VESC 메시지 끊김, VESC fault, 중복 제어기도 정지 조건이다. 수동 모드는 자동 장애물 회피를 하지 않는다.
 
-## 1. Jetson: 업데이트
+## 1. Jetson SSH 창 A — 업데이트와 런치
 
-기존 주행·녹화·키보드 프로그램을 정상 종료한 상태에서 실행한다. 기존 설치를 사용하고 새 코드는 `survey/` 아래에만 있으므로 이번 업데이트만을 위한 colcon 재빌드는 필요 없다.
-
-```bash
-cd ~/Autonomous-Driving-map-survey
-git pull --ff-only origin trial/model5-map-survey-20261214
-export ROS_DOMAIN_ID=2
-```
-
-## 2. Jetson 터미널 A: 수집용 차량·센서 실행
-
-새 코스 전체를 직접 훑으려면 다음 **수동 전용** 모드가 단순하다. Model5·PyTorch·GPU 추론을 실행하지 않는다. 기존 VESC·서보·LiDAR·TF·mux 설정을 사용한다.
+기존 주행·녹화·조종 프로그램은 정상 종료한 상태로 시작한다. Model5와 수동 조종을 함께 사용하려면:
 
 ```bash
-cd ~/Autonomous-Driving-map-survey
-export ROS_DOMAIN_ID=2
-bash survey/run.sh manual-drive
+cd ~/Autonomous-Driving-map-survey && git pull --ff-only origin trial/model5-map-survey-20261214 && export ROS_DOMAIN_ID=2 && bash survey/run.sh check && bash survey/run.sh drive
 ```
 
-**Model5와 수동 조종을 섞으려면** 위 명령 대신 아래를 사용한다. Model5의 기존 설정은 상한 1.5, 가속1, 감속3, 최초 좌회전 보정 활성화다. 새 코스에서 보정의 경로 선택은 검증되지 않았다. 두 런치를 함께 켜지 않는다.
+기존 설치를 사용하므로 이번 업데이트를 위한 colcon 재빌드는 필요 없다. Model5는 기존 상한1.5 / 가속1 / 감속3 / 최초 좌회전 보정을 유지한다. 새 코스에서 보정의 경로 선택은 미검증이다.
+
+**전부 수동으로 수집하려면** 위 명령 끝의 `check && bash survey/run.sh drive` 대신 `manual-drive`를 사용한다. 이 모드는 Model5·GPU 추론을 실행하지 않는다.
 
 ```bash
-cd ~/Autonomous-Driving-map-survey
-export ROS_DOMAIN_ID=2
-bash survey/run.sh check && bash survey/run.sh drive
+cd ~/Autonomous-Driving-map-survey && git pull --ff-only origin trial/model5-map-survey-20261214 && export ROS_DOMAIN_ID=2 && bash survey/run.sh manual-drive
 ```
 
-## 3. Jetson 터미널 B: 녹화
+두 런치를 동시에 켜지 않는다.
 
-수동 전용 런치를 골랐으면:
+## 2. Jetson SSH 창 B — 녹화
+
+혼합 런치이면:
 
 ```bash
-cd ~/Autonomous-Driving-map-survey
-export ROS_DOMAIN_ID=2
-bash survey/run.sh record-manual
+cd ~/Autonomous-Driving-map-survey && export ROS_DOMAIN_ID=2 && bash survey/run.sh record-island
 ```
 
-Model5 혼합 런치를 골랐으면 `record-manual` 대신 `record-island`를 사용한다. 녹화가 시작되어 `Recording:`과 파일 경로가 나온 후 다음 단계로 간다. 기존 `agent_keyboard`는 열지 않는다.
+수동 전용 런치이면 `record-island` 대신 `record-manual`을 쓴다. `Recording:`과 저장 경로가 나온 후 다음으로 간다.
 
-수동 전용 이름은 `survey_island_manual_YYYYMMDD_HHMMSS`, 혼합은 `survey_island_model5_YYYYMMDD_HHMMSS`다. `_settings`가 함께 저장된다. `/teleop`, `/survey/keyboard_status`, `/agent/control`을 기록하므로 수동·자율 구간과 명령을 나중에 구분할 수 있다.
+- 혼합: `survey_island_model5_YYYYMMDD_HHMMSS`
+- 수동 전용: `survey_island_manual_YYYYMMDD_HHMMSS`
+- `_settings`, `/teleop`, `/survey/keyboard_status`, `/agent/control`을 함께 보존한다. 상태의 `source=survey_ssh_keyboard`로 SSH 조종임을 구분한다.
 
-## 4. 노트북 로컬 터미널 C: 조종 연결
-
-아래는 **Jetson SSH 안이 아니라 노트북 로컬 터미널**에서 실행한다. 이 명령 하나가 SSH 포트 전달과 Jetson 조종 프로그램을 함께 실행한다. IP가 바뀌었으면 실제 Jetson 주소로 바꾼다.
+## 3. Jetson SSH 창 C — 조종
 
 ```bash
-ssh -t -o ExitOnForwardFailure=yes -L 8765:127.0.0.1:8765 team2@10.106.0.206 'cd ~/Autonomous-Driving-map-survey && export ROS_DOMAIN_ID=2 && bash survey/run.sh control'
+cd ~/Autonomous-Driving-map-survey && export ROS_DOMAIN_ID=2 && bash survey/run.sh control
 ```
 
-노트북 브라우저에서 **http://127.0.0.1:8765** 를 열고 조종 영역을 클릭한다. 처음에는 바퀴를 띄운 상태로 방향·후진·키 해제·S 정지를 확인한다. 실제 차량에서의 후진 작동과 정지 거리는 이번 로컬 검사로 검증한 것이 아니다.
+바로 **이 SSH 창에서** 방향키와 L/S/C를 누른다. 기존 `keyboard`나 다른 조종기를 동시에 켜지 않는다. 수동 전용 녹화에서는 L이 비활성화된다. 터미널 상태가 계속 `SSH 터미널 응답 대기`라면 출발하지 않으며 해당 출력을 확인한다.
 
-그 다음 지상에서 방향키로 저속 수집한다. 수동 전용이면 L 버튼은 비활성화된다. 혼합 모드이면 L로 Model5를 시작할 수 있고, 방향키를 누르면 수동으로 전환한다. 기존 SSH의 `keyboard` 명령과 새 `control`을 동시에 켜지 않는다.
+첫 실행은 바퀴를 띄워 ↑ 후 ←에서 전진과 조향이 함께 적용되는지, C·S·후진·무입력 정지가 맞는지 확인한다. 실제 VESC 후진과 지상 정지 거리는 로컬 테스트로 검증한 것이 아니다.
 
-속도를 조정하려면 정지한 뒤 C를 Ctrl+C로 종료하고, 같은 SSH 명령 끝의 `control`에 `--speed 0.3` 또는 `--speed 0.8`을 붙인다. 수동 전진 최대 1.0m/s, 후진 최대 0.3m/s다. 이 옵션은 Model5 자율주행 상한을 바꾸지 않는다.
-
-## 5. 실제 수집 경로와 종료
-
-1. 전체 외곽을 따라 일반 경로를 한 번 연결한다.
-2. 공통 구간을 겹치면서 지름길을 통과하는 경로도 연결한다.
-3. 아일랜드 양쪽 면·분기·합류부를 반복 관측한다. 필요하면 방향을 바꿔 가려진 벽을 본다.
-4. 이번에는 과거의 14랩을 목표로 삼지 않는다. 두 경로와 가려진 벽을 모두 관측하는 것이 목표다.
-5. 차를 들어 옮기거나 벽을 움직였으면 시점을 기록한다. 가능하면 바퀴로 이어서 이동해 같은 지도에 연결한다.
-6. 조종창에서 S로 정지하고 약 5초 더 녹화한다. B에서 Ctrl+C로 녹화를 마친 뒤 C와 A도 Ctrl+C로 종료한다. Ctrl+Z는 사용하지 않는다.
-
-Jetson에서 정확한 파일 이름을 확인한다.
+수동 속도를 바꾸려면 정지 후 C창을 Ctrl+C로 종료하고 다시 실행한다. 예:
 
 ```bash
-cd ~/Autonomous-Driving-map-survey
-bash survey/run.sh list
+cd ~/Autonomous-Driving-map-survey && export ROS_DOMAIN_ID=2 && bash survey/run.sh control --speed 0.8
 ```
 
-노트북에서는 해당 bag과 `_settings`를 함께 가져온다. 아래 이름은 실제 출력으로 바꾼다.
+수동 전진 최대1.0m/s, 후진 최대0.3m/s다. Model5의 자율 상한은 이 옵션으로 바뀌지 않는다.
+
+## 4. 수집과 종료
+
+1. 일반 경로로 전체 외곽을 연결하고, 공통 구간을 겹치면서 지름길도 통과한다.
+2. 아일랜드 양면·분기·합류부를 반복 관측한다. 과거14랩 재현 대신 전체 경로와 벽 관측이 목표다.
+3. 가능하면 차를 들어 옮기지 않고 경로를 연결한다. 들거나 벽을 움직였다면 시점을 남긴다.
+4. C창에서 S → 약5초 더 녹화 → B창 Ctrl+C로 녹화 종료 → C와 A도 Ctrl+C로 종료한다. Ctrl+Z로 일시정지하지 않는다.
+5. 정확한 파일 이름을 확인해 bag과 `_settings`를 노트북으로 함께 가져온다.
 
 ```bash
-scp -r 'team2@10.106.0.206:/home/team2/survey_island_manual_YYYYMMDD_HHMMSS*' /home/jiwon/projects/
+cd ~/Autonomous-Driving-map-survey && bash survey/run.sh list
 ```
 
-새 본선 지도는 새 출력 폴더에 만든다. 예선 K9·기존 기준 지도 `exports/qualifying_20261214_211912`는 덮어쓰지 않는다. 전체 관측 여부와 정합 상태를 확인한 후 필요한 부분만 추가 수집한다.
+새 본선 지도는 별도 출력에 만든다. 예선 K9와 기존 기준 지도 `exports/qualifying_20261214_211912`는 보존한다. 지도 수집·재구성은 이 세션, 학습은 연구실 WSL에서 진행한다.
 
-## 범위와 검증
+## 검증 범위
 
-- 기존 Model5·좌회전 보정·차량/센서 보정 파일과 K9 작업 폴더는 변경하지 않았다.
-- 브라우저 입력·HTTP·명령 상태 전환은 노트북에서 검사한다. 차량 궤적 시뮬레이션이나 학습이 아니다.
-- 실제 ROS2 Foxy 통합, Jetson 실행, VESC 후진과 실차 지도 수집은 현장 확인 대상이다.
-- 수동 입력이 포함된 bag은 지도 작성 자료이며 자율주행 완주 성능의 증거로 세지 않는다.
+SSH 바이트/부분 escape sequence/붙여넣기 차단, 속도·조향 독립 유지, 자동/수동 전환, 무입력·터미널 응답 끊김 정지를 로컬에서 검사한다. PTY 검사는 실제 터미널 입력 루프를 사용하되 ROS 발행을 stub으로 대체하며 모터 명령·차량 동역학 시뮬레이션을 수행하지 않는다. Jetson ROS2 Foxy 통합과 실차 작동은 현장 확인 대상이다.
+
+터미널 응답은 [xterm의 DSR·focus/paste 규약](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)을 사용한다. 기존 브라우저 도구 파일은 이전 구현 기록으로 보존하지만 `run.sh control`에서는 실행하지 않는다.

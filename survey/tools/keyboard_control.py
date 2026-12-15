@@ -41,6 +41,7 @@ class Controller:
         self.last_input = None
         self.last_tick = None
         self.keys = frozenset()
+        self.manual_target = None
         self.mode = 'stop'
         self.reason = '연결 후 조종 영역을 클릭하세요'
         self.needs_neutral = True
@@ -50,11 +51,13 @@ class Controller:
         self.last_direction = 0
         self.direction_after = 0.
         self.still_since = None
+        self.manual_help = None
 
     def stop(self, reason):
         self.mode, self.reason = 'stop', reason
         self.speed = self.steer = 0.
         self.keys = frozenset()
+        self.manual_target = None
         self.needs_neutral = True
 
     def expire(self, now):
@@ -93,12 +96,19 @@ class Controller:
             raise ValueError('오래된 조종 입력: 재연결 후 다시 조작하세요')
         seq, keys = packet.get('seq'), packet.get('keys')
         action, focused = packet.get('action'), packet.get('focused')
+        target = packet.get('target')
         if (type(seq) is not int or seq <= self.sequence or
                 not isinstance(keys, list) or not all(isinstance(k, str) for k in keys) or
                 not set(keys) <= ARROWS or action not in ('none', 'auto', 'stop') or
                 type(focused) is not bool):
             self.disconnect(self.owner)
             raise ValueError('Invalid controller packet')
+        if target is not None and (not isinstance(target, list) or len(target) != 2 or
+                not all(type(v) in (float, int) and math.isfinite(v) for v in target) or
+                not -self.settings.reverse_speed <= target[0] <= self.settings.forward_speed or
+                abs(target[1]) > self.settings.max_steer):
+            self.disconnect(self.owner)
+            raise ValueError('Invalid manual speed/steering target')
         self.sequence, self.last_input = seq, now
         self.nonce, self.nonce_time = secrets.token_urlsafe(24), now
         held = frozenset(keys)
@@ -110,7 +120,7 @@ class Controller:
               ('ArrowLeft' in held and 'ArrowRight' in held)):
             self.stop('반대 방향 동시 입력: 키를 모두 놓으세요')
         elif self.needs_neutral:
-            if not held and action == 'none':
+            if not held and target is None and action == 'none':
                 self.needs_neutral = False
                 self.reason = ('준비: 방향키=수동, L=Model5, S=정지' if self.autonomy_enabled
                                else '준비: 방향키=수동, S=정지 (수동 전용)')
@@ -121,18 +131,21 @@ class Controller:
                 self.stop('차량과 방향키가 정지한 뒤 L을 다시 누르세요')
             else:
                 self.keys = frozenset()
+                self.manual_target = None
                 self.speed = self.steer = 0.
                 self.mode, self.auto_at = 'auto_wait', now
                 self.reason = '수동 명령 해제 후 Model5로 전환 중'
-        elif held:
+        elif held or target is not None:
             if self.mode != 'manual':
                 self.mode = 'manual'
                 self.manual_after = now+self.settings.takeover_wait
                 self.direction_after = self.manual_after
                 self.speed = self.steer = 0.
             self.keys = held
+            self.manual_target = target
         else:
             self.keys = frozenset()
+            self.manual_target = None
         return self.nonce
 
     def tick(self, now, health='', wheel_speed=0.):
@@ -163,11 +176,19 @@ class Controller:
         elif self.mode == 'manual':
             self.reason = ('수동 조종: 방향키를 놓으면 정지, L로 자율 복귀' if self.autonomy_enabled
                            else '수동 조종: 앞뒤 키를 놓으면 정지')
+            if self.manual_help:
+                self.reason = self.manual_help
             turn = int('ArrowLeft' in self.keys)-int('ArrowRight' in self.keys)
-            target_steer = turn*self.settings.max_steer
+            target_steer = turn*self.settings.max_steer if self.manual_target is None else self.manual_target[1]
+            if self.manual_target is not None:
+                turn = int(abs(target_steer) > 1e-9)
             rate = self.settings.steering_rate if turn else self.settings.centering_rate
             self.steer += max(-rate*dt, min(rate*dt, target_steer-self.steer))
             direction = int('ArrowUp' in self.keys)-int('ArrowDown' in self.keys)
+            target = self.settings.forward_speed if direction > 0 else -self.settings.reverse_speed
+            if self.manual_target is not None:
+                target = self.manual_target[0]
+                direction = (target > 0)-(target < 0)
             if direction and self.last_direction and direction != self.last_direction:
                 self.direction_after = now+self.settings.direction_wait
                 self.speed = 0.
@@ -183,7 +204,6 @@ class Controller:
                     self.reason = '전후진 전환: 바퀴 정지 대기 중'
             else:
                 self.direction_after = 0.
-                target = self.settings.forward_speed if direction > 0 else -self.settings.reverse_speed
                 self.speed += max(-self.settings.acceleration*dt,
                                   min(self.settings.acceleration*dt, target-self.speed))
         return dict(mode=self.mode, reason=self.reason, speed=self.speed, steer=self.steer,

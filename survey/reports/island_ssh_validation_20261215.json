@@ -1,0 +1,25 @@
+{
+  "created_at_kst": "2026-12-15T20:28:11.584759+09:00",
+  "passed": true,
+  "unit_tests_passed": 127,
+  "includes_real_raw_tty_pty_test": true,
+  "pty_ros_publishing_stubbed": true,
+  "original_runtime_files_checked": 14,
+  "original_runtime_unchanged": true,
+  "physical_vehicle_validated": false,
+  "simulation_rollout_performed": false,
+  "scope": "SSH escape/TTY input, command-state and safety tests only; ROS publishing stubbed for PTY, no motor commands or vehicle dynamics",
+  "manual_input_timeout_seconds": 0.8,
+  "terminal_reply_timeout_seconds": 1.0,
+  "key_release_available": false,
+  "source_sha256": {
+    "survey/run.sh": "c9b168ace5ce8dd3fde822a62f417f7a1452e326ff0f6548eeda331a738f9e84",
+    "survey/tools/field.py": "4c342f7737350586072e50c455a307c467e01e6ad9b96ad956c693e52b792ea4",
+    "survey/tools/keyboard_control.py": "f2ef8e59f8b4bf657b66b5bcdc9bcc6ce5c891b7648af257892e7c2bc7bcdd82",
+    "survey/tools/terminal_input.py": "3fa9f5008928f9b7686af76c4f9f6b167ba2908a6aae39306891f20dfb2cd7ce",
+    "survey/tools/control_ssh.py": "d577f7e5a667dc21c63958e2376ac0e046b6f4457c22b7a137382043acfeaa02",
+    "survey/tools/control_ros.py": "77cea7805d37cbe26c95fcc768fda884c0e865b6f96e303c12202d1a3975f4fa",
+    "survey/tests/test_terminal_input.py": "7fb8d043a5b1312ac9e5180585e0911e06578f3009c7852ffb67fb5f1cfba116",
+    "survey/tests/test_ssh_pty.py": "03558c309b32584e37a992651bb9ae49f5fd95d03738e0b16ab3422500f0692e"
+  }
+}

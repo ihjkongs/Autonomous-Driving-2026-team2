@@ -15,7 +15,7 @@ case "$SURVEY_ACTION" in
   help|--help)
     printf '%s\n' 'Model5 + Dec1 original left assist: cap1.5, acceleration1, deceleration3; target14 complete laps.' \
       'bash survey/run.sh build | check | drive | record | keyboard | list' \
-      'Island mapping: record-island | control [--speed 0.5 --reverse-speed 0.3 --port 8765]' \
+      'SSH arrow control: record-island | control [--speed 0.5 --reverse-speed 0.3]' \
       'Manual-only (no policy/GPU): manual-drive | record-manual | control'
     exit 0;;
   list)
@@ -73,7 +73,7 @@ case "$SURVEY_ACTION" in
   record-manual) exec /usr/bin/python3 survey/tools/field.py record --coverage --manual-only;;
   control)
     /usr/bin/python3 survey/tools/field.py recording
-    exec /usr/bin/python3 survey/tools/control_web.py "${@:2}";;
+    exec /usr/bin/python3 survey/tools/control_ssh.py "${@:2}";;
   keyboard)
     /usr/bin/python3 survey/tools/field.py recording
     exec ros2 run f1tenth_stack agent_keyboard;;

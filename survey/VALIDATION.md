@@ -44,3 +44,12 @@ PYTHONPATH="$PWD/src/f1tenth_ros/f1tenth_stack" \
 ```bash
 /home/jiwon/venv/torch210/bin/python survey/tests/browser_check.py
 ```
+
+## 2026-12-15: 사용자 요청으로 SSH 터미널 직접 조종으로 변경
+
+- **현재 `survey/run.sh control`은 `control_ssh.py`를 실행한다.** 브라우저·HTTP 서버·포트 전달 없이 SSH 터미널에서 조종한다. 앞 절의 브라우저 구현과 검사는 이전 구현 기록이다.
+- SSH는 일반 방향키의 key-up을 전달하지 않으므로 속도·조향 목표를 독립 유지한다. ↑ 이후 ←는 전진 속도를 유지하며 조향 목표만0.04rad 증가한다. C는 속도를 유지하며 중앙 복귀, S/Space는 정지다. **키 해제 즉시 정지가 아니라 수동 입력0.8초 없음으로 정지**한다.
+- 기존 검사와 SSH parser/전환/입력 lease/터미널 응답 끊김/analog target 범위 검사를 포함해 **127개 테스트 통과**했다.
+- PTY에서 실제 `control_ssh.py`의 raw 입력 루프를 실행했다. 터미널 상태 응답, 전진 후 미세 조향, C 중앙 복귀, L 출발, 터미널 응답 중단 시 정지, 재연결 시 정지 유지, bracketed paste 출발 차단, Ctrl+C 종료와 termios 원상복구를 확인했다. 이 검사는 ROS 발행만 stub으로 대체했으며 실제 ROS/모터/차량 시뮬레이션을 실행하지 않았다.
+- 원본 런타임14개 파일 해시 일치. 기존 Model5·좌회전 보정·보정값·K9·연구실 학습 코드는 변경하지 않았다. [검증 JSON](reports/island_ssh_validation_20261215.json).
+- 센서·ROS 배선은 새 `control_ros.py`로 공유하고 SSH에 터미널 응답 watchdog을 추가했다. 실제 SSH 클라이언트 호환성과 Jetson Foxy/실차 작동은 현장 확인 대상이다.

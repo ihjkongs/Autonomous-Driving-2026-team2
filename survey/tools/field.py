@@ -83,7 +83,7 @@ def package_check():
 def idle():
     package_check()
     found = []
-    names = {'agent_node', 'agent_keyboard', 'control_web.py', 'urg_node_driver', 'vesc_driver_node',
+    names = {'agent_node', 'agent_keyboard', 'control_web.py', 'control_ssh.py', 'urg_node_driver', 'vesc_driver_node',
              'ackermann_to_vesc_node', 'vesc_to_odom_node', 'trial_policy', 'trial_guard'}
     for proc in Path('/proc').glob('[0-9]*/cmdline'):
         try:
@@ -283,7 +283,7 @@ def record(coverage=False, manual_only=False):
         shutil.copy2(LOCAL/'preflight.json', settings/'preflight.json')
     shutil.copytree(ROOT/'survey/configs', settings/'configs')
     shutil.copytree(ROOT/'survey/web', settings/'controller_web')
-    for name in ('keyboard_control.py', 'control_web.py'):
+    for name in ('keyboard_control.py', 'control_web.py', 'control_ros.py', 'control_ssh.py', 'terminal_input.py'):
         shutil.copy2(ROOT/'survey/tools'/name, settings/name)
     (settings/'git_head.txt').write_text(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True))
     for name, command in (('power_mode', ['nvpmodel', '-q']), ('clocks', ['jetson_clocks', '--show'])):

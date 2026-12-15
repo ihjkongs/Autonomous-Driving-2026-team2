@@ -1,6 +1,7 @@
 # 현재 트랙 재측정: 최초 Model5 + 좌회전 보정 재현
 
-**2026-12-15 아일랜드·지름길 새 지도 수집:** [동시 방향키 조종 안내](ISLAND_MAPPING.md).
+**2026-12-15 아일랜드·지름길 새 지도 수집:** [SSH 방향키 조종 안내](ISLAND_MAPPING.md).
+**조종도 SSH 터미널 안에서 한다.** `↑` 후 `←`를 넣어 속도와 조향을 독립 유지한다.
 `manual-drive → record-manual → control`은 수동 전용이고,
 기존 Model5의 `drive → record-island → control`은 L/S와 수동 조종을 섞는다.
 아래의 14랩·12월1일 비교 조건은 과거 지도 재현용이며 새 본선 지도 수집 목표와 구분한다.
