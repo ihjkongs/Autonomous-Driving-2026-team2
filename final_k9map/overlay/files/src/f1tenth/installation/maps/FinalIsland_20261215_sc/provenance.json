@@ -1,0 +1,78 @@
+{
+  "name": "FinalIsland_20261215_sc",
+  "label": "shortcut route (bottom straight -> channel north -> top passage)",
+  "direction": "normal (survey episode 1), counter-clockwise in the map image",
+  "start_gate": {
+    "x": -8.0,
+    "y_max": 1.5,
+    "heading": "east",
+    "note": "shared lap start on the bottom straight; both routes cross it eastbound"
+  },
+  "source_files": {
+    "map_sim.png": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+    "map_sim.yaml": "76ea49796b244b9dda50b565735fbad0791aece7278c8ca4fc0b61acfabb631e",
+    "trajectory_segmented.csv": "e126ece8a1ebeff8c9a01864202ce15304415441e3a3d3918ac01c53c4b98d69"
+  },
+  "source_zip_sha256": "2f69b33cedcdb2fa9833266ae055f6487349a30c9061231da406cd201c2a12ad",
+  "reference_source": {
+    "kind": "stitched_pass",
+    "episode": 3,
+    "channel_x": [
+      -3.0,
+      -2.0
+    ],
+    "channel_y": 1.3,
+    "close_x": -3.6,
+    "note": "episode 3 used the shortcut once (northbound) and then the outer route. The loop is that pass from the channel (y>=1.30) round to the lower straight (x=-3.60, eastbound); the ~1.4 m left turn into the channel mouth was never driven in this direction and is closed with a cubic Hermite connector before smoothing/centering."
+  },
+  "used": {
+    "loops": 1,
+    "index_range": [
+      23,
+      313
+    ],
+    "bridge_points": 27,
+    "bridge_chord_m": 1.4084183613258354,
+    "note": "single real pass + Hermite connector at the channel entry; smoothed more (sigma 3)"
+  },
+  "virtual_walls_m": [
+    [
+      [
+        -1.85,
+        -0.8
+      ],
+      [
+        -1.85,
+        1.2
+      ]
+    ],
+    [
+      [
+        -2.2,
+        4.85
+      ],
+      [
+        -2.2,
+        6.5
+      ]
+    ]
+  ],
+  "route_mask_note": "cut the outer right section east of the bottom mouth and on the top-right passage (route mask only)",
+  "checks": {
+    "min_clearance_m": 0.288055840900586,
+    "min_width_m": 0.5750000000000001,
+    "widths_positive": true,
+    "spacing_max_m": 0.16721915498774717,
+    "net_turns": 1.0,
+    "length_m": 42.72958070104082,
+    "centering_success": true,
+    "max_shift_used_m": 0.1829767937177886
+  },
+  "map_png_is_byte_copy_of_map_sim": true,
+  "outputs": {
+    "FinalIsland_20261215_sc_centerline.csv": "8f8e053360cae8d5b084ddd117c643a1ffd7a7f9a17cf6378e974e00f1fc43ea",
+    "FinalIsland_20261215_sc_map.png": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+    "FinalIsland_20261215_sc_map.yaml": "d8e542c0815e279749f6bde1086db0bc1180ccbd8842c8f9dbf38b224af4e963",
+    "FinalIsland_20261215_sc_route.png": "98c5eed0f2d5601e8cced21226cae5922328c1dae603677ed12d86166f3b78c7"
+  }
+}

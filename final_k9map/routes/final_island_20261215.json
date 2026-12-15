@@ -1,0 +1,36 @@
+{
+  "source": {
+    "map_dir": "final_map_20261215_203419/map",
+    "zip": "exports/final_island_20261215_203419.zip",
+    "zip_sha256": "2f69b33cedcdb2fa9833266ae055f6487349a30c9061231da406cd201c2a12ad",
+    "note": "Paths are relative to the laptop projects folder. Only map_sim.png, map_sim.yaml and trajectory_segmented.csv are read."
+  },
+  "direction": "normal (survey episode 1), counter-clockwise in the map image",
+  "start_gate": {"x": -8.0, "y_max": 1.5, "heading": "east", "note": "shared lap start on the bottom straight; both routes cross it eastbound"},
+  "routes": {
+    "FinalIsland_20261215_out": {
+      "label": "outer route (no shortcut)",
+      "source": {"kind": "gate_loops", "episode": 1},
+      "virtual_walls_m": [
+        [[-3.00, 1.15], [-2.00, 1.15]],
+        [[-3.00, 3.90], [-2.15, 4.90]]
+      ],
+      "virtual_wall_note": "close the shortcut channel flush at its bottom mouth and diagonally across its top mouth (route mask only; the simulator map keeps the channel open)",
+      "must_reach": [[0.90, 3.00], [-10.0, 0.10], [-16.0, 5.50]],
+      "must_not_reach": [[-2.45, 2.50]]
+    },
+    "FinalIsland_20261215_sc": {
+      "label": "shortcut route (bottom straight -> channel north -> top passage)",
+      "source": {"kind": "stitched_pass", "episode": 3, "channel_x": [-3.00, -2.00], "channel_y": 1.30, "close_x": -3.60,
+                 "note": "episode 3 used the shortcut once (northbound) and then the outer route. The loop is that pass from the channel (y>=1.30) round to the lower straight (x=-3.60, eastbound); the ~1.4 m left turn into the channel mouth was never driven in this direction and is closed with a cubic Hermite connector before smoothing/centering."},
+      "virtual_walls_m": [
+        [[-1.85, -0.80], [-1.85, 1.20]],
+        [[-2.20, 4.85], [-2.20, 6.50]]
+      ],
+      "virtual_wall_note": "cut the outer right section east of the bottom mouth and on the top-right passage (route mask only)",
+      "must_reach": [[-2.45, 2.50], [-10.0, 0.10], [-16.0, 5.50]],
+      "must_not_reach": [[0.90, 3.00]]
+    }
+  },
+  "centering": {"target_clearance_m": 0.34, "max_shift_m": 0.30, "spacing_m": 0.15, "resample": 600}
+}

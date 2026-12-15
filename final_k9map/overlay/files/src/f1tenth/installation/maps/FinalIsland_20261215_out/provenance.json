@@ -1,0 +1,78 @@
+{
+  "name": "FinalIsland_20261215_out",
+  "label": "outer route (no shortcut)",
+  "direction": "normal (survey episode 1), counter-clockwise in the map image",
+  "start_gate": {
+    "x": -8.0,
+    "y_max": 1.5,
+    "heading": "east",
+    "note": "shared lap start on the bottom straight; both routes cross it eastbound"
+  },
+  "source_files": {
+    "map_sim.png": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+    "map_sim.yaml": "76ea49796b244b9dda50b565735fbad0791aece7278c8ca4fc0b61acfabb631e",
+    "trajectory_segmented.csv": "e126ece8a1ebeff8c9a01864202ce15304415441e3a3d3918ac01c53c4b98d69"
+  },
+  "source_zip_sha256": "2f69b33cedcdb2fa9833266ae055f6487349a30c9061231da406cd201c2a12ad",
+  "reference_source": {
+    "kind": "gate_loops",
+    "episode": 1
+  },
+  "used": {
+    "loops": 3,
+    "index_ranges": [
+      [
+        308,
+        645
+      ],
+      [
+        645,
+        975
+      ],
+      [
+        975,
+        1301
+      ]
+    ]
+  },
+  "virtual_walls_m": [
+    [
+      [
+        -3.0,
+        1.15
+      ],
+      [
+        -2.0,
+        1.15
+      ]
+    ],
+    [
+      [
+        -3.0,
+        3.9
+      ],
+      [
+        -2.15,
+        4.9
+      ]
+    ]
+  ],
+  "route_mask_note": "close the shortcut channel flush at its bottom mouth and diagonally across its top mouth (route mask only; the simulator map keeps the channel open)",
+  "checks": {
+    "min_clearance_m": 0.4577673713556275,
+    "min_width_m": 1.1,
+    "widths_positive": true,
+    "spacing_max_m": 0.15000013006284105,
+    "net_turns": 1.0,
+    "length_m": 50.900355113326654,
+    "centering_success": true,
+    "max_shift_used_m": 0.0
+  },
+  "map_png_is_byte_copy_of_map_sim": true,
+  "outputs": {
+    "FinalIsland_20261215_out_centerline.csv": "50d8be91d655c63aae1f67c60851116d45b34c803eefea1775a27f2b63365f4b",
+    "FinalIsland_20261215_out_map.png": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+    "FinalIsland_20261215_out_map.yaml": "0c8b791a54171144584780c00cf9136137b2b1448ebfbd4473832335fbf1a416",
+    "FinalIsland_20261215_out_route.png": "3472904bb21502f54a2f838bf697d0a1820817bb1c429f836c38e560fcfccfa2"
+  }
+}
