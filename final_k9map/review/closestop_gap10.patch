@@ -1,0 +1,38 @@
+diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 06:21:31.607982008 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 06:21:31.631981966 +0900
+@@ -15,7 +15,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
+-REAL_CAR = dict(bumper=0.22)
++REAL_CAR = dict(bumper=0.22, gap=1.0)   # gap 0.5 -> 1.0 m (review/closestop_gap_replay_20261216.md; applied only after user approval)
+ 
+ 
+ def load_rule():
+diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 06:21:31.615981995 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 06:21:31.631981966 +0900
+@@ -53,7 +53,7 @@
+     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
+     rel['default_model'] = a.default
+ if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
+-rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
++rel['closestop'] = dict(bumper=0.22, gap=1.0, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and gap overridden (deploy/closestop_assist.REAL_CAR)')
+ rel['files'] = {c: digest(ROOT / c) for c in CODE}
+ RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
+ (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
+diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 06:21:31.623981981 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 06:21:31.631981966 +0900
+@@ -47,6 +47,10 @@
+     rel = [step(A, np.full(1080, 8., np.float32), 0., 1.0) for _ in range(9)]
+     out['release_frames'] = rel
+     if rel[-1] or not rel[0]: raise ValueError('close-stop self-test: release after 8 empty frames failed: %s' % rel)
++    D = CloseStopAssist(lambda: 1.0); car9 = np.full(1080, 8., np.float32); m9 = np.abs(np.arctan2(.12, 1.12)) >= np.abs(ang); car9[m9] = 1.12 / np.cos(ang[m9])
++    far = [step(D, car9, 0., 1.0) for _ in range(4)]   # rear 0.90 m ahead of the bumper: stops only with gap >= 0.9 (REAL_CAR gap 1.0)
++    out['car_0.90m_straight_v1'] = far
++    if far != [False, False, True, True]: raise ValueError('close-stop self-test: car 0.90 m ahead not stopped (gap %s): %s' % (D.params['gap'], far))
+     B = CloseStopAssist(lambda: 3.0)
+     fast = [step(B, car, 0., 3.0) for _ in range(4)]
+     out['car_0.40m_v3_gate'] = fast

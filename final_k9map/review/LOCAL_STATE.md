@@ -557,3 +557,14 @@
   - `PLAN.md` W013 줄, `review/MORNING_BRIEF.md`(1·4절)
 - 미변경: Jetson, `deploy/`, `k9_trial/`, `src/`, 실행 중인 W011 지시서·도구, 패키지 원본 SAC 코드
 - 모르는 것: W011 첫 단계 결과, 실제 SAC 학습 속도(연구실 GPU에서 처음), 경기 시작 시각
+
+## 2026-12-16 06:22 KST — 반복 점검 26회차(노트북)
+
+- 새 연구실 보고: 없음(06:20 `git pull`, 마지막 73e6e54, W011 실행 중, W011_files 아직 없음)
+- 한 일(남은 노트북 작업):
+  - 근접 정지 거리 1.0m 적용 준비(적용 안 함): `review/closestop_gap10.patch`(deploy/closestop_assist.py REAL_CAR gap 1.0, freeze_final.py 기록, preflight_final.py 0.90m 자체시험)
+    - 확인: 저장소에 `git apply --check` 통과. 패치 사본 자체시험 통과(0.40·0.90m 차 정지, 해제 8프레임, 3m/s 작동 안 함, 조향 0.45에서 0.48m 벽 정지 안 함)
+    - 노드 사본 가짜 입력 비교: 거리 0.5/1.0/1.2에서 0.90m 차 정지는 1.0부터, 1.10m 차는 1.2만. 조향 0.30에서 0.48m 벽은 1.0부터 정지
+  - `review/closestop_gap_replay_20261216.md`에 적용 순서와 승인 시점 두 가지를 추가했다. `review/MORNING_BRIEF.md` 3·7절도 고쳤다.
+- 미변경: Jetson, `deploy/` 코드·등록(동결 파일 그대로), `k9_trial/`, `src/`, 실행 중인 W011
+- 모르는 것: W011 첫 단계 결과, 근접 정지 변경 승인 여부, 경기 시작 시각
