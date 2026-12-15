@@ -5,6 +5,10 @@ Changes vs hj_dagger98a (everything else is the same code):
   * seeds: CFG seed_base (default 301200000 = this branch's training band) and per-round quick dev CFG devq_seeds (default
     301801,301802) instead of 981xxx; judge seeds 3099xx are never used here,
   * disk guard CFG min_free_gb (default 20; 98a used 60), TS metadata gains mzk_map / mzk_note.
+  * lead-car episodes (L-E, 2026-12-16; inactive unless CFG p_opp > 0): with probability p_opp (own RandomState(seed + 7777), so the
+    episodes without a lead car draw exactly what they drew before) an episode gets a lead car from mzK_opp.sample_opp(CFG opp_spec), runs
+    in mzK_opp.drive_opp (2 agents, close-range stop CFG opp_stop, default 'priv') and the teacher follows (mzK_opp.FollowT, CFG follow
+    overrides of mzK_opp.FOLLOW). episodes.json rows gain opp / contact / n_stop; the round log key becomes FAM+opp:OUTCOME for them.
 The map itself comes from hj_eval_qual86.MAP (sitecustomize redirect); route guard and straight-line window from mzK_patch.
 --- original docstring follows ---
 98a COPY of hj_dagger97b.py (original untouched) for a limit combo (CFG combo K0..K4, BRIEF_98_COMMON). Changes:
@@ -97,21 +101,31 @@ def _episode(job):
         pol['start_path'] = tp['path']
     else:
         lat = float(rng.uniform(-.12, .12)); yaw = float(rng.uniform(-.08, .08))
-    P = T98.P98(pol); kw = dict(H.S.REAL); kw.update(cond['plant']); kw['cap'] = cap
+    opp = None
+    if float(CFG.get('p_opp', 0.)) > 0.:
+        import mzK_opp as OPP
+        orng = np.random.RandomState(seed + 7777)
+        if orng.rand() < float(CFG['p_opp']): opp = OPP.sample_opp(orng, CFG.get('opp_spec'))
+    if opp is not None: pol['follow'] = dict(CFG.get('follow') or {}); P = OPP.P98F(pol)
+    else: P = T98.P98(pol)
+    kw = dict(H.S.REAL); kw.update(cond['plant']); kw['cap'] = cap
     try:
         if pol.get('start'): sp = H7.start_fn(pol['start_path'], pol['start'])
         else:
             def sp(p): p[0] += -lat * np.sin(p[2]); p[1] += lat * np.cos(p[2]); p[2] += yaw; return p
-        r, _ = S98.drive98(seed, P, laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
+        if opp is not None: r, _ = OPP.drive_opp(seed, P, opp=opp, stop=CFG.get('opp_stop', 'priv'), laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
+        else: r, _ = S98.drive98(seed, P, laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
     except Exception: r = dict(outcome='error', progress_m=None, tb=traceback.format_exc()[-800:], min_clearance_m=None)
     R = P.rec; n = len(R['u'])
-    if n < 5: return dict(round=rnd, idx=idx, seed=seed, cond=cond, outcome='error', tb=r.get('tb'), rows=0)
+    if n < 5: return dict(round=rnd, idx=idx, seed=seed, cond=cond, opp=opp, outcome='error', tb=r.get('tb'), rows=0)
     f = Path(outdir) / f'ep{idx:04d}.npz'
     np.savez_compressed(f, scan=np.asarray(R['scan']), u=np.asarray(R['u'], np.float32), v=np.asarray(R['v'], np.float32),
                         applied=np.asarray(R['applied']), pose=np.asarray(R['pose'], np.float32), vel=np.asarray(R['vel'], np.float32),
                         out=np.asarray(R['out'], np.float32))
-    return dict(round=rnd, idx=idx, seed=seed, cond=cond, start=pol.get('start'), outcome=r['outcome'], progress_m=r.get('progress_m'),
-                minclr=r.get('min_clearance_m'), lap_times=r.get('lap_times_s'), rows=n, file=str(f), tb=r.get('tb'))
+    out = dict(round=rnd, idx=idx, seed=seed, cond=cond, start=pol.get('start'), outcome=r['outcome'], progress_m=r.get('progress_m'),
+               minclr=r.get('min_clearance_m'), lap_times=r.get('lap_times_s'), rows=n, file=str(f), tb=r.get('tb'))
+    if opp is not None: out.update(opp=opp, contact=r.get('contact'), n_stop=r.get('n_stop'), mingap=r.get('mingap'), follow_lim_frac=r.get('follow_lim_frac'))
+    return out
 
 
 def collect(rnd, ts, beta, tp):
@@ -236,7 +250,7 @@ def rounds(first, last):
         beta = CFG['beta'] if not isinstance(CFG['beta'], dict) else float(CFG['beta'].get(str(r), CFG['beta'].get('default', 0.)))
         rows = collect(r, str(prev_ts), beta, tp)
         oc = {}
-        for x in rows: k = x['cond']['fam'] + ':' + x['outcome']; oc[k] = oc.get(k, 0) + 1
+        for x in rows: k = x['cond']['fam'] + ('+opp' if x.get('opp') else '') + ':' + x['outcome']; oc[k] = oc.get(k, 0) + 1
         nrows = sum(x['rows'] for x in rows)
         log(f'[r{r}] collected {len(rows)} eps (driver {prev_ts.name}, beta {beta}) rows {nrows} outcomes {oc} ({time.time()-t0:.0f}s)')
         used = CFG['rounds_used'] or list(range(1, r + 1)); used = [u for u in used if u <= r]
