@@ -6,6 +6,8 @@
 
 개정: 01:21 KST. 학습 순서가 W005c·W005b2로 바뀐 것을 반영했다(교사 최고 6m/s).
 
+개정: 01:39 KST. 4.2와 6에 녹화 점검 도구 `final_bag_check.py`(직선 흔들림 숫자, 근접 정지 횟수)를 추가했다.
+
 - **아직 실차·ROS에서 실행해 보지 않았다.** 노트북에서 확인한 것은 다음뿐이다:
   - 모델 검사(`preflight_final.py`, K9 파일로 통과, 계산시간 p95 10ms)
   - 가짜 노드로 근접 정지 끼우기 동작
@@ -144,6 +146,16 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
   - W004b 교사가 시뮬 직선에서 X9의 약 2배로 조향을 흔들었다.
   - B·A2가 W005b2·W007의 "진동 대체"(`choice_osc`, `d1_osc_only_first`)로 뽑혔으면 특히 본다(`check`의 `[INFO]` 상태 줄에 나온다).
   - 흔들림이 커지는 상한이 있으면 그 아래 상한을 쓴다.
+- **녹화를 끝낸 뒤(녹화 창 Ctrl+C) 숫자로 확인한다.** Jetson에서 읽기만 하는 도구다. 녹화 폴더 이름은 녹화 창의 `[RECORD]` 줄이나 `bash final_k9map/deploy/final.sh list`로 본다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && ~/venv/torch210/bin/python final_k9map/tools/final_bag_check.py ~/drive_final_B_cson_limit3_a4_d7_cpu_YYYYMMDD_HHMMSS
+```
+
+  - `근접 정지 래퍼: 켜짐`이어야 한다. `근접 정지 작동` 횟수가 앞차 없이 1 이상이면 아래 비교 주행을 한다.
+  - `직선 흔들림 hp_rms`: 시뮬과 같은 식(조향 − 0.525초 이동평균)을 조향 평균 0.06rad 이하·명령 1.5m/s 이상 구간에 적용한 값이다. 트랙 위치를 모르므로 시뮬 숫자와 1:1로 비교하지 않는다.
+  - 참고(예선 트랙, 이 도구로 계산): K9 상한 3은 0.034, K9 상한 8은 0.058–0.097(이 상태로 완주 랩 있음), G3(최대 명령 5.05)은 0.027.
+  - 같은 모델의 앞 단계보다 1.5배 이상 커지거나 0.10을 넘으면 그 아래 상한을 후보로 둔다. 시뮬 선택 기준(X9의 1.5배)을 옮긴 잠정 기준이고, 실차로 검증된 경계는 아니다.
 
 단독 주행 중 근접 정지가 한 번이라도 작동하면 같은 상한으로 비교 주행을 한다.
 
@@ -189,6 +201,12 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 ```bash
 cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k9map/final_k9map/tools/closestop_bag_replay.py /tmp/closestop_check.json drive_final_B_cson_limit8_a4_d7_cpu_YYYYMMDD_HHMMSS:odom:run1
+```
+
+- 노트북에서 여러 녹화를 한 번에 보려면(직선 흔들림, 명령 속도, 바퀴 환산 속도, 근접 정지 작동):
+
+```bash
+cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k9map/final_k9map/tools/final_bag_check.py drive_final_B_cson_limit3_a4_d7_cpu_YYYYMMDD_HHMMSS drive_final_B_cson_limit8_a4_d7_cpu_YYYYMMDD_HHMMSS --json /tmp/final_bag_check.json
 ```
 
 ## 7. 안 되면

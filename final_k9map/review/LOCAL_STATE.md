@@ -277,3 +277,16 @@
 - 변경 파일: `deploy/FINAL_DAY.md`, `tools/review_dagger.py`(새 파일), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 지시서, 코드(mzK·deploy 실행 파일), Jetson, 연구실 실행 폴더
 - 모르는 것: W005c 결과
+
+## 2026-12-16 01:41 KST 루프 틱 6 (노트북 Claude)
+
+- 요청: 15분 루프(연구실 보고 확인, 없으면 남은 노트북 작업, 아침 브리핑 덮어쓰기)
+- pull 결과(01:38, 01:40): 새 연구실 보고 없음. origin은 c6ca71f 그대로. W005c 진행 중으로 보며 보고 예상은 01:55 무렵이다.
+- 한 일: 실차 녹화 점검 도구 `final_k9map/tools/final_bag_check.py`(새 파일, 읽기 전용)
+  - 녹화 하나에서 직선 흔들림 hp_rms·sign_rate(시뮬 hj_gate97j.wobble과 같은 식, 40Hz 재표본), 명령 속도(제한기 후), 바퀴 환산 속도(/odom), 근접 정지 작동(/agent/assist_status, rosout 경고), 래퍼 켜짐(rosout 또는 `_settings/launch.log`), `_settings/runtime.json`의 모델·근접 정지·상한·가감속
+  - 트랙 위치가 없어 직선은 조향 0.525초 평균 |.| ≤ 0.06rad, 명령 ≥ 1.5m/s, 1.5초 이상인 구간으로 추정한다. 시뮬 숫자와 1:1 비교는 안 된다.
+  - 예선 트랙 bag으로 계산한 기준값: K9 상한 3(1213_190615) 0.034, K9 상한 8(1215_132428 0.058, 1215_132608 0.097, 1214_220304 0.097), G3 lim8(최대 명령 5.05) 0.027, Model5 왼회전 보조 상한 6 0.037
+  - 검증: 위 bag 6개 실행, 왼회전 보조 bag으로 assist_status 문자열 해석 확인, 가짜 _settings(runtime.json, launch.log)로 래퍼·설정 표시 확인
+- 변경 파일: `tools/final_bag_check.py`(새 파일), `deploy/FINAL_DAY.md`(4.2 녹화 뒤 숫자 확인, 6 노트북 일괄 점검), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 지시서, mzK·deploy 실행 코드, Jetson, 연구실 실행 폴더, 원본 bag
+- 모르는 것: W005c 결과. 실차 직선 흔들림의 안전 경계(4.2의 1.5배·0.10은 잠정 기준). Jetson torch210 venv에 numpy가 있는지(노드가 torch를 쓰므로 있을 것으로 봄)
