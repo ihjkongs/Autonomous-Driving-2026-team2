@@ -1,14 +1,14 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 08:12 KST, 연구실 WSL Claude
+갱신: 2026-12-16 08:07 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W014 08:03 완료). 다음 W011d(승인, W014 뒤) → W013 |
-| 저장공간 | C:(VHDX 볼륨) 여유 100G(df, 07:13). `final_k9map_runs` 9.3GB, `final_k9map_inputs` 191MB |
+| 실행 중 작업 | **W011d 실행 중**(사다리 08:05:44 시작, PID 460145, 120분 상한 10:05, `STOP_AFTER 0930`). 다음 W013 |
+| 저장공간 | C:(VHDX 볼륨) 여유 99G(df, 08:05). `final_k9map_runs` 9.3GB, `final_k9map_inputs` 191MB |
 | 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W014`(커밋 `2e313b9`), 모두 MANIFEST_OK, 합계 9.3GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |

@@ -262,7 +262,7 @@
   - 이제부터는 지시서가 끝날 때마다 승인 지시서 전체를 확인한다.
 - 0단계: 조건 충족(`COMMIT_OK`, `TOOLS_SAME`, `LADDER_NOT_RUNNING`). 판단 `W011B_SKIP W011 level 6.5 already used Ku12v65` → 실행 폴더 없이 끝. 보고 `reports/W011b.md`
 
-## 2026-12-16 06:51–07:13 — W012 완료(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W012`)
+## 2026-12-16 06:51–07:11 — W012 완료(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W012`)
 
 - **0단계(06:51:11):** 조건 모두 충족(`COMMIT_OK`, `OVERLAY_SAME`, `LADDER_NOT_RUNNING`, `W011B_NOT_RUNNING`, B sha 일치)
 - **1–2단계(06:51):** stage `[OK]`, overlay 21. `env_check.txt` 기대와 같음. `LAD none no_file`. `jobs_gap.txt` 224 jobs, 시나리오 14종, gap 4종. 작동 확인 2줄, Traceback 0
@@ -291,4 +291,11 @@
 - **4단계(08:02:30–08:02:34):** 서 있는 차 접촉 사전 감속 3변형 36, 근접 정지만 36. 거짓 감속·거짓 정지 0. `SLOW_BEST B B@a10g05 standing 36 contact 37`, `REPRO_W012 g05/g10 same 56 56`
 - **5단계(08:03):** `MANIFEST_OK`. 사본 명령 하나가 `res_all.json`을 잡아 `KeyError: 'summary'` → `res_all.json`만 빼고 다시 실행(보고에 적음). 사본 316KB
 - 판정 시드 안 씀. 보고: `reports/W014.md`. 다음 W011d
+
+## 2026-12-16 08:05– — W011d 실행 중(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W011d`)
+
+- **0단계(08:05:09):** 조건 모두 충족(`COMMIT_OK`, `TOOLS_SAME`, `ladder_level.sh` sha 일치, `W011c.md`·`W014.md` 있음, W011·W011b·W011c `NOT_RUNNING`, 입력 파일 모두 있음, 08:05 < 09:30, GPU 계산 프로세스 0)
+- **1–2단계(08:05:3x):** stage `[OK]`, overlay 21. `env_check.txt`는 W011c와 경로만 다름. `W011D_LADDER 6.5:Ku12v65 7.0:Ku12v70 7.5:Ku12v75 8.0:Ku12v80`, `REF B PREV B None 10.35 … history 2`, B sha 일치, `EXTRA0 12 dirs […] episodes 720`, `OUTF` = `W011d_files`
+- **3단계:** 사다리 08:05:44 시작(PID 460145). 첫 줄 `LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 0930 gpu_frac 0.279 seed0 301700000 tm_share 0.7 tm_w 1.0 init0 …/W011c/out/dagger/dL65/ts/S_r6.ts extra0 [12개]`
+- 시각 정정: 보고 머리의 작성 시각을 실제 커밋 시각에 맞게 고쳤다(W012 07:12 → 07:10, W011c 07:50 → 07:44, W014 08:10 → 08:04). 결과 값은 바뀌지 않았다.
 
