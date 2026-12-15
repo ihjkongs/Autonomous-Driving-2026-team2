@@ -52,6 +52,14 @@ def model(label=None):
     return label, (ROOT / m['file']).resolve(), m['sha256']
 
 
+def checked_model_cap(label, cap):
+    """refuse a speed cap above the model's registered cap_max (freeze_final --cap-max; e.g. K9ref bench only)."""
+    m = release()['models'][label]; lim = m.get('cap_max')
+    if lim is not None and float(cap) > float(lim) + 1e-9:
+        raise ValueError('모델 %s의 등록 상한은 %.1f m/s입니다(%s). --speed를 낮추세요.' % (label, float(lim), m.get('status', '')))
+    return m.get('status')
+
+
 def verify_files(label=None):
     label, path, sha = model(label)
     if digest(path) != sha: raise ValueError('policy SHA256 mismatch: ' + str(path))

@@ -2,6 +2,8 @@
 
 작성: 노트북 Claude, 2026-12-16 00:20 KST.
 
+개정: 00:58 KST. 모델별 등록 상한과 상태 문구를 추가했다. 등록 상한보다 높은 `--speed`는 `check`·`start`가 거부한다.
+
 - **아직 실차·ROS에서 실행해 보지 않았다.** 노트북에서 확인한 것은 다음뿐이다:
   - 모델 검사(`preflight_final.py`, K9 파일로 통과, 계산시간 p95 10ms)
   - 가짜 노드로 근접 정지 끼우기 동작
@@ -20,14 +22,17 @@
 **등록된 모델**(`release_final.json`):
 
 - `K9ref`: 예선 K9 파일 그대로다. **바퀴 띄움 시험(실행 경로·근접 정지)에만 쓴다.**
+  - **등록 상한은 2m/s다.** `--speed`를 2보다 높게 주면 거부된다.
   - 연구실 W004 외곽 시뮬에서 K9는 3번 모두 23–24초에 벽에 부딪혔다.
   - **트랙 위에서 달리지 않는다.**
 - `X9`: K9 계보의 시작 학생이다(메타데이터 상한 6m/s, 출력 최고 약 5m/s). **비상 대체용이다.**
   - 같은 시뮬(dev 시드)에서 8 plant × 2시드 모두 완주했다. PF 10랩 2/2, 랩 14.7초, 최소 여유 6.5cm 이상이다.
   - 판정 시드(3099xx) 결과는 W007에서 나온다(`X9f`).
   - B·A2가 모두 쓸 수 없을 때만 쓴다. 앞차 학습은 없다.
+  - **등록 상한은 6m/s다.**
 - `B`, `A2`: 연구실 W007·W008이 끝나면 노트북이 등록하고 push한다. 그 전에는 없다.
 - 기본 모델은 아직 없다. 항상 `--model`을 붙인다.
+- `check`·`start`는 모델의 상태 문구를 `[INFO] 모델 … 상태:` 줄로 출력한다.
 
 **근접 정지:**
 
@@ -46,7 +51,8 @@ git fetch origin research/final-k9map-20261215
 git worktree add --track -b research/final-k9map-20261215 ~/Autonomous-Driving-final-k9map origin/research/final-k9map-20261215
 cd ~/Autonomous-Driving-final-k9map
 bash k9_trial/run.sh build
-bash final_k9map/deploy/final.sh check --model K9ref
+bash final_k9map/deploy/final.sh check --model K9ref --speed 2
+bash final_k9map/deploy/final.sh check --model X9 --speed 6
 ```
 
 - `check`는 모터 명령을 보내지 않는다. 다음 항목을 확인한다:
@@ -182,7 +188,8 @@ cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k
 
 ## 7. 안 되면
 
-- `[STOP] Deploy file changed after freeze`: 노트북이 등록한 뒤 코드가 바뀌었다. `git pull`로 최신을 받는다. 그래도 나오면 노트북에 알린다.
-- `등록된 모델이 아닙니다`: `release_final.json`에 그 모델이 없다. `--model K9ref`로 실행 경로만 시험할 수 있다.
+- `[FAIL] Deploy file changed after freeze`: 노트북이 등록한 뒤 코드가 바뀌었다. `git pull`로 최신을 받는다. 그래도 나오면 노트북에 알린다.
+- `등록된 모델이 아닙니다`: `release_final.json`에 그 모델이 없다. `--model K9ref --speed 2`로 실행 경로만 시험할 수 있다.
+- `모델 …의 등록 상한은 … m/s입니다`: 그 모델에 등록된 상한보다 `--speed`가 높다(K9ref 2, X9 6). `--speed`를 낮춘다.
 - 주행 창이 `agent_node` 종료로 멈춘다: `final_k9map/deploy/local/sessions/<시각>/launch.log` 끝 40줄을 노트북에 보낸다.
 - 근접 정지를 의심하면 같은 조건으로 `--no-closestop`을 실행해 비교한다.

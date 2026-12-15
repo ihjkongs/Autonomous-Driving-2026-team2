@@ -2,8 +2,10 @@
 """Register final models for the car (laptop, after W007/W008 review): copies each TS into final_k9map/deploy/models/ (never
 overwrites a different file) and writes release_final.json with SHA256 of the models and of the deploy code files.
 
-    python3 final_k9map/deploy/tools/freeze_final.py --add B=PATH.ts --add A2=PATH.ts --default B [--note TEXT]
+    python3 final_k9map/deploy/tools/freeze_final.py --add B=PATH.ts --add A2=PATH.ts --default B [--note TEXT] [--status B=TEXT]
     python3 final_k9map/deploy/tools/freeze_final.py --refresh        # code hashes only (keeps models)
+    python3 final_k9map/deploy/tools/freeze_final.py --status X9=TEXT # per-model status line printed by `final.sh check`
+A source already named final_out_<LABEL>_* (W007 report copies) keeps its name.
 Run it with a python that has torch (model metadata limits are recorded per model and checked by preflight_final).
 """
 import argparse
@@ -25,15 +27,28 @@ def metadata(path):
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--add', action='append', default=[]); p.add_argument('--default'); p.add_argument('--note', default='')
-p.add_argument('--refresh', action='store_true')
+p.add_argument('--refresh', action='store_true'); p.add_argument('--status', action='append', default=[])
+p.add_argument('--cap-max', action='append', default=[])
 a = p.parse_args()
 rel = json.loads(RELEASE.read_text()) if RELEASE.is_file() else dict(profile='final_out', models={}, default_model=None, notes=[])
 for spec in a.add:
-    lab, src = spec.split('=', 1); src = Path(src).resolve(); dst = DEPLOY / 'models' / ('final_out_%s_%s' % (lab, src.name))
+    lab, src = spec.split('=', 1); src = Path(src).resolve()
+    name = src.name if src.name.startswith('final_out_%s_' % lab) else 'final_out_%s_%s' % (lab, src.name)
+    dst = DEPLOY / 'models' / name
     if dst.exists() and digest(dst) != digest(src): raise SystemExit('[STOP] different file already at ' + str(dst))
     if not dst.exists(): shutil.copy2(src, dst)
+    old = rel['models'].get(lab, {})
     rel['models'][lab] = dict(file=str(dst.relative_to(ROOT)), sha256=digest(dst), source=str(src.relative_to(ROOT)) if ROOT in src.parents else src.name,
                               **metadata(dst))
+    if old.get('sha256') == rel['models'][lab]['sha256']: rel['models'][lab].update({k: old[k] for k in ('status', 'cap_max') if k in old})
+for spec in a.status:
+    lab, text = spec.split('=', 1)
+    if lab not in rel['models']: raise SystemExit('[STOP] status for unregistered model: ' + lab)
+    rel['models'][lab]['status'] = text
+for spec in a.cap_max:
+    lab, v = spec.split('=', 1)
+    if lab not in rel['models']: raise SystemExit('[STOP] cap_max for unregistered model: ' + lab)
+    rel['models'][lab]['cap_max'] = float(v)
 if a.default:
     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
     rel['default_model'] = a.default

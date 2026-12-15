@@ -335,6 +335,10 @@ def spin_latest(rclpy, node):
 def start(deceleration=7., speed=CAP, acceleration=4., label=None, closestop=True):
     speed, acceleration, deceleration = checked_cap(speed), checked_rate(acceleration), checked_rate(deceleration)
     label, policy, _ = final_model(label)
+    from final_profile import checked_model_cap
+    status = checked_model_cap(label, speed)
+    if status:
+        say('[INFO] 모델 %s 상태: %s'%(label, status))
     command = launch_command(deceleration, speed, acceleration, label, closestop)
     LOCAL.mkdir(parents=True, exist_ok=True)
     with (LOCAL/'race.lock').open('w') as lock:
@@ -541,8 +545,12 @@ def main():
             start(deceleration=args.decel, speed=args.speed, acceleration=args.accel, label=args.model, closestop=not args.no_closestop)
         elif args.action == 'check':
             label = final_model(args.model)[0]
+            from final_profile import checked_model_cap
+            status = checked_model_cap(label, checked_cap(args.speed))
             environment_check(label)
             say('[OK] 파일·설치 경로 확인: 모델 %s'%label)
+            if status:
+                say('[INFO] 모델 %s 상태: %s'%(label, status))
             say('[OK] 검사 결과: '+str(preflight(args.speed, label, not args.no_closestop)))
         elif args.action == 'key':
             key()

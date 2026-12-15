@@ -7,7 +7,9 @@
    "source": "k9_trial/models/driving_policy_99d_K9_A7_0039m_off.ts",
    "max_speed": 8.0,
    "min_speed": 1.0,
-   "max_steer": 0.48
+   "max_steer": 0.48,
+   "status": "바퀴 띄움·실행 경로 시험 전용(외곽 시뮬 0/3 충돌). 트랙 주행 금지, 상한 2",
+   "cap_max": 2.0
   },
   "X9": {
    "file": "final_k9map/deploy/models/final_out_X9_X9.ts",
@@ -15,7 +17,9 @@
    "source": "X9.ts",
    "max_speed": 6.0,
    "min_speed": 1.0,
-   "max_steer": 0.48
+   "max_steer": 0.48,
+   "status": "비상 대체: B·A2가 없을 때만. 외곽 시뮬 dev 16/16, 랩 14.7초, 상한 6. 판정 시드 결과는 W007 X9f",
+   "cap_max": 6.0
   }
  },
  "default_model": null,
@@ -39,8 +43,8 @@
   "final_k9map/deploy/agent_closestop.sh": "a4a7686ca5fb8a2100d30e933e3d9d60633a9587fc283e49cd1135854e3e20bf",
   "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842",
   "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
-  "final_k9map/deploy/tools/final_profile.py": "a8309d6efdd7737eb7cedeb6e227e59a507b05014878fa960757f0201dcbaffe",
-  "final_k9map/deploy/tools/race_final.py": "df55f0d1f23598dbdb7ee6de0db5ff493e021918fc0e611f905f82bd7d559a0d",
+  "final_k9map/deploy/tools/final_profile.py": "f3848e4f1ba0171db68b58c736df7d9fc5d9f201ddc44534adeded6f8cae53ef",
+  "final_k9map/deploy/tools/race_final.py": "6db175e7c961cb047f02d2eccd6b33c934d121c2c1514e59ec6d5899ada4a330",
   "final_k9map/deploy/tools/preflight_final.py": "386d27a62e1f770dc04694e3036fe4415a93b8c443bfe37ecdf508126fa60f25"
  }
 }
