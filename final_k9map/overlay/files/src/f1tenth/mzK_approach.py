@@ -27,7 +27,7 @@ import numpy as np
 DEFAULT = dict(bumper=0.13, xr=0.32, wheelbase=0.33, kappa_gain=1., steer_avg=4, fov_deg=60., rmax=9.0,
                corridor=0.25, reach=5.0, jump=0.15, jump_k=0.03, iso=0.30, iso_n=3, iso_k=2,
                wmin=0.10, wmax=0.50, min_beams=4, frames=3, dtol=0.35, hold=8,
-               v_floor=1.5, a_dec=3.0, d_stop=1.0)
+               v_floor=1.5, a_dec=3.0, d_stop=1.0, arcs_extra=(), corr_k=0.0, iso_sides=2)
 ANG = np.linspace(-2.35, 2.35, 1080)
 _COS = np.cos(ANG); _SIN = np.sin(ANG)
 
@@ -54,7 +54,11 @@ class ApproachSlow:
         valid = (r > .05) & (r < p['rmax'])
         ix = self.idx; rr = r[ix]; vv = valid[ix]; x = rr * _COS[ix]; y = rr * _SIN[ix]
         s, dev = self.arc(x, y, steer); sb = s - p['bumper']
-        cand = vv & (sb > 0) & (sb <= p['reach']) & (dev <= p['corridor'])
+        cand = vv & (sb > 0) & (sb <= p['reach']) & (dev <= p['corridor'] + p['corr_k'] * np.maximum(sb, 0.))
+        for st2 in p['arcs_extra']:   # W014b: also the corridor of a fixed steering (e.g. 0 = straight ahead); distance along that arc
+            s2, dev2 = self.arc(x, y, float(st2)); sb2 = s2 - p['bumper']
+            c2 = vv & (sb2 > 0) & (sb2 <= p['reach']) & (dev2 <= p['corridor'] + p['corr_k'] * np.maximum(sb2, 0.))
+            sb = np.where(cand, sb, np.where(c2, sb2, sb)); cand = cand | c2
         if not cand.any(): return None
         lo = np.minimum(rr[1:], rr[:-1])
         brk = (np.abs(np.diff(rr)) > p['jump'] + p['jump_k'] * lo) | ~vv[1:] | ~vv[:-1]
@@ -64,7 +68,7 @@ class ApproachSlow:
             if not vv[a] or not cand[a:b + 1].any() or b - a + 1 < p['min_beams']: continue
             w = math.hypot(x[b] - x[a], y[b] - y[a])
             if w < p['wmin'] or w > p['wmax']: continue
-            if not (self._free(r, valid, ix[a], -1) and self._free(r, valid, ix[b], 1)): continue
+            if self._free(r, valid, ix[a], -1) + self._free(r, valid, ix[b], 1) < p['iso_sides']: continue   # W014b: iso_sides 1 = either side
             d = float(sb[a:b + 1][cand[a:b + 1]].min())
             if best is None or d < best[0]:
                 best = (d, dict(n=int(b - a + 1), w=round(w, 3), r=round(float(rr[a:b + 1].min()), 3),

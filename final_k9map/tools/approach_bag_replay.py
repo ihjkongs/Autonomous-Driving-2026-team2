@@ -3,6 +3,7 @@
 opened read-only (sqlite immutable=1); nothing is driven or simulated. Written 2026-12-16 for orders/W014.
 
     python approach_bag_replay.py OUT_JSON BAG_DIR:SPEED[:LABEL] ...      SPEED odom | drive | zero (as closestop_bag_replay)
+    APPROACH_OVER='{"arcs_extra": [0.0]}' python approach_bag_replay.py ...   rule overrides (W014b variants), real-car bumper kept
     python approach_bag_replay.py --table OUT_JSON
 
 Real car: bumper 0.22 (CloseStop REAL_CAR). Per bag: frames, seconds, engagements and slow-downs. A slow-down = an engagement during
@@ -58,10 +59,11 @@ def table(R):
 def main():
     if sys.argv[1:2] == ['--table']: table(json.load(open(sys.argv[2]))); return
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
-    res = dict(default=AP.DEFAULT, real=REAL, bags={})
+    over = json.loads(os.environ.get('APPROACH_OVER', '{}'))
+    res = dict(default=AP.DEFAULT, real=REAL, over=over, bags={})
     for spec in sys.argv[2:]:
         parts = spec.split(':'); bag, speed = parts[0], parts[1]; lab = parts[2] if len(parts) > 2 else os.path.basename(bag.rstrip('/'))
-        r = replay(bag, speed); res['bags'][lab] = dict(bag=os.path.abspath(bag), speed=speed, **r)
+        r = replay(bag, speed, over); res['bags'][lab] = dict(bag=os.path.abspath(bag), speed=speed, **r)
         print(lab, r['duration_s'], 's vmax', r['v_max'], 'det', r['det_frames'], 'engage', r['n_engage'], 'slow', r['n_slow'], r['slow_s'], 's', flush=True)
     json.dump(res, open(sys.argv[1], 'w'), indent=1, default=str)
 

@@ -1,0 +1,21 @@
+w2str/w5str  lat -0.2  first detect d 5.64  (sim W014 first 1.63-3.24)  misses: -
+w2str/w5str  lat +0.0  first detect d 5.63  (sim W014 first 1.63-3.24)  misses: -
+w2str/w5str  lat +0.2  first detect d 5.51  (sim W014 first 1.63-3.24)  misses: -
+w2cex/w5cex  lat -0.2  first detect d 2.95  (sim W014 first 0.52-1.22)  misses: car not in fov/visible D3.6-6.0; corridor D2.0-3.5
+w2cex/w5cex  lat +0.0  first detect d 2.5   (sim W014 first 0.52-1.22)  misses: car not in fov/visible D3.5-6.0; corridor D2.0-3.4; width 0.07 D3.3-3.3
+w2cex/w5cex  lat +0.2  first detect d 2.3   (sim W014 first 0.52-1.22)  misses: car not in fov/visible D3.3-6.0; beams 1,width 0.00 D3.2-3.2; corridor D2.0-2.7
+w3c15        lat -0.2  first detect d 2.54  (sim W014 first 0.17-none)  misses: car not in fov/visible D3.9-6.0; corridor D1.5-3.8
+w3c15        lat +0.0  first detect d 2.35  (sim W014 first 0.17-none)  misses: car not in fov/visible D3.6-6.0; corridor D2.0-3.5
+w3c15        lat +0.2  first detect d 2.14  (sim W014 first 0.17-none)  misses: car not in fov/visible D3.4-6.0; corridor D2.0-3.3
+w5c21        lat -0.2  first detect d 1.27  (sim W014 first 0.58-? (TM 301952 1-2))  misses: corridor D2.0-6.0; car not in fov/visible D2.7-5.0
+w5c21        lat +0.0  first detect d 2.47  (sim W014 first 0.58-? (TM 301952 1-2))  misses: corridor D2.1-6.0; car not in fov/visible D3.5-4.6; beams 1,width 0.00 D3.4-3.4; width 0.09 D3.0-3.0
+w5c21        lat +0.2  first detect d 3.92  (sim W014 first 0.58-? (TM 301952 1-2))  misses: car not in fov/visible D6.0-6.0; corridor D2.1-5.9; width 0.08 D4.1-4.4; width 0.10 D4.2-4.2; width 0.09 D4.0-4.0
+w2s27        lat -0.2  first detect d 5.4   (sim W014 first 2.40-2.41)  misses: corridor D4.4-6.0
+w2s27        lat +0.0  first detect d 5.58  (sim W014 first 2.40-2.41)  misses: corridor D4.2-6.0
+w2s27        lat +0.2  first detect d 5.71  (sim W014 first 2.40-2.41)  misses: corridor D4.3-6.0
+w5c39        lat -0.2  first detect d 0.88  (sim W014 first 0.53-0.56 (PF), <1 (TM))  misses: car not in fov/visible D2.5-6.0; corridor D1.8-2.4
+w5c39        lat +0.0  first detect d 1.53  (sim W014 first 0.53-0.56 (PF), <1 (TM))  misses: car not in fov/visible D2.4-6.0; corridor D1.8-2.1
+w5c39        lat +0.2  first detect d 1.22  (sim W014 first 0.53-0.56 (PF), <1 (TM))  misses: car not in fov/visible D2.4-6.0; corridor D1.8-2.3
+w5hp         lat -0.2  first detect d 1.84  (sim W014 first 0.95-1.23)  misses: car not in fov/visible D2.4-6.0; corridor D2.1-2.3
+w5hp         lat +0.0  first detect d 1.66  (sim W014 first 0.95-1.23)  misses: car not in fov/visible D2.5-6.0; corridor D2.1-2.4
+w5hp         lat +0.2  first detect d 1.49  (sim W014 first 0.95-1.23)  misses: car not in fov/visible D2.5-6.0; corridor D2.1-2.4
