@@ -1,0 +1,11 @@
+{
+ "stage": "fallback_no_cands",
+ "choice": null,
+ "note": "mzK_select.py cands printed NONE (no round >= 3 completed its quick dev). Per W005a2 step 4: D1 only on the last 2 rounds (S_r9, S_r10); D1_RANKING [] so D2/TM6 skipped; final choice null. Written by the lab, not by mzK_select.",
+ "d1_file": "out/dev/d1.jsonl",
+ "rank_file": "out/dev/rank_d1.json",
+ "cands_fallback": [
+  "S_r9",
+  "S_r10"
+ ]
+}

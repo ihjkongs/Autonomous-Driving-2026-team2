@@ -132,3 +132,18 @@
 - **6단계:** `MANIFEST_OK`. 실행 폴더 519MB, `W004b_files` 576KB
 - **판정:** 통과 기준을 충족했다(`teacher_rule_not_met`이지만 관문 16/16·PF10 2/2). → W005a2 시작
 - 보고: `reports/W004b.md`
+
+## 2026-12-16 00:27–00:53 — W005a2 실행(커밋 `c91e043`, 실행 폴더 `~/projects/final_k9map_runs/W005a2`)
+
+- **0단계(00:27:51):** 조건을 모두 충족했다. GPU 여유 6.4GB, RAM 여유 26GiB, W005a 종료됨.
+- **1–2단계:** stage `[OK]`, overlay 19. `env_check.txt`가 기대와 같다.
+- **3단계:** `nohup mzK_dagger.py rounds 1 10 CFG`(PID 348855, 00:28:13 시작, gpu_frac 0.279)
+  - 10회차를 00:51:21에 마쳤다. 예외 없음.
+  - 수집 완주는 회차마다 20–31/60이다.
+  - 빠른 점검 부분 완주: r2 PF 2/2, r3 TM 1/2, r9 TM 2/2. 6개 모두 완주한 회차는 없다.
+- **4단계(00:51:37–00:52:00):** `cands` NONE이라 지시서 규칙대로 S_r9·S_r10 D1만 쟀다.
+  - 결과: 둘 다 0/3, (−9, 2.8) 부근에서 충돌
+  - `D1_RANKING []`이라 D2·TM6는 건너뛰었다. `choice.json`(null)은 연구실이 썼다.
+- **5단계:** `CHOICE none`, `MANIFEST_OK`, 698MB(데이터 132MB)
+- **판정:** 중단 기준에는 해당하지 않는다. 모델 자격은 미충족(choice null)이다. 지시서에 따라 W005b로 넘어간다.
+- 보고: `reports/W005a2.md`

@@ -1,0 +1,83 @@
+{
+ "stage": "d1",
+ "osc": {
+  "source": "/home/jiwonmoon/projects/final_k9map_runs/W004b/out/dev/base_d1.jsonl",
+  "label": "X9",
+  "x9_hp_rms": 0.0402,
+  "x9_sign_rate": 7.138,
+  "hp_limit": 0.0603,
+  "sign_limit": 10.707,
+  "x9_d1": "3/3",
+  "x9_lap": 14.73
+ },
+ "d1_ranking": [],
+ "rows": [
+  {
+   "label": "S_r10",
+   "combo": "K9",
+   "d1": "0/3",
+   "d1_lap": null,
+   "d1_clr": 0.0,
+   "d1_step_clr": 0.0,
+   "d1_audit": [],
+   "hp_rms": 0.08884,
+   "sign_rate": 4.286,
+   "alat_p99": 21.23,
+   "vmax": 7.89,
+   "d1_fail": [
+    [
+     301901,
+     23.3
+    ],
+    [
+     301902,
+     23.3
+    ],
+    [
+     301903,
+     23.6
+    ]
+   ],
+   "d1_qualified": false,
+   "d1_why": [
+    "d1 0/3",
+    "clr 0.00",
+    "hp 0.08884 > 0.0603"
+   ]
+  },
+  {
+   "label": "S_r9",
+   "combo": "K9",
+   "d1": "0/3",
+   "d1_lap": null,
+   "d1_clr": 0.0,
+   "d1_step_clr": 0.0,
+   "d1_audit": [],
+   "hp_rms": null,
+   "sign_rate": null,
+   "alat_p99": 20.11,
+   "vmax": 7.79,
+   "d1_fail": [
+    [
+     301903,
+     23.3
+    ],
+    [
+     301902,
+     23.1
+    ],
+    [
+     301901,
+     23.3
+    ]
+   ],
+   "d1_qualified": false,
+   "d1_why": [
+    "d1 0/3",
+    "clr 0.00",
+    "hp None > 0.0603",
+    "sign None > 10.707"
+   ]
+  }
+ ]
+}

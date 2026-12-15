@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 00:29 KST, 연구실 WSL Claude
+갱신: 2026-12-16 00:54 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | W004b 00:25 종료. 다음은 W005a2(승인), 이어서 W005b → W007 → W008(모두 승인). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 실행 중 작업 | W005a2 00:52 종료(choice null). 다음은 W005b(승인) → W007 → W008. 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 107G(df, 00:28). `final_k9map_runs` 2.2GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`(커밋 `c91e043`), 모두 MANIFEST_OK, 합계 2.2GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), 모두 MANIFEST_OK, 합계 2.8GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -23,6 +23,7 @@
 | W004 | 완료 23:05(중단 기준 해당 없음). 교사 `teacher_rule_not_met` | `reports/W004.md`, `reports/W004_files/` |
 | W005a | 완료 23:20(중단 기준 해당 없음). **choice null**(자격 학생 없음) | `reports/W005a.md`, `reports/W005a_files/` |
 | W004b | 완료 00:25(중단 기준 해당 없음). 교사 vm03 Ku11 `teacher_rule_not_met`(관문 16/16, PF10 2/2) → W005a2 시작 조건 충족 | `reports/W004b.md`, `reports/W004b_files/` |
+| W005a2 | 완료 00:52(중단 기준 해당 없음). **choice null**(빠른 점검 전부 완주한 회차 없음, S_r9·S_r10 D1 0/3) | `reports/W005a2.md`, `reports/W005a2_files/` |
 
 ## W001 핵심 숫자
 
@@ -69,3 +70,11 @@
 - 관문 상위 6개: 모두 16/16, PF10 2/2, 여유 6.4–15.2cm. PF10 osc 0.085–0.097 > 상한 0.07194(X9 PF osc 0.04796 × 1.5)라 규칙 통과 0개.
 - `T_out` = vm03_fdec00.8_facc1.5_varKu11(PF 랩 9.40초, 여유 6.39cm, `teacher_rule_not_met`). 최소 여유 지점은 W004 충돌 코너 부근(1.36, 2.26).
 - 좁힌 직선 구간 X9 dev: 3/3, 14.73초, 17.05cm, hp_rms 0.0402(W004 0.06583), 반전율 7.138(W004 6.661) → 상한 hp 0.0603 / sign 10.707
+
+## W005a2 핵심 숫자
+
+- DAgger 10회차(00:28:13–00:51:21), 회차당 122–173초. 수집 완주 20–31/60(W005a는 r2부터 0/60). 손실 0.0193 → 0.0163.
+- 빠른 점검: r2 PF 2/2(9.43s, 2.8cm), r3 TM 1/2, r9 TM 2/2(9.65s, 5.3cm), 나머지 0. 6개 모두 완주한 회차 없음 → `cands` NONE.
+- S_r9·S_r10 D1(PF 10랩): 둘 다 0/3, (−8.9 ~ −9.2, 2.8–3.0), `end_s` 23.1–23.6에서 충돌. W001 K9 외곽 충돌 위치 (−9.5, 3.2) 근처. → `choice: null`
+- 자원: GPU used 최대 1946MiB, RAM used 최대 3857MiB
+- W005b 2단계 A2 선택 규칙(choice → rank_d1 첫 S_r → cands.txt 마지막 줄)은 셋 다 비어 `[STOP] no W005a2 student`가 예상된다. W005b는 지시서대로 실행해 본다.
