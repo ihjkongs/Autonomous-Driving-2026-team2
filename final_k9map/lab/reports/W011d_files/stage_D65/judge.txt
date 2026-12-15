@@ -1,0 +1,2 @@
+{"label": "D65", "passed": true, "G1": true, "G2": true, "TM": true, "d1": "5/5", "d1_lap": 10.07, "d1_clr": 11.23, "d1_audit": [], "d2": "24/24", "d2_clr": 4.29, "d2_fail": [], "tm6": "6/6", "tm6_clr": 5.53, "tm6_fail": [], "hp_rms": 0.07419, "sign_rate": 3.93, "osc_within_limit": false}
+JUDGE_PASS D65

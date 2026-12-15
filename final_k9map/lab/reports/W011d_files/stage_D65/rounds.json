@@ -1,0 +1,590 @@
+[
+ {
+  "round": 1,
+  "eps": 60,
+  "rows": 60614,
+  "total_rows": 846417,
+  "outcomes": {
+   "TM:collision": 2,
+   "PF+opp:collision_car": 7,
+   "TM+opp:collision_car": 13,
+   "PF:complete": 6,
+   "TM+opp:complete": 14,
+   "PF:collision": 3,
+   "TM:complete": 8,
+   "PF+opp:complete": 5,
+   "PF+opp:collision": 1,
+   "TM+opp:collision": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+  "loss": 0.015796035803854466,
+  "export": {
+   "sha256": "c507340a3966b06a3f8be6cde05038975d5cc09e33a5ab47179a2799b442a6bb",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.998594284057617,
+   "speed_max": 7.999999523162842
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.12,
+    15.5
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.39,
+    8.9
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.25,
+    8.9
+   ]
+  },
+  "beta": 0.5,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 198
+ },
+ {
+  "round": 2,
+  "eps": 60,
+  "rows": 71698,
+  "total_rows": 918115,
+  "outcomes": {
+   "TM:complete": 20,
+   "TM+opp:complete": 8,
+   "PF:complete": 8,
+   "PF+opp:collision": 4,
+   "PF:collision": 1,
+   "TM+opp:collision": 1,
+   "PF+opp:collision_car": 3,
+   "TM+opp:collision_car": 8,
+   "PF+opp:complete": 6,
+   "TM:collision": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r1.pt",
+  "loss": 0.015602677410468458,
+  "export": {
+   "sha256": "8c9358d1ea391d45b191cd46156270180a03e8e8fdfbd1538bac08220d557827",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.997797966003418,
+   "speed_max": 7.999999523162842
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.07,
+    15.3
+   ],
+   "TM/L8.0": [
+    "1/2",
+    10.21,
+    5.5
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.17,
+    11.2
+   ]
+  },
+  "beta": 0.3,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 221
+ },
+ {
+  "round": 3,
+  "eps": 60,
+  "rows": 74360,
+  "total_rows": 992475,
+  "outcomes": {
+   "TM+opp:collision_car": 15,
+   "PF+opp:complete": 3,
+   "TM:complete": 19,
+   "TM+opp:complete": 11,
+   "TM:collision": 1,
+   "PF+opp:collision_car": 3,
+   "PF:complete": 6,
+   "PF+opp:timeout": 2
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r2.pt",
+  "loss": 0.015567291961982846,
+  "export": {
+   "sha256": "51700f7959887959499389b62c3251165bc29e727f18d8386d934a1d3fffd8e2",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.998208522796631,
+   "speed_max": 7.999999046325684
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.07,
+    13.3
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.38,
+    9.9
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.17,
+    13.9
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 239
+ },
+ {
+  "round": 4,
+  "eps": 60,
+  "rows": 61136,
+  "total_rows": 1053611,
+  "outcomes": {
+   "TM+opp:complete": 11,
+   "PF:complete": 7,
+   "TM+opp:collision_car": 9,
+   "PF+opp:collision_car": 7,
+   "TM:complete": 15,
+   "PF+opp:complete": 2,
+   "TM:collision": 3,
+   "TM+opp:collision": 1,
+   "PF+opp:collision": 5
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r3.pt",
+  "loss": 0.01545191740244627,
+  "export": {
+   "sha256": "b9daf05bd0c007d8433355fcc9ec17b67c076deb1b5375832af907bb5aeaa342",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.998467922210693,
+   "speed_max": 7.999999046325684
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.1,
+    15.5
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.46,
+    13.4
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.2,
+    13.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 213
+ },
+ {
+  "round": 5,
+  "eps": 60,
+  "rows": 71443,
+  "total_rows": 1125054,
+  "outcomes": {
+   "TM:complete": 20,
+   "PF+opp:complete": 4,
+   "TM+opp:complete": 13,
+   "TM+opp:collision_car": 7,
+   "TM+opp:collision": 6,
+   "PF:complete": 3,
+   "PF+opp:collision_car": 4,
+   "TM:collision": 3
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r4.pt",
+  "loss": 0.015649930579587818,
+  "export": {
+   "sha256": "542a21ca8376fae14bebe8786973ec3c8eadbbd8d2983fb7deeded1993f10bad",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.997960090637207,
+   "speed_max": 7.999998092651367
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.12,
+    15.8
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.46,
+    14.4
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.25,
+    12.7
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 238
+ },
+ {
+  "round": 6,
+  "eps": 60,
+  "rows": 70882,
+  "total_rows": 1195936,
+  "outcomes": {
+   "PF:complete": 11,
+   "PF+opp:collision_car": 7,
+   "TM+opp:complete": 10,
+   "TM:complete": 14,
+   "PF+opp:complete": 6,
+   "TM+opp:collision_car": 7,
+   "TM:collision": 2,
+   "TM+opp:collision": 2,
+   "PF+opp:collision": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r5.pt",
+  "loss": 0.015394816651940346,
+  "export": {
+   "sha256": "7869f99147d116a2144ffbf97e4ed8aadd2ed2545b17290042349b1bdcb01972",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.998063087463379,
+   "speed_max": 7.999998092651367
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.11,
+    16.0
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.37,
+    10.8
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.2,
+    11.1
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json",
+   "tm_share": 0.7,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "tm_w": 1.0,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts",
+   "sub": "dL65",
+   "lon_wide_p": 0.5,
+   "seed_base": 301710000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.6,
+   "opp_stop": "priv",
+   "follow": {},
+   "opp_spec": {
+    "p_wait": 0.5
+   },
+   "extra_dirs": [
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5",
+    "/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6"
+   ]
+  },
+  "wall": 229
+ }
+]

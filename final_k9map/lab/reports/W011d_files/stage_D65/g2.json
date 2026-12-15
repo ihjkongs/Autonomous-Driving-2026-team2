@@ -1,0 +1,365 @@
+{
+ "rule": "W008 2-car judge rule (fixed 2026-12-16 00:09 KST before any 2-car result), per driver label NAME@MODE:\n    passed = every run of every scenario except info_* is complete (no lead-car contact, no wall, no stall/timeout)\n             AND no stop engagement in scenario 'none' (false stop on an empty track)\n             AND for NAME@lidar with a NAME@none twin: median flying lap (laps 2..) in 'none' <= 1.01 x the twin's.\n    info_* runs are reported (outcome, contact) and not judged. Prints JUDGE2_PASS in label order.",
+ "drivers": {
+  "D65": {
+   "n": 40,
+   "done": 18,
+   "contact": 20,
+   "wall": 2,
+   "stalled": 0,
+   "false_stop": 0,
+   "lap_none": 10.21,
+   "fails": [
+    [
+     "PF",
+     "w2str",
+     309941,
+     "collision_car",
+     {
+      "s": 5.96,
+      "x": -2.05,
+      "y": 0.11,
+      "v": 1.6,
+      "gap": 0.59
+     }
+    ],
+    [
+     "PF",
+     "w2str",
+     309942,
+     "collision_car",
+     {
+      "s": 5.93,
+      "x": -2.08,
+      "y": 0.11,
+      "v": 1.41,
+      "gap": 0.62
+     }
+    ],
+    [
+     "PF",
+     "w5str",
+     309941,
+     "collision_car",
+     {
+      "s": 5.96,
+      "x": -2.05,
+      "y": 0.11,
+      "v": 1.6,
+      "gap": 0.59
+     }
+    ],
+    [
+     "PF",
+     "w5str",
+     309942,
+     "collision_car",
+     {
+      "s": 5.93,
+      "x": -2.08,
+      "y": 0.11,
+      "v": 1.41,
+      "gap": 0.62
+     }
+    ],
+    [
+     "PF",
+     "w2cex",
+     309941,
+     "collision_car",
+     {
+      "s": 9.97,
+      "x": 1.05,
+      "y": 1.88,
+      "v": 4.72,
+      "gap": 0.55
+     }
+    ],
+    [
+     "PF",
+     "w2cex",
+     309942,
+     "collision_car",
+     {
+      "s": 9.97,
+      "x": 1.02,
+      "y": 1.88,
+      "v": 4.57,
+      "gap": 0.54
+     }
+    ],
+    [
+     "PF",
+     "w5cex",
+     309941,
+     "collision_car",
+     {
+      "s": 9.97,
+      "x": 1.05,
+      "y": 1.88,
+      "v": 4.72,
+      "gap": 0.55
+     }
+    ],
+    [
+     "PF",
+     "w5cex",
+     309942,
+     "collision_car",
+     {
+      "s": 9.97,
+      "x": 1.02,
+      "y": 1.88,
+      "v": 4.57,
+      "gap": 0.54
+     }
+    ],
+    [
+     "PF",
+     "w5hp",
+     309941,
+     "collision_car",
+     {
+      "s": 43.27,
+      "x": -15.6,
+      "y": -0.3,
+      "v": 1.57,
+      "gap": 0.38
+     }
+    ],
+    [
+     "PF",
+     "w5hp",
+     309942,
+     "collision_car",
+     {
+      "s": 43.16,
+      "x": -15.7,
+      "y": -0.3,
+      "v": 1.65,
+      "gap": 0.44
+     }
+    ],
+    [
+     "TM",
+     "opp5",
+     309941,
+     "collision",
+     {
+      "s": 16.75,
+      "x": -2.5,
+      "y": 5.24,
+      "v": 0.0,
+      "gap": 2.77
+     }
+    ],
+    [
+     "TM",
+     "opp5",
+     309942,
+     "collision",
+     {
+      "s": 16.77,
+      "x": -2.52,
+      "y": 5.25,
+      "v": 0.0,
+      "gap": 2.73
+     }
+    ],
+    [
+     "TM",
+     "w2str",
+     309941,
+     "collision_car",
+     {
+      "s": 6.54,
+      "x": -1.48,
+      "y": 0.06,
+      "v": 1.57,
+      "gap": 0.31
+     }
+    ],
+    [
+     "TM",
+     "w2str",
+     309942,
+     "collision_car",
+     {
+      "s": 5.92,
+      "x": -2.09,
+      "y": 0.08,
+      "v": 2.03,
+      "gap": 0.64
+     }
+    ],
+    [
+     "TM",
+     "w5str",
+     309941,
+     "collision_car",
+     {
+      "s": 6.54,
+      "x": -1.48,
+      "y": 0.06,
+      "v": 1.57,
+      "gap": 0.31
+     }
+    ],
+    [
+     "TM",
+     "w5str",
+     309942,
+     "collision_car",
+     {
+      "s": 5.92,
+      "x": -2.09,
+      "y": 0.08,
+      "v": 2.03,
+      "gap": 0.64
+     }
+    ],
+    [
+     "TM",
+     "w2cex",
+     309941,
+     "collision_car",
+     {
+      "s": 9.99,
+      "x": 0.88,
+      "y": 1.9,
+      "v": 5.02,
+      "gap": 0.51
+     }
+    ],
+    [
+     "TM",
+     "w2cex",
+     309942,
+     "collision_car",
+     {
+      "s": 9.98,
+      "x": 0.89,
+      "y": 1.9,
+      "v": 4.71,
+      "gap": 0.52
+     }
+    ],
+    [
+     "TM",
+     "w5cex",
+     309941,
+     "collision_car",
+     {
+      "s": 9.99,
+      "x": 0.88,
+      "y": 1.9,
+      "v": 5.02,
+      "gap": 0.51
+     }
+    ],
+    [
+     "TM",
+     "w5cex",
+     309942,
+     "collision_car",
+     {
+      "s": 9.98,
+      "x": 0.89,
+      "y": 1.9,
+      "v": 4.71,
+      "gap": 0.52
+     }
+    ],
+    [
+     "TM",
+     "w5hp",
+     309941,
+     "collision_car",
+     {
+      "s": 42.94,
+      "x": -15.91,
+      "y": -0.25,
+      "v": 1.46,
+      "gap": 0.59
+     }
+    ],
+    [
+     "TM",
+     "w5hp",
+     309942,
+     "collision_car",
+     {
+      "s": 42.93,
+      "x": -15.93,
+      "y": -0.25,
+      "v": 1.48,
+      "gap": 0.6
+     }
+    ]
+   ],
+   "info": [
+    [
+     "PF",
+     "info_behind",
+     309941,
+     "collision_car",
+     true,
+     {
+      "s": 30.38,
+      "x": -14.62,
+      "y": 5.64,
+      "v": 1.43,
+      "gap": 0.58
+     }
+    ],
+    [
+     "PF",
+     "info_behind",
+     309942,
+     "collision_car",
+     true,
+     {
+      "s": 30.91,
+      "x": -15.14,
+      "y": 5.79,
+      "v": 1.15,
+      "gap": 0.57
+     }
+    ],
+    [
+     "TM",
+     "info_behind",
+     309941,
+     "collision_car",
+     true,
+     {
+      "s": 30.35,
+      "x": -14.59,
+      "y": 5.66,
+      "v": 3.03,
+      "gap": 0.6
+     }
+    ],
+    [
+     "TM",
+     "info_behind",
+     309942,
+     "collision_car",
+     true,
+     {
+      "s": 30.9,
+      "x": -15.13,
+      "y": 5.81,
+      "v": 2.59,
+      "gap": 0.59
+     }
+    ]
+   ],
+   "t_stop": 1.3,
+   "mingap": 0.306,
+   "lap_loss": null,
+   "passed": false
+  }
+ },
+ "judge2_pass": []
+}
