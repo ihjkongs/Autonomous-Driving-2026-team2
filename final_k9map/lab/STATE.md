@@ -1,13 +1,13 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 02:33 KST, 연구실 WSL Claude
+갱신: 2026-12-16 02:45 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | W005b2 02:32 종료(choice null — 2대 관문 통과 0). 다음은 W007(승인, B 없음 → A2·X9f 판정) → W008. 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 실행 중 작업 | W007 02:44 종료(`JUDGE_PASS A2 X9f`, B 없음). 다음은 W008(승인, A2 2대 판정). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 107G(df, 00:28). `final_k9map_runs` 2.2GB, `final_k9map_inputs` 191MB |
 | 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), 모두 MANIFEST_OK, 합계 4.8GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
@@ -27,6 +27,7 @@
 | W005b | **중단 00:54(2단계).** A2 선택 규칙 4단계가 모두 비어 `[STOP] no W005a2 student`. 시뮬·학습 없음 | `reports/W005b.md`, `reports/W005b_files/` |
 | W005c | 완료 01:44(중단 기준 해당 없음). 교사 Ku12v6(vmax 6) `passed`. 학생 D1 3/3이나 hp만 초과 → 선택 없음 | `reports/W005c.md`, `reports/W005c_files/` |
 | W005b2 | 완료 02:32(중단 기준 해당 없음). A2 = W005c S_r7. 2대 관문 통과 0(최고 S_r7 22/28) → choice·choice_osc null | `reports/W005b2.md`, `reports/W005b2_files/` |
+| W007 | 완료 02:44. 판정 시드 3099xx 1회 사용. `JUDGE_PASS A2 X9f`(A2 D1 5/5 10.35초, D2 24/24, TM6 6/6) | `reports/W007.md`, `reports/W007_files/`(A2 TS 포함) |
 
 ## W001 핵심 숫자
 
@@ -97,3 +98,10 @@
 - 단독 D1: S_r7–S_r10·A2 모두 3/3, 10.35–10.42초. hp 0.0633–0.0660 > 0.0603 → osc_fallback 순위
 - 2대 dev: S_r7 22/28(접촉 5), S_r10 20/28, S_r8·S_r9 19/28, A2 4/28(접촉 22) → 통과 0, choice·choice_osc null
 - 자원: GPU used 최대 1946MiB, RAM used 최대 4975MiB
+
+## W007 핵심 숫자(판정 시드 3099xx, 1회 사용)
+
+- B 없음(W005b2 choice·choice_osc null). 계약: A2 `ok`
+- A2(W005c S_r7, sha `f2510afb…1cdb`): D1 5/5 10.35초 15.12cm, D2 24/24 최소 5.29cm, TM6 6/6 → 통과. hp 0.0631(한계 0.0603 초과, 판정 제외)
+- X9f: D1 5/5 14.73초, D2 23/24(TM 309911 (−17.58, 5.92) 충돌), TM6 6/6 → 통과
+- 실차 후보 TS 사본: `reports/W007_files/models/final_out_A2_S_r7.ts`(metadata max_speed 8)

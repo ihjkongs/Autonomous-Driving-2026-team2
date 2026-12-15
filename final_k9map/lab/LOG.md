@@ -195,3 +195,14 @@
 - **7단계:** `CHOICE none`, `MANIFEST_OK`, 764MB
 - **판정:** 중단 기준에는 해당하지 않는다. 모델 자격은 미충족이다. 지시서에 따라 W007로 넘어간다.
 - 보고: `reports/W005b2.md`
+
+## 2026-12-16 02:33–02:44 — W007 실행(커밋 `48beeaf`, 실행 폴더 `~/projects/final_k9map_runs/W007`)
+
+- **0단계(02:33:13):** 조건을 모두 충족했다.
+- **1–2단계:** stage `[OK]`, overlay 21. `env_check.txt`가 기대와 같다.
+  - targets: B none, A2 = W005c S_r7. X9 sha256 일치
+- **3단계:** A2 계약 `ok`
+- **4단계(02:33:50–02:43:56):** 판정 시드를 1회 사용했다. A2·X9f 각 35회, 오류 0
+  - 결과: `JUDGE_PASS A2 X9f`
+- **5단계:** A2 TS 사본(sha 일치, max_speed 8). `MANIFEST_OK`
+- 보고: `reports/W007.md`
