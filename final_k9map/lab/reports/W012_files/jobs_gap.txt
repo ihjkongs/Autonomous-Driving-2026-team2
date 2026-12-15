@@ -1,0 +1,2 @@
+224 jobs ['B@g05', 'B@g08', 'B@g10', 'B@g12', 'T@g05', 'T@g08', 'T@g10', 'T@g12']
+['none', 'opp5', 'slow2', 'slow3', 'slow4', 'w2cex', 'w2s27', 'w2str', 'w3c15', 'w5c21', 'w5c39', 'w5cex', 'w5hp', 'w5str'] stop ['{"gap": 0.5}', '{"gap": 0.8}', '{"gap": 1.0}', '{"gap": 1.2}']

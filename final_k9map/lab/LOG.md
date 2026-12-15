@@ -261,3 +261,13 @@
   - 연구실 감시가 감시 시작 뒤 바뀐 지시서만 봐서 W011b·W012를 06:28에 바로 시작하지 못했다(약 20분 늦음).
   - 이제부터는 지시서가 끝날 때마다 승인 지시서 전체를 확인한다.
 - 0단계: 조건 충족(`COMMIT_OK`, `TOOLS_SAME`, `LADDER_NOT_RUNNING`). 판단 `W011B_SKIP W011 level 6.5 already used Ku12v65` → 실행 폴더 없이 끝. 보고 `reports/W011b.md`
+
+## 2026-12-16 06:51–07:13 — W012 완료(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W012`)
+
+- **0단계(06:51:11):** 조건 모두 충족(`COMMIT_OK`, `OVERLAY_SAME`, `LADDER_NOT_RUNNING`, `W011B_NOT_RUNNING`, B sha 일치)
+- **1–2단계(06:51):** stage `[OK]`, overlay 21. `env_check.txt` 기대와 같음. `LAD none no_file`. `jobs_gap.txt` 224 jobs, 시나리오 14종, gap 4종. 작동 확인 2줄, Traceback 0
+- **3단계(06:51:51–07:07:23):** g10 → g05 → g08 → g12, 448회, Traceback·`outcome: error` 0
+- **4단계(07:07:28–07:07:31):** 거짓 정지 모두 0. T 접촉 30/14/10/10, B 38 그대로. `GAP_OK g05 g08 g10 g12`, `GAP_SIM g05`, `REPRO_W009 same 23 23`
+- **5단계(07:08:49):** `MANIFEST_OK`, 실행 폴더 538MB, 사본 256KB
+- 판정 시드 안 씀. 보고: `reports/W012.md`. 다음은 W011c(선행 조건 `W012.md`)
+

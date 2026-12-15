@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 06:52 KST, 연구실 WSL Claude
+갱신: 2026-12-16 07:13 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | W011b 해당 없음(06:50, `W011B_SKIP`). 다음 W012 → W011c → W013 순서 |
-| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:52). `final_k9map_runs` 7.6GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`(커밋 `3339450`), 모두 MANIFEST_OK, 합계 7.6GB |
+| 실행 중 작업 | 없음(W012 07:08 완료). 다음 W011c → W013 순서 |
+| 저장공간 | C:(VHDX 볼륨) 여유 100G(df, 07:13). `final_k9map_runs` 8.1GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`(커밋 `3339450`), 모두 MANIFEST_OK, 합계 8.1GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -33,6 +33,7 @@
 | W010 | **중단 05:41(4단계).** 교사 dev2 23/36, 앞차 접촉 12, **벽 1**(PF `w5c21` 301942, (−2.54, 5.2)) → DAgger 시작 안 함. 판정 시드 안 씀 | `reports/W010.md`, `reports/W010_files/` |
 | W011 | 완료 06:28. 교사 8종 모두 통과(PF10 9.40–9.97초). 6.5 단계(교사 Ku12v65) 후보 S_r4 dev D1 10.05초지만 2대 dev 벽 4·완주 14 < REF 16 → `STAGE_FAIL no_dev_pick`, **`DEPLOY B keep`**. 판정 시드 안 씀 | `reports/W011.md`, `reports/W011_files/` |
 | W011b | 해당 없음 06:50(`W011B_SKIP W011 level 6.5 already used Ku12v65`). 실행 폴더 없음 | `reports/W011b.md` |
+| W012 | 완료 07:08(dev 시드 301951–52, 판정 시드 안 씀). 근접 정지 `gap` 0.5/0.8/1.0/1.2: 거짓 정지 모두 0. T 접촉 30/14/10/10, B 38 그대로 → `GAP_OK g05 g08 g10 g12`, `GAP_SIM g05`, `REPRO_W009 same 23 23` | `reports/W012.md`, `reports/W012_files/` |
 
 ## W001 핵심 숫자
 
@@ -137,3 +138,11 @@
 - 6.5 단계: Ku11v65 2대 점검 벽 3/36 → 건너뜀. Ku12v65 벽 2/36 → 사용. DAgger 6회차(06:02–06:23), 빠른 점검 6/6은 r4뿐
 - S_r4: dev D1 3/3 10.05초(B 10.35초), 2대 dev 14/36·접촉 18·벽 4(TM (−10.0 ~ −10.1, 4.5)) vs REF 16/36·벽 0 → 자격 없음
 - 자원: GPU used 최대 1946MiB, RAM used 최대 3484MiB
+
+## W012 핵심 숫자(판정 시드 안 씀)
+
+- 근접 정지 `gap`만 바꿈(작동 상한 2.0m/s 그대로). 라벨당 56회(14시나리오 × 2시드 × PF·TM, 3랩), LAD 없음(`DEPLOY B keep`)
+- T(W005c 교사): 완주 25/41/45/45, 접촉 30/14/10/10(모두 접촉 속도 ≤ 1.18m/s), 벽 1(PF `w5c21` 301951), `t_stop` 10.3/56.4/71.2/74.4초, `mingap` 0.534/0.569/0.6/0.6
+- B(W005b2 S_r7): 네 거리 모두 완주 17, 접촉 38(정지 차 36), 벽 1(TM `opp5` 301952). 접촉 속도 > 2.0m/s 30회, ≤ 2.0 8회. `mingap` 0.475
+- 거짓 정지 모든 라벨 0, `none` 랩 T 10.51초·B 10.47초(거리와 관계없음)
+- `w2str`·`w5str`은 T·B 모두 네 거리에서 4/4 접촉

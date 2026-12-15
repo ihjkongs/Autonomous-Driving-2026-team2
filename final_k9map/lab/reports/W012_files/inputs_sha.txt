@@ -1,0 +1,2 @@
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+4c03cf07ac2dfcc9a4cbeabcb473d3d328bc62170773b4e2c7377a6c0f3b733c  /home/jiwonmoon/projects/final_k9map_runs/W005c/out/teach/T_out.json

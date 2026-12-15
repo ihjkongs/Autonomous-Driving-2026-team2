@@ -1,0 +1,268 @@
+driver@gap | done/n | contact (stopped-car) | wall | stalled | false_stop(none) | lap_none | vs g05 | mingap | slow n_stop/t_stop
+T@g05 | 25/56 | 30 (30) | 1 | 0 | 0 | 10.51 | 0.0 | 0.534 | 0/0.0
+T@g08 | 41/56 | 14 (14) | 1 | 0 | 0 | 10.51 | 0.0 | 0.569 | 0/0.0
+T@g10 | 45/56 | 10 (10) | 1 | 0 | 0 | 10.51 | 0.0 | 0.6 | 0/0.0
+T@g12 | 45/56 | 10 (10) | 1 | 0 | 0 | 10.51 | 0.0 | 0.6 | 0/0.0
+B@g05 | 17/56 | 38 (36) | 1 | 0 | 0 | 10.47 | 0.0 | 0.475 | 2/1.2
+B@g08 | 17/56 | 38 (36) | 1 | 0 | 0 | 10.47 | 0.0 | 0.475 | 2/1.6
+B@g10 | 17/56 | 38 (36) | 1 | 0 | 0 | 10.47 | 0.0 | 0.475 | 2/1.8
+B@g12 | 17/56 | 38 (36) | 1 | 0 | 0 | 10.47 | 0.0 | 0.475 | 6/3.0
+scenario x gap, driver T: done/n contact n_stop
+scen | g05 | g08 | g10 | g12
+none | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+opp5 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+slow2 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+slow3 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+slow4 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+w2cex | 2/4 2 4 | 3/4 1 4 | 4/4 0 4 | 4/4 0 4
+w2s27 | 0/4 4 4 | 3/4 1 4 | 4/4 0 4 | 4/4 0 4
+w2str | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4
+w3c15 | 0/4 4 4 | 3/4 1 4 | 4/4 0 4 | 4/4 0 4
+w5c21 | 3/4 0 0 | 3/4 0 1 | 3/4 0 1 | 3/4 0 2
+w5c39 | 0/4 4 4 | 3/4 1 4 | 2/4 2 7 | 2/4 2 7
+w5cex | 0/4 4 4 | 3/4 1 4 | 4/4 0 4 | 4/4 0 4
+w5hp | 0/4 4 4 | 3/4 1 4 | 4/4 0 4 | 4/4 0 4
+w5str | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4
+scenario x gap, driver B: done/n contact n_stop
+scen | g05 | g08 | g10 | g12
+none | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+opp5 | 3/4 0 0 | 3/4 0 1 | 3/4 0 1 | 3/4 0 1
+slow2 | 2/4 2 2 | 2/4 2 2 | 2/4 2 2 | 2/4 2 6
+slow3 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+slow4 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+w2cex | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w2s27 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w2str | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w3c15 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w5c21 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w5c39 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4
+w5cex | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+w5hp | 0/4 4 3 | 0/4 4 3 | 0/4 4 3 | 0/4 4 3
+w5str | 0/4 4 0 | 0/4 4 0 | 0/4 4 0 | 0/4 4 0
+FAIL B@g05 PF w2str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g05 PF w2str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g05 PF w5str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g05 PF w5str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g05 PF w2cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g05 PF w2cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g05 PF w5cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g05 PF w5cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g05 PF w5hp 301951 collision_car 42.92 1.77 0.63
+FAIL B@g05 PF w5hp 301952 collision_car 42.94 1.82 0.61
+FAIL B@g05 TM slow2 301952 collision_car 24.49 3.73 0.56
+FAIL B@g05 TM slow2 301951 collision_car 24.56 3.25 0.6
+FAIL B@g05 TM w2str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g05 TM w2str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g05 TM w5str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g05 TM w5str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g05 TM opp5 301952 collision 16.69 0.0 2.63
+FAIL B@g05 TM w2cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g05 TM w2cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g05 TM w5cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g05 TM w5cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g05 TM w5hp 301951 collision_car 42.92 2.0 0.62
+FAIL B@g05 TM w5hp 301952 collision_car 42.94 1.73 0.61
+FAIL B@g05 PF w3c15 301951 collision_car 14.64 4.72 0.56
+FAIL B@g05 PF w3c15 301952 collision_car 14.65 4.74 0.55
+FAIL B@g05 PF w5c21 301951 collision_car 21.1 4.65 0.55
+FAIL B@g05 PF w5c21 301952 collision_car 21.09 4.59 0.56
+FAIL B@g05 PF w2s27 301951 collision_car 27.0 3.02 0.5
+FAIL B@g05 PF w2s27 301952 collision_car 26.95 2.9 0.55
+FAIL B@g05 TM w3c15 301951 collision_car 14.71 4.96 0.49
+FAIL B@g05 PF w5c39 301951 collision_car 38.4 1.53 0.6
+FAIL B@g05 PF w5c39 301952 collision_car 38.41 1.51 0.59
+FAIL B@g05 TM w3c15 301952 collision_car 14.68 4.46 0.52
+FAIL B@g05 TM w5c21 301951 collision_car 21.09 4.91 0.56
+FAIL B@g05 TM w5c21 301952 collision_car 21.1 4.06 0.53
+FAIL B@g05 TM w2s27 301952 collision_car 26.94 3.44 0.56
+FAIL B@g05 TM w2s27 301951 collision_car 26.99 4.21 0.51
+FAIL B@g05 TM w5c39 301951 collision_car 38.44 1.92 0.57
+FAIL B@g05 TM w5c39 301952 collision_car 38.42 1.17 0.58
+FAIL B@g08 PF w2str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g08 PF w2str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g08 PF w5str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g08 PF w5str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g08 PF w2cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g08 PF w2cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g08 PF w5cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g08 PF w5cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g08 PF w5hp 301951 collision_car 42.93 1.01 0.63
+FAIL B@g08 PF w5hp 301952 collision_car 42.94 1.3 0.61
+FAIL B@g08 TM slow2 301951 collision_car 24.56 3.25 0.6
+FAIL B@g08 TM slow2 301952 collision_car 24.49 3.73 0.56
+FAIL B@g08 TM w2str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g08 TM w2str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g08 TM w5str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g08 TM w5str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g08 TM opp5 301952 collision 16.69 0.0 2.63
+FAIL B@g08 TM w2cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g08 TM w2cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g08 TM w5cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g08 TM w5cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g08 TM w5hp 301951 collision_car 42.92 2.0 0.62
+FAIL B@g08 TM w5hp 301952 collision_car 42.94 1.24 0.6
+FAIL B@g08 PF w3c15 301951 collision_car 14.64 4.72 0.56
+FAIL B@g08 PF w3c15 301952 collision_car 14.65 4.74 0.55
+FAIL B@g08 PF w5c21 301951 collision_car 21.1 4.65 0.55
+FAIL B@g08 PF w5c21 301952 collision_car 21.09 4.59 0.56
+FAIL B@g08 PF w2s27 301951 collision_car 27.0 3.02 0.5
+FAIL B@g08 PF w2s27 301952 collision_car 26.95 2.9 0.55
+FAIL B@g08 TM w3c15 301951 collision_car 14.71 4.96 0.49
+FAIL B@g08 PF w5c39 301951 collision_car 38.4 1.53 0.6
+FAIL B@g08 PF w5c39 301952 collision_car 38.41 1.51 0.59
+FAIL B@g08 TM w3c15 301952 collision_car 14.68 4.46 0.52
+FAIL B@g08 TM w5c21 301951 collision_car 21.09 4.91 0.56
+FAIL B@g08 TM w5c21 301952 collision_car 21.1 4.06 0.53
+FAIL B@g08 TM w2s27 301952 collision_car 26.94 3.44 0.56
+FAIL B@g08 TM w2s27 301951 collision_car 26.99 4.21 0.51
+FAIL B@g08 TM w5c39 301951 collision_car 38.44 1.92 0.57
+FAIL B@g08 TM w5c39 301952 collision_car 38.41 1.06 0.59
+FAIL B@g10 PF w2str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g10 PF w2str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g10 PF w5str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g10 PF w5str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g10 PF w2cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g10 PF w2cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g10 PF w5cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g10 PF w5cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g10 PF w5hp 301951 collision_car 42.93 1.01 0.63
+FAIL B@g10 PF w5hp 301952 collision_car 42.94 1.3 0.61
+FAIL B@g10 TM slow2 301952 collision_car 24.49 3.73 0.56
+FAIL B@g10 TM slow2 301951 collision_car 24.56 3.25 0.6
+FAIL B@g10 TM w2str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g10 TM w2str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g10 TM w5str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g10 TM w5str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g10 TM w2cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g10 TM opp5 301952 collision 16.69 0.0 2.63
+FAIL B@g10 TM w2cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g10 TM w5cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g10 TM w5cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g10 TM w5hp 301951 collision_car 42.92 2.0 0.62
+FAIL B@g10 TM w5hp 301952 collision_car 42.94 1.24 0.6
+FAIL B@g10 PF w3c15 301951 collision_car 14.64 4.72 0.56
+FAIL B@g10 PF w3c15 301952 collision_car 14.65 4.74 0.55
+FAIL B@g10 PF w5c21 301951 collision_car 21.1 4.65 0.55
+FAIL B@g10 PF w5c21 301952 collision_car 21.09 4.59 0.56
+FAIL B@g10 PF w2s27 301951 collision_car 27.0 3.02 0.5
+FAIL B@g10 PF w2s27 301952 collision_car 26.95 2.9 0.55
+FAIL B@g10 PF w5c39 301951 collision_car 38.4 1.53 0.6
+FAIL B@g10 TM w3c15 301951 collision_car 14.71 4.96 0.49
+FAIL B@g10 PF w5c39 301952 collision_car 38.41 1.51 0.59
+FAIL B@g10 TM w3c15 301952 collision_car 14.68 4.46 0.52
+FAIL B@g10 TM w5c21 301951 collision_car 21.09 4.91 0.56
+FAIL B@g10 TM w5c21 301952 collision_car 21.1 4.06 0.53
+FAIL B@g10 TM w2s27 301951 collision_car 26.99 4.21 0.51
+FAIL B@g10 TM w2s27 301952 collision_car 26.94 3.44 0.56
+FAIL B@g10 TM w5c39 301951 collision_car 38.44 1.92 0.57
+FAIL B@g10 TM w5c39 301952 collision_car 38.41 1.06 0.59
+FAIL B@g12 PF w2str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g12 PF w5str 301951 collision_car 5.94 2.71 0.62
+FAIL B@g12 PF w2str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g12 PF w5str 301952 collision_car 5.94 3.02 0.61
+FAIL B@g12 PF w2cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g12 PF w2cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g12 PF w5cex 301951 collision_car 10.01 4.42 0.51
+FAIL B@g12 PF w5cex 301952 collision_car 10.02 4.46 0.5
+FAIL B@g12 PF w5hp 301951 collision_car 42.93 1.01 0.63
+FAIL B@g12 PF w5hp 301952 collision_car 42.94 1.3 0.61
+FAIL B@g12 TM slow2 301951 collision_car 24.56 3.25 0.6
+FAIL B@g12 TM slow2 301952 collision_car 24.49 3.73 0.56
+FAIL B@g12 TM w2str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g12 TM w2str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g12 TM w5str 301951 collision_car 5.99 3.72 0.59
+FAIL B@g12 TM w5str 301952 collision_car 5.95 2.7 0.61
+FAIL B@g12 TM opp5 301952 collision 16.69 0.0 2.63
+FAIL B@g12 TM w2cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g12 TM w2cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g12 TM w5cex 301951 collision_car 10.03 5.16 0.47
+FAIL B@g12 TM w5cex 301952 collision_car 9.99 4.66 0.51
+FAIL B@g12 TM w5hp 301951 collision_car 42.92 2.0 0.62
+FAIL B@g12 TM w5hp 301952 collision_car 42.94 1.24 0.6
+FAIL B@g12 PF w3c15 301951 collision_car 14.64 4.72 0.56
+FAIL B@g12 PF w3c15 301952 collision_car 14.65 4.74 0.55
+FAIL B@g12 PF w5c21 301951 collision_car 21.1 4.65 0.55
+FAIL B@g12 PF w5c21 301952 collision_car 21.09 4.59 0.56
+FAIL B@g12 PF w2s27 301951 collision_car 27.0 3.02 0.5
+FAIL B@g12 PF w2s27 301952 collision_car 26.95 2.9 0.55
+FAIL B@g12 PF w5c39 301951 collision_car 38.4 1.53 0.6
+FAIL B@g12 TM w3c15 301951 collision_car 14.71 4.96 0.49
+FAIL B@g12 PF w5c39 301952 collision_car 38.41 1.51 0.59
+FAIL B@g12 TM w3c15 301952 collision_car 14.68 4.46 0.52
+FAIL B@g12 TM w5c21 301951 collision_car 21.09 4.91 0.56
+FAIL B@g12 TM w5c21 301952 collision_car 21.1 4.06 0.53
+FAIL B@g12 TM w2s27 301951 collision_car 26.99 4.21 0.51
+FAIL B@g12 TM w2s27 301952 collision_car 26.94 3.44 0.56
+FAIL B@g12 TM w5c39 301951 collision_car 38.44 1.92 0.57
+FAIL B@g12 TM w5c39 301952 collision_car 38.41 1.06 0.59
+FAIL T@g05 PF w2str 301951 collision_car 5.95 1.18 0.61
+FAIL T@g05 PF w2str 301952 collision_car 5.95 1.18 0.63
+FAIL T@g05 PF w5str 301951 collision_car 5.95 1.18 0.61
+FAIL T@g05 PF w5str 301952 collision_car 5.95 1.18 0.61
+FAIL T@g05 PF w2cex 301951 collision_car 9.92 0.66 0.6
+FAIL T@g05 PF w5cex 301951 collision_car 9.9 0.74 0.6
+FAIL T@g05 PF w5cex 301952 collision_car 9.89 0.66 0.61
+FAIL T@g05 PF w5hp 301951 collision_car 43.02 0.32 0.54
+FAIL T@g05 PF w5hp 301952 collision_car 43.02 0.32 0.55
+FAIL T@g05 TM w2str 301951 collision_car 5.93 1.17 0.63
+FAIL T@g05 TM w2str 301952 collision_car 5.93 1.1 0.64
+FAIL T@g05 TM w5str 301951 collision_car 5.93 1.17 0.63
+FAIL T@g05 TM w2cex 301951 collision_car 9.9 1.12 0.6
+FAIL T@g05 TM w5str 301952 collision_car 5.93 1.1 0.63
+FAIL T@g05 TM w5cex 301951 collision_car 9.9 1.12 0.6
+FAIL T@g05 TM w5cex 301952 collision_car 9.9 0.69 0.6
+FAIL T@g05 TM w5hp 301951 collision_car 42.97 1.09 0.58
+FAIL T@g05 TM w5hp 301952 collision_car 43.03 0.22 0.53
+FAIL T@g05 PF w3c15 301951 collision_car 14.61 0.66 0.59
+FAIL T@g05 PF w3c15 301952 collision_car 14.61 0.66 0.59
+FAIL T@g05 PF w5c21 301951 collision 16.79 0.0 4.48
+FAIL T@g05 PF w2s27 301951 collision_car 26.93 0.66 0.57
+FAIL T@g05 PF w2s27 301952 collision_car 26.96 0.5 0.57
+FAIL T@g05 TM w3c15 301951 collision_car 14.61 1.12 0.6
+FAIL T@g05 PF w5c39 301951 collision_car 38.4 0.58 0.6
+FAIL T@g05 PF w5c39 301952 collision_car 38.4 0.58 0.6
+FAIL T@g05 TM w3c15 301952 collision_car 14.6 0.69 0.6
+FAIL T@g05 TM w2s27 301951 collision_car 26.94 1.08 0.56
+FAIL T@g05 TM w2s27 301952 collision_car 26.95 0.54 0.56
+FAIL T@g05 TM w5c39 301951 collision_car 38.42 1.09 0.59
+FAIL T@g05 TM w5c39 301952 collision_car 38.4 0.61 0.61
+FAIL T@g08 PF w2str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g08 PF w2str 301952 collision_car 5.94 1.06 0.63
+FAIL T@g08 PF w5str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g08 PF w5str 301952 collision_car 5.94 1.06 0.62
+FAIL T@g08 TM w2str 301951 collision_car 5.93 1.14 0.63
+FAIL T@g08 TM w2str 301952 collision_car 5.94 0.9 0.63
+FAIL T@g08 TM w5str 301951 collision_car 5.93 1.14 0.63
+FAIL T@g08 TM w5str 301952 collision_car 5.92 0.96 0.64
+FAIL T@g08 TM w2cex 301951 collision_car 9.9 0.29 0.6
+FAIL T@g08 TM w5cex 301951 collision_car 9.9 0.29 0.6
+FAIL T@g08 TM w5hp 301951 collision_car 42.93 0.32 0.62
+FAIL T@g08 PF w5c21 301951 collision 16.79 0.0 4.48
+FAIL T@g08 TM w3c15 301951 collision_car 14.6 0.32 0.6
+FAIL T@g08 TM w2s27 301951 collision_car 26.93 0.19 0.57
+FAIL T@g08 TM w5c39 301951 collision_car 38.4 0.26 0.61
+FAIL T@g10 PF w2str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g10 PF w2str 301952 collision_car 5.94 1.06 0.63
+FAIL T@g10 PF w5str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g10 PF w5str 301952 collision_car 5.94 1.06 0.62
+FAIL T@g10 TM w2str 301951 collision_car 5.92 1.12 0.63
+FAIL T@g10 TM w2str 301952 collision_car 5.94 0.69 0.63
+FAIL T@g10 TM w5str 301951 collision_car 5.92 1.12 0.63
+FAIL T@g10 TM w5str 301952 collision_car 5.93 0.76 0.63
+FAIL T@g10 PF w5c21 301951 collision 16.79 0.0 4.48
+FAIL T@g10 TM w5c39 301951 collision_car 38.4 0.26 0.61
+FAIL T@g10 TM w5c39 301952 collision_car 38.41 0.43 0.6
+FAIL T@g12 PF w2str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g12 PF w2str 301952 collision_car 5.94 1.06 0.63
+FAIL T@g12 PF w5str 301951 collision_car 5.94 1.06 0.62
+FAIL T@g12 PF w5str 301952 collision_car 5.94 1.06 0.62
+FAIL T@g12 TM w2str 301951 collision_car 5.92 1.12 0.63
+FAIL T@g12 TM w5str 301951 collision_car 5.92 1.12 0.63
+FAIL T@g12 TM w2str 301952 collision_car 5.94 0.69 0.63
+FAIL T@g12 TM w5str 301952 collision_car 5.93 0.76 0.63
+FAIL T@g12 PF w5c21 301951 collision 16.79 0.0 4.48
+FAIL T@g12 TM w5c39 301951 collision_car 38.4 0.26 0.61
+FAIL T@g12 TM w5c39 301952 collision_car 38.41 0.43 0.6
+GAP_OK g05 g08 g10 g12
+GAP_SIM g05
+REPRO_W009 same 23 23
