@@ -46,3 +46,14 @@
   - 연구실 시뮬 속도(10랩 에피소드 시간)
   - 지름길 실측 폭, 경기 랩 수, 정지 차 처리 규칙
   - 교사·DAgger·SAC·판정 스크립트가 `hj_eval_qual86.MAP`을 모두 따라가는지(W004 지시서 전에 확인)
+
+## 2026-12-15 23:00 KST 갱신 (Claude Code) — 시각 정정, W004·W005a 승인 지시서 push
+- 정정: 직전 항목들에 적은 "23:55", PLAN의 "12/16 00:30·00:40"은 시각을 잘못 적은 것이다. 실제는 12/15 22:30–22:45 무렵이다(노트북 시계 확인).
+- 요청: 연구실 프롬프트 일괄 정리 후 W004·W005a 지시서 작성. 사용자는 연구실 Claude에 시작 프롬프트를 이미 입력했다(22:50경 사용자 말).
+- 변경(브랜치 `research/final-k9map-20261215`, push d788c17):
+  - 03ce1d9·3f13e3c·6758de7: overlay `mzK_patch.py`(새 파일), `sitecustomize.py`(패치 훅 추가), `mzK_dagger.py`·`mzK_dev.py`·`mzK_tsweep.py`·`mzK_select.py`(새 파일), `tools/same_results.py --ignore`
+  - d788c17: `orders/W004_out_teacher.md`, `orders/W005a_out_dagger_solo.md`(둘 다 승인, 코드 커밋 6758de7, overlay 19개), PLAN 시각 정정·5절 상태
+- 발견: K 평가 코드의 직선 진동 구간(s 2–13m)과 G5 감사(`hj_gate97j.Geo`)가 Q 지도에 고정돼 있다. W001 6단계 새 지도 K9의 `clr`·감사·진동은 믿을 수 없다. W004부터 패치로 고친다.
+- 검증(노트북, 시뮬 없음): 패치 import·합성 기록으로 Q 동일, 외곽 Geo 감사 통과(섬 2개), mzK_dagger import·X9 K9 내보내기, tsweep/select 가짜 결과로 동작.
+- 모르는 것: 연구실 W000·W001 진행 상태(아직 push 없음), 연구실 코어·GPU 크기, 교사가 외곽에서 통과할지.
+- 다음: L-E 앞차 DAgger 코드(`mzK_` 2대 에피소드)와 W005b, W007(판정), W008(2대 판정). 사용자는 귀가 후 노트북으로 이어서 작업.
