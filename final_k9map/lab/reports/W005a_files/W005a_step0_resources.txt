@@ -1,0 +1,71 @@
+2026-12-15 23:07:18 KST
+Already up to date.
+227d05702fe89a95d3127d702e1a7fc3b8f8aa32 final_k9map/lab: W004 보고 - Q 패치 동일, 교사선 2개, 교사 teacher_rule_not_met(첫 랩 끝 충돌), X9 진동 기준
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+IDENTICAL
+{
+ "name": "T_out = vm02_fdec00.8_facc1.5 (teacher_rule_not_met: most completions, clearance >= 3 cm, PF lap)",
+ "combo": "K9",
+ "tp": {
+  "gamma": 1.0,
+  "fdec": 1.0666666666666667,
+  "tpv": 0.05,
+  "Lp": 1.0,
+  "ff_acc": 1.0,
+  "lag_adapt": "tpv",
+  "steer_margin": 1.0,
+  "Th": 0.25,
+  "ff_win": 0.15,
+  "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm02_v07.npz",
+  "ffw_v": 0.2,
+  "facc": 1.5,
+  "vmax": 8.0,
+  "smooth_v": 0.0,
+  "smooth_v0": 4.0
+ }
+}{
+ "source": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/dev/base_d1.jsonl",
+ "label": "X9",
+ "x9_hp_rms": 0.06583,
+ "x9_sign_rate": 6.661,
+ "hp_limit": 0.09874,
+ "sign_limit": 9.991,
+ "x9_d1": "3/3",
+ "x9_lap": 14.73
+} 23:07:19 up 1 day, 10:40,  1 user,  load average: 0.76, 1.75, 1.59
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.7Gi        26Gi        16Mi       3.8Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   16G  940G   2% /
+C:\             465G  355G  110G  77% /mnt/c
+Tue Dec 15 23:07:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2070        On  |   00000000:01:00.0 Off |                  N/A |
+| 29%   31C    P8             20W /  225W |    1741MiB /   8192MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A              35      G   /Xwayland                             N/A      |
++-----------------------------------------------------------------------------------------+
+    PID %CPU     ELAPSED CMD
+ 287592  1.8    03:38:17 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8
+ 288353  0.1    03:36:53 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-js
+ 185936  0.1    12:52:17 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 186111  0.0    12:52:15 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+    646  0.0  1-10:30:18 ./code tunnel --name team2-lab-wsl
+ 327819  0.0       09:00 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 186067  0.0    12:52:16 /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d4

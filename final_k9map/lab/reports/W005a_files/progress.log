@@ -1,0 +1,31 @@
+2026-12-15 23:07 [mzK/dOut] rounds 1-10 CFG {"combo": "K9", "upd": 5000, "lr": 0.0001, "bs": 256, "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json", "tm_share": 0.5, "limits": [8.0], "laps": 3, "n_ep": 60, "recent_w": 2.0, "p_rand": 0.5, "beta": {"1": 0.5, "2": 0.3, "default": 0.0}, "init": "X9", "init_path": null, "rounds_used": null, "p_sd": 0.3, "sub": "dOut", "lon_wide_p": 0.5, "seed_base": 301200000, "workers": 3, "gpu_frac": 0.279, "w_tc": 0.0, "devq_seeds": "301801,301802", "min_free_gb": 20}
+2026-12-15 23:09 [mzK/dOut] [r1] collected 60 eps (driver X9.ts, beta 0.5) rows 31753 outcomes {'TM:collision': 28, 'PF:collision': 27, 'TM:complete': 5} (84s)
+2026-12-15 23:09 [mzK/dOut] [r1] trained loss 0.0183 rows 31753 sha 77f4e6f015e8 (116s)
+2026-12-15 23:09 [mzK/dOut] [r1] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 4.3cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:10 [mzK/dOut] [r2] collected 60 eps (driver S_r1.ts, beta 0.3) rows 6529 outcomes {'PF:collision': 29, 'TM:collision': 31} (24s)
+2026-12-15 23:10 [mzK/dOut] [r2] trained loss 0.0161 rows 38282 sha a4e513f62ea9 (55s)
+2026-12-15 23:10 [mzK/dOut] [r2] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:11 [mzK/dOut] [r3] collected 60 eps (driver S_r2.ts, beta 0.0) rows 6488 outcomes {'PF:collision': 34, 'TM:collision': 26} (25s)
+2026-12-15 23:11 [mzK/dOut] [r3] trained loss 0.0142 rows 44770 sha 11ea1f57496f (58s)
+2026-12-15 23:11 [mzK/dOut] [r3] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:12 [mzK/dOut] [r4] collected 60 eps (driver S_r3.ts, beta 0.0) rows 7064 outcomes {'PF:collision': 32, 'TM:collision': 28} (26s)
+2026-12-15 23:12 [mzK/dOut] [r4] trained loss 0.0129 rows 51834 sha ebc0608434a1 (59s)
+2026-12-15 23:12 [mzK/dOut] [r4] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:13 [mzK/dOut] [r5] collected 60 eps (driver S_r4.ts, beta 0.0) rows 7033 outcomes {'TM:collision': 32, 'PF:collision': 28} (26s)
+2026-12-15 23:13 [mzK/dOut] [r5] trained loss 0.0132 rows 58867 sha f0909495563c (58s)
+2026-12-15 23:13 [mzK/dOut] [r5] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:14 [mzK/dOut] [r6] collected 60 eps (driver S_r5.ts, beta 0.0) rows 7737 outcomes {'TM:collision': 36, 'PF:collision': 24} (28s)
+2026-12-15 23:14 [mzK/dOut] [r6] trained loss 0.0132 rows 66604 sha 7f5b971acc22 (62s)
+2026-12-15 23:15 [mzK/dOut] [r6] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:15 [mzK/dOut] [r7] collected 60 eps (driver S_r6.ts, beta 0.0) rows 6546 outcomes {'TM:collision': 32, 'PF:collision': 28} (25s)
+2026-12-15 23:15 [mzK/dOut] [r7] trained loss 0.0132 rows 73150 sha bec481428d53 (59s)
+2026-12-15 23:16 [mzK/dOut] [r7] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:16 [mzK/dOut] [r8] collected 60 eps (driver S_r7.ts, beta 0.0) rows 8479 outcomes {'TM:collision': 28, 'PF:collision': 32} (29s)
+2026-12-15 23:17 [mzK/dOut] [r8] trained loss 0.0129 rows 81629 sha 45cff9b1547a (63s)
+2026-12-15 23:17 [mzK/dOut] [r8] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:17 [mzK/dOut] [r9] collected 60 eps (driver S_r8.ts, beta 0.0) rows 7352 outcomes {'PF:collision': 29, 'TM:collision': 31} (26s)
+2026-12-15 23:18 [mzK/dOut] [r9] trained loss 0.0127 rows 88981 sha f959558b77c5 (61s)
+2026-12-15 23:18 [mzK/dOut] [r9] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:18 [mzK/dOut] [r10] collected 60 eps (driver S_r9.ts, beta 0.0) rows 6969 outcomes {'PF:collision': 32, 'TM:collision': 28} (26s)
+2026-12-15 23:19 [mzK/dOut] [r10] trained loss 0.0131 rows 95950 sha de48d493c86c (63s)
+2026-12-15 23:19 [mzK/dOut] [r10] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm

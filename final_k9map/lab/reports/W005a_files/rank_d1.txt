@@ -1,0 +1,3 @@
+{"label": "S_r10", "d1": "0/3", "d1_lap": null, "d1_clr": 0.0, "hp_rms": null, "sign_rate": null, "d1_qualified": false, "d1_why": ["d1 0/3", "clr 0.00", "hp None > 0.09874", "sign None > 9.991"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+{"label": "S_r9", "d1": "0/3", "d1_lap": null, "d1_clr": 0.0, "hp_rms": null, "sign_rate": null, "d1_qualified": false, "d1_why": ["d1 0/3", "clr 0.00", "hp None > 0.09874", "sign None > 9.991"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+D1_RANKING []

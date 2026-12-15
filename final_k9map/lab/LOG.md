@@ -94,3 +94,20 @@
 - **7단계:** `MANIFEST_OK`, 518MB. `W004_files`는 556KB다.
 - **판정:** 통과 기준(생성 기준)을 모두 충족했다. 교사 선택 규칙은 미충족이지만, 지시서에 따라 W005a를 진행한다.
 - 보고: `reports/W004.md`
+
+## 2026-12-15 23:07–23:20 — W005a 실행(커밋 `6758de7`, 실행 폴더 `~/projects/final_k9map_runs/W005a`)
+
+- **0단계(23:07:18):** 조건을 모두 충족했다.
+  - `grep -i cuda env.txt`는 출력이 없다. 파일에 "cuda" 문자열이 없기 때문이고, 내용상 CUDA는 True다.
+  - GPU 여유 6.4GB, RAM 26GiB
+- **1–2단계:** stage `[OK]`, overlay 19. `env_check.txt`가 기대와 같다.
+- **3단계:** `nohup mzK_dagger.py rounds 1 10 CFG`(PID 330409, 23:07:46 시작, gpu_frac 0.279)
+  - 10회차를 23:19:26에 마쳤다.
+  - 회차별 빠른 점검은 모두 0/6이다. 수집은 r2부터 60/60 충돌이다.
+  - 75분 STOP은 필요 없었다.
+- **4단계:** `cands` NONE이라 지시서 규칙대로 S_r9·S_r10 D1만 쟀다(23:19:43–23:19:56).
+  - 결과: 둘 다 0/3(8.9–9.0초 충돌), `D1_RANKING []`
+  - D2·TM6는 건너뛰었다. `choice.json`(choice null)은 연구실이 직접 썼다.
+- **5단계:** `CHOICE none`, `MANIFEST_OK`, 597MB
+- **판정:** 중단 기준에는 해당하지 않는다. 모델 자격은 미충족(choice null)이다.
+- 보고: `reports/W005a.md`

@@ -1,0 +1,693 @@
+[
+ {
+  "round": 1,
+  "eps": 60,
+  "rows": 31753,
+  "total_rows": 31753,
+  "outcomes": {
+   "TM:collision": 28,
+   "PF:collision": 27,
+   "TM:complete": 5
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/students/X9.pt",
+  "loss": 0.01833468804694712,
+  "export": {
+   "sha256": "77f4e6f015e884c398ef082de8e02439f81abd05182d26d416da04be8cfacb23",
+   "max_abs_diff": 0.0,
+   "speed_min": 1.471881628036499,
+   "speed_max": 7.948575973510742
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    4.3
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.5,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 120
+ },
+ {
+  "round": 2,
+  "eps": 60,
+  "rows": 6529,
+  "total_rows": 38282,
+  "outcomes": {
+   "PF:collision": 29,
+   "TM:collision": 31
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r1.pt",
+  "loss": 0.01612363133393228,
+  "export": {
+   "sha256": "a4e513f62ea9e21600c9fff9ac318263b97165b8b7b4bcdf058a7f28e9d550dd",
+   "max_abs_diff": 0.0,
+   "speed_min": 2.3815701007843018,
+   "speed_max": 7.99678373336792
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.3,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 59
+ },
+ {
+  "round": 3,
+  "eps": 60,
+  "rows": 6488,
+  "total_rows": 44770,
+  "outcomes": {
+   "PF:collision": 34,
+   "TM:collision": 26
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r2.pt",
+  "loss": 0.014152971008792519,
+  "export": {
+   "sha256": "11ea1f57496fb963db3c9e7de0507546df37f53bf75acecdb048175964adca0f",
+   "max_abs_diff": 0.0,
+   "speed_min": 6.161090850830078,
+   "speed_max": 7.999792098999023
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 62
+ },
+ {
+  "round": 4,
+  "eps": 60,
+  "rows": 7064,
+  "total_rows": 51834,
+  "outcomes": {
+   "PF:collision": 32,
+   "TM:collision": 28
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r3.pt",
+  "loss": 0.012892056804150342,
+  "export": {
+   "sha256": "ebc0608434a1355b93552f78c60e5f7ea95fb5b545a80989d70423eaef171fd8",
+   "max_abs_diff": 0.0,
+   "speed_min": 6.525239944458008,
+   "speed_max": 7.999820709228516
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 63
+ },
+ {
+  "round": 5,
+  "eps": 60,
+  "rows": 7033,
+  "total_rows": 58867,
+  "outcomes": {
+   "TM:collision": 32,
+   "PF:collision": 28
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r4.pt",
+  "loss": 0.013249724805355072,
+  "export": {
+   "sha256": "f0909495563cfcdfe25c9b63695387cc1776c79e455485eb285aacd39cd3c8b6",
+   "max_abs_diff": 0.0,
+   "speed_min": 5.317072868347168,
+   "speed_max": 7.999636173248291
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 62
+ },
+ {
+  "round": 6,
+  "eps": 60,
+  "rows": 7737,
+  "total_rows": 66604,
+  "outcomes": {
+   "TM:collision": 36,
+   "PF:collision": 24
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r5.pt",
+  "loss": 0.013249896544963122,
+  "export": {
+   "sha256": "7f5b971acc22c9f7b8da41b22b95b2a3b941adf9aa919f89bcabd4d9b9c15b46",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.1490302085876465,
+   "speed_max": 7.999889850616455
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 66
+ },
+ {
+  "round": 7,
+  "eps": 60,
+  "rows": 6546,
+  "total_rows": 73150,
+  "outcomes": {
+   "TM:collision": 32,
+   "PF:collision": 28
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r6.pt",
+  "loss": 0.013169966025277972,
+  "export": {
+   "sha256": "bec481428d53af24a559495c09bbffed09b5431089a42e8616196001eb8b5636",
+   "max_abs_diff": 0.0,
+   "speed_min": 6.79441499710083,
+   "speed_max": 7.999820709228516
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 63
+ },
+ {
+  "round": 8,
+  "eps": 60,
+  "rows": 8479,
+  "total_rows": 81629,
+  "outcomes": {
+   "TM:collision": 28,
+   "PF:collision": 32
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r7.pt",
+  "loss": 0.012894856743514538,
+  "export": {
+   "sha256": "45cff9b1547a7fda916eb8a34890e7ddf743f0e0ab22233f7d7c38755cd32d00",
+   "max_abs_diff": 0.0,
+   "speed_min": 5.035918235778809,
+   "speed_max": 7.9996562004089355
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 67
+ },
+ {
+  "round": 9,
+  "eps": 60,
+  "rows": 7352,
+  "total_rows": 88981,
+  "outcomes": {
+   "PF:collision": 29,
+   "TM:collision": 31
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r8.pt",
+  "loss": 0.012727132214233279,
+  "export": {
+   "sha256": "f959558b77c589f76578a393e543bcbf8b6d0ada094a8c4f04d574c1d9726081",
+   "max_abs_diff": 0.0,
+   "speed_min": 6.584228992462158,
+   "speed_max": 7.999873638153076
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 65
+ },
+ {
+  "round": 10,
+  "eps": 60,
+  "rows": 6969,
+  "total_rows": 95950,
+  "outcomes": {
+   "PF:collision": 32,
+   "TM:collision": 28
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W005a/out/dagger/dOut/students/S_r9.pt",
+  "loss": 0.01312935602106154,
+  "export": {
+   "sha256": "de48d493c86ccd18c6de79abdc4edb16d5da6930d48f20998d63ace85b1c8a82",
+   "max_abs_diff": 0.0,
+   "speed_min": 6.983442306518555,
+   "speed_max": 7.999951362609863
+  },
+  "devq": {
+   "PF/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ],
+   "PC/L8.0": [
+    "0/2",
+    null,
+    0.0
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/teach/T_out.json",
+   "tm_share": 0.5,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.5,
+    "2": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": null,
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "sub": "dOut",
+   "lon_wide_p": 0.5,
+   "seed_base": 301200000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20
+  },
+  "wall": 68
+ }
+]

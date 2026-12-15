@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-15 23:09 KST, 연구실 WSL Claude
+갱신: 2026-12-15 23:26 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W004 23:05 종료, W005a 시작 예정). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 실행 중 작업 | 없음(W005a 23:20 종료). 다음 승인 지시서 대기(W005b 미게시). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 111G(df). `final_k9map_runs` 521MB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`(커밋 `6758de7`), 모두 MANIFEST_OK, 합계 1.04GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), 모두 MANIFEST_OK, 합계 1.6GB |
 | push | **실패.** 이 셸에 GitHub HTTPS 인증이 없다(`could not read Username`). 커밋은 로컬에 있다 |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -21,7 +21,7 @@
 | W000 | 완료 22:42 | `reports/W000.md` |
 | W001 | 완료 22:56(중단 기준 해당 없음) | `reports/W001.md`, `reports/W001_files/` |
 | W004 | 완료 23:05(중단 기준 해당 없음). 교사 `teacher_rule_not_met` | `reports/W004.md`, `reports/W004_files/` |
-| W005a | 시작 예정(W004 통과 기준 충족) | — |
+| W005a | 완료 23:20(중단 기준 해당 없음). **choice null**(자격 학생 없음) | `reports/W005a.md`, `reports/W005a_files/` |
 
 ## W001 핵심 숫자
 
@@ -52,3 +52,13 @@
 - 외곽 dev:
   - X9 3/3, 14.73초, 17.05cm, hp_rms 0.06583, 반전율 6.661 → `osc_limit` hp 0.09874 / sign 9.991
   - K9A7 0/3(약 23.9초 충돌)
+
+## W005a 핵심 숫자
+
+- DAgger: 10회차를 23:07:46–23:19:26에 마쳤다. 회차당 59–68초(r1 120초)였다.
+- 수집: r2부터 60/60 충돌, r1은 TM 완주 5개뿐이었다. 손실은 0.0183에서 0.0131로 내려갔다.
+- 빠른 점검: 10회차 모두 0/6이었다. 그래서 `cands` NONE, 지시서 규칙대로 S_r9·S_r10 D1만 쟀다.
+  - 결과: 둘 다 0/3, 8.9–9.0초에 (1.30–1.42, 1.36–1.56)에서 충돌. W004 교사 충돌 위치와 같다.
+- 결과: `choice: null`
+- 자원: 시스템 GPU used 최대 1950MiB(회차 1 학습은 표본 없음), RAM used 최대 3.0GiB
+- 다음 할 일: W005b 등 다음 승인 지시서와 노트북 검토를 기다린다. **push가 안 되므로 노트북은 결과를 볼 수 없다.**
