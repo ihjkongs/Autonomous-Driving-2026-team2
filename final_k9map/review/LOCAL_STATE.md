@@ -354,3 +354,19 @@
 - 변경 파일: `orders/W008_out_judge2.md`, `deploy/tools/register_from_lab.py`(W008_files/models·judgeB·drivers_b, 최선 단계, 가짜 자료로 최선·정상·불일치 경로 시험), `review/W005b2_review.md`(새 파일), `deploy/FINAL_DAY.md`(0절 B·A2, 4.3 코너 출구 정지 차), `PLAN.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: W007 지시서, 배포 실행 코드(해시 대상), release_final.json, Jetson, 연구실 실행 폴더
 - 모르는 것: 연구실이 W008을 고친 지시서로 시작하는지(W007 끝난 뒤 pull 시점), W007·W008 결과, 실차 코너 뒤 정지 차 접촉
+
+## 2026-12-16 02:52 KST 루프 틱 11 (노트북 Claude): W007 보고 검토, A2 미리 등록
+
+- 요청: 15분 루프
+- pull 결과(02:51): 새 보고 `lab/reports/W007.md`(연구실 02:45 작성, 커밋 c49cfed)
+- W007 결과(판정 시드 309901–05·309911–13·309921–26, 첫 사용):
+  - B 없음(W005b2 choice·choice_osc null). A2 = W005c S_r7(sha f2510afb…), 계약 ok(속도 1.21–6.38, 조향 0.48, stateless)
+  - A2 통과: D1 5/5 10.35초 여유 15.12cm, D2 24/24(최소 5.29cm), TM6 6/6(최소 10.0cm), hp 0.0631(기준 초과, 판정 제외)
+  - X9f 통과: D1 5/5 14.73초, D2 23/24(TM 309911 s 32.4 벽), TM6 6/6(최소 1.87cm)
+- 판단: 지시서 변경 없음. W008은 W007 끝(02:44) 뒤 시작했을 것이고, 02:41 push한 개정판을 step 0 pull로 받았을 것으로 본다(보고로 확인 예정).
+- 한 일: A2를 W008 전에 미리 등록(기본 모델 없음). W008이 늦거나 멈춰도 아침에 A2를 쓸 수 있게 했다.
+  - `freeze_final.py --add A2=lab/reports/W007_files/models/final_out_A2_S_r7.ts --status … --cap-max A2=8`. W008 뒤 register_from_lab이 같은 sha로 다시 넣으면 상태 문구가 새로 바뀐다(--status가 보존보다 나중에 적용됨을 코드로 확인).
+  - 노트북 `preflight_final.py --model A2 --cap 8`: passed. 예선 녹화 입력 출력 속도 1.36–6.20, 조향 최대 0.48, 근접 정지 자체시험 통과, 노트북 CPU p95 7.6ms(Jetson 아님)
+- 변경 파일: `deploy/release_final.json`(A2 추가, default null 유지), `deploy/models/final_out_A2_S_r7.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/FINAL_DAY.md`(0절 A2 등록, 1절 check A2), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 지시서, 배포 실행 코드(해시 대상), Jetson
+- 모르는 것: W008 결과와 W008이 개정판으로 실행됐는지, Jetson에서 A2 계산시간

@@ -20,6 +20,16 @@
    "max_steer": 0.48,
    "status": "비상 대체: B·A2가 없을 때만. 외곽 시뮬 dev 16/16, 랩 14.7초, 상한 6. 판정 시드 결과는 W007 X9f",
    "cap_max": 6.0
+  },
+  "A2": {
+   "file": "final_k9map/deploy/models/final_out_A2_S_r7.ts",
+   "sha256": "f2510afb94b5614a2d0dd58401ae2c0e60955ee177ec777d6e337b5126011cdb",
+   "source": "final_k9map/lab/reports/W007_files/models/final_out_A2_S_r7.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "W007 판정 통과(D1 5/5 랩 10.35초 여유 15.1cm, D2 24/24, TM6 6/6, 직선 진동 기준 초과 hp 0.063) · 2대 판정(W008) 전 · 앞차 학습 없음(W005b2 dev 2대 완주 4/28, 앞차 접촉 22): 앞차가 있으면 부적합",
+   "cap_max": 8.0
   }
  },
  "default_model": null,
@@ -31,6 +41,10 @@
   {
    "t": "2026-12-16 00:23:39 KST",
    "note": "X9 = K package 95a student (K9 lineage start, metadata cap 6 m/s): emergency fallback only. Lab W004 out-route sim (dev seeds): 8 plants x 2 seeds 16/16, PF 10 laps 2/2, lap 14.7 s, clearance >= 6.5 cm. K9ref crashed 0/3 on the out route in the same sim: bench/launch tests only."
+  },
+  {
+   "t": "2026-12-16 02:51:48 KST",
+   "note": "A2 = W005c S_r7 (W007 judge seeds passed); registered before W008 so the car can run it if W008 is late; no default; register_from_lab after W008 updates status/default"
   }
  ],
  "closestop": {
