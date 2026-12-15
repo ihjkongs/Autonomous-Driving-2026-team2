@@ -1,0 +1,29 @@
+2026-12-16 05:38:46 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:21 KST: "다음 작업 진행. 승인. 이후 작업도 계속 진행. 오전 11시까지 자동으로 높은 성능의 모델을 만들도록") |
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+W009.md
+W009_files
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt
+/home/jiwonmoon/projects/final_k9map_runs/W005c/out/dev/osc_limit.json
+/home/jiwonmoon/projects/final_k9map_runs/W005c/out/teach/T_out.json
+ 05:38:47 up 1 day, 17:12,  1 user,  load average: 0.86, 2.59, 1.85
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        26Gi       303Mi       3.2Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   22G  935G   3% /
+C:\             465G  364G  102G  79% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1738 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 337137  2.0    06:06:15 MainThread
+ 337544  0.2    06:05:59 claude
+ 185936  0.1    19:23:45 MainThread
+ 186111  0.0    19:23:42 MainThread
+    646  0.0  1-17:01:45 code
+ 186067  0.0    19:23:43 MainThread
+ 337260  0.0    06:06:10 codex

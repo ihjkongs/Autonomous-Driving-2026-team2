@@ -1,0 +1,445 @@
+[
+ {
+  "label": "PF|T|none",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 10.27,
+  "minclr": 16.4,
+  "mingap": null,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.0,
+   0.0
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|T|pp2",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 26.1,
+  "minclr": 9.9,
+  "mingap": 1.533,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.964,
+   0.965
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|T|pp3",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 20.31,
+  "minclr": 14.5,
+  "mingap": 1.534,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.948,
+   0.948
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|T|pp45",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 16.17,
+  "minclr": 10.1,
+  "mingap": 1.563,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.916,
+   0.907
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|T|sg3a",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 20.29,
+  "minclr": 18.4,
+  "mingap": 1.537,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.974,
+   0.971
+  ],
+  "ends": []
+ },
+ {
+  "label": "PF|T|w3c15",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 21.9,
+  "mingap": 0.598,
+  "n_stop": 2,
+  "t_stop": 0.6,
+  "follow": [
+   0.627,
+   0.62
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 14.6,
+     "x": -0.46,
+     "y": 5.55,
+     "v": 0.66,
+     "gap": 0.6
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 14.6,
+     "x": -0.46,
+     "y": 5.55,
+     "v": 0.66,
+     "gap": 0.6
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|T|w5c21",
+  "done": "1/2",
+  "contact": 0,
+  "wall": 1,
+  "stalled": 0,
+  "lap": 20.27,
+  "minclr": 0.8,
+  "mingap": 1.399,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.215,
+   0.95
+  ],
+  "ends": [
+   [
+    "collision",
+    {
+     "s": 16.8,
+     "x": -2.54,
+     "y": 5.2,
+     "v": 0.0,
+     "gap": 4.47
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|T|w2s27",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 17.0,
+  "mingap": 0.566,
+  "n_stop": 2,
+  "t_stop": 0.8,
+  "follow": [
+   0.46,
+   0.452
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 26.93,
+     "x": -11.29,
+     "y": 4.79,
+     "v": 0.58,
+     "gap": 0.57
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 26.94,
+     "x": -11.31,
+     "y": 4.79,
+     "v": 0.58,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "PF|T|w5c39",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 17.0,
+  "mingap": 0.6,
+  "n_stop": 2,
+  "t_stop": 0.7,
+  "follow": [
+   0.288,
+   0.283
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 38.4,
+     "x": -15.79,
+     "y": 2.07,
+     "v": 0.58,
+     "gap": 0.6
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 38.41,
+     "x": -15.79,
+     "y": 2.07,
+     "v": 0.66,
+     "gap": 0.6
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|T|none",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 10.77,
+  "minclr": 14.1,
+  "mingap": null,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.0,
+   0.0
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|pp2",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 26.1,
+  "minclr": 14.7,
+  "mingap": 1.482,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.961,
+   0.962
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|pp3",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 20.31,
+  "minclr": 14.6,
+  "mingap": 1.472,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.936,
+   0.938
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|pp45",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 16.16,
+  "minclr": 15.0,
+  "mingap": 1.484,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.879,
+   0.887
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|sg3a",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 20.29,
+  "minclr": 16.6,
+  "mingap": 1.474,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.971,
+   0.964
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|w3c15",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 15.8,
+  "mingap": 0.596,
+  "n_stop": 2,
+  "t_stop": 0.6,
+  "follow": [
+   0.582,
+   0.583
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 14.6,
+     "x": -0.47,
+     "y": 5.51,
+     "v": 1.06,
+     "gap": 0.6
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 14.61,
+     "x": -0.47,
+     "y": 5.51,
+     "v": 1.0,
+     "gap": 0.6
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|T|w5c21",
+  "done": "2/2",
+  "contact": 0,
+  "wall": 0,
+  "stalled": 0,
+  "lap": 20.3,
+  "minclr": 5.8,
+  "mingap": 1.456,
+  "n_stop": 0,
+  "t_stop": 0.0,
+  "follow": [
+   0.945,
+   0.941
+  ],
+  "ends": []
+ },
+ {
+  "label": "TM|T|w2s27",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 18.7,
+  "mingap": 0.555,
+  "n_stop": 2,
+  "t_stop": 0.6,
+  "follow": [
+   0.418,
+   0.423
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 26.94,
+     "x": -11.3,
+     "y": 4.8,
+     "v": 1.01,
+     "gap": 0.56
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 26.93,
+     "x": -11.29,
+     "y": 4.8,
+     "v": 0.94,
+     "gap": 0.57
+    }
+   ]
+  ]
+ },
+ {
+  "label": "TM|T|w5c39",
+  "done": "0/2",
+  "contact": 2,
+  "wall": 0,
+  "stalled": 0,
+  "lap": null,
+  "minclr": 16.5,
+  "mingap": 0.599,
+  "n_stop": 2,
+  "t_stop": 0.6,
+  "follow": [
+   0.23,
+   0.235
+  ],
+  "ends": [
+   [
+    "collision_car",
+    {
+     "s": 38.41,
+     "x": -15.81,
+     "y": 2.1,
+     "v": 1.01,
+     "gap": 0.6
+    }
+   ],
+   [
+    "collision_car",
+    {
+     "s": 38.41,
+     "x": -15.81,
+     "y": 2.09,
+     "v": 0.95,
+     "gap": 0.6
+    }
+   ]
+  ]
+ }
+]

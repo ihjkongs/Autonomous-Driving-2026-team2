@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 05:40 KST, 연구실 WSL Claude
+갱신: 2026-12-16 05:45 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음. W009 05:37 종료(상한별 표, `CAP_SIM 5`). 새 승인 지시서를 10분 간격 `git pull`로 기다림(최대 3시간). STOP 파일 없음 |
+| 실행 중 작업 | 없음. **W010 4단계 중단(05:41)**: 교사 dev2 점검 벽 충돌 1 → DAgger 시작 안 함. 10분 간격 `git pull`로 고친 지시서 대기(최대 3시간). STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:38). `final_k9map_runs` 5.9GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), 모두 MANIFEST_OK, 합계 5.9GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), 모두 MANIFEST_OK, 합계 약 6.4GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -30,6 +30,7 @@
 | W007 | 완료 02:44. 판정 시드 3099xx 1회 사용. `JUDGE_PASS A2 X9f`(A2 D1 5/5 10.35초, D2 24/24, TM6 6/6) | `reports/W007.md`, `reports/W007_files/`(A2 TS 포함) |
 | W008 | 완료 02:55. 2b B 보충 = W005b2 S_r7 `JUDGE_PASS B`. 2대 판정 통과 0(B@lidar 18/40, A2@lidar 4/40) → **`DEPLOY B best_effort_2car_failed`** | `reports/W008.md`, `reports/W008_files/`(B TS 포함) |
 | W009 | 완료 05:37(dev 시드 301951–53, 판정 시드 안 씀). B 상한 3·4·5·6·8 → `CAP_SIM 5`(정지 차 접촉은 모든 상한 30/30) | `reports/W009.md`, `reports/W009_files/` |
+| W010 | **중단 05:41(4단계).** 교사 dev2 23/36, 앞차 접촉 12, **벽 1**(PF `w5c21` 301942, (−2.54, 5.2)) → DAgger 시작 안 함. 판정 시드 안 씀 | `reports/W010.md`, `reports/W010_files/` |
 
 ## W001 핵심 숫자
 
@@ -121,3 +122,9 @@
 - 상한 3/4/5/6/8: 완주 30/30/30/25/27(각 60회), 앞차 접촉 30/30/30/33/32, 벽 0/0/0/2/1, `none` 랩 16.76/13.25/11.43/10.45/10.43초 → `CAP_SIM 5`
 - 정지 차 5종은 모든 상한에서 30/30 접촉(속도만 상한 따라 낮아짐). 상한 6·8에서만 TM `slow2` 접촉(3·2회)과 TM `opp5` 벽 충돌((−2.5, 5.2), 2·1회)
 - 거짓 정지 0(모든 상한)
+
+## W010 핵심 숫자(4단계 중단)
+
+- 작동 확인 통과: dev2 작업 18, DAgger 에피소드 `wait`·`at_rel` 13.05, rows 135, `tb` null
+- 교사 T dev2(PF·TM × 9시나리오 × 301941–42, 3랩, `lidar`): 완주 23/36, 앞차 접촉 12(`w3c15`·`w2s27`·`w5c39` 전부, 0.58–1.06m/s), 벽 1(PF `w5c21` 301942, s 16.8, (−2.54, 5.2)), 정체 0
+- (−2.5, 5.2) 부근은 W008 B D2 TM 충돌, W009 TM `opp5` 벽 충돌 위치와 가깝다
