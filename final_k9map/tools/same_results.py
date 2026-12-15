@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Bit-identity check of two K result files or folders (used by W001: original vs mzK redirect on Qualifying).
 
-    python same_results.py A B          (A, B: two .npz / .json / .jsonl files, or two folders holding them)
+    python same_results.py A B [--ignore KEY[,KEY...]]   (A, B: two .npz / .json / .jsonl files, or two folders holding them)
 
 .npz   : same keys, every array identical (np.array_equal, dtype and shape included)
 .json  : equal after dropping volatile keys
 .jsonl : rows compared as a multiset (order may differ with imap_unordered) after dropping volatile keys
 Volatile keys (anywhere in the tree): wall, wall_s, created, bound_module_file, script, and any key containing 'sha256'.
+--ignore adds keys (e.g. ts = absolute model path, which differs between two job folders holding the same file).
 Exit 0 and print IDENTICAL, else print the differences and exit 1.
 """
 import json, sys
@@ -68,7 +69,11 @@ def compare(a, b):
 
 
 def main():
-    A, B = Path(sys.argv[1]), Path(sys.argv[2])
+    args = sys.argv[1:]
+    if '--ignore' in args:
+        i = args.index('--ignore'); VOLATILE.update(k for k in args[i + 1].split(',') if k); args = args[:i] + args[i + 2:]
+        print('ignored keys', sorted(VOLATILE))
+    A, B = Path(args[0]), Path(args[1])
     if A.is_dir():
         names = sorted(p.name for p in A.iterdir() if p.suffix in ('.npz', '.json', '.jsonl'))
         other = sorted(p.name for p in B.iterdir() if p.suffix in ('.npz', '.json', '.jsonl'))
