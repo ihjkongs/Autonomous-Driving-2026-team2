@@ -5,7 +5,8 @@ Lead car = agent 1 (nominal gym actuator, env-default LON), one of
   {'kind': 'pp',   'v': 3.0, 'alat': 4.0, 'frac': 0.3, 'lat': 0.0}             pure pursuit on the centreline (fd2.PP), start frac*L ahead
   {'kind': 'stopgo', 'stop_s': 3.0, 'v': 3.0, 'alat': 4.0, 'frac': 0.3, 'lat': 0.2}  stands still stop_s seconds, then pp
   {'kind': 'stop', 'frac': 0.3, 'lat': 0.0}                                       never moves
-  {'kind': 'wait', 'at': 10.5, 'trig': 4.0, 'stop_s': 2.0, 'v': 3.0, 'alat': 4.0}   stands at centreline arc `at` (instead of frac) until the
+  {'kind': 'wait', 'at': 10.5, 'trig': 4.0, 'stop_s': 2.0, 'v': 3.0, 'alat': 4.0}   stands at centreline arc `at` (or `at_rel` m ahead of the
+        ego start, W010 training) instead of frac until the
         ego centre comes within trig m, stays stop_s more seconds, then pp (a stopped car that restarts after we arrive; W008)
   'polite': True (any moving kind) -> the lead car's speed is capped at the ego speed while the ego is 0-3 m ahead of it within 0.4 m
         laterally (used for a fast car starting behind the ego, frac < 0; information only in W008)
@@ -31,7 +32,7 @@ CLI (cwd src/f1tenth, env MZK_MAP set):
   python mzK_opp.py run OUT.json WORKERS LAPS SEEDS JOBS.json       jobs: {label, plant, pol, opp, stop}  (pol as hj_tsim99da jobs;
         pol['follow'] = {} or a dict of FOLLOW overrides makes the teacher follow; driver 'teacher' or a TS model)
   python mzK_opp.py jobs OUT.json SET COMBO PLANTS 'NAME=TS|teacher:T.json' ... [STOP=priv|lidar|none|lidar,none]
-        SET: check (teacher check / quick 2-car dev, 7 scenarios), judge2 (W008, 11 scenarios); several STOP modes -> labels NAME@MODE
+        SET: check (teacher check / quick 2-car dev, 7 scenarios), judge2 (W008, 11 scenarios), dev2 (W010 2-car dev, 9 scenarios); several STOP modes -> labels NAME@MODE
         labels PLANT|NAME|SCENARIO; drivers named like the mzK_dev labels (S_r7=...) so the gate can follow the D1 ranking
   python mzK_opp.py gate OUT.json RESULTS.json [RANK_D1.json]   2-car gate per driver (see gate())
   python mzK_opp.py gate2 OUT.json RESULTS.json                  W008 2-car judge per NAME@MODE (see gate2())
@@ -162,8 +163,9 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if start_pose is not None: poses[0, :3] = start_pose(np.array(poses[0, :3], float).copy())
         gap0 = None
         if opp:
-            s0 = pos_xy(poses[0, 0], poses[0, 1]); so = float(opp['at']) if 'at' in opp else s0 + float(opp.get('frac', .3)) * L
-            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))); gap0 = round(((so - s0 + L / 2) % L) - L / 2 if 'at' not in opp else (so - s0) % L, 2)
+            s0 = pos_xy(poses[0, 0], poses[0, 1]); fixed = 'at' in opp or 'at_rel' in opp
+            so = float(opp['at']) if 'at' in opp else (s0 + float(opp['at_rel'])) if 'at_rel' in opp else s0 + float(opp.get('frac', .3)) * L
+            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))); gap0 = round((so - s0) % L if fixed else ((so - s0 + L / 2) % L) - L / 2, 2)
         if start_pose is not None or opp: obs, info = env.reset(seed=seed, options={'map': name, 'poses': poses})
         sensor = ScanObservation(config) if delay else None
         raw0 = sensor.observe(info['obs_dict'], 0) if sensor else info['obs_dict']
@@ -268,11 +270,15 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
 def sample_opp(rng, spec=None):
     """lead-car scenario for a DAgger episode (PLAN 1.1): pp 1.5-4.5 m/s (alat 3/4/5) 60 %, stop-and-go (1-5 s, lateral -0.3..0.3 m) 40 %,
     0.15-0.5 lap ahead (PLAN 0.1; 0.15 L = 7.6 m so a random start at speed can still stop); car shape from hj_tacar.TA_DR."""
-    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3), **(spec or {}))
+    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3, p_wait=0., at_rel=(7., 40.), trig=(3., 5.)), **(spec or {}))
     o = dict(kind='pp', v=round(float(rng.uniform(*sp['v'])), 2), alat=float(rng.choice([3., 4., 5.])), frac=round(float(rng.uniform(*sp['frac'])), 3),
              lat=0., shape='dr')
     if rng.rand() < sp['p_stopgo']:
         o.update(kind='stopgo', stop_s=round(float(rng.uniform(*sp['stop_s'])), 2), lat=round(float(rng.uniform(-sp['lat_stop'], sp['lat_stop'])), 3))
+    if float(sp['p_wait']) > 0. and rng.rand() < float(sp['p_wait']):      # W010: stands until the ego arrives (no extra draw when p_wait 0)
+        o = dict(kind='wait', at_rel=round(float(rng.uniform(*sp['at_rel'])), 2), trig=round(float(rng.uniform(*sp['trig'])), 2),
+                 stop_s=round(float(rng.uniform(*sp['stop_s'])), 2), v=o['v'], alat=o['alat'],
+                 lat=round(float(rng.uniform(-sp['lat_stop'], sp['lat_stop'])), 3), shape='dr')
     return o
 
 
@@ -292,6 +298,13 @@ SETS = {
                ('w2cex', dict(kind='wait', at=10.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5cex', dict(kind='wait', at=10.5, trig=4., stop_s=5., v=3., alat=4.)),
                ('w5hp', dict(kind='wait', at=43.5, trig=4., stop_s=5., v=3., alat=4.)),
                ('info_behind', dict(kind='pp', v=6.0, alat=7., frac=-.08, polite=True))],
+    # W010 2-car dev (fixed 2026-12-16 05:40 KST before any W010 result): standing cars away from the judge2 spots (6.5 / 10.5 / 43.5):
+    # corner exits 15.2 (corner 12.7-14.2), 21.6 (19.4-20.6), 39.0 (35.8-38.3) and the upper straight 27.5; plus check's moving cars.
+    'dev2': [('none', None),
+             ('pp2', dict(kind='pp', v=2.0, alat=4., frac=.3)), ('pp3', dict(kind='pp', v=3.0, alat=4., frac=.3)),
+             ('pp45', dict(kind='pp', v=4.5, alat=5., frac=.3)), ('sg3a', dict(kind='stopgo', stop_s=3., v=3., alat=4., frac=.25)),
+             ('w3c15', dict(kind='wait', at=15.2, trig=4., stop_s=3., v=3., alat=4.)), ('w5c21', dict(kind='wait', at=21.6, trig=4., stop_s=5., v=3., alat=4.)),
+             ('w2s27', dict(kind='wait', at=27.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5c39', dict(kind='wait', at=39.0, trig=4., stop_s=5., v=3., alat=4.))],
 }
 
 
