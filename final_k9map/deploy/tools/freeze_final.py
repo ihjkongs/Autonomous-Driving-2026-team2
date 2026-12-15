@@ -4,6 +4,7 @@ overwrites a different file) and writes release_final.json with SHA256 of the mo
 
     python3 final_k9map/deploy/tools/freeze_final.py --add B=PATH.ts --add A2=PATH.ts --default B [--note TEXT]
     python3 final_k9map/deploy/tools/freeze_final.py --refresh        # code hashes only (keeps models)
+Run it with a python that has torch (model metadata limits are recorded per model and checked by preflight_final).
 """
 import argparse
 import json
@@ -12,6 +13,15 @@ import time
 from pathlib import Path
 
 from final_profile import ROOT, DEPLOY, RELEASE, CODE, digest
+
+
+
+def metadata(path):
+    """speed/steer limits from the TS metadata (needs torch: run with the laptop venv python)."""
+    import torch
+    ex = {'metadata.json': ''}; torch.jit.load(str(path), map_location='cpu', _extra_files=ex); m = json.loads(ex['metadata.json'])
+    return dict(max_speed=float(m['max_speed']), min_speed=float(m['min_speed']), max_steer=float(m['max_steer']))
+
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--add', action='append', default=[]); p.add_argument('--default'); p.add_argument('--note', default='')
@@ -22,7 +32,8 @@ for spec in a.add:
     lab, src = spec.split('=', 1); src = Path(src).resolve(); dst = DEPLOY / 'models' / ('final_out_%s_%s' % (lab, src.name))
     if dst.exists() and digest(dst) != digest(src): raise SystemExit('[STOP] different file already at ' + str(dst))
     if not dst.exists(): shutil.copy2(src, dst)
-    rel['models'][lab] = dict(file=str(dst.relative_to(ROOT)), sha256=digest(dst), source=str(src.relative_to(ROOT)) if ROOT in src.parents else src.name)
+    rel['models'][lab] = dict(file=str(dst.relative_to(ROOT)), sha256=digest(dst), source=str(src.relative_to(ROOT)) if ROOT in src.parents else src.name,
+                              **metadata(dst))
 if a.default:
     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
     rel['default_model'] = a.default

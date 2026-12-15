@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Final-map model check (copied from k9_trial/tools/preflight.py): runtime identity, model metadata and output limits on the
-K9 recorded inputs (a new model has no recorded reference output, so no parity), close-range stop self-test, 40 Hz paced timing
+K9 recorded inputs against the model's own metadata limits recorded at freeze (a new model has no recorded reference output, so no
+parity), close-range stop self-test, 40 Hz paced timing
 of LaserScan resampling + model + close-range stop. Never starts ROS or motor publishers."""
 import argparse
 from datetime import datetime, timezone
@@ -14,7 +15,7 @@ import numpy as np
 import torch
 import yaml
 
-from final_profile import TRIAL, checked_cap, verify_files, runtime_digest, check_vehicle, add_stack
+from final_profile import TRIAL, checked_cap, verify_files, runtime_digest, check_vehicle, add_stack, release
 add_stack()
 from f1tenth_stack.standalone_policy import StandalonePolicy   # noqa: E402
 from f1tenth_stack.policy_input import scan_to_observation      # noqa: E402
@@ -67,6 +68,7 @@ def main():
     p.add_argument('--receipt-only', action='store_true')
     a = p.parse_args()
     label, policy, sha = verify_files(a.model)
+    reg = release()['models'][label]
     check_vehicle(yaml.safe_load((TRIAL / 'configs/vesc.yaml').read_text())['/**']['ros__parameters'])
     if a.receipt_only:
         verify_receipt(a.output, a.cap, label, a.closestop)
@@ -80,8 +82,9 @@ def main():
                   scope='Runtime identity, model metadata/limits on K9 recorded inputs, close-stop self-test and 40Hz timing; no motor commands.')
     try:
         ex = {'metadata.json': ''}; torch.jit.load(str(policy), map_location='cpu', _extra_files=ex); meta = json.loads(ex['metadata.json'])
-        report['metadata_max_speed'] = meta.get('max_speed')
-        if meta.get('max_speed') != 8.0: raise ValueError('model metadata max_speed %r != 8.0' % meta.get('max_speed'))
+        report['metadata'] = dict(max_speed=meta.get('max_speed'), min_speed=meta.get('min_speed'), max_steer=meta.get('max_steer'))
+        for k in ('max_speed', 'min_speed', 'max_steer'):
+            if meta.get(k) != reg.get(k): raise ValueError('model metadata %s %r != registered %r' % (k, meta.get(k), reg.get(k)))
         fixture = np.load(TRIAL / 'reference/recorded_fixture.npz', allow_pickle=False)
         observations = fixture['observations']
         runtime = StandalonePolicy(policy, 'cpu')
@@ -90,8 +93,9 @@ def main():
         actual = np.array([runtime._infer(obs) for obs in observations])
         report['outputs'] = dict(steer_absmax=float(np.abs(actual[:, 0]).max()), speed_min=float(actual[:, 1].min()), speed_max=float(actual[:, 1].max()),
                                  n=int(len(actual)))
-        if report['outputs']['steer_absmax'] > .48 + 1e-6 or report['outputs']['speed_min'] < 1.1 - 1e-6 or report['outputs']['speed_max'] > 8. + 1e-6:
-            raise ValueError('model output outside steer +-0.48 / speed [1.1, 8]')
+        if (report['outputs']['steer_absmax'] > reg['max_steer'] + 1e-6 or report['outputs']['speed_min'] < reg['min_speed'] - 1e-6
+                or report['outputs']['speed_max'] > reg['max_speed'] + 1e-6):
+            raise ValueError('model output outside its metadata limits (steer %.2f, speed [%.2f, %.2f])' % (reg['max_steer'], reg['min_speed'], reg['max_speed']))
         report['closestop_selftest'] = closestop_selftest() if a.closestop == 'on' else 'off'
         A = CloseStopAssist(lambda: 1.0)
         elapsed = []

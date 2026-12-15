@@ -4,7 +4,18 @@
   "K9ref": {
    "file": "final_k9map/deploy/models/final_out_K9ref_driving_policy_99d_K9_A7_0039m_off.ts",
    "sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
-   "source": "k9_trial/models/driving_policy_99d_K9_A7_0039m_off.ts"
+   "source": "k9_trial/models/driving_policy_99d_K9_A7_0039m_off.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48
+  },
+  "X9": {
+   "file": "final_k9map/deploy/models/final_out_X9_X9.ts",
+   "sha256": "02a3cf022bc43dca3caf03c6d2aa3d9abb294ecbbcf84b6e65b5add524458c02",
+   "source": "X9.ts",
+   "max_speed": 6.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48
   }
  },
  "default_model": null,
@@ -12,6 +23,10 @@
   {
    "t": "2026-12-16 00:20:23 KST",
    "note": "K9ref = qualifying K9 file, only to test the launch path and the close-range stop before the final models; no default model (start needs --model)"
+  },
+  {
+   "t": "2026-12-16 00:23:39 KST",
+   "note": "X9 = K package 95a student (K9 lineage start, metadata cap 6 m/s): emergency fallback only. Lab W004 out-route sim (dev seeds): 8 plants x 2 seeds 16/16, PF 10 laps 2/2, lap 14.7 s, clearance >= 6.5 cm. K9ref crashed 0/3 on the out route in the same sim: bench/launch tests only."
   }
  ],
  "closestop": {
@@ -26,6 +41,6 @@
   "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
   "final_k9map/deploy/tools/final_profile.py": "a8309d6efdd7737eb7cedeb6e227e59a507b05014878fa960757f0201dcbaffe",
   "final_k9map/deploy/tools/race_final.py": "df55f0d1f23598dbdb7ee6de0db5ff493e021918fc0e611f905f82bd7d559a0d",
-  "final_k9map/deploy/tools/preflight_final.py": "c60c119a04a0afadadaea33b5ab57370801eca25615fef5f54f1f48c4b62b8f4"
+  "final_k9map/deploy/tools/preflight_final.py": "386d27a62e1f770dc04694e3036fe4415a93b8c443bfe37ecdf508126fa60f25"
  }
 }

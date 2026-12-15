@@ -4,11 +4,12 @@
 |---|---|
 | 작업 ID | W007 |
 | 상태 | **승인** — PLAN 3·4절(W007 행, 판정 기준은 결과 전에 고정) |
-| 작성 | 노트북 Claude, 2026-12-16 00:12 KST |
+| 작성 | 노트북 Claude, 2026-12-16 00:12 KST. 00:25 KST 개정: 비상 대체 X9f 판정 추가(시작 전 개정) |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 실차 후보 두 개를 판정 시드(3099xx)로 처음 잰다. |
 | | B = W005b `choice`(앞차 DAgger 학생), A2 = W005b가 시작점으로 쓴 W005a2 학생(단독 대체 모델) |
 | | 계약 검사를 통과한 TS만 판정하고, 실차로 보낼 TS를 보고 사본에 넣는다. |
+| | X9f = 패키지 X9(B·A2의 시작 모델, 메타데이터 상한 6m/s)도 같은 시드로 판정한다. B·A2가 모두 떨어질 때의 비상 대체 후보다. 99d 계약(상한 8 기준)은 X9에 맞지 않아 하지 않는다. 노트북에 같은 파일이 이미 등록돼 있다(sha256 `02a3cf02…`). |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `48beeafb9b4250191c0d0417d4b39cdf72edc985` |
 | 입력 | 묶음 A, W004b `osc_limit.json`, W005a2·W005b 결과 |
 | 학습 조합 / 노드 값 | 학습 8/4/4(K9) · 노드 미정 |
@@ -129,8 +130,17 @@ ls -l $BTS $A2TS
 sha256sum $BTS $A2TS | tee "$RUN/out/targets_sha256.txt"
 ```
 
-- B와 A2가 둘 다 없으면 멈추고 보고한다.
-- 하나만 있으면 그것만 판정한다. 이후 명령에서 빈 항목(`B=` 또는 `A2=`)은 빼고 실행한다.
+- B와 A2가 둘 다 없으면 X9f만 판정하고 보고한다.
+- 하나만 있으면 그것과 X9f를 판정한다. 이후 명령의 `${BTS:+…}` 형태는 빈 항목을 자동으로 뺀다.
+
+X9f를 확인한다.
+
+```bash
+export X9TS=$REPO/.local/hj/disposable/261205/95a/ts/X9.ts
+sha256sum "$X9TS" | tee -a "$RUN/out/targets_sha256.txt"
+```
+
+- sha256이 `02a3cf022bc43dca3caf03c6d2aa3d9abb294ecbbcf84b6e65b5add524458c02`가 아니면 X9f는 빼고 보고한다.
 
 ### 3. 계약 검사
 
@@ -139,12 +149,12 @@ sha256sum $BTS $A2TS | tee "$RUN/out/targets_sha256.txt"
 
 ```bash
 cd "$SRC"
-env -u MZK_MAP "$PY" hj_contract99da.py "$RUN/out/contract.json" K9 $BTS $A2TS 2>&1 | tee "$RUN/logs/contract.txt"
+[ -n "$BTS$A2TS" ] && env -u MZK_MAP "$PY" hj_contract99da.py "$RUN/out/contract.json" K9 $BTS $A2TS 2>&1 | tee "$RUN/logs/contract.txt"
 "$PY" -c "import json; [print(r['file'], 'ok' if r.get('ok') else 'FAIL', r.get('loader')) for r in json.load(open('$RUN/out/contract.json'))]"
 ```
 
 - `ok`가 false인 TS는 판정하지 않는다. 어느 항목이 틀렸는지 `contract.json` 전문을 보고한다.
-- 둘 다 false면 멈춘다.
+- B·A2가 둘 다 false면 X9f만 판정한다.
 - `standalone_policy`를 찾지 못하는 등 검사기 자체가 실패하면 멈추고 출력 전문을 보고한다.
 
 ### 4. 단독 판정(워커 4)
@@ -152,13 +162,14 @@ env -u MZK_MAP "$PY" hj_contract99da.py "$RUN/out/contract.json" K9 $BTS $A2TS 2
 ```bash
 cd "$SRC"
 date '+%F %T' > "$RUN/logs/judge_start.txt"
-"$PY" mzK_dev.py judge run "$RUN/out/judge/judge.jsonl" 4 K9 D1,D2,TM6 ${BTS:+B=$BTS} ${A2TS:+A2=$A2TS} > "$RUN/logs/judge.log" 2>&1
+"$PY" mzK_dev.py judge run "$RUN/out/judge/judge.jsonl" 4 K9 D1,D2,TM6 ${BTS:+B=$BTS} ${A2TS:+A2=$A2TS} X9f=$X9TS > "$RUN/logs/judge.log" 2>&1
 "$PY" mzK_select.py judge "$RUN/out/judge/judge.json" "$W4/out/dev/osc_limit.json" "$RUN/out/judge/judge.jsonl" 2>&1 | tee "$RUN/logs/judge.txt"
 "$PY" hj_dev99da.py table "$RUN/out/judge/judge.jsonl" --md "$RUN/out/judge/judge_table.md"
 date '+%F %T' > "$RUN/logs/judge_end.txt"
 ```
 
-- 실행은 모델 하나당 35회(D1 5 + D2 24 + TM6 6)다.
+- 실행은 모델 하나당 35회(D1 5 + D2 24 + TM6 6)다. 3개면 105회다(W004 기준 외곽 10랩 1회 약 43초, 워커 4로 약 20분).
+- 라벨을 `X9`로 쓰지 않는다(`mzK_select judge`가 `X9` 라벨을 기준선으로 보고 뺀다).
 - 계약에서 빠진 TS는 위 명령의 `B=`/`A2=`에서 뺀다.
 - `judge.log`에 `Traceback`이 있으면 멈추고 끝 40줄을 보고한다.
 
@@ -191,7 +202,7 @@ du -sh "$D"
 ## 통과 기준
 
 - 0–3단계 조건과 `env_check.txt`가 기대와 같다. 계약 `ok`가 true인 TS가 1개 이상이다.
-- 판정 실행이 모델마다 35회 끝났다(오류 0).
+- 판정 실행이 모델마다 35회 끝났다(오류 0). X9f 포함.
 - `JUDGE_PASS` 줄과 모델별 G1·G2·TM을 보고한다.
   - 통과 모델이 없어도 끝까지 보고한다. 실차 후보 결정은 W008과 사용자에게 넘긴다.
 - `MANIFEST_OK`
@@ -210,7 +221,7 @@ du -sh "$D"
 - AGENTS.md 8절 항목
 - `targets.txt`, `targets_sha256.txt`, `env_check.txt`, `contract.txt` 전문
 - `judge.txt` 전문과 `judge_table.md`
-  - 모델별 D1 랩(중앙값)·여유, D2 완주 수와 실패 plant·위치, TM6 완주 수, 진동 값과 `osc_within_limit`
+  - 모델별(B, A2, X9f) D1 랩(중앙값)·여유, D2 완주 수와 실패 plant·위치, TM6 완주 수, 진동 값과 `osc_within_limit`
 - `models/SHA256SUMS`, `metadata.txt`(`max_speed` 8 확인)
 - 안 된 것과 미검증 항목
 - `W007_files/`(TS 포함)를 커밋한다.
