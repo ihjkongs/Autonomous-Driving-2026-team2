@@ -298,7 +298,7 @@ SETS = {
                ('w2cex', dict(kind='wait', at=10.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5cex', dict(kind='wait', at=10.5, trig=4., stop_s=5., v=3., alat=4.)),
                ('w5hp', dict(kind='wait', at=43.5, trig=4., stop_s=5., v=3., alat=4.)),
                ('info_behind', dict(kind='pp', v=6.0, alat=7., frac=-.08, polite=True))],
-    # W010 2-car dev (fixed 2026-12-16 05:40 KST before any W010 result): standing cars away from the judge2 spots (6.5 / 10.5 / 43.5):
+    # W010 2-car dev (fixed 2026-12-16 05:23 KST before any W010 result): standing cars away from the judge2 spots (6.5 / 10.5 / 43.5):
     # corner exits 15.2 (corner 12.7-14.2), 21.6 (19.4-20.6), 39.0 (35.8-38.3) and the upper straight 27.5; plus check's moving cars.
     'dev2': [('none', None),
              ('pp2', dict(kind='pp', v=2.0, alat=4., frac=.3)), ('pp3', dict(kind='pp', v=3.0, alat=4., frac=.3)),
