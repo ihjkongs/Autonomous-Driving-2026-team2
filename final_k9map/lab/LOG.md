@@ -287,4 +287,8 @@
 - **0단계(07:54:33):** 조건 모두 충족(`COMMIT_OK`, `OPP_SAME`, `W011C_NOT_RUNNING`, W012 `res_all.json` 있음, B sha 일치)
 - **1–2단계(07:54–07:55:08):** stage `[OK]`, overlay 23. `jobs_slow.txt` 기대와 같음(140 jobs, 5변형). 작동 확인 2줄, Traceback 0
 - **3단계:** 07:55 시작(`a15g10` → `g05` → `a15g05` → `a10g05` → `g10`)
+- **3단계(07:55:14–08:02:24):** 280회, Traceback·`outcome: error` 0
+- **4단계(08:02:30–08:02:34):** 서 있는 차 접촉 사전 감속 3변형 36, 근접 정지만 36. 거짓 감속·거짓 정지 0. `SLOW_BEST B B@a10g05 standing 36 contact 37`, `REPRO_W012 g05/g10 same 56 56`
+- **5단계(08:03):** `MANIFEST_OK`. 사본 명령 하나가 `res_all.json`을 잡아 `KeyError: 'summary'` → `res_all.json`만 빼고 다시 실행(보고에 적음). 사본 316KB
+- 판정 시드 안 씀. 보고: `reports/W014.md`. 다음 W011d
 

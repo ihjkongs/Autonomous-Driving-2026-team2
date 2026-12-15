@@ -1,0 +1,3 @@
+{"label": "PF|B@a15g10|none", "done": "1/1", "contact": 0, "wall": 0, "stalled": 0, "lap": null, "minclr": 16.0, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": [], "n_slow": 0, "t_slow": 0.0}
+{"label": "PF|B@a15g10|w2str", "done": "0/1", "contact": 1, "wall": 0, "stalled": 0, "lap": null, "minclr": 42.2, "mingap": 0.632, "n_stop": 0, "t_stop": 0.0, "follow": [null], "ends": [["collision_car", {"s": 5.92, "x": -2.08, "y": 0.08, "v": 1.73, "gap": 0.63}]], "n_slow": 2, "t_slow": 0.5}
+wall 14

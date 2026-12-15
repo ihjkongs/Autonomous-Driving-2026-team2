@@ -1,0 +1,15 @@
+2026-12-16 07:55:18 ram_used_MiB 2716 gpu_used_MiB 1738
+2026-12-16 07:55:48 ram_used_MiB 2746 gpu_used_MiB 1738
+2026-12-16 07:56:18 ram_used_MiB 2712 gpu_used_MiB 1738
+2026-12-16 07:56:48 ram_used_MiB 2734 gpu_used_MiB 1738
+2026-12-16 07:57:18 ram_used_MiB 2736 gpu_used_MiB 1738
+2026-12-16 07:57:49 ram_used_MiB 2706 gpu_used_MiB 1738
+2026-12-16 07:58:19 ram_used_MiB 2705 gpu_used_MiB 1738
+2026-12-16 07:58:49 ram_used_MiB 2648 gpu_used_MiB 1738
+2026-12-16 07:59:19 ram_used_MiB 2686 gpu_used_MiB 1738
+2026-12-16 07:59:49 ram_used_MiB 2707 gpu_used_MiB 1738
+2026-12-16 08:00:19 ram_used_MiB 2639 gpu_used_MiB 1738
+2026-12-16 08:00:49 ram_used_MiB 2686 gpu_used_MiB 1738
+2026-12-16 08:01:19 ram_used_MiB 2718 gpu_used_MiB 1738
+2026-12-16 08:01:49 ram_used_MiB 2668 gpu_used_MiB 1738
+2026-12-16 08:02:19 ram_used_MiB 2662 gpu_used_MiB 1738

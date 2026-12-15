@@ -1,0 +1,38 @@
+first slow event per standing-car run (variant a15g05 / a10g05 / a15g10) vs g05 contact v
+plant scen seed | g05 v | a15g05: d_first v_first cap_min_first n_slow contact_v | a10g05: d_first v_first contact_v | a15g10: d_first v_first contact_v
+PF | w2str | 301951 | collision 2.71 | collision d3.24 v3.81 cap3.20 n2 cv1.73 | collision d3.24 v3.81 cap2.99 n2 cv1.72 | collision d3.24 v3.81 cap3.20 n2 cv1.73
+PF | w2str | 301952 | collision 3.02 | collision d1.63 v4.10 cap1.50 n1 cv3.02 | collision d1.63 v4.10 cap1.00 n1 cv3.02 | collision d1.63 v4.10 cap1.50 n1 cv3.02
+PF | w5str | 301951 | collision 2.71 | collision d3.24 v3.81 cap3.20 n2 cv1.73 | collision d3.24 v3.81 cap2.99 n2 cv1.72 | collision d3.24 v3.81 cap3.20 n2 cv1.73
+PF | w5str | 301952 | collision 3.02 | collision d1.63 v4.10 cap1.50 n1 cv3.02 | collision d1.63 v4.10 cap1.00 n1 cv3.02 | collision d1.63 v4.10 cap1.50 n1 cv3.02
+PF | w2cex | 301951 | collision 4.42 | collision d0.53 v4.48 cap1.50 n1 cv4.42 | collision d0.53 v4.48 cap1.00 n1 cv4.42 | collision d0.53 v4.48 cap1.50 n1 cv4.42
+PF | w2cex | 301952 | collision 4.46 | collision d0.52 v4.52 cap1.50 n1 cv4.46 | collision d0.52 v4.52 cap1.00 n1 cv4.46 | collision d0.52 v4.52 cap1.50 n1 cv4.46
+PF | w5cex | 301951 | collision 4.42 | collision d0.53 v4.48 cap1.50 n1 cv4.42 | collision d0.53 v4.48 cap1.00 n1 cv4.42 | collision d0.53 v4.48 cap1.50 n1 cv4.42
+PF | w5cex | 301952 | collision 4.46 | collision d0.52 v4.52 cap1.50 n1 cv4.46 | collision d0.52 v4.52 cap1.00 n1 cv4.46 | collision d0.52 v4.52 cap1.50 n1 cv4.46
+PF | w5hp | 301951 | collision 1.77 | collision d0.95 v2.12 cap1.50 n1 cv1.52 | collision d0.95 v2.12 cap1.00 n1 cv1.05 | collision d0.95 v2.12 cap1.50 n1 cv1.01
+PF | w5hp | 301952 | collision 1.82 | collision d1.00 v2.12 cap1.50 n1 cv1.51 | collision d1.00 v2.12 cap1.00 n1 cv0.96 | collision d1.00 v2.12 cap1.50 n1 cv0.64
+PF | w3c15 | 301951 | collision 4.72 | collision d0.18 v4.50 cap1.50 n1 cv4.72 | collision d0.18 v4.50 cap1.00 n1 cv4.72 | collision d0.18 v4.50 cap1.50 n1 cv4.72
+PF | w3c15 | 301952 | collision 4.74 | collision d0.17 v4.52 cap1.50 n1 cv4.74 | collision d0.17 v4.52 cap1.00 n1 cv4.74 | collision d0.17 v4.52 cap1.50 n1 cv4.74
+PF | w5c21 | 301951 | collision 4.65 | collision d0.58 v4.74 cap1.50 n1 cv4.65 | collision d0.58 v4.74 cap1.00 n1 cv4.65 | collision d0.58 v4.74 cap1.50 n1 cv4.65
+PF | w5c21 | 301952 | collision 4.59 | collision d0.70 v4.76 cap1.50 n1 cv4.59 | collision d0.70 v4.76 cap1.00 n1 cv4.59 | collision d0.70 v4.76 cap1.50 n1 cv4.59
+PF | w2s27 | 301951 | collision 3.02 | collision d2.41 v4.56 cap1.50 n1 cv3.02 | collision d2.41 v4.56 cap1.00 n1 cv3.02 | collision d2.41 v4.56 cap1.50 n1 cv3.02
+PF | w2s27 | 301952 | collision 2.90 | collision d2.40 v4.54 cap1.50 n1 cv2.90 | collision d2.40 v4.54 cap1.00 n1 cv2.90 | collision d2.40 v4.54 cap1.50 n1 cv2.90
+PF | w5c39 | 301951 | collision 1.53 | collision d0.53 v2.20 cap1.50 n1 cv1.53 | collision d0.53 v2.20 cap1.00 n1 cv1.53 | collision d0.53 v2.20 cap1.50 n1 cv1.53
+PF | w5c39 | 301952 | collision 1.51 | collision d0.56 v2.23 cap1.50 n1 cv1.51 | collision d0.56 v2.23 cap1.00 n1 cv1.49 | collision d0.56 v2.23 cap1.50 n1 cv1.51
+TM | w2str | 301951 | collision 3.72 | collision d1.80 v4.28 cap1.50 n1 cv3.72 | collision d1.80 v4.28 cap1.00 n1 cv3.72 | collision d1.80 v4.28 cap1.50 n1 cv3.72
+TM | w2str | 301952 | collision 2.70 | collision d1.93 v4.07 cap1.50 n1 cv2.70 | collision d1.93 v4.07 cap1.00 n1 cv2.70 | collision d1.93 v4.07 cap1.50 n1 cv2.70
+TM | w5str | 301951 | collision 3.72 | collision d1.80 v4.28 cap1.50 n1 cv3.72 | collision d1.80 v4.28 cap1.00 n1 cv3.72 | collision d1.80 v4.28 cap1.50 n1 cv3.72
+TM | w5str | 301952 | collision 2.70 | collision d1.93 v4.07 cap1.50 n1 cv2.70 | collision d1.93 v4.07 cap1.00 n1 cv2.70 | collision d1.93 v4.07 cap1.50 n1 cv2.70
+TM | w2cex | 301951 | collision 5.16 | collision d1.05 v5.32 cap1.50 n1 cv5.16 | collision d1.05 v5.32 cap1.00 n1 cv5.16 | collision d1.05 v5.32 cap1.50 n1 cv5.16
+TM | w2cex | 301952 | collision 4.66 | collision d1.22 v5.10 cap1.50 n1 cv4.66 | collision d1.22 v5.10 cap1.00 n1 cv4.66 | collision d1.22 v5.10 cap1.50 n1 cv4.66
+TM | w5cex | 301951 | collision 5.16 | collision d1.05 v5.32 cap1.50 n1 cv5.16 | collision d1.05 v5.32 cap1.00 n1 cv5.16 | collision d1.05 v5.32 cap1.50 n1 cv5.16
+TM | w5cex | 301952 | collision 4.66 | collision d1.22 v5.10 cap1.50 n1 cv4.66 | collision d1.22 v5.10 cap1.00 n1 cv4.66 | collision d1.22 v5.10 cap1.50 n1 cv4.66
+TM | w5hp | 301951 | collision 2.00 | collision d1.23 v2.04 cap1.50 n1 cv1.69 | collision d1.23 v2.04 cap1.00 n1 cv1.32 | collision d1.23 v2.04 cap1.50 n1 cv1.61
+TM | w5hp | 301952 | collision 1.73 | collision d1.13 v2.04 cap1.50 n1 cv1.49 | collision d1.13 v2.04 cap1.00 n1 cv0.87 | collision d1.13 v2.04 cap1.50 n1 cv0.50
+TM | w3c15 | 301951 | collision 4.96 | collision noslow cv4.96 | collision noslow cv4.96 | collision noslow cv4.96
+TM | w3c15 | 301952 | collision 4.46 | collision d1.19 v4.91 cap1.50 n1 cv4.46 | collision d1.19 v4.91 cap1.00 n1 cv4.46 | collision d1.19 v4.91 cap1.50 n1 cv4.46
+TM | w5c21 | 301951 | collision 4.91 | collision d0.92 v5.04 cap1.50 n1 cv4.91 | collision d0.92 v5.04 cap1.00 n1 cv4.91 | collision d0.92 v5.04 cap1.50 n1 cv4.91
+TM | w5c21 | 301952 | collision 4.06 | collision d1.02 v4.54 cap1.50 n1 cv4.06 | collision d1.02 v4.54 cap1.00 n1 cv4.06 | collision d1.02 v4.54 cap1.50 n1 cv4.06
+TM | w2s27 | 301951 | collision 4.21 | collision d2.01 v5.06 cap1.50 n1 cv4.21 | collision d2.01 v5.06 cap1.00 n1 cv4.21 | collision d2.01 v5.06 cap1.50 n1 cv4.21
+TM | w2s27 | 301952 | collision 3.44 | collision d2.44 v4.77 cap1.50 n1 cv3.44 | collision d2.44 v4.77 cap1.00 n1 cv3.44 | collision d2.44 v4.77 cap1.50 n1 cv3.44
+TM | w5c39 | 301951 | collision 1.92 | collision d0.88 v2.27 cap1.50 n1 cv1.92 | collision d0.88 v2.27 cap1.00 n1 cv1.91 | collision d0.88 v2.27 cap1.50 n1 cv1.92
+TM | w5c39 | 301952 | collision 1.17 | collision d0.91 v2.22 cap1.50 n1 cv1.17 | collision d0.91 v2.22 cap1.00 n1 cv1.09 | collision d0.91 v2.22 cap1.50 n1 cv1.06
