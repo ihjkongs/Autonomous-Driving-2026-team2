@@ -334,3 +334,23 @@
 - 변경 파일: `review/closestop_final_survey.md`(새 파일), `tools/closestop_route_margin.py`(새 파일), `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 지시서, 근접 정지 규칙·배포 실행 코드(해시 대상), release_final.json, Jetson, 원본 bag·지도
 - 모르는 것: W005b2 결과. 본선 모델이 2m/s 이하로 달릴 때(출발, 추종)의 선에서 근접 정지 오탐
+
+## 2026-12-16 02:42 KST 루프 틱 10 (노트북 Claude): W005b2 보고 검토, W008 시작 전 개정
+
+- 요청: 15분 루프(연구실 보고 확인·검토·기록, 시작 전 지시서만 수정, 아침 브리핑 덮어쓰기)
+- pull 결과(02:36): 새 보고 `lab/reports/W005b2.md`(연구실 02:32 작성, 커밋 1746ff4)
+- W005b2 결과(연구실 보고, 시뮬):
+  - A2 = W005c S_r7(진동 대체). 교사 2대 점검 28/28. DAgger 10회차 35분, 빠른 점검 모두 6/6
+  - 학생 S_r7–S_r10 단독 D1 3/3, 10.35–10.42초, hp 0.063–0.066(기준 초과)
+  - 2대 dev 관문(PF·TM × 7 시나리오 × 2시드, priv 정지): S_r7 22/28·접촉 5·벽 1, S_r10 20/28, S_r8·S_r9 19/28, A2 4/28·접촉 22, 교사 28/28. 통과 0 → choice·choice_osc null → W007은 B 없이 A2·X9f
+  - 남은 접촉: sg5w s 20–20.9, sg3a s 12.1–12.2, pp2 s 24–24.5, 접촉 속도 2.1–4.4m/s
+- 노트북 판단(`review/W005b2_review.md`): 앞차 학습은 접촉을 22 → 5로 줄였다. 코너 뒤 정지 차는 교사(교사선 간격, 가려진 차도 앎)의 정보 우위 때문에 학생이 못 따라 하는 것으로 추정(시뮬 미확인)
+- 지시서 변경: `orders/W008_out_judge2.md`(시작 전, 02:39 개정, 커밋 3bee1bd)
+  - 2b단계: W007 targets에 B가 없으면 W005b2 2대 dev 최다 완주 S_r(동률은 접촉·벽·나중 회차, D1 3/3·여유 4cm·감사 통과만)를 B로 정하고 계약 검사 + 단독 판정(judge 시드 D1·D2·TM6)을 W008 안에서 한다. B는 drivers_b.txt에 적는다.
+  - 선택 규칙: B·A2 모두 @lidar 2대 미통과면 단독 판정 통과 모델 중 @lidar 완주 많은 쪽(접촉·벽 적은 쪽, 동률이면 B)을 `DEPLOY <m> best_effort_2car_failed`. 판정 시드 결과는 아직 아무도 보지 않음
+  - 상한 100 → 130분, 결과 사본에 B TS·SHA256SUMS·judgeB 추가
+  - 검증: 실제 W005b2 dev_gate·rank_d1로 2b 선택 → S_r7, W007에 B가 있으면 건너뜀. 선택 규칙 7경우 가짜 자료 시험. bash 블록 8개 `bash -n` 통과
+- W007은 바꾸지 않았다(W005b2 보고 직후 시작한 것으로 봄).
+- 변경 파일: `orders/W008_out_judge2.md`, `deploy/tools/register_from_lab.py`(W008_files/models·judgeB·drivers_b, 최선 단계, 가짜 자료로 최선·정상·불일치 경로 시험), `review/W005b2_review.md`(새 파일), `deploy/FINAL_DAY.md`(0절 B·A2, 4.3 코너 출구 정지 차), `PLAN.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: W007 지시서, 배포 실행 코드(해시 대상), release_final.json, Jetson, 연구실 실행 폴더
+- 모르는 것: 연구실이 W008을 고친 지시서로 시작하는지(W007 끝난 뒤 pull 시점), W007·W008 결과, 실차 코너 뒤 정지 차 접촉
