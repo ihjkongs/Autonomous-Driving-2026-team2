@@ -10,6 +10,8 @@ hj_tsim99da), plus an X9 baseline job and the fixed teacher selection rule of W0
         AND min harness clearance >= 3 cm (all those runs) AND PF osc_rms (10 laps) <= 1.5 x X9 PF osc_rms (same seeds);
         choice = fastest PF 10-lap lap among passers; if none passes: most completions, then clearance >= 3 cm, then PF lap
         (flagged 'teacher_rule_not_met': the teacher is only a label source; the student gate decides)
+  python mzK_tsweep.py filter IN_JOBS.json OUT_JOBS.json RANKING.json N     keep the jobs of the top N screen tags (+ X9 jobs)
+  python mzK_tsweep.py teacher OUT_TEACHER.json JOBS.json PICK.json          write {name, combo, tp} of the chosen tag (PF job's tp)
 """
 import itertools
 import json
@@ -98,6 +100,21 @@ def pick(out, files):
     print('CHOICE', json.dumps(choice, ensure_ascii=False))
 
 
+def filt(inp, out, ranking, n):
+    top = [r['tag'] for r in json.load(open(ranking))['ranking'][:n]]
+    J = [j for j in json.load(open(inp)) if j['label'].split('|', 1)[1] in top or j['label'].endswith('|X9')]
+    json.dump(J, open(out, 'w'), indent=1); print(len(J), 'jobs, tags', top)
+
+
+def teacher(out, jobsf, pickf):
+    ch = json.load(open(pickf))['choice']
+    J = [j for j in json.load(open(jobsf)) if j['label'] == 'PF|' + ch['tag']]
+    if len(J) != 1: raise SystemExit('[STOP] PF job for %s not found once (%d)' % (ch['tag'], len(J)))
+    tp = J[0]['pol']['tp']; assert Path(tp['path']).is_file(), tp['path']
+    json.dump(dict(name='T_out = ' + ch['tag'] + ' (' + ch['rule'] + ')', combo='K9', tp=tp), open(out, 'w'), indent=1, ensure_ascii=False)
+    print(json.dumps(dict(out=out, tag=ch['tag'], rule=ch['rule'], tp=tp), ensure_ascii=False))
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'jobs':
         x9 = None
@@ -106,5 +123,9 @@ if __name__ == '__main__':
         jobs(sys.argv[2], sys.argv[3], sys.argv[4].split(','), sys.argv[5], json.loads(sys.argv[6]), x9)
     elif len(sys.argv) > 3 and sys.argv[1] == 'pick':
         pick(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) == 6 and sys.argv[1] == 'filter':
+        filt(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]))
+    elif len(sys.argv) == 5 and sys.argv[1] == 'teacher':
+        teacher(sys.argv[2], sys.argv[3], sys.argv[4])
     else:
         raise SystemExit(__doc__)
