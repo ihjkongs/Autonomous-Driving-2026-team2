@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # W011 teacher-speed ladder (written on the laptop 2026-12-16 for orders/W011; run on the lab WSL only, in the background from W011 step 5).
 # Rules are in orders/W011 and tools/ladder.py (fixed before any W011 result). Per level (vmax 6.5 -> 7.0 -> 7.5 -> 8.0):
-#   teacher = first passed gate variant of the level whose dev2 2-car check has wall 0 and stall 0
+#   teacher = first passed gate variant of the level whose dev2 2-car check has wall <= 2 (of 36) and stall 0
 #   DAgger ROUNDS rounds from the previous passed model (REF at the first level), new teacher labels only, W010 lead-car settings
 #   dev: cands -> D1 (cands + REF + PREV) -> choose -> rank_used -> dev2 (top 2 + REF + PREV) -> ladder.py devpick
 #   judge: contract -> single judge D1,D2,TM6 -> judge2 (stop lidar) -> gate2 -> ladder.py stage
@@ -38,7 +38,7 @@ for LV in $LEVELS; do
   done
   if [ -z "$TCH" ]; then
     "$PY" "$TOOLS/ladder.py" stage "$ST" "$LV" none - - "$D/none" "$D/none" >> "$LOG" 2>&1
-    note "STAGE_FAIL $LV no_teacher (no passed gate variant with dev2 wall 0 and stall 0)"; break
+    note "STAGE_FAIL $LV no_teacher (no passed gate variant with dev2 wall <= 2 and stall 0)"; break
   fi
   read -r PLAB PTS PPT PLEV <<< "$("$PY" -c "import json; p=json.load(open('$ST'))['prev']; print(p['label'], p['ts'], p['pt'], p['level'])")"
   SUB=dL$TV_

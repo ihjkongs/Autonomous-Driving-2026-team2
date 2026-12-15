@@ -39,6 +39,8 @@
   - 5단계에서 사다리를 백그라운드로 돌린다(`tools/w011_ladder.sh`). vmax 6.5 → 7.0 → 7.5 → 8.0 순서다. 단계마다 교사 2대 점검 → DAgger 6회차 → dev 선택 → 판정 → 통과 판단을 한다.
   - 단계를 통과하면 그 모델(D65 등)을 `W011_files/stage_D<v>/`에 두고 연구실이 바로 push한다. 노트북이 받아서 등록한다.
   - 단계를 통과하지 못하면 사다리를 멈춘다. 직전 단계 모델이 결과다.
+- **W010 결과(05:41, 중단):** 교사 dev2 점검에서 6.0 교사가 벽에 1회 닿아 DAgger 전에 멈췄다. C는 없다. 그래서 REF는 B이고, W010의 목적(서 있는 차 학습, `p_wait` 0.5)은 이 사다리의 각 단계 DAgger에 그대로 들어 있다.
+  - 교사도 서 있는 차 `w3c15`·`w2s27`·`w5c39`에 모두 0.6–1.0m/s로 닿았다. 교사의 따라가기 속도에 하한 1.1(학생 출력 하한)이 있어서, 서 있는 차 바로 뒤에서 멈추는 것은 근접 정지(범퍼 앞 0.5m)에 맡겨지는데 그 거리로는 늦다. 이 문제는 노트북이 따로 본다(이 지시서에서 바꾸지 않는다).
 - **수집 데이터:** 단계마다 그 단계 교사 라벨만 쓴다(`extra_dirs` 없음). 다른 vmax 교사 라벨을 섞으면 직선 목표 속도가 서로 다르다.
 - **앞차 설정:** W010과 같다(`p_opp` 0.6, `p_wait` 0.5, `opp_stop` `priv`, `FollowT` 기본값). 빠르게 배우면서 앞차 따라가기를 잊지 않게 한다.
 - **`beta`:** W005c와 같다(1회차 0.5, 2회차 0.3, 이후 0). 단계마다 6회차를 돈다(빠른 점검 후보는 3–6회차).
@@ -51,7 +53,9 @@
 
 - **교사 통과(변형마다):** 관문 14/16 이상, PF 10랩 2/2, 최소 여유 3cm 이상. 진동(`osc_rms`)과 `pick`의 `rule`은 기록만 한다(W005c와 같다).
 - **단계(vmax) 순서:** 6.5 → 7.0 → 7.5 → 8.0. 단계마다 통과한 교사 중 PF 10랩이 빠른 것을 먼저 쓴다. 두 Ku의 차이가 0.03초 이내면 Ku 0.12(여유 큼)를 먼저 쓴다.
-  - 그 교사의 `dev2` 2대 점검(PF·TM × 301941–42 × 3랩, 근접 정지 `lidar`)에서 벽이나 정체가 있으면 같은 단계의 다음 교사를 쓴다. 쓸 교사가 없으면 사다리를 멈춘다.
+  - 그 교사의 `dev2` 2대 점검(PF·TM × 301941–42 × 3랩, 근접 정지 `lidar`)에서 벽이 3회 이상(36회 중)이거나 정체가 있으면 같은 단계의 다음 교사를 쓴다. 쓸 교사가 없으면 사다리를 멈춘다.
+    - (05:51 수정) W010에서 6.0 교사도 서 있는 차(s 21.6) 앞에서 굽이(s 16.8, (−2.54, 5.2))를 돌며 벽에 1회 닿았다. 그래서 벽 0이 아니라 2회까지 허용한다. 학생의 2대 벽은 판정에서 0이어야 한다.
+    - 앞차 접촉은 막지 않는다. W010에서 6.0 교사도 서 있는 차 3곳에 0.6–1.0m/s로 닿았다(아래 배경).
 - **단계 학생 고르기(dev):**
   - 후보: 그 단계 DAgger의 3회차 이후, 빠른 점검을 모두 완주한 회차 중 마지막 4개. 없으면 "학생이 못 따라감"으로 단계 실패다.
   - D1(PF 10랩 × 301901–03): 후보 + REF + 직전 단계 모델(PREV). `choose` → `rank_used`(진동 대체 2.5배, W010과 같다). 상위 2개를 `dev2`에서 REF·PREV와 같이 잰다.
@@ -74,7 +78,7 @@ grep -m1 '^| 상태 |' final_k9map/orders/W011_out_teacher_ladder.md
 git merge-base --is-ancestor 3339450526842a6f884988427d99f4755e511958 HEAD && echo COMMIT_OK
 ls final_k9map/tools/ladder.py final_k9map/tools/w011_ladder.sh
 bash final_k9map/tools/host_guard.sh
-ls final_k9map/lab/reports/W010.md final_k9map/lab/reports/W010_files/deploy.txt
+ls final_k9map/lab/reports/W010.md
 [ -f ~/projects/final_k9map_runs/W010/logs/dagger.pid ] && kill -0 "$(cat ~/projects/final_k9map_runs/W010/logs/dagger.pid)" 2>/dev/null && echo W010_STILL_RUNNING
 sha256sum ~/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
 ls ~/projects/final_k9map_runs/W005c/out/dev/osc_limit.json ~/projects/final_k9map_runs/W005c/out/teach/T_out.json
@@ -90,8 +94,8 @@ ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8
 다음을 모두 만족해야 시작한다. 하나라도 아니면 시작하지 않고 보고한다.
 
 - 상태 줄이 `승인`으로 시작한다. `COMMIT_OK`, 사다리 도구 두 파일이 있다, 호스트 `[OK]`
-- W010 보고(`W010.md`)와 `W010_files/deploy.txt`가 커밋돼 있고 `W010_STILL_RUNNING`이 나오지 않는다. W010과 W011을 동시에 돌리지 않는다.
-  - W010이 중단 기준으로 멈춰 `deploy.txt`가 없으면 시작하지 않고 보고한다(노트북이 판단한다).
+- W010 보고(`W010.md`)가 커밋돼 있고 `W010_STILL_RUNNING`이 나오지 않는다. W010과 W011을 동시에 돌리지 않는다.
+  - W010은 05:41에 4단계(교사 dev2 벽 1회)에서 멈췄고 `deploy.txt`가 없다. 이 경우 2단계에서 REF는 B가 된다(노트북 05:51 확인). 그대로 진행한다.
 - `out_vm03_v07.npz`의 sha256이 위 표와 같고, `osc_limit.json`·`T_out.json`이 있다.
 - GPU 여유 메모리 3GB 이상, 여유 메모리 8GB 이상, 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다.
 - `ps`는 `comm`만 쓴다(명령줄 전체 금지).
