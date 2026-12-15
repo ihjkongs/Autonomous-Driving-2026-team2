@@ -276,4 +276,8 @@
 - **0단계(07:11:37):** 조건 모두 충족(`COMMIT_OK`, `TOOLS_SAME`, `ladder_level.sh` sha `8373b0ec…22a8` 일치, `W011.md`·`W011b.md`·`W012.md` 있음, W011·W011b `NOT_RUNNING`, W011 입력 파일 모두 있음, 07:11 < 09:00, GPU 계산 프로세스 0)
 - **1–2단계(07:11–07:12):** stage `[OK]`, overlay 21. `env_check.txt`는 W011과 경로만 다름. `W011C_LADDER 6.5:Ku12v65 7.0:Ku12v70 7.5:Ku12v75 8.0:Ku12v80`, `REF B PREV B None 10.35`, B sha 일치, `EXTRA0 6 dirs [60, 60, 60, 60, 60, 60] episodes`, `OUTF` = `W011c_files`
 - **3단계:** 사다리 07:12:13 시작(PID 447580). 첫 줄 `LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 0900 gpu_frac 0.279 seed0 301500000 tm_share 0.7 tm_w 1.0 init0 …/W011/out/dagger/dL65/ts/S_r4.ts extra0 [6개]`. 연구실 감시(1분 자원 기록, DAgger 45분 STOP, 단계 결과 push, 200분 상한 10:32)
+- **사다리(07:12:13–07:41:19):** 교사 Ku12v65 `TCHECK ok`(벽 2). DAgger 07:14:05–07:35:53, r1 수집 error 0·TM 38/60. 후보 S_r3·S_r5·S_r6(dev D1 10.10–10.12초). dev2 S_r6 17/36 벽 1, S_r3 15/36 벽 3 → `STAGE_FAIL 6.5 no_dev_pick`, `LADDER_END DEPLOY B keep`. 07:41 단계 결과 push(`16a6c5f`)
+- **4단계(07:41:58):** `MANIFEST_OK`, 694MB, 사본 152KB
+- **판정:** 중단 기준 해당 없음(사다리 규칙대로 끝). 판정 시드 안 씀. 보고: `reports/W011c.md`
+- pull에서 W013 수정(`37e96bb`)을 받았다. W013은 W014(노트북 작성 중) 보고까지 기다린다. W014 지시서가 올라오면 이어 간다.
 

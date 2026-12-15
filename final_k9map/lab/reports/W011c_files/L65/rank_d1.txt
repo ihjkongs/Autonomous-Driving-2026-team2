@@ -1,0 +1,5 @@
+{"label": "REF", "d1": "3/3", "d1_lap": 10.35, "d1_clr": 15.17, "hp_rms": 0.06546, "sign_rate": 3.766, "d1_qualified": false, "d1_why": ["hp 0.06546 > 0.0603"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+{"label": "S_r3", "d1": "3/3", "d1_lap": 10.1, "d1_clr": 14.05, "hp_rms": 0.07396, "sign_rate": 4.056, "d1_qualified": false, "d1_why": ["hp 0.07396 > 0.0603"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+{"label": "S_r5", "d1": "3/3", "d1_lap": 10.12, "d1_clr": 14.58, "hp_rms": 0.07174, "sign_rate": 3.882, "d1_qualified": false, "d1_why": ["hp 0.07174 > 0.0603"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+{"label": "S_r6", "d1": "3/3", "d1_lap": 10.1, "d1_clr": 14.92, "hp_rms": 0.0751, "sign_rate": 3.923, "d1_qualified": false, "d1_why": ["hp 0.0751 > 0.0603"], "d2": null, "d2_clr": null, "tm6": null, "tm6_clr": null}
+D1_RANKING []

@@ -1,0 +1,5 @@
+2026-12-16 07:12:14 LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 0900 gpu_frac 0.279 seed0 301500000 tm_share 0.7 tm_w 1.0 init0 /home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/ts/S_r4.ts extra0 ["/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1", "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2", "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3", "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4", "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5", "/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6"]
+2026-12-16 07:14:05 LEVEL 6.5 teacher Ku12v65 init W011_S_r4 dagger start (6 rounds, seed_base 301510000, tm_share 0.7 tm_w 1.0, extra 6 dirs)
+2026-12-16 07:35:53 LEVEL 6.5 dagger end rc 0
+2026-12-16 07:41:19 STAGE_FAIL 6.5 no_dev_pick (2 candidates, none with dev2 wall 0, done >= REF and D1 faster than B)
+2026-12-16 07:41:19 LADDER_END DEPLOY B keep

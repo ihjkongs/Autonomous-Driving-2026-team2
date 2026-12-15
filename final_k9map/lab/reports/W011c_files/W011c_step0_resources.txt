@@ -1,0 +1,41 @@
+2026-12-16 07:11:37 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:21 KST "오전 11시까지 자동으로 높은 성능의 모델을 만들도록" + 05:35–05:41 KST "학생이 따라갈 수 있는 가장 빠른 교사로 DAgger … 11시까지 이 방식으로 계속 지시서를 내" + 반복 지시 "연구실이 중단 기준에 걸려 멈췄으면 원인을 고친 새 지시서를 push해"). **W012가 끝난 뒤(`W012.md`가 있을 때)에만 시작한다. W013보다 먼저 한다**(사용자: "자원이 겹치면 사다리를 먼저 끝내") |
+COMMIT_OK
+TOOLS_SAME
+8373b0ec98c1a26d2def5306ad77516a3150017e37178fd5c2409a7a710722a8  final_k9map/tools/ladder_level.sh
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W011.md
+final_k9map/lab/reports/W011b.md
+final_k9map/lab/reports/W012.md
+W011 NOT_RUNNING
+W011b NOT_RUNNING
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/ladder/state.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/ref.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/ladder.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/students/S_r4.pt
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/ts/S_r4.ts
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6/episodes.json
+07:11
+ 07:11:37 up 1 day, 18:45,  1 user,  load average: 0.19, 1.73, 2.17
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        26Gi       303Mi       3.1Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   24G  933G   3% /
+C:\             465G  365G  100G  79% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1738 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 337137  2.0    07:39:06 MainThread
+ 337544  0.2    07:38:50 claude
+ 185936  0.1    20:56:36 MainThread
+ 186111  0.0    20:56:33 MainThread
+    646  0.0  1-18:34:36 code
+ 186067  0.0    20:56:34 MainThread
+ 337260  0.0    07:39:01 codex
