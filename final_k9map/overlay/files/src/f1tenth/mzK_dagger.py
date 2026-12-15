@@ -5,7 +5,7 @@ Changes vs hj_dagger98a (everything else is the same code):
   * seeds: CFG seed_base (default 301200000 = this branch's training band) and per-round quick dev CFG devq_seeds (default
     301801,301802) instead of 981xxx; judge seeds 3099xx are never used here,
   * disk guard CFG min_free_gb (default 20; 98a used 60), TS metadata gains mzk_map / mzk_note.
-  * lead-car episodes (L-E, 2026-12-16; inactive unless CFG p_opp > 0): with probability p_opp (own RandomState(seed + 7777), so the
+  * lead-car episodes (L-E, 2026-12-15 23:50 KST; inactive unless CFG p_opp > 0): with probability p_opp (own RandomState(seed + 7777), so the
     episodes without a lead car draw exactly what they drew before) an episode gets a lead car from mzK_opp.sample_opp(CFG opp_spec), runs
     in mzK_opp.drive_opp (2 agents, close-range stop CFG opp_stop, default 'priv') and the teacher follows (mzK_opp.FollowT, CFG follow
     overrides of mzK_opp.FOLLOW). episodes.json rows gain opp / contact / n_stop; the round log key becomes FAM+opp:OUTCOME for them.

@@ -1,4 +1,4 @@
-"""mzK lead-car episodes (final_k9map L-E, 2026-12-16): the 99d single-agent harness hj_sim99da.drive98 copied for TWO agents.
+"""mzK lead-car episodes (final_k9map L-E, 2026-12-15 23:50 KST): the 99d single-agent harness hj_sim99da.drive98 copied for TWO agents.
 
 Ego = agent 0, exactly as drive98 (plant k/b/Ku/steer lag/speed scale/LiDAR delay, P98 policy wrapper, judged-form limiter).
 Lead car = agent 1 (nominal gym actuator, env-default LON), one of
@@ -273,7 +273,7 @@ def mkjobs(out, setname, combo, plants, drivers, stop='priv'):
 
 
 def gate(out, resf, rankf=None):
-    """2-car gate (fixed 2026-12-16 before any result): a driver passes when every run of every scenario/plant in RES is complete
+    """2-car gate (fixed 2026-12-15 23:50 KST before any result): a driver passes when every run of every scenario/plant in RES is complete
     (no contact with the lead car, no wall collision, no stall/timeout). Prints OPP_PASS in the D1 order of RANK (mzK_select rank_d1.json
     d1_ranking) when given, else in label order."""
     R = json.load(open(resf))['results']; D = {}
