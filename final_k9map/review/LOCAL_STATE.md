@@ -414,3 +414,16 @@
 - 변경 파일: `deploy/release_final.json`(X9 status, notes), `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 모델 파일·SHA256SUMS, 배포 실행 코드(해시 대상), 지시서, Jetson
 - 모르는 것: Jetson에서 `check`·`start` 실제 동작, 토큰 노출 대응(사용자 결정)
+
+## 2026-12-16 03:55 KST 루프 틱 15 (노트북 Claude): 새 보고 없음, W009 초안(상한별 접촉, 사용자 승인 대기)
+
+- 요청: 15분 루프
+- pull 결과(03:51): 새 보고 없음(마지막 W008). HEAD b6fa29a = origin. 연구실 대기
+- 한 일: `orders/W009_out_cap_sweep.md` **초안** 작성(상태 "초안 — 사용자 승인 대기", 연구실은 `승인`만 실행하므로 돌지 않음)
+  - 내용: B(S_r7, sha bd0f841a…) 상한 3·4·5·6·8 × judge2 10시나리오(info_behind 제외) × PF·TM × dev 301951–53 × 3랩, stop lidar → 100작업 300회. 상한은 하네스 `plant['cap']`(정책 출력 직후 명령 상한 = 노드 speed_limit 자리, W008은 정책 limit 8로 상한 8). 코드 48beeaf(W008 이후 오버레이 변경 없음 확인)
+  - 결과 전 고정: 시나리오·상한·시드, 요약 `CAP_SIM`(접촉+벽+정체 최소 → none 랩 빠른 쪽 → 높은 상한, 참고용)
+  - 노트북 검증(시뮬 없음): K 패키지 사본+오버레이로 `mzK_opp.py jobs` 22작업 생성 → 확장 100작업, 표 스크립트와 `gate2`를 가짜 결과로 실행, 지시서 heredoc이 시험 스크립트와 같음, bash 블록 6개 `bash -n` 통과
+  - 이유: 노드 거리 상한은 쓰지 않기로 해서(틱 13) 남은 수단은 경기 상한이다. 상한별 접촉을 시뮬로 먼저 보면 실차 4.3 시험 순서를 줄일 수 있다
+- 변경 파일: `orders/W009_out_cap_sweep.md`(새 파일), `PLAN.md`(W009 행), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 끝난 지시서, deploy, Jetson, 연구실 실행 폴더
+- 모르는 것: 사용자가 W009를 승인할지, 토큰 노출 대응(사용자 결정)
