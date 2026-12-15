@@ -5,6 +5,10 @@ Lead car = agent 1 (nominal gym actuator, env-default LON), one of
   {'kind': 'pp',   'v': 3.0, 'alat': 4.0, 'frac': 0.3, 'lat': 0.0}             pure pursuit on the centreline (fd2.PP), start frac*L ahead
   {'kind': 'stopgo', 'stop_s': 3.0, 'v': 3.0, 'alat': 4.0, 'frac': 0.3, 'lat': 0.2}  stands still stop_s seconds, then pp
   {'kind': 'stop', 'frac': 0.3, 'lat': 0.0}                                       never moves
+  {'kind': 'wait', 'at': 10.5, 'trig': 4.0, 'stop_s': 2.0, 'v': 3.0, 'alat': 4.0}   stands at centreline arc `at` (instead of frac) until the
+        ego centre comes within trig m, stays stop_s more seconds, then pp (a stopped car that restarts after we arrive; W008)
+  'polite': True (any moving kind) -> the lead car's speed is capped at the ego speed while the ego is 0-3 m ahead of it within 0.4 m
+        laterally (used for a fast car starting behind the ego, frac < 0; information only in W008)
   a lead car that hits a wall stops for good (as fd2: opp_dead).
 LiDAR shape of the cars: hj_tacar (TA car 0.44 x 0.19 m, 0.28 m wide beyond 2 m); opp['shape'] = 'ta' (measured default), a dict of
 L/W/dx/Wf, or 'dr' (default; sampled per episode from hj_tacar.TA_DR). The collision box stays the gym's 0.57 x 0.29 m.
@@ -20,14 +24,17 @@ Teacher lead-car speed (privileged, labels and teacher driving): FollowT wraps T
   floor 1.1 (PLAN 1.1).
 Close-range stop (harness, stands in for the node rule of PLAN 1.2): stop = 'priv' -> speed command 0 while the lead car is ahead in the
 ego frame with bumper gap (dx - car_len) <= stop_gap (0.8 m) and |dy| <= 0.35 m; released when the gap exceeds stop_gap + 0.1 m.
-stop = None -> no stop. (A LiDAR-only rule for the judge comes with the node copy, L-D.)
+stop = 'lidar' (or a dict of mzK_closestop overrides) -> the LiDAR-only node rule mzK_closestop.CloseStop on the newest ego scan, with
+or without a lead car (opp None counts false stops); stop = None -> no stop.
 
 CLI (cwd src/f1tenth, env MZK_MAP set):
   python mzK_opp.py run OUT.json WORKERS LAPS SEEDS JOBS.json       jobs: {label, plant, pol, opp, stop}  (pol as hj_tsim99da jobs;
         pol['follow'] = {} or a dict of FOLLOW overrides makes the teacher follow; driver 'teacher' or a TS model)
-  python mzK_opp.py jobs OUT.json SET COMBO PLANTS 'NAME=TS|teacher:T.json' ...   SET: check (teacher check / quick 2-car dev, 7 scenarios)
+  python mzK_opp.py jobs OUT.json SET COMBO PLANTS 'NAME=TS|teacher:T.json' ... [STOP=priv|lidar|none|lidar,none]
+        SET: check (teacher check / quick 2-car dev, 7 scenarios), judge2 (W008, 11 scenarios); several STOP modes -> labels NAME@MODE
         labels PLANT|NAME|SCENARIO; drivers named like the mzK_dev labels (S_r7=...) so the gate can follow the D1 ranking
   python mzK_opp.py gate OUT.json RESULTS.json [RANK_D1.json]   2-car gate per driver (see gate())
+  python mzK_opp.py gate2 OUT.json RESULTS.json                  W008 2-car judge per NAME@MODE (see gate2())
 """
 import json, math, os, sys, time, traceback
 for _k in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'NUMBA_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ[_k] = '1'
@@ -153,8 +160,10 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if opp:        # 2-agent grid reset puts the ego next to the wall: ego back on the centreline as the 1-agent reset (fd2)
             poses[0, :3] = _place(closed, arc, pos_xy(poses[0, 0], poses[0, 1]), 0.)
         if start_pose is not None: poses[0, :3] = start_pose(np.array(poses[0, :3], float).copy())
+        gap0 = None
         if opp:
-            s0 = pos_xy(poses[0, 0], poses[0, 1]); poses[1, :3] = _place(closed, arc, s0 + float(opp.get('frac', .3)) * L, float(opp.get('lat', 0.)))
+            s0 = pos_xy(poses[0, 0], poses[0, 1]); so = float(opp['at']) if 'at' in opp else s0 + float(opp.get('frac', .3)) * L
+            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))); gap0 = round(((so - s0 + L / 2) % L) - L / 2 if 'at' not in opp else (so - s0) % L, 2)
         if start_pose is not None or opp: obs, info = env.reset(seed=seed, options={'map': name, 'poses': poses})
         sensor = ScanObservation(config) if delay else None
         raw0 = sensor.observe(info['obs_dict'], 0) if sensor else info['obs_dict']
@@ -163,12 +172,17 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if hasattr(policy, 'bind'): policy.bind(core, ctx)
         track = core.track
         guard = RasterBodyClearance(track.occupancy_map, track.spec.origin, track.spec.resolution)
-        O = PP(closed, arc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.))) if opp and opp['kind'] in ('pp', 'stopgo') else None
+        O = PP(closed, arc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.))) if opp and opp['kind'] in ('pp', 'stopgo', 'wait') else None
+        t_trig = None; gd = float(np.hypot(poses[0, 0] - poses[1, 0], poses[0, 1] - poses[1, 1])) if opp else np.inf
         raw = info['obs_dict']; prev = pos_xy(raw['poses_x'][0], raw['poses_y'][0]); prog = 0.; t0 = float(core.current_time)
         oprev = pos_xy(raw['poses_x'][1], raw['poses_y'][1]) if opp else 0.; oprog = 0.
         cross = []; rows = []; outcome = 'timeout'; minclr = np.inf; minat = None; slow = 0
         sq = deque([0.] * (steer_delay + 1), maxlen=steer_delay + 1); lag = [0.]
         opp_dead = False; stopping = False; n_stop = 0; t_stop = 0.; mingap = np.inf; near = 0; cloc = None
+        cs = None
+        if stop == 'lidar' or isinstance(stop, dict):
+            import mzK_closestop as CSM
+            cs = CSM.CloseStop(**(stop if isinstance(stop, dict) else {}))
         for step in range(max_steps):
             v = float(np.hypot(raw['linear_vels_x'][0], raw['linear_vels_y'][0]))
             t = float(core.current_time) - t0
@@ -186,6 +200,9 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
                     stopping = True
                 else: stopping = False
                 if stopping: cmd[1] = 0.; t_stop += .025
+            elif cs is not None:            # node rule (LiDAR only): newest ego scan, ego speed (gate), policy steering (box bend)
+                stopping = cs.update(hist[-1], v, issued[0]); n_stop = cs.n_engage
+                if stopping: cmd[1] = 0.; t_stop += .025
             cmd[0] = cmd[0] * k + b
             cmd[1] = float(np.clip(s * cmd[1], 0., cap))
             if act == 'real':
@@ -200,8 +217,16 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
             A = [[float(cmd[0]), float(cmd[1])]]
             if opp:
                 ox, oy, oth = float(raw['poses_x'][1]), float(raw['poses_y'][1]), float(raw['poses_theta'][1])
-                if opp_dead or opp['kind'] == 'stop' or (opp['kind'] == 'stopgo' and t < float(opp.get('stop_s', 3.))): a1 = [0., 0.]
-                else: a1 = list(O(ox, oy, oth, oprev))
+                kd = opp['kind']
+                if kd == 'wait' and t_trig is None and gd < float(opp.get('trig', 4.)): t_trig = t
+                if opp_dead or kd == 'stop' or (kd == 'stopgo' and t < float(opp.get('stop_s', 3.))) or \
+                        (kd == 'wait' and (t_trig is None or t < t_trig + float(opp.get('stop_s', 2.)))): a1 = [0., 0.]
+                else:
+                    a1 = list(O(ox, oy, oth, oprev))
+                    if opp.get('polite'):
+                        e = core.sim.agents[0].state; ddx = e[0] - ox; ddy = e[1] - oy
+                        px = math.cos(oth) * ddx + math.sin(oth) * ddy; py = -math.sin(oth) * ddx + math.cos(oth) * ddy
+                        if 0. < px < 3. and abs(py) < .4: a1[1] = min(a1[1], float(e[3]))
                 A.append([float(a1[0]), float(a1[1])])
             tb = float(core.current_time); pb = prog
             raw, _, _, trunc, _ = core.step(np.array(A, float))
@@ -230,8 +255,9 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         r = dict(map=name, seed=seed, outcome=outcome, laps_done=len(cross), lap_times_s=[round(x, 2) for x in lp],
                  min_clearance_m=float(minclr), min_clearance_at=minat, peak_speed=round(float(Rr[:, 3].max()), 2), mean_speed=round(float(Rr[:, 3].mean()), 2),
                  progress_m=round(prog, 1), track_m=round(L, 1), steps=len(Rr), t=round(float(Rr[-1, 0]), 2), cloc=cloc)
+        if cs is not None and not opp: r.update(n_stop=n_stop, t_stop=round(t_stop, 1))
         if opp:
-            r.update(opp=dict(opp), opp_prog=round(oprog, 1), opp_dead=opp_dead, mingap=round(float(mingap), 3), near_s=round(near * .025, 1),
+            r.update(opp=dict(opp), gap0=gap0, t_trig=None if t_trig is None else round(t_trig, 2), opp_prog=round(oprog, 1), opp_dead=opp_dead, mingap=round(float(mingap), 3), near_s=round(near * .025, 1),
                      n_stop=n_stop, t_stop=round(t_stop, 1), contact=outcome == 'collision_car')
         ft = getattr(policy, 't', None)
         if isinstance(ft, FollowT): r['follow_lim_frac'] = round(ft.n_lim / max(1, ft.n), 3)
@@ -257,10 +283,30 @@ SETS = {
               ('pp45', dict(kind='pp', v=4.5, alat=5., frac=.3)),
               ('sg3a', dict(kind='stopgo', stop_s=3., v=3., alat=4., frac=.25)), ('sg3b', dict(kind='stopgo', stop_s=3., v=3., alat=4., frac=.55)),
               ('sg5w', dict(kind='stopgo', stop_s=5., v=3., alat=4., frac=.4, lat=.3))],
+    # W008 2-car judge (fixed 2026-12-16 00:09 KST before any 2-car result). Centreline arc of the out route (L 50.9, s 0 = (-8, 0.06)): end of the bottom straight 6.5 (left 90 deg corner 7.5-9.5),
+    # its exit along the right wall 10.5 (hidden until the corner), hairpin exit 43.5. pp 2/3/4 m/s ~ 0.4/0.6/0.8 x a 5 m/s lap average.
+    'judge2': [('none', None),
+               ('slow2', dict(kind='pp', v=2.0, alat=4., frac=.3)), ('slow3', dict(kind='pp', v=3.0, alat=4., frac=.3)),
+               ('slow4', dict(kind='pp', v=4.0, alat=5., frac=.3)), ('opp5', dict(kind='pp', v=5.0, alat=6., frac=.5)),
+               ('w2str', dict(kind='wait', at=6.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5str', dict(kind='wait', at=6.5, trig=4., stop_s=5., v=3., alat=4.)),
+               ('w2cex', dict(kind='wait', at=10.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5cex', dict(kind='wait', at=10.5, trig=4., stop_s=5., v=3., alat=4.)),
+               ('w5hp', dict(kind='wait', at=43.5, trig=4., stop_s=5., v=3., alat=4.)),
+               ('info_behind', dict(kind='pp', v=6.0, alat=7., frac=-.08, polite=True))],
 }
 
 
 def mkjobs(out, setname, combo, plants, drivers, stop='priv'):
+    """stop: one mode (labels PLANT|NAME|SCEN) or a list of modes (labels PLANT|NAME@MODE|SCEN, MODE priv / lidar / none)."""
+    J = []
+    if isinstance(stop, (list, tuple)):
+        for st in stop:
+            for j in _mk(setname, combo, plants, drivers, None if st == 'none' else st):
+                pn, dn, sn = j['label'].split('|'); j['label'] = f'{pn}|{dn}@{st}|{sn}'; J.append(j)
+    else: J = _mk(setname, combo, plants, drivers, stop)
+    json.dump(J, open(out, 'w'), indent=1); print(len(J), 'jobs', setname, combo, plants, [d for d, _ in drivers], 'stop', stop)
+
+
+def _mk(setname, combo, plants, drivers, stop):
     J = []
     for dn, spec in drivers:
         for pn in plants:
@@ -269,7 +315,7 @@ def mkjobs(out, setname, combo, plants, drivers, stop='priv'):
             else: p = S98.pol_combo(combo, pn, spec)
             for sn, o in SETS[setname]:
                 J.append(dict(label=f'{pn}|{dn}|{sn}', plant=H.GATE[pn], pol=p, opp=(dict(o, shape='ta') if o else None), stop=stop))
-    json.dump(J, open(out, 'w'), indent=1); print(len(J), 'jobs', setname, combo, plants, [d for d, _ in drivers])
+    return J
 
 
 def gate(out, resf, rankf=None):
@@ -291,6 +337,38 @@ def gate(out, resf, rankf=None):
     json.dump(dict(rule='every run complete: no lead-car contact, no wall, no stall', drivers=D, order=order, opp_pass=passed), open(out, 'w'), indent=1, default=str)
     for l in sorted(D): print(json.dumps(dict(driver=l, **D[l]), ensure_ascii=False, default=str))
     print('OPP_PASS', ' '.join(passed))
+
+
+def gate2(out, resf):
+    """W008 2-car judge rule (fixed 2026-12-16 00:09 KST before any 2-car result), per driver label NAME@MODE:
+    passed = every run of every scenario except info_* is complete (no lead-car contact, no wall, no stall/timeout)
+             AND no stop engagement in scenario 'none' (false stop on an empty track)
+             AND for NAME@lidar with a NAME@none twin: median flying lap (laps 2..) in 'none' <= 1.01 x the twin's.
+    info_* runs are reported (outcome, contact) and not judged. Prints JUDGE2_PASS in label order."""
+    R = json.load(open(resf))['results']; D = {}
+    for r in R:
+        if r.get('outcome') == 'error': raise SystemExit('[STOP] error run in %s: %s' % (resf, r.get('tb', '')[-300:]))
+        pn, dn, sn = r['label'].split('|')
+        d = D.setdefault(dn, dict(n=0, done=0, contact=0, wall=0, stalled=0, false_stop=0, lap_none=[], fails=[], info=[], t_stop=0., mingap=9.))
+        if sn.startswith('info_'):
+            d['info'].append((pn, sn, r['seed'], r['outcome'], bool(r.get('contact')), r.get('cloc'))); continue
+        d['n'] += 1; d['done'] += r['outcome'] == 'complete'; d['contact'] += bool(r.get('contact')); d['wall'] += r['outcome'] == 'collision'
+        d['stalled'] += r['outcome'] in ('stalled', 'timeout'); d['t_stop'] += float(r.get('t_stop', 0.)); d['mingap'] = min(d['mingap'], float(r.get('mingap', 9.)))
+        if r['outcome'] != 'complete': d['fails'].append((pn, sn, r['seed'], r['outcome'], r.get('cloc')))
+        if sn == 'none':
+            d['false_stop'] += int(r.get('n_stop', 0))
+            if r['outcome'] == 'complete': d['lap_none'].extend(r['lap_times_s'][1:])
+    for dn, d in D.items():
+        d['lap_none'] = round(float(np.median(d['lap_none'])), 3) if d['lap_none'] else None
+    for dn, d in D.items():
+        tw = D.get(dn.rsplit('@', 1)[0] + '@none') if dn.endswith('@lidar') else None
+        d['lap_loss'] = round(d['lap_none'] / tw['lap_none'] - 1., 4) if (tw and d['lap_none'] and tw['lap_none']) else None
+        d['passed'] = d['n'] > 0 and d['done'] == d['n'] and d['false_stop'] == 0 and (d['lap_loss'] is None or d['lap_loss'] <= .01)
+        d['t_stop'] = round(d['t_stop'], 1)
+    passed = [l for l in sorted(D) if D[l]['passed']]
+    json.dump(dict(rule=gate2.__doc__, drivers=D, judge2_pass=passed), open(out, 'w'), indent=1, default=str)
+    for l in sorted(D): print(json.dumps(dict(driver=l, **D[l]), ensure_ascii=False, default=str))
+    print('JUDGE2_PASS', ' '.join(passed))
 
 
 def job(a):
@@ -338,8 +416,13 @@ if __name__ == '__main__':
         Path(out).write_text(json.dumps(dict(summary=Sm, results=res, wall=time.time() - t0), indent=1, default=str))
         for r in Sm: print(json.dumps(r, ensure_ascii=False, default=str))
         print('wall', round(time.time() - t0))
+    elif len(sys.argv) == 4 and sys.argv[1] == 'gate2':
+        gate2(sys.argv[2], sys.argv[3])
     elif len(sys.argv) in (4, 5) and sys.argv[1] == 'gate':
         gate(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) == 5 else None)
     elif len(sys.argv) >= 7 and sys.argv[1] == 'jobs':
-        mkjobs(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(','), [tuple(a.split('=', 1)) for a in sys.argv[6:]])
+        st = [a.split('=', 1)[1] for a in sys.argv[6:] if a.startswith('STOP=')]
+        st = st[-1].split(',') if st else ['priv']
+        st = st if len(st) > 1 else (None if st[0] == 'none' else st[0])
+        mkjobs(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(','), [tuple(a.split('=', 1)) for a in sys.argv[6:] if not a.startswith('STOP=')], stop=st)
     else: raise SystemExit(__doc__)
