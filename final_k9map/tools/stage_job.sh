@@ -25,9 +25,11 @@ GOT=$(sha256sum -- "$ARCHIVE" | awk '{print $1}')
 DEST=$RUNS/$JOB
 [[ ! -e $DEST ]] || { echo "[STOP] 이미 있는 실행 폴더: $DEST (재사용 금지, 새 JOB_ID 사용)" >&2; exit 4; }
 mkdir -p "$DEST/src" "$DEST/pkg" "$DEST/out" "$DEST/logs"
+# 중간 실패 시 폴더를 지우지 않고 표시만 남긴다. 재시도는 새 JOB_ID로 한다.
+trap 'echo "staging failed at line $LINENO" > "$DEST/STAGING_FAILED"' ERR
 git -C "$REPO" archive "$FULL" | tar -x -C "$DEST/src"
 tar --no-same-owner -xzf "$ARCHIVE" -C "$DEST/pkg"
-(cd "$DEST/pkg/k9_knowhow_pkg" && sha256sum -c --quiet MANIFEST.sha256) || { echo '[STOP] 패키지 MANIFEST 검사 실패' >&2; exit 5; }
+(cd "$DEST/pkg/k9_knowhow_pkg" && sha256sum -c --quiet MANIFEST.sha256) || { echo 'manifest check failed' > "$DEST/STAGING_FAILED"; echo '[STOP] 패키지 MANIFEST 검사 실패' >&2; exit 5; }
 python3 - "$DEST" "$FULL" "$GOT" "$JOB" <<'PY'
 import datetime, hashlib, json, platform, shutil, socket, sys
 from pathlib import Path
@@ -57,4 +59,5 @@ info = dict(job=job, commit=commit, package_archive_sha256=archive_sha, package_
 print(json.dumps(dict(job=job, commit=commit[:12], overlay_added=len(added), dest=str(dest)), ensure_ascii=False))
 PY
 chmod -R a-w "$DEST/src"
+trap - ERR
 echo "[OK] $DEST 준비 완료. 실행은 지시서 명령대로, src/는 수정하지 않는다."
