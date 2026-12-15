@@ -22,10 +22,13 @@
 
 개정: 03:37 KST. X9 설명과 상태 문구를 W007 판정 결과로 고쳤다. 노트북에서 기본 모델(B)과 모델별 상한 거부를 확인했다. 4.5 기록표를 넣었다.
 
+개정: 04:06 KST. 처음부터 다시 읽고 고쳤다: 시험 순서 안내(2절 → 1절·4.1), 1절 기존 폴더 브랜치, 4.4 X9 조건, 6절 설명. 출력 문구(`[READY]`, `[RECORD]`, 녹화 이름)는 코드와 대조했다.
+
 - **아직 실차·ROS에서 실행해 보지 않았다.** 노트북에서 확인한 것은 다음뿐이다:
-  - 모델 검사(`preflight_final.py`): K9·A2·B 파일로 통과했고, 노트북 계산시간은 p95 10ms 이하였다.
+  - 모델 검사(`preflight_final.py`): K9·X9·A2·B 파일로 통과했고, 노트북 계산시간은 p95 10ms 이하였다.
+  - 모델 선택·상한 거부(`final_profile`): `--model` 없으면 B, 등록 상한을 넘는 `--speed`는 거부
   - 가짜 노드로 근접 정지 끼우기 동작
-- 그래서 아래 2절(바퀴 띄움)부터 차례로 확인한다.
+- 그래서 1절(받기·검사) → 4.1(바퀴 띄움) → 4.2 순서로 차례로 확인한다.
 
 ## 0. K9 예선 실행과 다른 점
 
@@ -79,7 +82,7 @@
 
 ## 1. 처음 한 번: 받기·빌드·검사 (Jetson SSH)
 
-기존 K9 주행·키보드·녹화 창을 모두 Ctrl+C로 끝낸 뒤 실행한다. 기존 폴더(`~/Autonomous-Driving-k9-trial`, main)는 건드리지 않는다.
+기존 K9 주행·키보드·녹화 창을 모두 Ctrl+C로 끝낸 뒤 실행한다. 기존 폴더(`~/Autonomous-Driving-2026-team2`의 main, 예선 `~/Autonomous-Driving-k9-trial`의 `trial/k9-20261213`)는 건드리지 않는다. 새 폴더 `~/Autonomous-Driving-final-k9map`을 같은 저장소의 worktree로 만든다(예선 K9 README와 같은 방식).
 
 ```bash
 cd ~/Autonomous-Driving-2026-team2
@@ -232,7 +235,7 @@ B가 단독 주행에서 문제(벽 접촉, 큰 흔들림)를 보이면 A2로 4.
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model A2 --speed 3
 ```
 
-B·A2가 모두 등록되지 않았거나 실차에서 완주하지 못하면 X9로 같은 순서를 반복한다. 상한 6까지만 올린다.
+B·A2가 모두 실차에서 완주하지 못하면 X9로 4.2를 반복한다. 상한 6까지만 올린다. X9도 앞차 학습이 없다.
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model X9 --speed 3
@@ -267,7 +270,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 ## 6. 녹화 보내기와 노트북 분석
 
 - 녹화 폴더 `~/drive_final_*`와 `~/drive_final_*_settings`는 기존 방식대로 노트북 `~/projects/`로 옮긴다.
-- 노트북에서 근접 정지 작동을 다시 계산하려면(`ODOM` 자리에 `odom`, 라벨은 자유):
+- 노트북에서 근접 정지 작동을 다시 계산하려면 아래처럼 `녹화이름:odom:라벨`을 준다(라벨은 아무 이름):
 
 ```bash
 cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k9map/final_k9map/tools/closestop_bag_replay.py /tmp/closestop_check.json drive_final_B_cson_limit8_a4_d7_cpu_YYYYMMDD_HHMMSS:odom:run1

@@ -427,3 +427,16 @@
 - 변경 파일: `orders/W009_out_cap_sweep.md`(새 파일), `PLAN.md`(W009 행), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 끝난 지시서, deploy, Jetson, 연구실 실행 폴더
 - 모르는 것: 사용자가 W009를 승인할지, 토큰 노출 대응(사용자 결정)
+
+## 2026-12-16 04:07 KST 루프 틱 16 (노트북 Claude): 새 보고 없음, FINAL_DAY 전체 재검토
+
+- 요청: 15분 루프
+- pull 결과(04:06): 새 보고 없음(마지막 W008). HEAD 99eaac9 = origin. 연구실 대기, W009는 초안(사용자 승인 대기)이라 실행 안 됨
+- 한 일: `deploy/FINAL_DAY.md`를 처음부터 끝까지 다시 읽고 고침(04:06 개정)
+  - 머리말 시험 순서 안내 "2절(바퀴 띄움)" → "1절 → 4.1 → 4.2"(바퀴 띄움은 4.1)
+  - 1절 기존 폴더 설명: 예선 `~/Autonomous-Driving-k9-trial`은 main이 아니라 `trial/k9-20261213`(k9_trial/README.md 11행). Jetson 원본 저장소 `~/Autonomous-Driving-2026-team2` + worktree 방식은 예선 README와 같음
+  - 4.4 X9 조건("B·A2가 등록되지 않았거나" 삭제), 6절 replay 인자 설명, 머리말 검증 목록(X9 모델 검사, 모델 선택·상한 거부)
+  - `race_final.py`와 대조: `[READY] VESC …V · 모델 B CPU · 근접정지 on · 상한3 / 가속4 / 감속7 · L 입력 대기`, `[RECORD]`, 녹화 이름 `drive_final_B_cson_limit3_a4_d7_cpu_<시각>` 일치
+- 변경 파일: `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: release_final.json, 모델, 배포 실행 코드, 지시서, Jetson
+- 모르는 것: Jetson에 `~/Autonomous-Driving-2026-team2`가 지금도 있는지(예선 README 기준으로는 있음), W009 승인 여부, 토큰 노출 대응
