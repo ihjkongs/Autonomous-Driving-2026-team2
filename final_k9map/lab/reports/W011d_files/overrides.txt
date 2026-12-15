@@ -1,0 +1,8 @@
+INIT0_LABEL=W011c_S_r6
+LADDER_JSON=/home/jiwonmoon/projects/final_k9map_runs/W011d/out/teach/lad/ladder.json
+OUTF=/home/jiwonmoon/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W011d_files
+SEED0=301700000
+STOP_AFTER=0930
+TEACH_DIR=/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad
+TM_SHARE=0.7
+TM_W=1.0

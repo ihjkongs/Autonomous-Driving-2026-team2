@@ -1,0 +1,5 @@
+REF B PREV B None 10.35 /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts history 2
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+3679865dbcf5d7547d0183601b0f62faba06bc28dd984a17056abe40cccb5d62  /home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/ts/S_r6.ts
+a7251a0b0d33b0cea55fe5ccbf5997893c7ae185f9c48d89110f5eca60740070  /home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/students/S_r6.pt
+EXTRA0 12 dirs [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] episodes 720

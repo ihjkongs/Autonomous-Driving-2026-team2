@@ -298,4 +298,7 @@
 - **1–2단계(08:05:3x):** stage `[OK]`, overlay 21. `env_check.txt`는 W011c와 경로만 다름. `W011D_LADDER 6.5:Ku12v65 7.0:Ku12v70 7.5:Ku12v75 8.0:Ku12v80`, `REF B PREV B None 10.35 … history 2`, B sha 일치, `EXTRA0 12 dirs […] episodes 720`, `OUTF` = `W011d_files`
 - **3단계:** 사다리 08:05:44 시작(PID 460145). 첫 줄 `LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 0930 gpu_frac 0.279 seed0 301700000 tm_share 0.7 tm_w 1.0 init0 …/W011c/out/dagger/dL65/ts/S_r6.ts extra0 [12개]`
 - 시각 정정: 보고 머리의 작성 시각을 실제 커밋 시각에 맞게 고쳤다(W012 07:12 → 07:10, W011c 07:50 → 07:44, W014 08:10 → 08:04). 결과 값은 바뀌지 않았다.
+- **사다리(08:05:44–08:42:04):** 교사 Ku12v65 `TCHECK ok`. DAgger 08:07:34–08:29:55, r1 error 0·TM 38/60. 후보 S_r3–S_r6, dev2 S_r3·S_r6 벽 0 → `SPICK S_r3`. 판정 시드로 D65 판정: 단독 `JUDGE_PASS`, 2대 18/40 벽 2(TM `opp5` s 16.75) → `STAGE_FAIL 6.5 D65 judge2 wall 2`, `LADDER_END DEPLOY B keep`. 08:42 단계 결과 push(`0e36963`)
+- **4단계(08:42:29):** `MANIFEST_OK`, 703MB, 사본 200KB
+- **판정:** 중단 기준 해당 없음. 판정 시드는 D65 하나에 1회. 보고: `reports/W011d.md`. pull에서 W014b 지시서(승인, W011d 뒤·W013 앞)를 받았다. 다음 W014b
 

@@ -1,0 +1,151 @@
+{
+ "rule": "pass = gate >= 14/16, PF10 2/2, clearance >= 3 cm; level order = PF10 lap (Ku 0.12 first within 0.03 s); W011c: Ku 0.12 teachers only (W011 6.5 student hit the TM wall at s 25.7 with 4-15 cm teachers)",
+ "rows": [
+  {
+   "var": "Ku11v65",
+   "tag": "vm03_fdec00.8_facc1.5_varKu11v65",
+   "Ku": 0.11,
+   "vmax": 6.5,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 4.46,
+   "pf_lap": 9.82,
+   "pf_osc": 0.07281,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku11v65.json"
+  },
+  {
+   "var": "Ku11v70",
+   "tag": "vm03_fdec00.8_facc1.5_varKu11v70",
+   "Ku": 0.11,
+   "vmax": 7.0,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 6.39,
+   "pf_lap": 9.62,
+   "pf_osc": 0.08201,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku11v70.json"
+  },
+  {
+   "var": "Ku11v75",
+   "tag": "vm03_fdec00.8_facc1.5_varKu11v75",
+   "Ku": 0.11,
+   "vmax": 7.5,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 6.39,
+   "pf_lap": 9.47,
+   "pf_osc": 0.09097,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku11v75.json"
+  },
+  {
+   "var": "Ku11v80",
+   "tag": "vm03_fdec00.8_facc1.5_varKu11v80",
+   "Ku": 0.11,
+   "vmax": 8.0,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 6.39,
+   "pf_lap": 9.4,
+   "pf_osc": 0.09725,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku11v80.json"
+  },
+  {
+   "var": "Ku12v65",
+   "tag": "vm03_fdec00.8_facc1.5_varKu12v65",
+   "Ku": 0.12,
+   "vmax": 6.5,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 14.38,
+   "pf_lap": 9.97,
+   "pf_osc": 0.07225,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json"
+  },
+  {
+   "var": "Ku12v70",
+   "tag": "vm03_fdec00.8_facc1.5_varKu12v70",
+   "Ku": 0.12,
+   "vmax": 7.0,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 14.36,
+   "pf_lap": 9.8,
+   "pf_osc": 0.08174,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v70.json"
+  },
+  {
+   "var": "Ku12v75",
+   "tag": "vm03_fdec00.8_facc1.5_varKu12v75",
+   "Ku": 0.12,
+   "vmax": 7.5,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 15.0,
+   "pf_lap": 9.7,
+   "pf_osc": 0.08989,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v75.json"
+  },
+  {
+   "var": "Ku12v80",
+   "tag": "vm03_fdec00.8_facc1.5_varKu12v80",
+   "Ku": 0.12,
+   "vmax": 8.0,
+   "passed": true,
+   "gate": "16/16",
+   "pf10": "2/2",
+   "clr_cm": 15.15,
+   "pf_lap": 9.63,
+   "pf_osc": 0.09611,
+   "osc_limit": 0.07194,
+   "fails": [],
+   "file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v80.json"
+  }
+ ],
+ "levels": [
+  {
+   "vmax": 6.5,
+   "teachers": [
+    "Ku12v65"
+   ]
+  },
+  {
+   "vmax": 7.0,
+   "teachers": [
+    "Ku12v70"
+   ]
+  },
+  {
+   "vmax": 7.5,
+   "teachers": [
+    "Ku12v75"
+   ]
+  },
+  {
+   "vmax": 8.0,
+   "teachers": [
+    "Ku12v80"
+   ]
+  }
+ ]
+}

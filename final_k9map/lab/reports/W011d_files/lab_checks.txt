@@ -1,0 +1,32 @@
+== 2026-12-16 08:06:00
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.9Gi        25Gi       303Mi       3.7Gi        28Gi
+1738 MiB, 8192 MiB
+== 2026-12-16 08:10:05
+2026-12-16 08:07:34 LEVEL 6.5 teacher Ku12v65 init W011c_S_r6 dagger start (6 rounds, seed_base 301710000, tm_share 0.7 tm_w 1.0, extra 12 dirs)
+2026-12-16 08:07 [mzK/dL65] rounds 1-6 CFG {"combo": "K9", "upd": 5000, "lr": 0.0001, "bs": 256, "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json", "tm_share": 0.7, "limits": [8.0], "laps": 3, "n_ep": 60, "recent_w": 2.0, "p_rand": 0.5, "beta": {"1": 0.5, 
+2026-12-16 08:09 [mzK/dL65] [r1] collected 60 eps (driver S_r6.ts, beta 0.5) rows 60614 outcomes {'TM:collision': 2, 'PF+opp:collision_car': 7, 'TM+opp:collision_car': 13, 'PF:complete': 6, 'TM+opp:complete': 14, 'PF:collision': 3, 'TM:complete': 8, 'PF+opp:complete': 5, 'PF+opp:collision': 1, 'TM+o
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       3.4Gi        24Gi       383Mi       4.5Gi        27Gi
+1946 MiB, 8192 MiB
+== 2026-12-16 08:20:06
+2026-12-16 08:07:34 LEVEL 6.5 teacher Ku12v65 init W011c_S_r6 dagger start (6 rounds, seed_base 301710000, tm_share 0.7 tm_w 1.0, extra 12 dirs)
+2026-12-16 08:18 [mzK/dL65] [r3] trained loss 0.0156 rows 992475 sha 51700f795988 (221s)
+2026-12-16 08:18 [mzK/dL65] [r3] devq(301801,301802, 3 laps): PF/L8.0:2/2 10.07s 13.3cm TM/L8.0:2/2 10.38s 9.9cm PC/L8.0:2/2 10.17s 13.9cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       4.1Gi        23Gi       383Mi       4.6Gi        27Gi
+1946 MiB, 8192 MiB
+== 2026-12-16 08:30:07
+2026-12-16 08:07:34 LEVEL 6.5 teacher Ku12v65 init W011c_S_r6 dagger start (6 rounds, seed_base 301710000, tm_share 0.7 tm_w 1.0, extra 12 dirs)
+2026-12-16 08:29 [mzK/dL65] [r6] trained loss 0.0154 rows 1195936 sha 7869f99147d1 (211s)
+2026-12-16 08:29 [mzK/dL65] [r6] devq(301801,301802, 3 laps): PF/L8.0:2/2 10.11s 16.0cm TM/L8.0:2/2 10.37s 10.8cm PC/L8.0:2/2 10.2s 11.1cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.7Gi        24Gi       303Mi       4.6Gi        28Gi
+1738 MiB, 8192 MiB
+== 2026-12-16 08:40:08
+2026-12-16 08:07:34 LEVEL 6.5 teacher Ku12v65 init W011c_S_r6 dagger start (6 rounds, seed_base 301710000, tm_share 0.7 tm_w 1.0, extra 12 dirs)
+2026-12-16 08:29 [mzK/dL65] [r6] trained loss 0.0154 rows 1195936 sha 7869f99147d1 (211s)
+2026-12-16 08:29 [mzK/dL65] [r6] devq(301801,301802, 3 laps): PF/L8.0:2/2 10.11s 16.0cm TM/L8.0:2/2 10.37s 10.8cm PC/L8.0:2/2 10.2s 11.1cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       3.2Gi        24Gi       303Mi       4.6Gi        28Gi
+1723 MiB, 8192 MiB
