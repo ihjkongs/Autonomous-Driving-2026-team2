@@ -1,0 +1,2 @@
+LEVEL 6.5 none failed None {'n': None, 'done': None, 'contact': None, 'wall': None, 'stalled': None, 'false_stop': None, 'lap_none': None, 'passed': None} judge None d1 None d1_clr None d2 None tm6 None; judge2 n None; judge2 done None < REF 18; judge2 wall None; judge2 false_stop None; d1_lap None not < PREV B 10.35
+DEPLOY B keep

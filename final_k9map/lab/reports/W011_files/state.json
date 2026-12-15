@@ -1,0 +1,55 @@
+{
+ "ref": {
+  "name": "B",
+  "src": "W005b2 S_r7",
+  "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+  "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+  "sha_expect": "bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b",
+  "d1_lap": 10.35,
+  "done": 18,
+  "n": 40,
+  "contact": 22,
+  "wall": 0,
+  "sha_ok": true
+ },
+ "prev": {
+  "label": "B",
+  "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+  "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+  "d1_lap": 10.35,
+  "level": null
+ },
+ "history": [
+  {
+   "level": "6.5",
+   "label": "none",
+   "ts": "-",
+   "pt": "-",
+   "passed": false,
+   "why": [
+    "judge None d1 None d1_clr None d2 None tm6 None",
+    "judge2 n None",
+    "judge2 done None < REF 18",
+    "judge2 wall None",
+    "judge2 false_stop None",
+    "d1_lap None not < PREV B 10.35"
+   ],
+   "d1_lap": null,
+   "d1_clr": null,
+   "d2": null,
+   "tm6": null,
+   "hp_rms": null,
+   "judge2": {
+    "n": null,
+    "done": null,
+    "contact": null,
+    "wall": null,
+    "stalled": null,
+    "false_stop": null,
+    "lap_none": null,
+    "passed": null
+   },
+   "prev": "B"
+  }
+ ]
+}
