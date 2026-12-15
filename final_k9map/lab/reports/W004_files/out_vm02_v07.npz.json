@@ -1,0 +1,1 @@
+{"inp": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm02_lam02.npz", "margin": 0.1, "mode": "straight", "vfrac": 0.7, "ext": 1.0, "w_k": 0.05, "lam_e": 0.01, "masked_frac": 0.741, "lap_in": 9.101, "lap_out": 8.962, "infeasible": 0.0, "body_clr_min": 0.1925, "hp_in": [0.1247], "hp_out": []}

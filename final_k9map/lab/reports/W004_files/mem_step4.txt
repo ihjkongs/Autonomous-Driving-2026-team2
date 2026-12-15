@@ -1,0 +1,5 @@
+step4 mid 2026-12-15 23:01:47
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.9Gi        26Gi        16Mi       3.8Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+ 23:01:47 up 1 day, 10:35,  1 user,  load average: 1.98, 1.65, 1.39

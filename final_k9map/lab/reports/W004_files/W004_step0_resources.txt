@@ -1,0 +1,31 @@
+2026-12-15 22:59:14 KST
+Already up to date.
+5706dcfd3a86fa3d5b8decaad5d888c7c79a5b15 final_k9map/lab: W001 보고 - K9 재현·Q 지도 전환 동일, 외곽 랩 하한, 지름길 하한 ERROR
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+IDENTICAL
+IDENTICAL
+max_abs_diff 0.0
+-rw-r--r-- 1 jiwonmoon jiwonmoon 59878 Dec 15 22:49 /home/jiwonmoon/projects/final_k9map_runs/W001/out/bound_out/path_g_c8_a3_d4.npz
+-rw-r--r-- 1 jiwonmoon jiwonmoon  3161 Dec 15 22:54 /home/jiwonmoon/projects/final_k9map_runs/W001/out/q_d1_orig.jsonl
+FinalIsland_20261215_out track {'centerline_m': 50.9, 'corridor_bad': 0, 'corridor_width_min_m': 0.595, 'corridor_width_median_m': 1.035, 'corridor_narrowest_xy': [-16.21, 1.79], 'specks_1to5px': 8} wall_s 479.3
+   g_c6_a2_d3 B0 9.934 B1 10.181 path_m 49.641 body_clr_min 0.1608 refpoint_edge_min 0.3163 wall_s 284.6
+   g_c8_a3_d4 B0 8.828 B1 9.095 path_m 49.643 body_clr_min 0.1608 refpoint_edge_min 0.3163 wall_s 280.0
+   g_c8_a4_d4 B0 8.66 B1 8.89 path_m 49.643 body_clr_min 0.1607 refpoint_edge_min 0.3163 wall_s 199.1
+FinalIsland_20261215_sc track {'centerline_m': 42.73, 'corridor_bad': 0, 'corridor_width_min_m': 0.09, 'corridor_width_median_m': 1.01, 'corridor_narrowest_xy': [-2.59, 4.05], 'specks_1to5px': 8} wall_s 21.7
+ 22:59:14 up 1 day, 10:32,  1 user,  load average: 0.09, 1.16, 1.21
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.7Gi        26Gi        16Mi       3.3Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   16G  941G   2% /
+C:\             465G  355G  111G  77% /mnt/c
+    PID %CPU     ELAPSED CMD
+ 287592  1.8    03:30:12 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8
+ 327819  0.2       00:55 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 288353  0.1    03:28:48 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-js
+ 185936  0.1    12:44:13 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 186111  0.0    12:44:10 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+    646  0.0  1-10:22:13 ./code tunnel --name team2-lab-wsl
+ 186067  0.0    12:44:11 /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d4

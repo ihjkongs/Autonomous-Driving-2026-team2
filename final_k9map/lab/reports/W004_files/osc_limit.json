@@ -1,0 +1,10 @@
+{
+ "source": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/dev/base_d1.jsonl",
+ "label": "X9",
+ "x9_hp_rms": 0.06583,
+ "x9_sign_rate": 6.661,
+ "hp_limit": 0.09874,
+ "sign_limit": 9.991,
+ "x9_d1": "3/3",
+ "x9_lap": 14.73
+}

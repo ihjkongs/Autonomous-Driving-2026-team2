@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-15 22:59 KST, 연구실 WSL Claude
+갱신: 2026-12-15 23:09 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W001 22:56 종료). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 실행 중 작업 | 없음(W004 23:05 종료, W005a 시작 예정). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
 | 저장공간 | C:(VHDX 볼륨) 여유 111G(df). `final_k9map_runs` 521MB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`, MANIFEST_OK) |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`(커밋 `6758de7`), 모두 MANIFEST_OK, 합계 1.04GB |
 | push | **실패.** 이 셸에 GitHub HTTPS 인증이 없다(`could not read Username`). 커밋은 로컬에 있다 |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -20,6 +20,8 @@
 |---|---|---|
 | W000 | 완료 22:42 | `reports/W000.md` |
 | W001 | 완료 22:56(중단 기준 해당 없음) | `reports/W001.md`, `reports/W001_files/` |
+| W004 | 완료 23:05(중단 기준 해당 없음). 교사 `teacher_rule_not_met` | `reports/W004.md`, `reports/W004_files/` |
+| W005a | 시작 예정(W004 통과 기준 충족) | — |
 
 ## W001 핵심 숫자
 
@@ -36,4 +38,17 @@
 - K9를 새 지도에 그대로 넣은 결과(참고):
   - 외곽 0/3, 약 23.9초에 (−9.5, 3.2)에서 충돌
   - 지름길 0/3, 4.9초에 (−1.9, 0.2)에서 충돌
-- 다음 할 일: 노트북 검토와 다음 `승인` 지시서를 기다린다(예정 W004).
+
+## W004 핵심 숫자
+
+- Q 패치 동일성: `same_q_d1_patch` IDENTICAL
+- 교사선:
+  - vm02_v07: 8.962초, 여유 0.193m
+  - vm03_v07: 8.95초, 여유 0.212m
+  - 둘 다 infeasible 0
+- 교사:
+  - 8개 변형이 거의 모든 plant에서 첫 랩 끝(8.5–9.5초), (x 1.3–1.5, y 1.2–2.3) 부근에서 충돌했다.
+  - 관문 통과 0개. 규칙대로 `T_out` = vm02_fdec00.8_facc1.5(`teacher_rule_not_met`)를 골랐다.
+- 외곽 dev:
+  - X9 3/3, 14.73초, 17.05cm, hp_rms 0.06583, 반전율 6.661 → `osc_limit` hp 0.09874 / sign 9.991
+  - K9A7 0/3(약 23.9초 충돌)

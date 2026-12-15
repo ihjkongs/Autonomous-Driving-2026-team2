@@ -1,0 +1,3790 @@
+{
+ "summary": [
+  {
+   "label": "PF|vm02_fdec00.8_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.35,
+     1.36,
+     8.7
+    ],
+    [
+     1.42,
+     1.59,
+     9.4
+    ]
+   ],
+   "v_max": 6.96,
+   "sat": 0.2275,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 22.65,
+   "ends": [
+    8.9,
+    9.0
+   ]
+  },
+  {
+   "label": "TM|vm02_fdec00.8_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.71,
+     9.0
+    ],
+    [
+     1.32,
+     1.55,
+     9.3
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.85,
+   "ends": [
+    9.2,
+    9.0
+   ]
+  },
+  {
+   "label": "PCtau.06|vm02_fdec00.8_facc1.5",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 9.07,
+   "minclr": 0.0,
+   "fail": [],
+   "v_max": 7.64,
+   "sat": 0.226,
+   "st_head": 0.0674,
+   "st_nst": 0.1166,
+   "st_fst": 0.1166,
+   "st_v": 6.655,
+   "st_psp": 6.485,
+   "st_early_psp": 6.33,
+   "osc_rms": 0.11263,
+   "osc_rev_hz": 4.719,
+   "alat_p99": 23.12,
+   "ends": []
+  },
+  {
+   "label": "PF|vm02_fdec00.8_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.34,
+     1.36,
+     8.7
+    ],
+    [
+     1.42,
+     1.59,
+     9.4
+    ]
+   ],
+   "v_max": 6.96,
+   "sat": 0.2275,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 22.6,
+   "ends": [
+    8.9,
+    9.0
+   ]
+  },
+  {
+   "label": "TM|vm02_fdec00.8_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.71,
+     9.0
+    ],
+    [
+     1.32,
+     1.55,
+     9.3
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.85,
+   "ends": [
+    9.2,
+    9.0
+   ]
+  },
+  {
+   "label": "PCtau.06|vm02_fdec00.8_facc1.75",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 9.07,
+   "minclr": 0.0,
+   "fail": [],
+   "v_max": 7.64,
+   "sat": 0.209,
+   "st_head": 0.0665,
+   "st_nst": 0.1159,
+   "st_fst": 0.1159,
+   "st_v": 6.76,
+   "st_psp": 6.615,
+   "st_early_psp": 6.545,
+   "osc_rms": 0.1116,
+   "osc_rev_hz": 5.014,
+   "alat_p99": 22.67,
+   "ends": []
+  },
+  {
+   "label": "PF|vm02_fdec00.9_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.36,
+     1.36,
+     8.7
+    ],
+    [
+     1.44,
+     1.59,
+     9.4
+    ]
+   ],
+   "v_max": 6.99,
+   "sat": 0.2275,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 22.79,
+   "ends": [
+    8.9,
+    9.0
+   ]
+  },
+  {
+   "label": "TM|vm02_fdec00.9_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.71,
+     9.0
+    ],
+    [
+     1.32,
+     1.55,
+     9.3
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.85,
+   "ends": [
+    9.2,
+    9.0
+   ]
+  },
+  {
+   "label": "PCtau.06|vm02_fdec00.9_facc1.5",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 9.0,
+   "minclr": 0.0,
+   "fail": [],
+   "v_max": 7.64,
+   "sat": 0.2715,
+   "st_head": 0.0658,
+   "st_nst": 0.1152,
+   "st_fst": 0.1152,
+   "st_v": 6.66,
+   "st_psp": 6.49,
+   "st_early_psp": 6.33,
+   "osc_rms": 0.11241,
+   "osc_rev_hz": 4.731,
+   "alat_p99": 23.07,
+   "ends": []
+  },
+  {
+   "label": "PF|vm02_fdec00.9_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.44,
+     1.59,
+     9.4
+    ],
+    [
+     1.36,
+     1.36,
+     8.7
+    ]
+   ],
+   "v_max": 6.985,
+   "sat": 0.2275,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 22.73,
+   "ends": [
+    9.0,
+    8.9
+   ]
+  },
+  {
+   "label": "TM|vm02_fdec00.9_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.71,
+     9.0
+    ],
+    [
+     1.32,
+     1.55,
+     9.3
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.85,
+   "ends": [
+    9.2,
+    9.0
+   ]
+  },
+  {
+   "label": "PCtau.06|vm02_fdec00.9_facc1.75",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 8.97,
+   "minclr": 0.0,
+   "fail": [],
+   "v_max": 7.64,
+   "sat": 0.265,
+   "st_head": 0.0655,
+   "st_nst": 0.1152,
+   "st_fst": 0.1152,
+   "st_v": 6.78,
+   "st_psp": 6.635,
+   "st_early_psp": 6.555,
+   "osc_rms": 0.11165,
+   "osc_rev_hz": 5.04,
+   "alat_p99": 23.15,
+   "ends": []
+  },
+  {
+   "label": "PF|vm03_fdec00.8_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.37,
+     1.24,
+     9.1
+    ],
+    [
+     1.36,
+     1.15,
+     8.5
+    ]
+   ],
+   "v_max": 7.135,
+   "sat": 0.2155,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.47,
+   "ends": [
+    8.7,
+    8.7
+   ]
+  },
+  {
+   "label": "TM|vm03_fdec00.8_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.32,
+     1.55,
+     9.3
+    ],
+    [
+     1.41,
+     1.71,
+     9.0
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.45,
+   "ends": [
+    9.0,
+    9.2
+   ]
+  },
+  {
+   "label": "PCtau.06|vm03_fdec00.8_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.42,
+     1.64,
+     8.9
+    ],
+    [
+     1.47,
+     2.03,
+     9.8
+    ]
+   ],
+   "v_max": 7.21,
+   "sat": 0.221,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.29,
+   "ends": [
+    9.2,
+    23.1
+   ]
+  },
+  {
+   "label": "PF|vm03_fdec00.8_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.37,
+     1.24,
+     9.1
+    ],
+    [
+     1.36,
+     1.15,
+     8.5
+    ]
+   ],
+   "v_max": 7.135,
+   "sat": 0.2155,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.47,
+   "ends": [
+    8.7,
+    8.7
+   ]
+  },
+  {
+   "label": "TM|vm03_fdec00.8_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.32,
+     1.55,
+     9.3
+    ],
+    [
+     1.41,
+     1.71,
+     9.0
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.45,
+   "ends": [
+    9.0,
+    9.2
+   ]
+  },
+  {
+   "label": "PCtau.06|vm03_fdec00.8_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.42,
+     1.64,
+     8.9
+    ],
+    [
+     1.47,
+     2.03,
+     9.8
+    ]
+   ],
+   "v_max": 7.195,
+   "sat": 0.221,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.29,
+   "ends": [
+    9.2,
+    23.0
+   ]
+  },
+  {
+   "label": "PF|vm03_fdec00.9_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.39,
+     1.23,
+     9.1
+    ],
+    [
+     1.37,
+     1.15,
+     8.5
+    ]
+   ],
+   "v_max": 7.14,
+   "sat": 0.2155,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.44,
+   "ends": [
+    8.7,
+    8.7
+   ]
+  },
+  {
+   "label": "TM|vm03_fdec00.9_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.32,
+     1.55,
+     9.3
+    ],
+    [
+     1.41,
+     1.71,
+     9.0
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.45,
+   "ends": [
+    9.0,
+    9.2
+   ]
+  },
+  {
+   "label": "PCtau.06|vm03_fdec00.9_facc1.5",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.72,
+     9.5
+    ],
+    [
+     1.43,
+     1.63,
+     8.9
+    ]
+   ],
+   "v_max": 6.87,
+   "sat": 0.209,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.73,
+   "ends": [
+    9.2,
+    9.2
+   ]
+  },
+  {
+   "label": "PF|vm03_fdec00.9_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.39,
+     1.23,
+     9.1
+    ],
+    [
+     1.37,
+     1.15,
+     8.5
+    ]
+   ],
+   "v_max": 7.14,
+   "sat": 0.2155,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.44,
+   "ends": [
+    8.7,
+    8.7
+   ]
+  },
+  {
+   "label": "TM|vm03_fdec00.9_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.71,
+     9.0
+    ],
+    [
+     1.32,
+     1.55,
+     9.3
+    ]
+   ],
+   "v_max": 7.36,
+   "sat": 0.0,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 25.45,
+   "ends": [
+    9.2,
+    9.0
+   ]
+  },
+  {
+   "label": "PCtau.06|vm03_fdec00.9_facc1.75",
+   "done": "0/2",
+   "laps": [
+    0,
+    0
+   ],
+   "lap": null,
+   "minclr": 0.0,
+   "fail": [
+    [
+     1.41,
+     1.72,
+     9.5
+    ],
+    [
+     1.43,
+     1.63,
+     8.9
+    ]
+   ],
+   "v_max": 6.87,
+   "sat": 0.209,
+   "st_head": null,
+   "st_nst": null,
+   "st_fst": null,
+   "st_v": null,
+   "st_psp": null,
+   "st_early_psp": null,
+   "alat_p99": 23.74,
+   "ends": [
+    9.2,
+    9.2
+   ]
+  },
+  {
+   "label": "PF|X9",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 14.72,
+   "minclr": 18.6,
+   "fail": [],
+   "v_max": 5.005,
+   "sat": 0.003,
+   "st_head": 0.0207,
+   "st_nst": 0.0653,
+   "st_fst": 0.0653,
+   "st_v": 4.405,
+   "st_psp": 4.22,
+   "st_early_psp": 4.39,
+   "osc_rms": 0.06983,
+   "osc_rev_hz": 6.657,
+   "alat_p99": 11.28,
+   "ends": []
+  },
+  {
+   "label": "TM|X9",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 14.68,
+   "minclr": 14.0,
+   "fail": [],
+   "v_max": 4.935,
+   "sat": 0.006,
+   "st_head": 0.0192,
+   "st_nst": 0.044,
+   "st_fst": 0.044,
+   "st_v": 4.345,
+   "st_psp": 4.22,
+   "st_early_psp": 4.375,
+   "osc_rms": 0.04202,
+   "osc_rev_hz": 6.888,
+   "alat_p99": 16.02,
+   "ends": []
+  },
+  {
+   "label": "PCtau.06|X9",
+   "done": "2/2",
+   "laps": [
+    3,
+    3
+   ],
+   "lap": 15.32,
+   "minclr": 6.5,
+   "fail": [],
+   "v_max": 4.96,
+   "sat": 0.008,
+   "st_head": 0.0222,
+   "st_nst": 0.0555,
+   "st_fst": 0.0555,
+   "st_v": 4.32,
+   "st_psp": 4.17,
+   "st_early_psp": 4.32,
+   "osc_rms": 0.05792,
+   "osc_rev_hz": 5.064,
+   "alat_p99": 11.26,
+   "ends": []
+  }
+ ],
+ "results": [
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.85,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.35,
+    1.36,
+    8.7
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.7,
+   "progress_m": 8.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 97,
+   "label": "PF|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.7,
+   "v_max": 6.9,
+   "sat": 0.227,
+   "alat_p99": 21.11,
+   "end_s": 8.9
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.42,
+    1.59,
+    9.4
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.84,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 101,
+   "label": "PF|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.836,
+   "v_max": 7.02,
+   "sat": 0.228,
+   "alat_p99": 22.65,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.020568203742109548,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.4,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.34,
+    1.36,
+    8.7
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.7,
+   "progress_m": 8.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 97,
+   "label": "PF|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.699,
+   "v_max": 6.9,
+   "sat": 0.227,
+   "alat_p99": 20.92,
+   "end_s": 8.9
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.42,
+    1.59,
+    9.4
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.84,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 101,
+   "label": "PF|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.836,
+   "v_max": 7.02,
+   "sat": 0.228,
+   "alat_p99": 22.6,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.85,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.020568203742109548,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.4,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.35,
+    9.07,
+    9.07
+   ],
+   "lap23_median_s": 9.074999999999685,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.29,
+    2.97,
+    23.3
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.2,
+   "progress_m": 152.9,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1141,
+   "label": "PCtau.06|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.194,
+   "v_max": 7.64,
+   "sat": 0.227,
+   "st_head": 0.0675,
+   "st_nst": 0.1168,
+   "st_fst": 0.1168,
+   "st_yaw": 1.0077,
+   "st_v": 6.66,
+   "st_psp": 6.49,
+   "st_early_psp": 6.34,
+   "osc_rms": 0.11272,
+   "osc_rev_hz": 4.731,
+   "alat_p99": 23.12
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.35,
+    9.07,
+    9.07
+   ],
+   "lap23_median_s": 9.074999999999685,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.38,
+    3.03,
+    24.0
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.2,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1141,
+   "label": "PCtau.06|vm02_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.189,
+   "v_max": 7.64,
+   "sat": 0.225,
+   "st_head": 0.0673,
+   "st_nst": 0.1164,
+   "st_fst": 0.1164,
+   "st_yaw": 1.0103,
+   "st_v": 6.65,
+   "st_psp": 6.48,
+   "st_early_psp": 6.32,
+   "osc_rms": 0.11253,
+   "osc_rev_hz": 4.706,
+   "alat_p99": 23.1
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.36,
+    1.36,
+    8.7
+   ],
+   "peak_speed": 6.93,
+   "mean_speed": 3.7,
+   "progress_m": 8.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 97,
+   "label": "PF|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.705,
+   "v_max": 6.93,
+   "sat": 0.227,
+   "alat_p99": 21.09,
+   "end_s": 8.9
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.44,
+    1.59,
+    9.4
+   ],
+   "peak_speed": 7.05,
+   "mean_speed": 3.84,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 101,
+   "label": "PF|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.841,
+   "v_max": 7.05,
+   "sat": 0.228,
+   "alat_p99": 22.79,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.85,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.020568203742109548,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.4,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.33,
+    9.07,
+    9.07
+   ],
+   "lap23_median_s": 9.074999999999687,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.36,
+    3.02,
+    23.9
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.19,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1140,
+   "label": "PCtau.06|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.183,
+   "v_max": 7.64,
+   "sat": 0.208,
+   "st_head": 0.0667,
+   "st_nst": 0.116,
+   "st_fst": 0.116,
+   "st_yaw": 1.0072,
+   "st_v": 6.75,
+   "st_psp": 6.61,
+   "st_early_psp": 6.54,
+   "osc_rms": 0.11172,
+   "osc_rev_hz": 4.783,
+   "alat_p99": 22.44
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.33,
+    9.07,
+    9.05
+   ],
+   "lap23_median_s": 9.062499999999687,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.44,
+    3.09,
+    23.5
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.2,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1139,
+   "label": "PCtau.06|vm02_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.196,
+   "v_max": 7.64,
+   "sat": 0.21,
+   "st_head": 0.0664,
+   "st_nst": 0.1157,
+   "st_fst": 0.1157,
+   "st_yaw": 0.9994,
+   "st_v": 6.77,
+   "st_psp": 6.62,
+   "st_early_psp": 6.55,
+   "osc_rms": 0.11148,
+   "osc_rev_hz": 5.246,
+   "alat_p99": 22.67
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.44,
+    1.59,
+    9.4
+   ],
+   "peak_speed": 7.05,
+   "mean_speed": 3.84,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 101,
+   "label": "PF|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.841,
+   "v_max": 7.05,
+   "sat": 0.228,
+   "alat_p99": 22.73,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.36,
+    1.36,
+    8.7
+   ],
+   "peak_speed": 6.92,
+   "mean_speed": 3.7,
+   "progress_m": 8.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 97,
+   "label": "PF|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.703,
+   "v_max": 6.92,
+   "sat": 0.227,
+   "alat_p99": 20.8,
+   "end_s": 8.9
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.85,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.020568203742109548,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.4,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.25,
+    9.0,
+    9.0
+   ],
+   "lap23_median_s": 8.999999999999693,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.43,
+    3.07,
+    24.0
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.26,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1131,
+   "label": "PCtau.06|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.257,
+   "v_max": 7.64,
+   "sat": 0.272,
+   "st_head": 0.066,
+   "st_nst": 0.1153,
+   "st_fst": 0.1153,
+   "st_yaw": 0.9943,
+   "st_v": 6.66,
+   "st_psp": 6.49,
+   "st_early_psp": 6.33,
+   "osc_rms": 0.11243,
+   "osc_rev_hz": 4.731,
+   "alat_p99": 23.06
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.28,
+    9.0,
+    9.0
+   ],
+   "lap23_median_s": 8.999999999999691,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.43,
+    2.47,
+    9.7
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.27,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1132,
+   "label": "PCtau.06|vm02_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.26,
+   "v_max": 7.64,
+   "sat": 0.271,
+   "st_head": 0.0657,
+   "st_nst": 0.1152,
+   "st_fst": 0.1152,
+   "st_yaw": 0.9914,
+   "st_v": 6.66,
+   "st_psp": 6.49,
+   "st_early_psp": 6.33,
+   "osc_rms": 0.11239,
+   "osc_rev_hz": 4.731,
+   "alat_p99": 23.07
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.37,
+    1.24,
+    9.1
+   ],
+   "peak_speed": 7.18,
+   "mean_speed": 3.81,
+   "progress_m": 9.2,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PF|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.807,
+   "v_max": 7.18,
+   "sat": 0.212,
+   "alat_p99": 23.47,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.36,
+    1.15,
+    8.5
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.69,
+   "progress_m": 8.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 96,
+   "label": "PF|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.694,
+   "v_max": 7.09,
+   "sat": 0.219,
+   "alat_p99": 22.59,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.019396782760514823,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.36,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.45,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.2,
+    8.97,
+    8.97
+   ],
+   "lap23_median_s": 8.974999999999696,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -9.36,
+    3.03,
+    23.9
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.27,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1127,
+   "label": "PCtau.06|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.266,
+   "v_max": 7.64,
+   "sat": 0.266,
+   "st_head": 0.0656,
+   "st_nst": 0.1159,
+   "st_fst": 0.1159,
+   "st_yaw": 0.9917,
+   "st_v": 6.79,
+   "st_psp": 6.64,
+   "st_early_psp": 6.56,
+   "osc_rms": 0.11222,
+   "osc_rev_hz": 4.835,
+   "alat_p99": 23.08
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    10.23,
+    8.97,
+    8.95
+   ],
+   "lap23_median_s": 8.962499999999697,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.42,
+    2.47,
+    9.7
+   ],
+   "peak_speed": 7.64,
+   "mean_speed": 5.28,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1127,
+   "label": "PCtau.06|vm02_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.27,
+   "v_max": 7.64,
+   "sat": 0.264,
+   "st_head": 0.0653,
+   "st_nst": 0.1145,
+   "st_fst": 0.1145,
+   "st_yaw": 0.9909,
+   "st_v": 6.77,
+   "st_psp": 6.63,
+   "st_early_psp": 6.55,
+   "osc_rms": 0.11108,
+   "osc_rev_hz": 5.246,
+   "alat_p99": 23.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.42,
+    1.64,
+    8.9
+   ],
+   "peak_speed": 6.81,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PCtau.06|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.73,
+   "v_max": 6.81,
+   "sat": 0.212,
+   "alat_p99": 22.88,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.37,
+    1.24,
+    9.1
+   ],
+   "peak_speed": 7.18,
+   "mean_speed": 3.81,
+   "progress_m": 9.2,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PF|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.807,
+   "v_max": 7.18,
+   "sat": 0.212,
+   "alat_p99": 23.47,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.36,
+    1.15,
+    8.5
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.69,
+   "progress_m": 8.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 96,
+   "label": "PF|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.694,
+   "v_max": 7.09,
+   "sat": 0.219,
+   "alat_p99": 22.59,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.47,
+    2.03,
+    9.8
+   ],
+   "peak_speed": 7.61,
+   "mean_speed": 5.07,
+   "progress_m": 23.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 187,
+   "label": "PCtau.06|vm03_fdec00.8_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.074,
+   "v_max": 7.61,
+   "sat": 0.23,
+   "alat_p99": 23.29,
+   "end_s": 23.1
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.019396782760514823,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.36,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.45,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.42,
+    1.64,
+    8.9
+   ],
+   "peak_speed": 6.81,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PCtau.06|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.73,
+   "v_max": 6.81,
+   "sat": 0.212,
+   "alat_p99": 22.88,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.47,
+    2.03,
+    9.8
+   ],
+   "peak_speed": 7.58,
+   "mean_speed": 5.07,
+   "progress_m": 23.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 187,
+   "label": "PCtau.06|vm03_fdec00.8_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 5.066,
+   "v_max": 7.58,
+   "sat": 0.23,
+   "alat_p99": 23.29,
+   "end_s": 23.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.39,
+    1.23,
+    9.1
+   ],
+   "peak_speed": 7.18,
+   "mean_speed": 3.81,
+   "progress_m": 9.2,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PF|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.81,
+   "v_max": 7.18,
+   "sat": 0.212,
+   "alat_p99": 23.44,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.37,
+    1.15,
+    8.5
+   ],
+   "peak_speed": 7.1,
+   "mean_speed": 3.7,
+   "progress_m": 8.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 96,
+   "label": "PF|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.697,
+   "v_max": 7.1,
+   "sat": 0.219,
+   "alat_p99": 22.53,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.019396782760514823,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.36,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.45,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.72,
+    9.5
+   ],
+   "peak_speed": 6.92,
+   "mean_speed": 3.83,
+   "progress_m": 9.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 102,
+   "label": "PCtau.06|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.834,
+   "v_max": 6.92,
+   "sat": 0.196,
+   "alat_p99": 23.73,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.43,
+    1.63,
+    8.9
+   ],
+   "peak_speed": 6.82,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PCtau.06|vm03_fdec00.9_facc1.5",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 6.82,
+   "sat": 0.222,
+   "alat_p99": 23.26,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.39,
+    1.23,
+    9.1
+   ],
+   "peak_speed": 7.18,
+   "mean_speed": 3.81,
+   "progress_m": 9.2,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PF|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.81,
+   "v_max": 7.18,
+   "sat": 0.212,
+   "alat_p99": 23.44,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.37,
+    1.15,
+    8.5
+   ],
+   "peak_speed": 7.1,
+   "mean_speed": 3.7,
+   "progress_m": 8.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 96,
+   "label": "PF|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.697,
+   "v_max": 7.1,
+   "sat": 0.219,
+   "alat_p99": 22.54,
+   "end_s": 8.7
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.71,
+    9.0
+   ],
+   "peak_speed": 7.44,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "TM|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 7.44,
+   "sat": 0.0,
+   "alat_p99": 25.45,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.019396782760514823,
+   "min_clearance_at": [
+    1.32,
+    1.55,
+    9.3
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.5,
+   "progress_m": 9.5,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 109,
+   "label": "TM|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher"
+   },
+   "v_mean": 3.501,
+   "v_max": 7.28,
+   "sat": 0.0,
+   "alat_p99": 22.36,
+   "end_s": 9.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.41,
+    1.72,
+    9.5
+   ],
+   "peak_speed": 6.92,
+   "mean_speed": 3.83,
+   "progress_m": 9.6,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 102,
+   "label": "PCtau.06|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.835,
+   "v_max": 6.92,
+   "sat": 0.196,
+   "alat_p99": 23.74,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "lap23_median_s": null,
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    1.43,
+    1.63,
+    8.9
+   ],
+   "peak_speed": 6.82,
+   "mean_speed": 3.73,
+   "progress_m": 9.1,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 99,
+   "label": "PCtau.06|vm03_fdec00.9_facc1.75",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher"
+   },
+   "v_mean": 3.733,
+   "v_max": 6.82,
+   "sat": 0.222,
+   "alat_p99": 23.26,
+   "end_s": 9.2
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.53,
+    14.72,
+    14.72
+   ],
+   "lap23_median_s": 14.72499999999918,
+   "min_clearance_m": 0.18613575230883614,
+   "min_clearance_at": [
+    -17.76,
+    5.14,
+    33.2
+   ],
+   "peak_speed": 5.01,
+   "mean_speed": 3.46,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": true,
+   "steps": 1800,
+   "label": "PF|X9",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    }
+   },
+   "v_mean": 3.458,
+   "v_max": 5.01,
+   "sat": 0.003,
+   "st_head": 0.0212,
+   "st_nst": 0.0663,
+   "st_fst": 0.0663,
+   "st_yaw": 0.3768,
+   "st_v": 4.4,
+   "st_psp": 4.22,
+   "st_early_psp": 4.38,
+   "osc_rms": 0.07096,
+   "osc_rev_hz": 6.685,
+   "alat_p99": 11.28
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.5,
+    14.72,
+    14.75
+   ],
+   "lap23_median_s": 14.737499999999182,
+   "min_clearance_m": 0.19116726837777875,
+   "min_clearance_at": [
+    -17.75,
+    5.15,
+    32.7
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.46,
+   "progress_m": 152.7,
+   "track_m": 50.9,
+   "ok7": true,
+   "steps": 1800,
+   "label": "PF|X9",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    }
+   },
+   "v_mean": 3.457,
+   "v_max": 5.0,
+   "sat": 0.003,
+   "st_head": 0.0201,
+   "st_nst": 0.0642,
+   "st_fst": 0.0642,
+   "st_yaw": 0.3686,
+   "st_v": 4.41,
+   "st_psp": 4.22,
+   "st_early_psp": 4.4,
+   "osc_rms": 0.0687,
+   "osc_rev_hz": 6.63,
+   "alat_p99": 11.08
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.68,
+    14.65,
+    14.67
+   ],
+   "lap23_median_s": 14.66249999999918,
+   "min_clearance_m": 0.2096252972872259,
+   "min_clearance_at": [
+    -10.75,
+    4.67,
+    26.1
+   ],
+   "peak_speed": 4.9,
+   "mean_speed": 3.48,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": true,
+   "steps": 1801,
+   "label": "TM|X9",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ]
+   },
+   "v_mean": 3.474,
+   "v_max": 4.9,
+   "sat": 0.003,
+   "st_head": 0.0185,
+   "st_nst": 0.0441,
+   "st_fst": 0.0441,
+   "st_yaw": 0.3984,
+   "st_v": 4.33,
+   "st_psp": 4.23,
+   "st_early_psp": 4.39,
+   "osc_rms": 0.04245,
+   "osc_rev_hz": 7.671,
+   "alat_p99": 16.02
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.65,
+    14.7,
+    14.77
+   ],
+   "lap23_median_s": 14.737499999999176,
+   "min_clearance_m": 0.1401577543110546,
+   "min_clearance_at": [
+    -17.39,
+    5.91,
+    32.2
+   ],
+   "peak_speed": 4.97,
+   "mean_speed": 3.46,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": true,
+   "steps": 1806,
+   "label": "TM|X9",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ]
+   },
+   "v_mean": 3.46,
+   "v_max": 4.97,
+   "sat": 0.009,
+   "st_head": 0.0199,
+   "st_nst": 0.044,
+   "st_fst": 0.044,
+   "st_yaw": 0.4066,
+   "st_v": 4.36,
+   "st_psp": 4.21,
+   "st_early_psp": 4.36,
+   "osc_rms": 0.04159,
+   "osc_rev_hz": 6.104,
+   "alat_p99": 15.88
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301001,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    16.05,
+    15.32,
+    15.32
+   ],
+   "lap23_median_s": 15.32499999999913,
+   "min_clearance_m": 0.0712877247963597,
+   "min_clearance_at": [
+    -17.88,
+    5.17,
+    33.2
+   ],
+   "peak_speed": 4.96,
+   "mean_speed": 3.37,
+   "progress_m": 152.7,
+   "track_m": 50.9,
+   "ok7": true,
+   "steps": 1869,
+   "label": "PCtau.06|X9",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    }
+   },
+   "v_mean": 3.373,
+   "v_max": 4.96,
+   "sat": 0.007,
+   "st_head": 0.0218,
+   "st_nst": 0.0543,
+   "st_fst": 0.0543,
+   "st_yaw": 0.4188,
+   "st_v": 4.32,
+   "st_psp": 4.17,
+   "st_early_psp": 4.31,
+   "osc_rms": 0.05687,
+   "osc_rev_hz": 5.792,
+   "alat_p99": 11.26
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301002,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    16.08,
+    15.37,
+    15.32
+   ],
+   "lap23_median_s": 15.34999999999913,
+   "min_clearance_m": 0.06482540188219943,
+   "min_clearance_at": [
+    -17.88,
+    5.17,
+    32.7
+   ],
+   "peak_speed": 4.96,
+   "mean_speed": 3.37,
+   "progress_m": 152.8,
+   "track_m": 50.9,
+   "ok7": false,
+   "steps": 1872,
+   "label": "PCtau.06|X9",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 1,
+    "steer_tau": 0.06,
+    "s": 1.07
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W004/pkg/k9_knowhow_pkg/files/.local/hj/disposable/261205/95a/ts/X9.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    }
+   },
+   "v_mean": 3.37,
+   "v_max": 4.96,
+   "sat": 0.009,
+   "st_head": 0.0227,
+   "st_nst": 0.0567,
+   "st_fst": 0.0567,
+   "st_yaw": 0.4341,
+   "st_v": 4.32,
+   "st_psp": 4.17,
+   "st_early_psp": 4.33,
+   "osc_rms": 0.05897,
+   "osc_rev_hz": 4.336,
+   "alat_p99": 11.14
+  }
+ ],
+ "wall": 44.03244709968567
+}
