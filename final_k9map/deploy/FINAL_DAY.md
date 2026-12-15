@@ -1,0 +1,171 @@
+# 본선 실차 명령서 (외곽 모델 + 근접 정지)
+
+작성: 노트북 Claude, 2026-12-16 00:20 KST.
+
+- **아직 실차·ROS에서 실행해 보지 않았다.** 노트북에서 확인한 것은 다음뿐이다:
+  - 모델 검사(`preflight_final.py`, K9 파일로 통과, 계산시간 p95 10ms)
+  - 가짜 노드로 근접 정지 끼우기 동작
+- 그래서 아래 2절(바퀴 띄움)부터 차례로 확인한다.
+
+## 0. K9 예선 실행과 다른 점
+
+| 항목 | K9 예선(`k9_trial/race.sh`) | 본선(`final_k9map/deploy/final.sh`) |
+|---|---|---|
+| 모델 | K9 A7 고정 | `release_final.json`에 등록된 모델. `--model`로 고른다. |
+| 근접 정지 | 없음 | 기본으로 켜짐. `--no-closestop`으로 끈다. |
+| 차량 설정·노드 코드 | `k9_trial/configs`, `src/` | **같은 파일을 그대로 쓴다**(수정 없음, 해시 검사). |
+| 기본 상한/가속/감속 | 8/4/7 | 8/4/7. `--speed --accel --decel`로 바꾼다. |
+| 녹화 이름 | `drive_k9_limit…` | `drive_final_<모델>_cs<on/off>_limit…_a…_d…_cpu_<시각>` |
+
+**등록된 모델**(`release_final.json`):
+
+- `K9ref`: 예선 K9 파일 그대로다. 본선 모델이 오기 전에 실행 경로와 근접 정지를 시험하는 용도다. **본선 주행용이 아니다.**
+- `B`, `A2`: 연구실 W007·W008이 끝나면 노트북이 등록하고 push한다. 그 전에는 없다.
+
+**근접 정지:**
+
+- 범퍼 앞 0.5m·좌우 ±0.15m 상자를 조향 방향으로 휘게 그린다. 빔 8개 이상이 3프레임(0.075초) 연속으로 잡히고, 직전 속도 명령이 2m/s 이하이면 0으로 멈춘다.
+- 상자가 0.2초 비면 풀린다. 가속 제한에 따라 다시 출발한다.
+- 2m/s보다 빠를 때는 작동하지 않는다. 그 속도의 감속은 모델이 맡는다.
+- 작동하면 `/agent/assist_status`가 `blocked_close`가 되고, 주행 창 로그에 `Close-range stop engaged`가 나온다.
+
+## 1. 처음 한 번: 받기·빌드·검사 (Jetson SSH)
+
+기존 K9 주행·키보드·녹화 창을 모두 Ctrl+C로 끝낸 뒤 실행한다. 기존 폴더(`~/Autonomous-Driving-k9-trial`, main)는 건드리지 않는다.
+
+```bash
+cd ~/Autonomous-Driving-2026-team2
+git fetch origin research/final-k9map-20261215
+git worktree add --track -b research/final-k9map-20261215 ~/Autonomous-Driving-final-k9map origin/research/final-k9map-20261215
+cd ~/Autonomous-Driving-final-k9map
+bash k9_trial/run.sh build
+bash final_k9map/deploy/final.sh check --model K9ref
+```
+
+- `check`는 모터 명령을 보내지 않는다. 다음 항목을 확인한다:
+  - 파일 해시
+  - 설치 경로
+  - 모델 출력 범위
+  - 근접 정지 자체시험
+  - CPU 계산시간 p95 ≤ 25ms
+- `[OK] 검사 결과:`가 나와야 한다. 실패하면 출력 전문을 노트북에 보낸다.
+
+## 2. 업데이트 (모델 등록 뒤마다)
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215
+bash final_k9map/deploy/final.sh check --model B
+```
+
+- 파이썬 파일만 바뀌었으면 다시 빌드할 필요가 없다. `src/`는 바뀌지 않는다.
+- `B`가 아직 등록되지 않았으면 "등록된 모델이 아닙니다"가 나온다. 정상이다.
+
+## 3. 창 구성
+
+**창1 (주행 준비):**
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
+```
+
+`[READY] … 모델 B CPU · 근접정지 on · 상한3 / 가속4 / 감속7 · L 입력 대기`를 확인한다.
+
+**창2 (녹화, 시험 때만):**
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
+```
+
+**창3 (키보드):** L 출발 / S 정지
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
+```
+
+근접 정지 상태를 따로 보고 싶을 때(선택):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && source /opt/ros/foxy/setup.bash && source install/setup.bash && ROS_DOMAIN_ID=2 ros2 topic echo /agent/assist_status
+```
+
+## 4. 시험 순서
+
+### 4.1 바퀴 띄움: 실행 경로와 근접 정지 (모델 K9ref, 상한 2)
+
+상한을 2로 둬야 정지 조건(직전 명령 ≤ 2m/s)이 성립한다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model K9ref --speed 2
+```
+
+1. L을 누른다. 바퀴가 돈다.
+2. 범퍼 앞 30–40cm, 정면에 상자나 판(폭 20cm 이상)을 둔다. 바퀴가 멈춰야 한다. 로그에 `Close-range stop engaged`가 나온다.
+3. 치운다. 약 0.2초 뒤 바퀴가 다시 돈다.
+4. 범퍼 앞 70cm 이상, 또는 옆으로 25cm 이상 비켜 둔다. 멈추지 않아야 한다.
+5. S를 누른다. Ctrl+C로 창1을 끝낸다.
+
+### 4.2 단독 주행 (본선 모델, 근접 정지 켬)
+
+- 상한을 3 → 4 → 5 → 6 → 8 순서로 올리고, 단계마다 5랩을 녹화한다.
+- 단계마다 창1을 Ctrl+C로 끝내고 상한만 바꿔 다시 시작한다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8
+```
+
+**단계마다 적을 것:**
+
+- 벽 접촉, 완주 랩 수
+- 랩타임(스톱워치)
+- **앞차가 없는데 근접 정지가 작동한 횟수**(로그의 `Close-range stop engaged`)
+
+단독 주행 중 근접 정지가 한 번이라도 작동하면 같은 상한으로 비교 주행을 한다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8 --no-closestop
+```
+
+마지막에 정한 상한으로 **10랩 연속**을 녹화한다.
+
+### 4.3 앞차 시험 (디텍션 박스를 단 조교차, 본선 모델, 근접 정지 켬)
+
+1. **느린 앞차:** 앞차가 2–3m/s로 앞에서 달린다. 우리 차가 속도를 낮추고 닿지 않아야 한다.
+2. **서 있는 차, 직선 끝:** 아래 직선 끝(왼쪽 90° 코너 직전)에 세워 둔다. 우리 차가 0.5m 안팎 뒤에서 서야 한다. 앞차가 출발하면 다시 출발해야 한다.
+3. **서 있는 차, 코너 출구:** 그 코너를 돈 직후(오른쪽 벽 쪽)에 세워 둔다. 2와 같이 본다.
+
+- 상한은 4.2에서 정한 값을 쓴다. 처음에는 4–5에서 시작한다.
+- 매번 녹화한다. 접촉하면 바로 S를 누른다.
+
+### 4.4 대체 모델
+
+B에 문제가 있으면 A2로 같은 순서를 반복한다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model A2 --speed 3
+```
+
+## 5. 가감속 값
+
+- 기본은 K9 예선과 같은 8/4/7이다.
+- 12/15 838 설정(가속 3 / 감속 8)으로 바꾸려면 `--accel 3 --decel 8`을 붙인다.
+- 둘 중 무엇이 낫다는 근거는 아직 없다. 바꿀 때는 한 번에 하나만 바꾸고 녹화한다.
+
+## 6. 녹화 보내기와 노트북 분석
+
+- 녹화 폴더 `~/drive_final_*`와 `~/drive_final_*_settings`는 기존 방식대로 노트북 `~/projects/`로 옮긴다.
+- 노트북에서 근접 정지 작동을 다시 계산하려면(`ODOM` 자리에 `odom`, 라벨은 자유):
+
+```bash
+cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k9map/final_k9map/tools/closestop_bag_replay.py /tmp/closestop_check.json drive_final_B_cson_limit8_a4_d7_cpu_YYYYMMDD_HHMMSS:odom:run1
+```
+
+## 7. 안 되면
+
+- `[STOP] Deploy file changed after freeze`: 노트북이 등록한 뒤 코드가 바뀌었다. `git pull`로 최신을 받는다. 그래도 나오면 노트북에 알린다.
+- `등록된 모델이 아닙니다`: `release_final.json`에 그 모델이 없다. `--model K9ref`로 실행 경로만 시험할 수 있다.
+- 주행 창이 `agent_node` 종료로 멈춘다: `final_k9map/deploy/local/sessions/<시각>/launch.log` 끝 40줄을 노트북에 보낸다.
+- 근접 정지를 의심하면 같은 조건으로 `--no-closestop`을 실행해 비교한다.

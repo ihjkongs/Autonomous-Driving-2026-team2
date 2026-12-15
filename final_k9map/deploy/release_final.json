@@ -1,0 +1,31 @@
+{
+ "profile": "final_out",
+ "models": {
+  "K9ref": {
+   "file": "final_k9map/deploy/models/final_out_K9ref_driving_policy_99d_K9_A7_0039m_off.ts",
+   "sha256": "37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b",
+   "source": "k9_trial/models/driving_policy_99d_K9_A7_0039m_off.ts"
+  }
+ },
+ "default_model": null,
+ "notes": [
+  {
+   "t": "2026-12-16 00:20:23 KST",
+   "note": "K9ref = qualifying K9 file, only to test the launch path and the close-range stop before the final models; no default model (start needs --model)"
+  }
+ ],
+ "closestop": {
+  "bumper": 0.22,
+  "rule": "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden"
+ },
+ "files": {
+  "final_k9map/deploy/closestop_assist.py": "7d622bdd839d8334b8547f2bcca0e47a59d47f5586fbb214607292a5369a2322",
+  "final_k9map/deploy/agent_closestop.py": "1bc3d0e7a1a27dd8e7dd41f935d2317c76ed4d124ec3cda75b53bc0083f7fb99",
+  "final_k9map/deploy/agent_closestop.sh": "a4a7686ca5fb8a2100d30e933e3d9d60633a9587fc283e49cd1135854e3e20bf",
+  "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842",
+  "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
+  "final_k9map/deploy/tools/final_profile.py": "a8309d6efdd7737eb7cedeb6e227e59a507b05014878fa960757f0201dcbaffe",
+  "final_k9map/deploy/tools/race_final.py": "df55f0d1f23598dbdb7ee6de0db5ff493e021918fc0e611f905f82bd7d559a0d",
+  "final_k9map/deploy/tools/preflight_final.py": "c60c119a04a0afadadaea33b5ab57370801eca25615fef5f54f1f48c4b62b8f4"
+ }
+}
