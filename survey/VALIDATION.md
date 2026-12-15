@@ -28,3 +28,19 @@ PYTHONPATH="$PWD/src/f1tenth_ros/f1tenth_stack" \
 센서는 스트리밍하지만 agent의 정책 로딩이 진행 중일 때, 최초5초 파라미터 응답 대기가 만료될 수 있었다. 녹화 도구가 `/drive` 발행자 생성까지 최대90초 대기하고, 일시정지된 agent(`T`/`t`)와 중복 발행자를 별도로 표시하도록 수정했다. 파라미터 응답 대기는10초로 조정했다. 주행 코드·모델·센서 설정·주행 중 timeout과 속도 제한은 변경하지 않았다.
 
 수집 도구 테스트8개 통과. 실제 Foxy 서비스와 Jetson 통합 동작은 현장 확인 대상이다.
+
+## 2026-12-15: 아일랜드 지도용 동시 방향키 조종
+
+- 새 `survey/tools/keyboard_control.py`는 키별 누름 상태를 독립적으로 처리한다. ↑+← 동시 전진·조향, 키 해제 시 속도0/조향 복귀, 전후진 전환 시 정지 대기, S·포커스 이탈·통신 지연·센서 오류의 정지 및 재시작 조건을 검사했다.
+- 기존 Model5/보정/입력 처리/명령 검사와 수집 도구를 포함한 **자동 테스트 94개 통과**. `bash -n`, Python 컴파일 및 `git diff --check` 통과.
+- 실제 headless Chrome의 키 누름·해제 이벤트 → HTTP → 명령 상태를 연결해 검사했다. 전진 좌회전, 좌키만 해제, 전진키 해제, L 자율 전환, 후진 우회전, 포커스 이탈, S 정지, 버튼 전환, 수동 전용 모드의 L 비활성화를 확인했다. headless 테스트는 브라우저 포커스 에뮬레이션을 사용한다.
+- 브라우저 검사는 ROS를 import하지 않고 차량 명령을 발행하지 않는다. 키 이벤트를 명령 값으로 바꾸는 검사이며 차량 동역학 시뮬레이션·정책 학습이 아니다. [검사 JSON](reports/island_keyboard_browser_20261215.json), [화면](reports/island_keyboard_ui_20261215.png).
+- `original_session.json`에 고정한 원본 파일 **14개 해시가 모두 일치**했다. `src/`의 Model5·보정·전처리·런치·VESC·센서 설정과 K9 작업 폴더는 변경하지 않았다.
+- `manual-drive/record-manual/control`은 정책 노드 없이 수동으로 수집한다. `drive/record-island/control`은 기존 Model5에 L/S와 수동 조종을 결합한다. 녹화 모드를 읽어 수동 전용일 때 자율 출발을 막고, `/teleop`과 `/survey/keyboard_status`를 함께 기록한다.
+- **Jetson ROS2 Foxy 통합·VESC 실제 후진·현장 정지 거리·신규 지도 완성도는 미검증**이다. 첫 현장 실행은 바퀴를 띄워 키 조합·방향·정지를 확인한 후 저속 수집한다.
+
+브라우저 검사 재실행(노트북, Google Chrome 설치 환경):
+
+```bash
+/home/jiwon/venv/torch210/bin/python survey/tests/browser_check.py
+```

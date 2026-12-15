@@ -1,0 +1,21 @@
+{
+  "created_at_kst": "2026-12-15T20:02:19.261722+09:00",
+  "passed": true,
+  "unit_tests_passed": 94,
+  "original_runtime_files_checked": 14,
+  "original_runtime_unchanged": true,
+  "headless_chrome_input_check_passed": true,
+  "physical_vehicle_validated": false,
+  "simulation_rollout_performed": false,
+  "scope": "Local unit and browser key-event/HTTP/command-state checks only; no ROS integration or motor commands",
+  "source_sha256": {
+    "survey/run.sh": "200f31df7f87bbab6ffe592ec24c4a217784b60e057a2b6cadec63981257fca5",
+    "survey/tools/field.py": "7dda23ce79de6f560a505c777e518fe5f4458cd4b3fcd5100a8d88913cfa144d",
+    "survey/tools/keyboard_control.py": "7df4bcded940fcc2b6f0bb5e95006c1b867fa75fb78812efda970b49a9ea61ca",
+    "survey/tools/control_web.py": "7d0791eadf7619d6263c9a68f7e8140d5b4b6dee7391bf665897b1cfe120ec19",
+    "survey/web/control.html": "b5d7b1a19bf33f64dbc48f065c1f1f5b31be7a9e2e95a9b0c6c8b860b1f7a581",
+    "survey/web/control.js": "4b63060d27c21b17377e94d3cd8ab7860b1283867c4633e7b0f8a366287139c4",
+    "survey/tests/test_keyboard_control.py": "412c59f544ce12322d95a46e050f92e37b26c2a3d023562a15fade43783b629a",
+    "survey/tests/browser_check.py": "400bcb46647833d40639005d23170c3672faf31e63e200808c70416d840d0f42"
+  }
+}

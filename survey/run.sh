@@ -14,10 +14,15 @@ cd "$SURVEY_ROOT"
 case "$SURVEY_ACTION" in
   help|--help)
     printf '%s\n' 'Model5 + Dec1 original left assist: cap1.5, acceleration1, deceleration3; target14 complete laps.' \
-      'bash survey/run.sh build | check | drive | record | keyboard | list'
+      'bash survey/run.sh build | check | drive | record | keyboard | list' \
+      'Island mapping: record-island | control [--speed 0.5 --reverse-speed 0.3 --port 8765]' \
+      'Manual-only (no policy/GPU): manual-drive | record-manual | control'
     exit 0;;
-  list) find "$HOME" -maxdepth 1 -type d -name 'survey_model5_v1_*' ! -name '*_settings' | sort -r; exit 0;;
-  build|check|drive|record|keyboard) ;;
+  list)
+    find "$HOME" -maxdepth 1 -type d \( -name 'survey_model5_v1_*' -o -name 'survey_island_model5_*' -o -name 'survey_island_manual_*' \) \
+      ! -name '*_settings' -printf '%T@ %p\n' | sort -nr | cut -d' ' -f2-
+    exit 0;;
+  build|check|drive|manual-drive|record|record-island|record-manual|keyboard|control) ;;
   *) echo 'Unknown survey action' >&2; exit 2;;
 esac
 [[ -f /opt/ros/foxy/setup.bash ]] || { echo 'Run this command on the ROS2 Foxy Jetson.' >&2; exit 1; }
@@ -33,7 +38,9 @@ set +u
 source install/setup.bash
 set -u
 SURVEY_PYTHON="$HOME/venv/torch210/bin/python"
-[[ -x "$SURVEY_PYTHON" ]] || { echo "Missing $SURVEY_PYTHON" >&2; exit 1; }
+if [[ "$SURVEY_ACTION" == check || "$SURVEY_ACTION" == drive ]]; then
+  [[ -x "$SURVEY_PYTHON" ]] || { echo "Missing $SURVEY_PYTHON" >&2; exit 1; }
+fi
 case "$SURVEY_ACTION" in
   check)
     /usr/bin/python3 survey/tools/field.py idle
@@ -54,7 +61,19 @@ case "$SURVEY_ACTION" in
       left_assist_front_distance:=2.6 left_assist_left_distance:=3.0 \
       left_assist_front_min_distance:=1.5 left_assist_model_steer_max:=0.2 \
       keyboard_control:=true dry_run:=false;;
+  manual-drive)
+    /usr/bin/python3 survey/tools/field.py idle
+    exec ros2 launch f1tenth_stack bringup_launch.py \
+      "project_root:=$SURVEY_ROOT" enable_agent:=false \
+      "vesc_config:=$SURVEY_ROOT/survey/configs/vesc.yaml" \
+      "sensors_config:=$SURVEY_ROOT/survey/configs/sensors.yaml" \
+      "mux_config:=$SURVEY_ROOT/survey/configs/mux.yaml";;
   record) exec /usr/bin/python3 survey/tools/field.py record;;
+  record-island) exec /usr/bin/python3 survey/tools/field.py record --coverage;;
+  record-manual) exec /usr/bin/python3 survey/tools/field.py record --coverage --manual-only;;
+  control)
+    /usr/bin/python3 survey/tools/field.py recording
+    exec /usr/bin/python3 survey/tools/control_web.py "${@:2}";;
   keyboard)
     /usr/bin/python3 survey/tools/field.py recording
     exec ros2 run f1tenth_stack agent_keyboard;;

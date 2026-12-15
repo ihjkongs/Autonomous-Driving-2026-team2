@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "scope": "Real headless Chrome keydown/keyup + HTTP + command-state tests only; no ROS, motor commands or vehicle dynamics",
+  "physical_vehicle_validated": false,
+  "simulation_rollout_performed": false,
+  "checks": {
+    "initial_focus": true,
+    "up_left": {
+      "mode": "manual",
+      "speed": 0.5,
+      "steer": 0.45,
+      "reason": "수동 조종: 방향키를 놓으면 정지, L로 자율 복귀"
+    },
+    "left_release": {
+      "mode": "manual",
+      "speed": 0.5,
+      "steer": 0.0,
+      "reason": "수동 조종: 방향키를 놓으면 정지, L로 자율 복귀"
+    },
+    "up_release": {
+      "mode": "manual",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "수동 조종: 방향키를 놓으면 정지, L로 자율 복귀"
+    },
+    "auto": {
+      "mode": "auto",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "Model5 자율주행: 방향키로 수동 전환, S로 정지"
+    },
+    "reverse_right": {
+      "mode": "manual",
+      "speed": -0.3,
+      "steer": -0.45,
+      "reason": "수동 조종: 방향키를 놓으면 정지, L로 자율 복귀"
+    },
+    "focus_loss": {
+      "mode": "stop",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "S / Space: 정지"
+    },
+    "stop_while_held": {
+      "mode": "stop",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "준비: 방향키=수동, L=Model5, S=정지"
+    },
+    "auto_button": {
+      "mode": "auto",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "Model5 자율주행: 방향키로 수동 전환, S로 정지"
+    },
+    "manual_only_button_disabled": true,
+    "manual_only_l_rejected": {
+      "mode": "stop",
+      "speed": 0.0,
+      "steer": 0.0,
+      "reason": "준비: 방향키=수동, S=정지 (수동 전용)"
+    },
+    "manual_only_forward": {
+      "mode": "manual",
+      "speed": 0.5,
+      "steer": 0.0,
+      "reason": "수동 조종: 앞뒤 키를 놓으면 정지"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL = ROOT/'survey/local'
 TOPICS = ['/scan', '/sensors/core', '/odom', '/tf', '/tf_static', '/drive',
+          '/teleop', '/key_vel', '/survey/keyboard_status',
           '/ackermann_cmd', '/agent/prediction', '/agent/command_preview',
           '/agent/assist_status', '/agent/control', '/commands/motor/speed',
           '/commands/servo/position', '/sensors/servo_position_command',
@@ -82,7 +83,7 @@ def package_check():
 def idle():
     package_check()
     found = []
-    names = {'agent_node', 'agent_keyboard', 'urg_node_driver', 'vesc_driver_node',
+    names = {'agent_node', 'agent_keyboard', 'control_web.py', 'urg_node_driver', 'vesc_driver_node',
              'ackermann_to_vesc_node', 'vesc_to_odom_node', 'trial_policy', 'trial_guard'}
     for proc in Path('/proc').glob('[0-9]*/cmdline'):
         try:
@@ -96,7 +97,7 @@ def idle():
     print('Isolated packages and VESC device checked; no driving processes running.')
 
 
-def live_snapshot():
+def live_snapshot(manual_only=False):
     import rclpy
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
@@ -154,7 +155,11 @@ def live_snapshot():
             node.destroy_client(client)
 
     try:
-        wait_for_agent_ready(node, rclpy.spin_once)
+        if manual_only:
+            if agent_processes():
+                raise ValueError('Manual-only survey: close the existing Model5/agent launch first.')
+        else:
+            wait_for_agent_ready(node, rclpy.spin_once)
         # Inspect actual endpoint discovery and real messages, without a ROS CLI daemon.
         start = time.monotonic()
         while time.monotonic()-start < 15.:
@@ -177,7 +182,10 @@ def live_snapshot():
                   ParameterType.PARAMETER_INTEGER_ARRAY: 'integer_array_value',
                   ParameterType.PARAMETER_DOUBLE_ARRAY: 'double_array_value',
                   ParameterType.PARAMETER_STRING_ARRAY: 'string_array_value'}
-        for name in ('agent_node', 'ackermann_to_vesc_node', 'vesc_to_odom_node', 'vesc_driver_node', 'urg_node'):
+        names = ['ackermann_to_vesc_node', 'vesc_to_odom_node', 'vesc_driver_node', 'urg_node']
+        if not manual_only:
+            names.insert(0, 'agent_node')
+        for name in names:
             req = ListParameters.Request()
             req.depth = 0
             keys = request('/'+name+'/list_parameters', ListParameters, req).result.names
@@ -190,13 +198,14 @@ def live_snapshot():
                 if value.type >= ParameterType.PARAMETER_BYTE_ARRAY:
                     result = list(result)
                 snapshot[name][key] = result
-        expected = yaml.safe_load((ROOT/'survey/configs/agent.yaml').read_text())['agent_node']['ros__parameters']
-        for key, value in dict(expected, dry_run=False).items():
-            if snapshot['agent_node'].get(key) != value:
-                raise ValueError('Actual agent setting differs: '+key)
-        policy = ROOT/'src/f1tenth/results/imitation/5_bc_cnn_6mps_dagger_avgpool4_270pts/sim2real/driving_policy.ts'
-        if Path(snapshot['agent_node'].get('policy_file', '')).resolve() != policy:
-            raise ValueError('Actual policy differs from Model5')
+        if not manual_only:
+            expected = yaml.safe_load((ROOT/'survey/configs/agent.yaml').read_text())['agent_node']['ros__parameters']
+            for key, value in dict(expected, dry_run=False).items():
+                if snapshot['agent_node'].get(key) != value:
+                    raise ValueError('Actual agent setting differs: '+key)
+            policy = ROOT/'src/f1tenth/results/imitation/5_bc_cnn_6mps_dagger_avgpool4_270pts/sim2real/driving_policy.ts'
+            if Path(snapshot['agent_node'].get('policy_file', '')).resolve() != policy:
+                raise ValueError('Actual policy differs from Model5')
         expected_vehicle = yaml.safe_load((ROOT/'survey/configs/vesc.yaml').read_text())['/**']['ros__parameters']
         for name in ('ackermann_to_vesc_node', 'vesc_to_odom_node'):
             keys = ['speed_to_erpm_gain', 'speed_to_erpm_offset']
@@ -212,12 +221,12 @@ def live_snapshot():
         # No competing control publisher should be able to start the car during this setup.
         if node.count_publishers('/agent/control') != 0:
             raise ValueError('Close the existing keyboard before starting a new recording.')
-        for topic in ('/drive', '/ackermann_cmd'):
-            if node.count_publishers(topic) != 1:
-                raise ValueError('Expected exactly one command publisher: '+topic)
+        for topic, expected_count in (('/drive', 0 if manual_only else 1), ('/ackermann_cmd', 1)):
+            if node.count_publishers(topic) != expected_count:
+                raise ValueError('Expected %d command publishers: %s' % (expected_count, topic))
         return dict(parameters=snapshot, live_messages=dict(counts), scan=meta,
                     ros_domain_id=os.environ.get('ROS_DOMAIN_ID'), project_root=str(ROOT),
-                    power_settings_changed=False)
+                    power_settings_changed=False, manual_only=manual_only, policy_enabled=not manual_only)
     finally:
         node.destroy_node()
         rclpy.shutdown()
@@ -249,23 +258,33 @@ def recording():
     verify_record_growth(before, after)
     print('Recording confirmed:', r['bag'])
     print('Message counts:', dict(after))
-    print('After the initial baseline, complete14 full laps; s=stop. Do not move walls during this survey.')
+    if r.get('coverage'):
+        print('Island survey: record both normal and shortcut paths, including their junctions; S=stop.')
+    else:
+        print('After the initial baseline, complete14 full laps; s=stop. Do not move walls during this survey.')
 
 
-def record():
+def record(coverage=False, manual_only=False):
+    coverage = coverage or manual_only
     package_check()
-    snapshot = live_snapshot()
+    snapshot = live_snapshot(manual_only=manual_only)
     stamp = time.strftime('%Y%m%d_%H%M%S')
-    bag = Path.home()/('survey_model5_v1_'+stamp)
+    prefix = 'survey_island_manual_' if manual_only else ('survey_island_model5_' if coverage else 'survey_model5_v1_')
+    bag = Path.home()/(prefix+stamp)
     settings = Path(str(bag)+'_settings')
     settings.mkdir(exist_ok=False)
-    snapshot.update(created_unix=time.time(), target_complete_laps=14)
+    snapshot.update(created_unix=time.time(), target_complete_laps=None if coverage else 14,
+                    coverage=coverage, goal='all branches and island faces' if coverage else 'historical loop reproduction',
+                    controller_topics=['/teleop', '/survey/keyboard_status', '/agent/control'])
     (settings/'live_snapshot.json').write_text(json.dumps(snapshot, indent=2)+'\n')
     import shutil
-    for name in ('original_session.json',):
-        shutil.copy2(ROOT/'survey/reference'/name, settings/name)
-    shutil.copy2(LOCAL/'preflight.json', settings/'preflight.json')
+    if not manual_only:
+        shutil.copy2(ROOT/'survey/reference/original_session.json', settings/'original_session.json')
+        shutil.copy2(LOCAL/'preflight.json', settings/'preflight.json')
     shutil.copytree(ROOT/'survey/configs', settings/'configs')
+    shutil.copytree(ROOT/'survey/web', settings/'controller_web')
+    for name in ('keyboard_control.py', 'control_web.py'):
+        shutil.copy2(ROOT/'survey/tools'/name, settings/name)
     (settings/'git_head.txt').write_text(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True))
     for name, command in (('power_mode', ['nvpmodel', '-q']), ('clocks', ['jetson_clocks', '--show'])):
         try:
@@ -277,9 +296,11 @@ def record():
         '--qos-profile-overrides-path', str(ROOT/'survey/configs/record_qos.yaml')]+TOPICS, cwd=ROOT)
     LOCAL.mkdir(parents=True, exist_ok=True)
     (LOCAL/'latest_record.json').write_text(json.dumps(dict(bag=str(bag), settings=str(settings),
-        pid=proc.pid, boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip()))+'\n')
+        pid=proc.pid, boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+        coverage=coverage, manual_only=manual_only))+'\n')
     print('Recording:', bag, '\nSettings:', settings, flush=True)
-    print('Open terminal C: bash survey/run.sh keyboard. It checks that messages are actually being recorded.', flush=True)
+    print('Open terminal C: bash survey/run.sh %s. It verifies recording growth.'
+          % ('control' if coverage else 'keyboard'), flush=True)
     try:
         code = proc.wait()
     except KeyboardInterrupt:
@@ -295,9 +316,14 @@ def record():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('action', choices=['idle', 'record', 'recording'])
+    p.add_argument('--coverage', action='store_true', help='Collect all island paths instead of14 reference laps')
+    p.add_argument('--manual-only', action='store_true', help='Sensor/vehicle recording without a policy node')
     args = p.parse_args()
     try:
-        globals()[args.action]()
+        if args.action == 'record':
+            record(coverage=args.coverage or args.manual_only, manual_only=args.manual_only)
+        else:
+            globals()[args.action]()
     except (ValueError, OSError, KeyError) as exc:
         raise SystemExit(str(exc))
 
