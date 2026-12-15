@@ -1,0 +1,25 @@
+== 2026-12-16 05:59:45
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.6Gi        26Gi       303Mi       2.9Gi        28Gi
+1738 MiB, 8192 MiB
+== 2026-12-16 06:06:53
+2026-12-16 06:02:43 LEVEL 6.5 teacher Ku12v65 init B dagger start (6 rounds, seed_base 301410000)
+2026-12-16 06:06 [mzK/dL65] [r1] trained loss 0.0122 rows 82929 sha f273ad41038d (221s)
+2026-12-16 06:06 [mzK/dL65] [r1] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 3.8cm TM/L8.0:1/2 10.64s 1.4cm PC/L8.0:0/2 Nones 4.8cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       3.0Gi        25Gi       383Mi       3.5Gi        28Gi
+1946 MiB, 8192 MiB
+== 2026-12-16 06:16:54
+2026-12-16 06:02:43 LEVEL 6.5 teacher Ku12v65 init B dagger start (6 rounds, seed_base 301410000)
+2026-12-16 06:16 [mzK/dL65] [r4] trained loss 0.0146 rows 270659 sha c824b5107b43 (204s)
+2026-12-16 06:16 [mzK/dL65] [r4] devq(301801,301802, 3 laps): PF/L8.0:2/2 10.06s 15.3cm TM/L8.0:2/2 10.26s 0.4cm PC/L8.0:2/2 10.17s 1.7cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       3.3Gi        25Gi       383Mi       3.6Gi        28Gi
+1946 MiB, 8192 MiB
+== 2026-12-16 06:26:55
+2026-12-16 06:02:43 LEVEL 6.5 teacher Ku12v65 init B dagger start (6 rounds, seed_base 301410000)
+2026-12-16 06:23 [mzK/dL65] [r6] trained loss 0.0156 rows 388810 sha 777d4a8d30af (216s)
+2026-12-16 06:23 [mzK/dL65] [r6] devq(301801,301802, 3 laps): PF/L8.0:2/2 10.17s 7.4cm TM/L8.0:1/2 10.35s 3.8cm PC/L8.0:2/2 10.29s 4.9cm
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.6Gi        25Gi       303Mi       3.5Gi        28Gi
+1738 MiB, 8192 MiB

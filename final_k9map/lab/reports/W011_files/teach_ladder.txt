@@ -1,0 +1,12 @@
+TEACHER {"var": "Ku11v65", "tag": "vm03_fdec00.8_facc1.5_varKu11v65", "Ku": 0.11, "vmax": 6.5, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 4.46, "pf_lap": 9.82, "pf_osc": 0.07281, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku12v65", "tag": "vm03_fdec00.8_facc1.5_varKu12v65", "Ku": 0.12, "vmax": 6.5, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 14.38, "pf_lap": 9.97, "pf_osc": 0.07225, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku11v70", "tag": "vm03_fdec00.8_facc1.5_varKu11v70", "Ku": 0.11, "vmax": 7.0, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 6.39, "pf_lap": 9.62, "pf_osc": 0.08201, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku12v70", "tag": "vm03_fdec00.8_facc1.5_varKu12v70", "Ku": 0.12, "vmax": 7.0, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 14.36, "pf_lap": 9.8, "pf_osc": 0.08174, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku11v75", "tag": "vm03_fdec00.8_facc1.5_varKu11v75", "Ku": 0.11, "vmax": 7.5, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 6.39, "pf_lap": 9.47, "pf_osc": 0.09097, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku12v75", "tag": "vm03_fdec00.8_facc1.5_varKu12v75", "Ku": 0.12, "vmax": 7.5, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 15.0, "pf_lap": 9.7, "pf_osc": 0.08989, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku11v80", "tag": "vm03_fdec00.8_facc1.5_varKu11v80", "Ku": 0.11, "vmax": 8.0, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 6.39, "pf_lap": 9.4, "pf_osc": 0.09725, "osc_limit": 0.07194, "fails": []}
+TEACHER {"var": "Ku12v80", "tag": "vm03_fdec00.8_facc1.5_varKu12v80", "Ku": 0.12, "vmax": 8.0, "passed": true, "gate": "16/16", "pf10": "2/2", "clr_cm": 15.15, "pf_lap": 9.63, "pf_osc": 0.09611, "osc_limit": 0.07194, "fails": []}
+LEVEL 6.5 Ku11v65 Ku12v65
+LEVEL 7.0 Ku11v70 Ku12v70
+LEVEL 7.5 Ku11v75 Ku12v75
+LEVEL 8.0 Ku11v80 Ku12v80

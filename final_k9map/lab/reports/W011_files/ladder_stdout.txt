@@ -1,0 +1,5 @@
+2026-12-16 05:59:39 LADDER start levels [6.5 7.0 7.5 8.0] rounds 6 stop_after 1015 gpu_frac 0.279
+2026-12-16 06:02:43 LEVEL 6.5 teacher Ku12v65 init B dagger start (6 rounds, seed_base 301410000)
+2026-12-16 06:23:39 LEVEL 6.5 dagger end rc 0
+2026-12-16 06:27:04 STAGE_FAIL 6.5 no_dev_pick (1 candidates, none with dev2 wall 0, done >= REF and D1 faster than B)
+2026-12-16 06:27:04 LADDER_END DEPLOY B keep

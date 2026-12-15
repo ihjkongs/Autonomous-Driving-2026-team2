@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 06:01 KST, 연구실 WSL Claude
+갱신: 2026-12-16 06:34 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | **W011 사다리 실행 중**(05:59:37 시작, PID 430663, 6.5 단계부터). 교사 8종 모두 관문 16/16·PF10 2/2. REF = B. 단계 통과·실패 시 바로 push. 시간 상한 09:52(240분) |
-| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:38). `final_k9map_runs` 5.9GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), 모두 MANIFEST_OK, 합계 약 6.4GB |
+| 실행 중 작업 | 없음. W011 06:27 종료(`STAGE_FAIL 6.5 no_dev_pick`, `DEPLOY B keep`). 10분 간격 `git pull`로 새 승인 지시서 대기(최대 3시간). STOP 파일 없음 |
+| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:52). `final_k9map_runs` 약 7.1GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`(커밋 `3339450`), 모두 MANIFEST_OK, 합계 약 7.1GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -31,7 +31,7 @@
 | W008 | 완료 02:55. 2b B 보충 = W005b2 S_r7 `JUDGE_PASS B`. 2대 판정 통과 0(B@lidar 18/40, A2@lidar 4/40) → **`DEPLOY B best_effort_2car_failed`** | `reports/W008.md`, `reports/W008_files/`(B TS 포함) |
 | W009 | 완료 05:37(dev 시드 301951–53, 판정 시드 안 씀). B 상한 3·4·5·6·8 → `CAP_SIM 5`(정지 차 접촉은 모든 상한 30/30) | `reports/W009.md`, `reports/W009_files/` |
 | W010 | **중단 05:41(4단계).** 교사 dev2 23/36, 앞차 접촉 12, **벽 1**(PF `w5c21` 301942, (−2.54, 5.2)) → DAgger 시작 안 함. 판정 시드 안 씀 | `reports/W010.md`, `reports/W010_files/` |
-| W011 | 실행 중(05:52 시작). 0–4단계 기대와 같음. 사다리 6.5 → 7.0 → 7.5 → 8.0 | `reports/W011_files/ladder_progress.txt`(사다리가 씀) |
+| W011 | 완료 06:28. 교사 8종 모두 통과(PF10 9.40–9.97초). 6.5 단계(교사 Ku12v65) 후보 S_r4 dev D1 10.05초지만 2대 dev 벽 4·완주 14 < REF 16 → `STAGE_FAIL no_dev_pick`, **`DEPLOY B keep`**. 판정 시드 안 씀 | `reports/W011.md`, `reports/W011_files/` |
 
 ## W001 핵심 숫자
 
@@ -129,3 +129,10 @@
 - 작동 확인 통과: dev2 작업 18, DAgger 에피소드 `wait`·`at_rel` 13.05, rows 135, `tb` null
 - 교사 T dev2(PF·TM × 9시나리오 × 301941–42, 3랩, `lidar`): 완주 23/36, 앞차 접촉 12(`w3c15`·`w2s27`·`w5c39` 전부, 0.58–1.06m/s), 벽 1(PF `w5c21` 301942, s 16.8, (−2.54, 5.2)), 정체 0
 - (−2.5, 5.2) 부근은 W008 B D2 TM 충돌, W009 TM `opp5` 벽 충돌 위치와 가깝다
+
+## W011 핵심 숫자(판정 시드 안 씀)
+
+- 교사 8종(vm03, fdec 0.8, facc 1.5): 모두 관문 16/16·PF10 2/2. PF10 랩 Ku11 v6.5/7.0/7.5/8.0 = 9.82/9.62/9.47/9.40초(여유 4.5–6.4cm), Ku12 = 9.97/9.80/9.70/9.63초(여유 14.4–15.2cm). osc 0.072–0.097(한계 0.07194 초과, 기록만)
+- 6.5 단계: Ku11v65 2대 점검 벽 3/36 → 건너뜀. Ku12v65 벽 2/36 → 사용. DAgger 6회차(06:02–06:23), 빠른 점검 6/6은 r4뿐
+- S_r4: dev D1 3/3 10.05초(B 10.35초), 2대 dev 14/36·접촉 18·벽 4(TM (−10.0 ~ −10.1, 4.5)) vs REF 16/36·벽 0 → 자격 없음
+- 자원: GPU used 최대 1946MiB, RAM used 최대 3484MiB

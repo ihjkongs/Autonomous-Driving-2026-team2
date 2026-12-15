@@ -1,0 +1,30 @@
+2026-12-16 05:52:49 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:21 KST "다음 작업 진행. 승인. 이후 작업도 계속 진행. 오전 11시까지 자동으로 높은 성능의 모델을 만들도록" + 05:35–05:41 KST 사이(작업 중 받음) "교사 vmax를 6.0·6.5에 묶지 마. 8 이상도 허용. W011부터 vmax 6.5·7.0·7.5·8.0과 Ku 0.11·0.12를 한 번에 비교하고, 학생이 따라갈 수 있는 가장 빠른 교사로 단계적으로 DAgger. 다음 단계는 직전 단계에서 통과한 학생에서 시작. 못 따라가면 직전 단계 모델 유지") |
+COMMIT_OK
+final_k9map/tools/ladder.py
+final_k9map/tools/w011_ladder.sh
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W010.md
+cba39c1ab29bd499a5262ffd89a46b9f7cd1d95fda75c906e63dd08907ad824d  /home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
+/home/jiwonmoon/projects/final_k9map_runs/W005c/out/dev/osc_limit.json
+/home/jiwonmoon/projects/final_k9map_runs/W005c/out/teach/T_out.json
+2026-12-16 05:52:50 KST
+ 05:52:50 up 1 day, 17:26,  1 user,  load average: 0.02, 0.33, 0.97
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.9Gi        28Gi       303Mi       1.1Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   22G  934G   3% /
+C:\             465G  364G  102G  79% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1738 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 337137  2.0    06:20:18 MainThread
+ 337544  0.2    06:20:02 claude
+ 185936  0.1    19:37:48 MainThread
+ 186111  0.0    19:37:45 MainThread
+    646  0.0  1-17:15:48 code
+ 186067  0.0    19:37:47 MainThread
+ 337260  0.0    06:20:13 codex

@@ -1,0 +1,13 @@
+{
+ "name": "B",
+ "src": "W005b2 S_r7",
+ "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+ "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+ "sha_expect": "bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b",
+ "d1_lap": 10.35,
+ "done": 18,
+ "n": 40,
+ "contact": 22,
+ "wall": 0,
+ "sha_ok": true
+}
