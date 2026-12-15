@@ -4,14 +4,14 @@
 |---|---|
 | 작업 ID | W008 |
 | 상태 | **승인** — PLAN 3·4절(W008 행, 시나리오와 판정 기준은 결과 전에 고정) |
-| 작성 | 노트북 Claude, 2026-12-16 00:20 KST |
+| 작성 | 노트북 Claude, 2026-12-16 00:20 KST. **02:39 KST 개정(시작 전): W005b2 `choice`·`choice_osc`가 모두 null이라 W007에 B가 없다. 2b단계(B 보충 판정)와 선택 규칙의 "최선" 단계를 추가했다. 시간 상한 100 → 130분** |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
-| 목적 | W007 계약을 통과한 B(W005b2)와 A2(W005c)를 앞차가 있는 판정 시나리오로 잰다. |
+| 목적 | W007 계약을 통과한 B(W005b2)와 A2(W005c)를 앞차가 있는 판정 시나리오로 잰다. W007에 B가 없으면 2b단계에서 W005b2 학생 하나를 B로 보충 판정한다. |
 | | 노드에 넣을 LiDAR 근접 정지(`mzK_closestop`, `stop=lidar`)를 켠 경우와 끈 경우(`none`)를 같은 시드로 비교한다. |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `48beeafb9b4250191c0d0417d4b39cdf72edc985`(W007과 같음) |
-| 입력 | W007 `targets.txt`·`contract.json`·`judge.json`, W004b `osc_limit.json` |
-| 시드 | 2대 판정 309941–309942(학습·선택에 쓴 적 없음), 3랩 |
-| 시간 상한 | 100분(벽시계) |
+| 입력 | W007 `targets.txt`·`contract.json`·`judge.json`, W004b `osc_limit.json`, W005b2 `out/opp/dev_gate.json`·`out/dev/rank_d1.json`·`out/dagger/dOpp/ts/`(2b단계) |
+| 시드 | 2대 판정 309941–309942(학습·선택에 쓴 적 없음), 3랩. 2b단계 단독 판정은 W007과 같은 `judge` 시드(D1 309901–05, D2 309911–13, TM6 309921–26) |
+| 시간 상한 | 130분(벽시계). 2b단계 약 15분 포함 |
 | 자원 상한 | 시뮬 워커 4, GPU 안 씀, 새 폴더 합계 ≤ 2GB |
 | 결과 경로 | `~/projects/final_k9map_runs/W008/out/` |
 | | 보고 `final_k9map/lab/reports/W008.md`, 결과 사본 `final_k9map/lab/reports/W008_files/` |
@@ -24,6 +24,14 @@
   - 시뮬은 범퍼 0.13m(gym 치수)다.
 - **학생 속도 출력 하한은 1.1m/s다.** 근접 정지가 없으면 멈춘 차 뒤에서 기어가 닿을 수 있다. 그래서 `none` 쪽의 정지 차 시나리오 실패는 예상되는 결과다. 비교용이다.
 - **노트북 확인(시뮬 없음):** 작업 목록 88개 생성, `gate2`를 가짜 결과로 확인, 상자 단위 시험. **`wait` 앞차와 `stop=lidar`는 노트북에서 주행으로 돌려 보지 않았다.** 그래서 2단계 작동 확인이 먼저다.
+
+## 02:39 개정 배경(노트북, W005b2 보고 02:32 KST를 보고)
+
+- W005b2 앞차 학생 S_r7–S_r10은 단독 D1 3/3(10.35–10.42초)이지만, 2대 dev 관문(PF·TM × 7 시나리오 × 2시드 = 28회, 이상적 근접 정지 `priv`)을 아무도 다 통과하지 못했다. 그래서 `choice`·`choice_osc`가 null이고 W007은 B 없이 A2·X9f만 판정한다.
+- 같은 관문에서 A2(앞차 학습 없음)는 완주 4/28·앞차 접촉 22회, W005b2 S_r7은 완주 22/28·접촉 5회였다. 앞차 학습이 접촉을 크게 줄였지만 0은 아니다.
+- 이대로면 W008은 A2만 2대 판정하고, A2가 2대에서 떨어지면 실차 후보가 없다. 그래서 다음 두 가지를 넣었다(결과를 보기 전에 고정, 판정 시드 결과는 아직 아무도 보지 않았다).
+  1. **2b단계 B 보충:** W007 `targets.txt`에 B가 없을 때만, W005b2 2대 dev 관문에서 완주가 가장 많은 `S_r`(같으면 앞차 접촉 적은 순, 벽 적은 순, 나중 회차 순, 단독 D1 3/3·여유 ≥ 4cm·감사 통과인 것만)을 B로 정한다. W007과 같은 계약 검사와 단독 판정(D1·D2·TM6, judge 시드)을 이 작업 안에서 한다. 지금 자료로는 S_r7이다.
+  2. **선택 규칙 "최선" 단계:** B·A2 모두 `@lidar` 2대 관문을 통과하지 못하면, 단독 판정을 통과한 모델 중 `@lidar` 2대 완주가 많은 쪽(같으면 접촉 적은 쪽, 벽 적은 쪽, 그래도 같으면 B)을 `DEPLOY <모델> best_effort_2car_failed`로 낸다. 단독 판정 통과 모델이 없으면 `DEPLOY none`이다.
 
 ## 시나리오 (`mzK_opp.SETS['judge2']`, 2026-12-16 00:09 KST 고정)
 
@@ -52,7 +60,8 @@
 - **B:** W007 `JUDGE_PASS`에 있고 `B@lidar`가 `JUDGE2_PASS`에 있으면 B를 고른다(노드 근접 정지 켬).
 - 아니면 **A2:** 같은 조건이면 A2를 고른다(근접 정지 켬).
 - B와 A2가 모두 조건을 만족하면 B를 고른다. 다만 W007 D1 랩이 A2보다 3% 이상 느리면 고르지 않고 둘 다 사용자에게 보인다.
-- 둘 다 만족하지 않으면 고르지 않는다(`DEPLOY none`). W007 통과 모델과 2대 실패 내용을 보고하고, 사용자가 실차에서 정한다.
+- 둘 다 만족하지 않으면(02:39 개정) 단독 판정(W007 또는 2b단계)을 통과한 모델 중 `@lidar` 2대 완주가 많은 쪽을 고른다(같으면 앞차 접촉 적은 쪽, 벽 적은 쪽, 그래도 같으면 B). `DEPLOY <모델> best_effort_2car_failed`로 표시한다. 실차에서는 앞차 시험(FINAL_DAY 4.3)을 먼저 본 뒤 쓴다.
+- 단독 판정을 통과한 모델이 없으면 고르지 않는다(`DEPLOY none`). W007 통과 모델과 2대 실패 내용을 보고하고, 사용자가 실차에서 정한다.
 - 고른 모델의 `@lidar`가 거짓 정지나 랩 손실로만 떨어지고 `@none`이 통과하면, 근접 정지를 끄는 쪽을 따로 보고한다(사용자 결정).
 
 ## 실행 명령
@@ -80,6 +89,7 @@ ps -eo pid,pcpu,etime,cmd --sort=-pcpu | head -8
 
 - `COMMIT_OK`, 호스트 `[OK]`
 - W007 보고가 커밋돼 있고, 계약 `ok`가 true인 TS가 1개 이상이다.
+  - W007에 B가 없어도(`B none`) 시작한다. B는 2b단계에서 보충한다.
 - 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다.
 
 ### 1. 실행 폴더
@@ -120,10 +130,62 @@ echo "$DRV"
 ['none', 'slow2', 'slow3', 'slow4', 'opp5', 'w2str', 'w5str', 'w2cex', 'w5cex', 'w5hp', 'info_behind'] {'gap': 0.5, 'half_w': 0.15, 'bumper': 0.13, 'min_beams': 8, 'frames': 3, 'release': 8, 'vmax': 2.0, 'fov_deg': 60.0, 'kappa_gain': 1.0, 'xr': 0.32, 'wheelbase': 0.33, 'steer_avg': 4}
 ```
 
-작동 확인(시뮬 4개, 1랩)을 한다.
+### 2b. B 보충 판정(02:39 개정, W007에 B가 없을 때만)
+
+- W007 `targets.txt`에 B 경로가 있으면 이 단계는 `BEXTRA none W007_has_B`만 찍고 끝난다.
+- 보충 B는 `drivers.txt`가 아니라 `drivers_b.txt`에 적는다(2단계 블록을 다시 실행해도 지워지지 않게).
 
 ```bash
 cd "$SRC"
+export W6=~/projects/final_k9map_runs/W005b2
+export W4=~/projects/final_k9map_runs/W004b
+mkdir -p "$RUN/out/judgeB"
+"$PY" - "$W7/out/targets.txt" "$W6/out/opp/dev_gate.json" "$W6/out/dev/rank_d1.json" "$W6/out/dagger/dOpp/ts" <<'EOF' 2>&1 | tee "$RUN/out/b_extra.txt"
+import json, sys
+from pathlib import Path
+t = [l.split() for l in open(sys.argv[1]) if l.split()]
+if any(p[0] == 'B' and len(p) > 1 and p[1] not in ('none', 'MISSING') for p in t):
+    print('BEXTRA none W007_has_B'); raise SystemExit
+G = json.load(open(sys.argv[2]))['drivers']
+rk = {r['label']: r for r in json.load(open(sys.argv[3]))['rows']}
+c = []
+for lab, d in G.items():
+    r = rk.get(lab, {}); p = Path(sys.argv[4]) / (lab + '.ts')
+    if not lab.startswith('S_r') or r.get('d1') != '3/3' or (r.get('d1_clr') or 0.) < 4.0 or r.get('d1_audit') or not p.exists(): continue
+    c.append((-d['done'], d['contact'], d['wall'], -int(lab.split('_r')[-1]), lab, str(p)))
+c.sort()
+for x in c: print('CAND', x[4], 'done', -x[0], 'n', G[x[4]]['n'], 'contact', x[1], 'wall', x[2])
+print('BEXTRA', c[0][5] if c else 'none', c[0][4] if c else 'no_candidate')
+EOF
+BX=$(awk '$1=="BEXTRA" && $2!="none"{print $2}' "$RUN/out/b_extra.txt")
+: > "$RUN/out/drivers_b.txt"
+if [ -n "$BX" ]; then
+  sha256sum "$BX" | tee "$RUN/out/judgeB/target_sha256.txt"
+  env -u MZK_MAP "$PY" hj_contract99da.py "$RUN/out/judgeB/contract.json" K9 "$BX" 2>&1 | tee "$RUN/logs/contractB.txt"
+  if "$PY" -c "import json, sys; R=json.load(open('$RUN/out/judgeB/contract.json')); sys.exit(0 if R and all(r.get('ok') for r in R) else 1)"; then
+    date '+%F %T' > "$RUN/logs/judgeB_start.txt"
+    "$PY" mzK_dev.py judge run "$RUN/out/judgeB/judge.jsonl" 4 K9 D1,D2,TM6 B="$BX" > "$RUN/logs/judgeB.log" 2>&1
+    "$PY" mzK_select.py judge "$RUN/out/judgeB/judge.json" "$W4/out/dev/osc_limit.json" "$RUN/out/judgeB/judge.jsonl" 2>&1 | tee "$RUN/logs/judgeB.txt"
+    date '+%F %T' > "$RUN/logs/judgeB_end.txt"
+    echo "B=$BX" > "$RUN/out/drivers_b.txt"
+  else
+    echo "BEXTRA_CONTRACT_FAIL" | tee -a "$RUN/out/b_extra.txt"
+  fi
+fi
+cat "$RUN/out/drivers_b.txt"
+```
+
+- 지금 자료로 기대하는 출력: `CAND S_r7 done 22 n 28 contact 5 wall 1` → `CAND S_r10 …` → … → `BEXTRA …/W005b2/out/dagger/dOpp/ts/S_r7.ts S_r7`
+- 단독 판정은 35회(D1 5 + D2 24 + TM6 6)다. `judgeB.log`에 `Traceback`이 있으면 멈추고 끝 40줄을 보고한다.
+- 계약이 false면 B 없이 계속한다(`BEXTRA_CONTRACT_FAIL`). 계약 전문을 보고한다.
+- 2b단계 B는 2대 판정 전에 단독 판정 결과(`JUDGE_PASS`)를 보지 않고 그대로 2대 판정에 넣는다. 선택 규칙이 둘을 함께 본다.
+
+작동 확인(시뮬 4개, 1랩)을 한다. 2b단계 B가 있으면 그것도 넣는다.
+
+```bash
+cd "$SRC"
+DRV=$(cat "$RUN/out/drivers.txt" "$RUN/out/drivers_b.txt" 2>/dev/null | tr '\n' ' ')
+echo "$DRV"
 "$PY" mzK_opp.py jobs "$RUN/out/opp/jobs_all.json" judge2 K9 PF,TM $DRV STOP=lidar,none
 "$PY" -c "import json; J=json.load(open('$RUN/out/opp/jobs_all.json')); print(len(J)); L=sorted({j['label'].split('|')[1] for j in J}); print(L); S=[j for j in J if j['label'].startswith('PF|') and j['label'].split('|')[2] in ('w2cex','slow3') and j['label'].split('|')[1]==L[0].split('@')[0]+'@lidar' or (j['label'].startswith('PF|') and j['label'].split('|')[2] in ('none','w2str') and j['label'].split('|')[1]==L[0].split('@')[0]+'@none')]; print([j['label'] for j in S]); json.dump(S, open('$RUN/out/opp/jobs_smoke.json','w'))"
 "$PY" mzK_opp.py run "$RUN/out/opp/smoke.json" 4 1 309941 "$RUN/out/opp/jobs_smoke.json" 2>&1 | tee "$RUN/logs/smoke.txt"
@@ -155,15 +217,18 @@ date '+%F %T' > "$RUN/logs/judge2_end.txt"
 
 - 묶음 하나는 22작업 × 시드 2 = 44회다.
 - 로그에 `Traceback`이나 `outcome: error`가 있으면 그 묶음 로그 끝 40줄을 보고한다. `gate2`는 오류 실행이 있으면 멈춘다.
-- 100분에 가까워지면 진행 중인 묶음만 끝내고 남은 묶음은 돌리지 않는다. 그때까지의 결과로 `gate2`를 실행한다.
+- 130분에 가까워지면 진행 중인 묶음만 끝내고 남은 묶음은 돌리지 않는다. 그때까지의 결과로 `gate2`를 실행한다.
 
 ### 4. 실차 후보 선택
 
 ```bash
 cd "$SRC"
-"$PY" - "$W7/out/judge/judge.json" "$RUN/out/opp/g2.json" <<'EOF' 2>&1 | tee "$RUN/logs/deploy.txt"
-import json, sys
+"$PY" - "$W7/out/judge/judge.json" "$RUN/out/opp/g2.json" "$RUN/out/judgeB/judge.json" <<'EOF' 2>&1 | tee "$RUN/logs/deploy.txt"
+import json, os, sys
 j = {r['label']: r for r in json.load(open(sys.argv[1]))['rows']}
+if 'B' not in j and os.path.exists(sys.argv[3]):
+    for r in json.load(open(sys.argv[3]))['rows']:
+        if r['label'] == 'B': j['B'] = r; print('B judge from W008 2b (judgeB/judge.json)')
 g = json.load(open(sys.argv[2]))['drivers']
 ok = {m: bool(j.get(m, {}).get('passed')) and bool(g.get(m + '@lidar', {}).get('passed')) for m in ('B', 'A2')}
 for m in ('B', 'A2'):
@@ -172,7 +237,11 @@ if ok['B'] and ok['A2'] and j['B'].get('d1_lap') and j['A2'].get('d1_lap') and j
     print('DEPLOY user_choice B_slower_3pct')
 elif ok['B']: print('DEPLOY B closestop_on')
 elif ok['A2']: print('DEPLOY A2 closestop_on')
-else: print('DEPLOY none')
+else:
+    be = [m for m in ('B', 'A2') if j.get(m, {}).get('passed') and (m + '@lidar') in g]
+    be.sort(key=lambda m: (-g[m + '@lidar']['done'], g[m + '@lidar']['contact'], g[m + '@lidar']['wall'], m != 'B'))
+    for m in be: print('BEST_EFFORT', m, 'done', g[m + '@lidar']['done'], 'n', g[m + '@lidar']['n'], 'contact', g[m + '@lidar']['contact'], 'wall', g[m + '@lidar']['wall'])
+    print(('DEPLOY %s best_effort_2car_failed' % be[0]) if be else 'DEPLOY none')
 for m in ('B', 'A2'):
     L, N = g.get(m + '@lidar'), g.get(m + '@none')
     if L and N and not L['passed'] and N['passed'] and L['done'] == L['n']: print('NOTE', m, '@lidar fails only on false_stop/lap_loss; @none passes')
@@ -186,7 +255,14 @@ cd "$RUN/pkg/k9_knowhow_pkg"
 sha256sum -c --quiet MANIFEST.sha256 && echo MANIFEST_OK
 D=~/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W008_files
 mkdir -p "$D"
-cp "$RUN/out/drivers.txt" "$RUN/out/opp/g2.json" "$RUN/out/opp/smoke.json" "$RUN/logs/"*.txt "$RUN/job_manifest.json" "$D/"
+cp "$RUN/out/drivers.txt" "$RUN/out/drivers_b.txt" "$RUN/out/b_extra.txt" "$RUN/out/opp/g2.json" "$RUN/out/opp/smoke.json" "$RUN/logs/"*.txt "$RUN/job_manifest.json" "$D/"
+BX=$(awk '$1=="BEXTRA" && $2!="none"{print $2}' "$RUN/out/b_extra.txt")
+if [ -n "$BX" ] && [ -s "$RUN/out/drivers_b.txt" ]; then
+  mkdir -p "$D/models" "$D/judgeB"
+  cp "$BX" "$D/models/final_out_B_$(basename "$BX")"
+  (cd "$D/models" && sha256sum *.ts | tee SHA256SUMS)
+  cp "$RUN/out/judgeB/judge.json" "$RUN/out/judgeB/contract.json" "$RUN/out/judgeB/target_sha256.txt" "$D/judgeB/"
+fi
 "$PY" -c "import json, glob; [json.dump(json.load(open(f))['summary'], open('$D/summary_' + f.split('res_')[1], 'w'), indent=1) for f in glob.glob('$RUN/out/opp/res_*@*.json')]"
 du -sh "$D"
 ```
@@ -207,12 +283,13 @@ du -sh "$D"
   - 자기 프로세스만 멈춘다.
   - 다시 돌리지 않는다.
   - 로그를 보고한다.
-- 100분을 넘으면 3단계 마지막 항목대로 한다.
+- 130분을 넘으면 3단계 마지막 항목대로 한다.
 
 ## 보고에 반드시 포함
 
 - AGENTS.md 8절 항목
-- `drivers.txt`, `env_check.txt`, `smoke.txt` 전문
+- `drivers.txt`, `drivers_b.txt`, `b_extra.txt`, `env_check.txt`, `smoke.txt` 전문
+- 2b단계를 했으면 `contractB.txt`, `judgeB.txt` 전문과 W007 `judge.txt` 형식의 B 행(D1·D2·TM6, 랩, 여유, 실패 목록)
 - `gate2.txt` 전문. 라벨별 실패 목록(plant, 시나리오, 시드, 결과, 위치 `cloc`), `false_stop`, `lap_none`, `lap_loss`, `t_stop`, `mingap`을 포함한다.
 - 시나리오 × 라벨 표(완주/접촉/정지 횟수). 각 `res_*.json`의 `summary`에서 만든다.
 - `info_behind` 결과(판정 제외)
