@@ -402,3 +402,15 @@
 - 변경 파일: `tools/arc_cap_bag_replay.py`(새 파일), `review/arc_cap_replay_20261216.md`·`.json`(새 파일), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 지시서, 배포 코드·release_final.json, Jetson
 - 모르는 것: 본선 트랙 고속 주행에서의 걸림 횟수(고속 본선 녹화 없음), 상한을 낮추면 서 있는 차 접촉이 줄어드는지, 토큰 노출 대응(사용자 결정)
+
+## 2026-12-16 03:37 KST 루프 틱 14 (노트북 Claude): 새 보고 없음, 실행 설정 확인·X9 상태 문구·기록표
+
+- 요청: 15분 루프
+- pull 결과(03:36): 새 보고 없음(마지막 W008). HEAD b03bddc = origin. 연구실 대기, 지시서 없음
+- 한 일:
+  - 노트북에서 ROS 없이 `final_profile` 확인: `--model` 없으면 B, 상한 거부(X9 8, K9ref 3, 미등록 C9) 정상, B·A2·X9·K9ref 상태 줄 출력. `final.sh`는 /opt/ros/foxy가 없어 노트북에서 실행 불가(Jetson 전용, 정상)
+  - `freeze_final.py --status X9=…`: X9 상태 문구를 W007 X9f 결과(D1 5/5 14.73초, D2 23/24, TM6 6/6)와 "B·A2가 실차에서 완주하지 못할 때만"으로 갱신. default B 유지. X9 노트북 preflight(cap 6) 통과, 출력 1.10–5.06m/s
+  - `deploy/FINAL_DAY.md` 03:37 개정: 0절 X9 설명, 4.5 기록표(단계별 한 줄) 추가
+- 변경 파일: `deploy/release_final.json`(X9 status, notes), `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 모델 파일·SHA256SUMS, 배포 실행 코드(해시 대상), 지시서, Jetson
+- 모르는 것: Jetson에서 `check`·`start` 실제 동작, 토큰 노출 대응(사용자 결정)
