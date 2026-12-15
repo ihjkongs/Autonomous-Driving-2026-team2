@@ -20,7 +20,7 @@ git clone --single-branch --branch research/final-k9map-20261215 \
 | 묶음 | 노트북 원본 | 크기 | 검증 | 시점 |
 |---|---|---:|---|---|
 | A. K 패키지 원본 | `/home/jiwon/Downloads/k9_knowhow_pkg_261210.tar.gz` | 200,016,044 B | `transfer/k9_knowhow_pkg_261210.tar.gz.sha256`, 풀고 나서 내부 `MANIFEST.sha256` 1,910개 | W001 전 (W000에서 연구실에 이미 있다고 확인되면 재전송 안 함) |
-| B. 새 지도 자산 | L3에서 생성: `final_k9map_map_<NAME>.tar.gz` | 수 MB 예상 | 같은 이름의 `.sha256` + 내부 `SHA256SUMS`(상대 경로) | T0 이후 |
+| B. 새 지도 원본 ZIP(선택) | `/home/jiwon/projects/exports/final_island_20261215_203419.zip` | 872,785 B | `transfer/final_island_20261215_203419.zip.sha256` | 기록 보관용. W001에는 필요 없음 |
 | C. 결과 TorchScript(실차용) | 연구실 W006 등록본 | 약 3MB/개 | 연구실 보고서의 SHA256 | W006 후, 연구실 → 노트북 |
 
 ### A를 원본 그대로 보내는 이유
@@ -31,18 +31,14 @@ git clone --single-branch --branch research/final-k9map-20261215 \
 - 핵심 파일의 SHA256은 `transfer/k9_knowhow_pkg_261210.key_files.sha256`에 따로 적었다. 경로는 tar 내부 상대 경로(`k9_knowhow_pkg/...`)다.
 - 노트북 해제본은 2026-12-15에 `MANIFEST.sha256` 1,910개 검사를 통과했다.
 
-### B의 예정 구성 (L3에서 확정)
+### B: 본선 지도는 Git overlay로 보낸다 (2026-12-15 22:30 KST 변경)
 
-```text
-maps/<NAME>/<NAME>_map.png          0.05 m/px, 자유 255 / 그 밖 0 (Q 형식과 같음)
-maps/<NAME>/<NAME>_map.yaml
-maps/<NAME>/<NAME>_centerline.csv   x, y, w_right, w_left (정방향 정상 경로)
-maps/<NAME>/provenance.json         원본 bag 이름·해시, 사용 구간, 정렬, 생성 커밋
-maps/<NAME>/route_check.png         정상 경로·인접 통로 확인 그림
-SHA256SUMS
-```
-
-stage_job 단계에서 실행 폴더의 `pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/<NAME>/`에 새 파일로만 더한다. 원본 bag 전체는 보내지 않는다. G4(실제 스캔 개루프 검사)에 필요하면 W003 지시서에서 필요한 구간만 따로 정한다.
+- 학습에 쓰는 경로별 지도는 커밋 `f56687e`의 `overlay/files/src/f1tenth/installation/maps/FinalIsland_20261215_{out,sc}/`에 있다. 크기는 합계 약 80KB다(디스크 기준).
+  - 각 폴더에는 `_map.png`, `_map.yaml`, `_centerline.csv`, `_route.png`, `provenance.json`이 있다.
+  - `_map.png`는 원본 ZIP 안의 `map_sim.png`와 바이트 단위로 같다(SHA256 `9bf74304…`).
+- `stage_job.sh`가 실행 폴더의 패키지 사본에 새 파일로만 더한다.
+- 원본 ZIP은 별도 전송이 필요 없다. 연구실에 기록으로 보관하려면 위 `.sha256`으로 확인한다.
+- 원본 bag 전체는 보내지 않는다.
 
 ## 3. 보내지 않는 것
 
