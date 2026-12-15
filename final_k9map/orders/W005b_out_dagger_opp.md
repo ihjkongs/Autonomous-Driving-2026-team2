@@ -4,11 +4,11 @@
 |---|---|
 | 작업 ID | W005b |
 | 상태 | **승인** — 사용자 계획(외곽만, 앞차를 인지하고 박지 않기, 추월 없음, 2026-12-15 밤 KST) |
-| 작성 | 노트북 Claude, 2026-12-16 00:10 KST |
+| 작성 | 노트북 Claude, 2026-12-15 23:55 KST |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | W005a2 학생에게 앞차 뒤에서 속도를 낮추는 것을 DAgger로 가르친다. 결과는 본선 주 후보(PLAN D4)다. |
 | | 순서: (1) 2대 코드 작동 확인 → (2) 교사 2대 점검 → (3) 앞차 DAgger → (4) 단독 D1 + 2대 점검 + D2·TM6로 선택 |
-| 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `cc5e742691b542a58305f1743e647b6e9db1e060` |
+| 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `db6a0d413c4f3fa351226b2eced9cedbb011c343` |
 | 입력 | 묶음 A, W004b `T_out.json`·`osc_limit.json`, W005a2 결과(학생 pt/TS, 수집 데이터 `data/r*`, dev 결과) |
 | 학습 조합 / 노드 값 | 학습 8/4/4(K9) · 노드 미정 |
 | 시드 | 수집 301300000 + 1000 × 회차 + i(W005a2의 3012… 대역과 겹치지 않음) |
@@ -20,7 +20,7 @@
 | 결과 경로 | `~/projects/final_k9map_runs/W005b/out/` |
 | | 보고 `final_k9map/lab/reports/W005b.md`, 작은 결과 사본 `final_k9map/lab/reports/W005b_files/` |
 
-## 배경(노트북, 2026-12-16 00:10 KST)
+## 배경(노트북, 2026-12-15 23:55 KST)
 
 - **새 파일 `mzK_opp.py`:** `hj_sim99da.drive98`을 2대로 복사했다.
   - 우리 차(0번)는 drive98과 같다. 앞차(1번)는 중심선 순수추종(fd2.PP 사본)이고, 시뮬 기본 구동이다.
@@ -48,7 +48,7 @@
 ```bash
 cd ~/projects/Autonomous-Driving-final-k9map
 git pull --ff-only
-git merge-base --is-ancestor cc5e742691b542a58305f1743e647b6e9db1e060 HEAD && echo COMMIT_OK
+git merge-base --is-ancestor db6a0d413c4f3fa351226b2eced9cedbb011c343 HEAD && echo COMMIT_OK
 bash final_k9map/tools/host_guard.sh
 export W4=~/projects/final_k9map_runs/W004b
 export W5=~/projects/final_k9map_runs/W005a2
@@ -77,7 +77,7 @@ ps -eo pid,pcpu,etime,cmd --sort=-pcpu | head -8
 
 ```bash
 cd ~/projects/final_k9map_inputs
-bash ~/projects/Autonomous-Driving-final-k9map/final_k9map/tools/stage_job.sh W005b cc5e742691b542a58305f1743e647b6e9db1e060 ~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz
+bash ~/projects/Autonomous-Driving-final-k9map/final_k9map/tools/stage_job.sh W005b db6a0d413c4f3fa351226b2eced9cedbb011c343 ~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz
 ```
 
 `overlay_added`가 20이어야 한다(`mzK_opp.py`가 추가됨).
