@@ -389,3 +389,16 @@
 - 변경 파일: `deploy/release_final.json`, `deploy/models/final_out_B_S_r7.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/FINAL_DAY.md`, `review/W008_review.md`(새 파일), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`, `PLAN.md`, `AGENTS.md`, `orders/ORDER_TEMPLATE.md`
 - 바꾸지 않은 것: 끝난 지시서(W000–W008), 배포 실행 코드(해시 대상), git 이력, Jetson, 연구실 실행 폴더. 새 지시서 없음(연구실 대기)
 - 모르는 것: 실차에서 B가 서 있는 차에 닿는지와 상한별 차이, 경기 중 수동 S 정지 허용 여부, Jetson에서 B 계산시간, 토큰 노출 대응(사용자 결정)
+
+## 2026-12-16 03:23 KST 루프 틱 13 (노트북 Claude): 새 보고 없음, 원호 거리 속도 상한 녹화 재생 확인
+
+- 요청: 15분 루프
+- pull 결과(03:21): 새 보고 없음(마지막 W008, 커밋 b98976e). 노트북 HEAD 0272f51 = origin. 연구실은 대기 중, 실행·대기 지시서 없음
+- 한 일: 서 있는 차 대책 후보 "조향 원호 자유거리 속도 상한 v ≤ sqrt(2A(d−0.3))"가 앞차 없는 주행에서 얼마나 걸리는지 녹화 재생으로 셈(노드에 넣지 않음, 주행·시뮬 없음)
+  - 새 도구 `tools/arc_cap_bag_replay.py`(읽기 전용, 시간 구간 선택 가능)
+  - 결과(A6, 폭 ±0.10, 명령보다 0.3m/s 넘게 낮으면 걸림): K9 12/14 220304 10랩 263회·주행 23%, 132428 27%, 132608 19%, 224201 20%. K9 상한 3은 2회, 본선 측량 외곽 정방향(1.5m/s)은 0회. A8이어도 13–20%
+  - 걸린 모습: 명령 중앙값 6.1m/s, d 중앙값 1.3–1.5m, 조향 0.08–0.10rad(코너 진입 때 원호가 바깥 벽에 닿음)
+  - 판단: 고속 단독 랩을 크게 늦추므로 대책으로 내지 않음. 연구실 지시서도 만들지 않음
+- 변경 파일: `tools/arc_cap_bag_replay.py`(새 파일), `review/arc_cap_replay_20261216.md`·`.json`(새 파일), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 지시서, 배포 코드·release_final.json, Jetson
+- 모르는 것: 본선 트랙 고속 주행에서의 걸림 횟수(고속 본선 녹화 없음), 상한을 낮추면 서 있는 차 접촉이 줄어드는지, 토큰 노출 대응(사용자 결정)
