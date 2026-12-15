@@ -302,3 +302,9 @@
 - **4단계(08:42:29):** `MANIFEST_OK`, 703MB, 사본 200KB
 - **판정:** 중단 기준 해당 없음. 판정 시드는 D65 하나에 1회. 보고: `reports/W011d.md`. pull에서 W014b 지시서(승인, W011d 뒤·W013 앞)를 받았다. 다음 W014b
 
+## 2026-12-16 08:44– — W014b 실행 중(커밋 `a9231af`, 실행 폴더 `~/projects/final_k9map_runs/W014b`)
+
+- **0단계(08:44:32):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, `W014.md`·`W011d.md` 있음, `W011D_NOT_RUNNING`, W014 `res_all.json` 있음, B sha 일치, GPU 계산 프로세스 0)
+- **1–2단계(08:44:40–08:45:03):** stage `[OK]`, overlay 23. `env_check.txt`는 W014와 같고 끝에 `'arcs_extra': (), 'corr_k': 0.0, 'iso_sides': 2`만 더해짐. `jobs_slow.txt` 기대와 같음(168 jobs, 6변형). 작동 확인 2줄, Traceback 0
+- **3단계:** 08:45 시작(`ab3g05` → `ab1g05` → `g05` → `ab3d15g05` → `ab3g10` → `a10g05`)
+
