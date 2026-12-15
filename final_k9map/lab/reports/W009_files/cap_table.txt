@@ -1,0 +1,177 @@
+cap | done/n | contact (stopped-car) | wall | stalled | lap_none | vs cap8
+3 | 30/60 | 30 (30) | 0 | 0 | 16.76 | 0.607
+4 | 30/60 | 30 (30) | 0 | 0 | 13.25 | 0.27
+5 | 30/60 | 30 (30) | 0 | 0 | 11.43 | 0.096
+6 | 25/60 | 33 (30) | 2 | 0 | 10.45 | 0.002
+8 | 27/60 | 32 (30) | 1 | 0 | 10.43 | 0.0
+scenario x cap: done/n contact
+scen | c3 | c4 | c5 | c6 | c8
+none | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0
+opp5 | 6/6 0 | 6/6 0 | 6/6 0 | 4/6 0 | 5/6 0
+slow2 | 6/6 0 | 6/6 0 | 6/6 0 | 3/6 3 | 4/6 2
+slow3 | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0
+slow4 | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0 | 6/6 0
+w2cex | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6
+w2str | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6
+w5cex | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6
+w5hp | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6
+w5str | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6 | 0/6 6
+FAIL c3 PF w2str 301951 collision_car 5.94 1.33
+FAIL c3 PF w2str 301952 collision_car 5.95 1.34
+FAIL c3 PF w2str 301953 collision_car 5.93 1.36
+FAIL c3 PF w5str 301951 collision_car 5.94 1.33
+FAIL c3 PF w5str 301952 collision_car 5.95 1.34
+FAIL c3 PF w5str 301953 collision_car 5.93 1.36
+FAIL c3 PF w2cex 301951 collision_car 9.94 2.23
+FAIL c3 PF w2cex 301952 collision_car 9.93 2.17
+FAIL c3 PF w2cex 301953 collision_car 9.95 2.4
+FAIL c3 PF w5cex 301951 collision_car 9.94 2.23
+FAIL c3 PF w5cex 301952 collision_car 9.93 2.17
+FAIL c3 PF w5cex 301953 collision_car 9.95 2.4
+FAIL c3 PF w5hp 301952 collision_car 42.96 1.7
+FAIL c3 PF w5hp 301951 collision_car 42.98 1.76
+FAIL c3 PF w5hp 301953 collision_car 42.98 1.77
+FAIL c3 TM w2str 301951 collision_car 5.93 2.15
+FAIL c3 TM w2str 301952 collision_car 5.94 1.44
+FAIL c3 TM w2str 301953 collision_car 5.96 1.75
+FAIL c3 TM w5str 301951 collision_car 5.93 2.15
+FAIL c3 TM w5str 301952 collision_car 5.94 1.44
+FAIL c3 TM w5str 301953 collision_car 5.96 1.75
+FAIL c3 TM w2cex 301951 collision_car 9.94 2.46
+FAIL c3 TM w2cex 301952 collision_car 9.91 1.77
+FAIL c3 TM w2cex 301953 collision_car 9.92 2.18
+FAIL c3 TM w5cex 301951 collision_car 9.94 2.46
+FAIL c3 TM w5cex 301952 collision_car 9.91 1.77
+FAIL c3 TM w5cex 301953 collision_car 9.92 2.18
+FAIL c3 TM w5hp 301951 collision_car 42.96 1.83
+FAIL c3 TM w5hp 301952 collision_car 42.92 1.74
+FAIL c3 TM w5hp 301953 collision_car 42.92 1.89
+FAIL c4 PF w2str 301951 collision_car 5.93 2.41
+FAIL c4 PF w2str 301952 collision_car 5.93 2.42
+FAIL c4 PF w2str 301953 collision_car 5.96 2.49
+FAIL c4 PF w5str 301952 collision_car 5.93 2.42
+FAIL c4 PF w5str 301951 collision_car 5.93 2.41
+FAIL c4 PF w5str 301953 collision_car 5.96 2.49
+FAIL c4 PF w2cex 301951 collision_car 9.95 3.03
+FAIL c4 PF w2cex 301952 collision_car 9.95 3.05
+FAIL c4 PF w2cex 301953 collision_car 9.95 3.04
+FAIL c4 PF w5cex 301951 collision_car 9.95 3.03
+FAIL c4 PF w5cex 301952 collision_car 9.95 3.05
+FAIL c4 PF w5cex 301953 collision_car 9.95 3.04
+FAIL c4 PF w5hp 301951 collision_car 42.94 2.02
+FAIL c4 PF w5hp 301952 collision_car 42.92 1.75
+FAIL c4 PF w5hp 301953 collision_car 42.92 1.91
+FAIL c4 TM w2str 301951 collision_car 5.96 2.94
+FAIL c4 TM w2str 301952 collision_car 6.48 1.1
+FAIL c4 TM w2str 301953 collision_car 5.93 2.6
+FAIL c4 TM w5str 301951 collision_car 5.96 2.94
+FAIL c4 TM w5str 301952 collision_car 6.48 1.1
+FAIL c4 TM w5str 301953 collision_car 5.93 2.6
+FAIL c4 TM w2cex 301951 collision_car 9.93 3.59
+FAIL c4 TM w2cex 301952 collision_car 9.95 2.98
+FAIL c4 TM w5cex 301951 collision_car 9.93 3.59
+FAIL c4 TM w2cex 301953 collision_car 9.96 3.3
+FAIL c4 TM w5cex 301952 collision_car 9.95 2.98
+FAIL c4 TM w5cex 301953 collision_car 9.96 3.3
+FAIL c4 TM w5hp 301952 collision_car 42.95 1.81
+FAIL c4 TM w5hp 301951 collision_car 42.95 1.93
+FAIL c4 TM w5hp 301953 collision_car 42.96 1.93
+FAIL c5 PF w2str 301951 collision_car 5.94 2.71
+FAIL c5 PF w2str 301952 collision_car 5.94 3.02
+FAIL c5 PF w5str 301951 collision_car 5.94 2.71
+FAIL c5 PF w2str 301953 collision_car 5.94 2.96
+FAIL c5 PF w5str 301952 collision_car 5.94 3.02
+FAIL c5 PF w5str 301953 collision_car 5.94 2.96
+FAIL c5 PF w2cex 301951 collision_car 9.95 4.21
+FAIL c5 PF w2cex 301953 collision_car 9.91 4.12
+FAIL c5 PF w5cex 301951 collision_car 9.95 4.21
+FAIL c5 PF w2cex 301952 collision_car 9.99 4.07
+FAIL c5 PF w5cex 301952 collision_car 9.99 4.07
+FAIL c5 PF w5cex 301953 collision_car 9.91 4.12
+FAIL c5 PF w5hp 301951 collision_car 42.97 2.37
+FAIL c5 PF w5hp 301952 collision_car 42.93 1.79
+FAIL c5 PF w5hp 301953 collision_car 42.96 1.91
+FAIL c5 TM w2str 301951 collision_car 5.98 3.72
+FAIL c5 TM w2str 301953 collision_car 5.94 3.33
+FAIL c5 TM w2str 301952 collision_car 5.95 2.7
+FAIL c5 TM w5str 301952 collision_car 5.95 2.7
+FAIL c5 TM w5str 301953 collision_car 5.94 3.33
+FAIL c5 TM w5str 301951 collision_car 5.98 3.72
+FAIL c5 TM w2cex 301951 collision_car 9.94 4.58
+FAIL c5 TM w2cex 301952 collision_car 9.93 4.1
+FAIL c5 TM w2cex 301953 collision_car 9.99 4.22
+FAIL c5 TM w5cex 301951 collision_car 9.94 4.58
+FAIL c5 TM w5cex 301952 collision_car 9.93 4.1
+FAIL c5 TM w5cex 301953 collision_car 9.99 4.22
+FAIL c5 TM w5hp 301951 collision_car 42.96 2.11
+FAIL c5 TM w5hp 301952 collision_car 42.92 1.77
+FAIL c5 TM w5hp 301953 collision_car 42.93 1.94
+FAIL c6 PF w2str 301951 collision_car 5.94 2.71
+FAIL c6 PF w2str 301952 collision_car 5.94 3.02
+FAIL c6 PF w2str 301953 collision_car 5.95 2.97
+FAIL c6 PF w5str 301951 collision_car 5.94 2.71
+FAIL c6 PF w5str 301952 collision_car 5.94 3.02
+FAIL c6 PF w2cex 301952 collision_car 10.02 4.46
+FAIL c6 PF w5str 301953 collision_car 5.95 2.97
+FAIL c6 PF w2cex 301951 collision_car 10.01 4.4
+FAIL c6 PF w2cex 301953 collision_car 9.93 4.49
+FAIL c6 PF w5cex 301951 collision_car 10.01 4.4
+FAIL c6 PF w5cex 301952 collision_car 10.02 4.46
+FAIL c6 PF w5cex 301953 collision_car 9.93 4.49
+FAIL c6 PF w5hp 301951 collision_car 42.92 1.77
+FAIL c6 PF w5hp 301953 collision_car 42.94 2.12
+FAIL c6 PF w5hp 301952 collision_car 42.92 1.77
+FAIL c6 TM slow2 301951 collision_car 24.59 3.26
+FAIL c6 TM slow2 301952 collision_car 24.49 3.73
+FAIL c6 TM slow2 301953 collision_car 24.41 2.71
+FAIL c6 TM opp5 301951 collision 16.8 0.0
+FAIL c6 TM opp5 301952 collision 16.68 0.0
+FAIL c6 TM w2str 301951 collision_car 5.99 3.72
+FAIL c6 TM w2str 301952 collision_car 5.95 2.7
+FAIL c6 TM w2str 301953 collision_car 5.96 3.32
+FAIL c6 TM w5str 301951 collision_car 5.99 3.72
+FAIL c6 TM w5str 301952 collision_car 5.95 2.7
+FAIL c6 TM w5str 301953 collision_car 5.96 3.32
+FAIL c6 TM w2cex 301951 collision_car 10.03 5.16
+FAIL c6 TM w2cex 301952 collision_car 9.99 4.66
+FAIL c6 TM w5cex 301951 collision_car 10.03 5.16
+FAIL c6 TM w2cex 301953 collision_car 9.94 4.92
+FAIL c6 TM w5cex 301952 collision_car 9.99 4.66
+FAIL c6 TM w5cex 301953 collision_car 9.94 4.92
+FAIL c6 TM w5hp 301951 collision_car 42.93 1.96
+FAIL c6 TM w5hp 301952 collision_car 42.93 1.76
+FAIL c6 TM w5hp 301953 collision_car 42.96 1.91
+FAIL c8 PF w2str 301951 collision_car 5.94 2.71
+FAIL c8 PF w2str 301952 collision_car 5.94 3.02
+FAIL c8 PF w2str 301953 collision_car 5.95 2.97
+FAIL c8 PF w5str 301951 collision_car 5.94 2.71
+FAIL c8 PF w5str 301953 collision_car 5.95 2.97
+FAIL c8 PF w5str 301952 collision_car 5.94 3.02
+FAIL c8 PF w2cex 301952 collision_car 10.02 4.46
+FAIL c8 PF w2cex 301951 collision_car 10.01 4.42
+FAIL c8 PF w2cex 301953 collision_car 9.93 4.46
+FAIL c8 PF w5cex 301952 collision_car 10.02 4.46
+FAIL c8 PF w5cex 301951 collision_car 10.01 4.42
+FAIL c8 PF w5cex 301953 collision_car 9.93 4.46
+FAIL c8 PF w5hp 301951 collision_car 42.92 1.77
+FAIL c8 PF w5hp 301952 collision_car 42.94 1.82
+FAIL c8 PF w5hp 301953 collision_car 42.95 1.83
+FAIL c8 TM slow2 301951 collision_car 24.56 3.25
+FAIL c8 TM slow2 301952 collision_car 24.49 3.73
+FAIL c8 TM w2str 301951 collision_car 5.99 3.72
+FAIL c8 TM w2str 301952 collision_car 5.95 2.7
+FAIL c8 TM opp5 301952 collision 16.69 0.0
+FAIL c8 TM w5str 301951 collision_car 5.99 3.72
+FAIL c8 TM w2str 301953 collision_car 5.96 3.32
+FAIL c8 TM w5str 301952 collision_car 5.95 2.7
+FAIL c8 TM w2cex 301951 collision_car 10.03 5.16
+FAIL c8 TM w5str 301953 collision_car 5.96 3.32
+FAIL c8 TM w2cex 301952 collision_car 9.99 4.66
+FAIL c8 TM w2cex 301953 collision_car 9.95 4.89
+FAIL c8 TM w5cex 301951 collision_car 10.03 5.16
+FAIL c8 TM w5cex 301952 collision_car 9.99 4.66
+FAIL c8 TM w5cex 301953 collision_car 9.95 4.89
+FAIL c8 TM w5hp 301951 collision_car 42.92 2.0
+FAIL c8 TM w5hp 301952 collision_car 42.94 1.73
+FAIL c8 TM w5hp 301953 collision_car 42.95 1.91
+CAP_SIM 5

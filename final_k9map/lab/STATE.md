@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 02:58 KST, 연구실 WSL Claude
+갱신: 2026-12-16 05:40 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음. W008 02:55 종료(`DEPLOY B best_effort_2car_failed`). 사용자 지시 순서(W004b→…→W008) 완료, 새 지시서 대기. 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
-| 저장공간 | C:(VHDX 볼륨) 여유 104G(df, 02:56). `final_k9map_runs` 5.4GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`(커밋 `48beeaf`), 모두 MANIFEST_OK, 합계 5.4GB |
+| 실행 중 작업 | 없음. W009 05:37 종료(상한별 표, `CAP_SIM 5`). 새 승인 지시서를 10분 간격 `git pull`로 기다림(최대 3시간). STOP 파일 없음 |
+| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:38). `final_k9map_runs` 5.9GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), 모두 MANIFEST_OK, 합계 5.9GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -29,6 +29,7 @@
 | W005b2 | 완료 02:32(중단 기준 해당 없음). A2 = W005c S_r7. 2대 관문 통과 0(최고 S_r7 22/28) → choice·choice_osc null | `reports/W005b2.md`, `reports/W005b2_files/` |
 | W007 | 완료 02:44. 판정 시드 3099xx 1회 사용. `JUDGE_PASS A2 X9f`(A2 D1 5/5 10.35초, D2 24/24, TM6 6/6) | `reports/W007.md`, `reports/W007_files/`(A2 TS 포함) |
 | W008 | 완료 02:55. 2b B 보충 = W005b2 S_r7 `JUDGE_PASS B`. 2대 판정 통과 0(B@lidar 18/40, A2@lidar 4/40) → **`DEPLOY B best_effort_2car_failed`** | `reports/W008.md`, `reports/W008_files/`(B TS 포함) |
+| W009 | 완료 05:37(dev 시드 301951–53, 판정 시드 안 씀). B 상한 3·4·5·6·8 → `CAP_SIM 5`(정지 차 접촉은 모든 상한 30/30) | `reports/W009.md`, `reports/W009_files/` |
 
 ## W001 핵심 숫자
 
@@ -114,3 +115,9 @@
 - B 실패: 정지 차 5종(`w2str`·`w5str`·`w2cex`·`w5cex`·`w5hp`) PF·TM 전부, TM `slow2`. A2는 앞차 있는 시나리오 전부 접촉
 - 근접 정지 켬/끔의 완주·접촉 수가 모든 시나리오에서 같다. 정지 작동은 B PF `slow2`, PF·TM `w5hp`뿐
 - 실차 후보 TS 사본: `reports/W008_files/models/final_out_B_S_r7.ts`(metadata max_speed 8). 실차 앞차 시험(FINAL_DAY 4.3) 먼저
+
+## W009 핵심 숫자(dev 시드 301951–53, 3랩, B = W005b2 S_r7, 근접 정지 lidar)
+
+- 상한 3/4/5/6/8: 완주 30/30/30/25/27(각 60회), 앞차 접촉 30/30/30/33/32, 벽 0/0/0/2/1, `none` 랩 16.76/13.25/11.43/10.45/10.43초 → `CAP_SIM 5`
+- 정지 차 5종은 모든 상한에서 30/30 접촉(속도만 상한 따라 낮아짐). 상한 6·8에서만 TM `slow2` 접촉(3·2회)과 TM `opp5` 벽 충돌((−2.5, 5.2), 2·1회)
+- 거짓 정지 0(모든 상한)

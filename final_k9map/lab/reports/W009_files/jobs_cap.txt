@@ -1,0 +1,2 @@
+100 jobs ['B_c3', 'B_c4', 'B_c5', 'B_c6', 'B_c8'] ['none', 'opp5', 'slow2', 'slow3', 'slow4', 'w2cex', 'w2str', 'w5cex', 'w5hp', 'w5str']
+stop ['lidar'] caps [3.0, 4.0, 5.0, 6.0, 8.0]
