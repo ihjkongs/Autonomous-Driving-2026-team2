@@ -1,0 +1,3 @@
+2026-12-16 07:14:05 LEVEL 6.5 teacher Ku12v65 init W011_S_r4 dagger start (6 rounds, seed_base 301510000, tm_share 0.7 tm_w 1.0, extra 6 dirs)
+2026-12-16 07:41:19 STAGE_FAIL 6.5 no_dev_pick (2 candidates, none with dev2 wall 0, done >= REF and D1 faster than B)
+2026-12-16 07:41:19 LADDER_END DEPLOY B keep
