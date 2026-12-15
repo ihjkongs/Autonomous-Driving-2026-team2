@@ -129,6 +129,10 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 - 벽 접촉, 완주 랩 수
 - 랩타임(스톱워치)
 - **앞차가 없는데 근접 정지가 작동한 횟수**(로그의 `Close-range stop engaged`)
+- **아래 직선에서 좌우로 흔들리는지**(눈으로 보고 영상으로 남긴다).
+  - W004b 교사가 시뮬 직선에서 X9의 약 2배로 조향을 흔들었다.
+  - B·A2가 W005b·W007의 "진동 대체"(`choice_osc`, `d1_osc_only_first`)로 뽑혔으면 특히 본다.
+  - 흔들림이 커지는 상한이 있으면 그 아래 상한을 쓴다.
 
 단독 주행 중 근접 정지가 한 번이라도 작동하면 같은 상한으로 비교 주행을 한다.
 
