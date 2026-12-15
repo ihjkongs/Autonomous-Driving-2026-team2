@@ -3,14 +3,14 @@
 | 항목 | 값 |
 |---|---|
 | 작업 ID | W012 |
-| 상태 | 승인(사용자, 2026-12-16 05:21·05:53–05:56 KST: "사다리와 자원이 겹치지 않으면 지시서로 내도 된다". 그래서 W011이 끝난 뒤에만 시작한다) |
-| 작성 | 노트북 Claude, 2026-12-16 06:06 KST |
+| 상태 | 승인(사용자, 2026-12-16 05:21·05:53–05:56 KST: "사다리와 자원이 겹치지 않으면 지시서로 내도 된다". 그래서 W011과 W011b(보고가 `해당 없음`이어도)가 끝난 뒤에만 시작한다) |
+| 작성 | 노트북 Claude, 2026-12-16 06:06 KST(06:13 수정, 시작 전: W011b 지시서 추가에 따라 W011b가 끝난 뒤 시작, LAD는 W011b `deploy.txt`가 있으면 그것) |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 근접 정지(`mzK_closestop.CloseStop`) 거리를 0.5·0.8·1.0·1.2m로 바꿔 2대 시뮬에서 잰다. 볼 것은 서 있는 차 접촉, 빈 트랙 거짓 정지, 단독 랩 손실, 느린 앞차 뒤에서 멈췄다 가기다. 노드 값을 바꿀지 사용자가 정할 근거로 쓴다. 학습, 모델 선택, `deploy/` 변경은 하지 않는다. |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `3339450526842a6f884988427d99f4755e511958`(W010·W011과 같다. 이후 `final_k9map/overlay/` 변경 없음, 노트북 06:03 `git diff` 확인) |
 | 입력 | T: W005c 교사 `~/projects/final_k9map_runs/W005c/out/teach/T_out.json`(vmax 6.0, W010과 같다) |
 | | B: `~/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts`, SHA256 `bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b` |
-| | LAD: W011 `deploy.txt`가 `DEPLOY <이름> faster`이면 `W011_files/stage_<이름>/models/*.ts`(SHA256SUMS 확인). `keep`이거나 없으면 LAD 없이 T·B만 잰다 |
+| | LAD: 사다리 마지막 `deploy.txt`(`W011b_files/deploy.txt`가 있으면 그것, 없으면 `W011_files/deploy.txt`)가 `DEPLOY <이름> faster`이면 그 폴더의 `stage_<이름>/models/*.ts`(SHA256SUMS 확인). `keep`이거나 없으면 LAD 없이 T·B만 잰다 |
 | 학습 조합 / 노드 값 | 학습 8/4/4(K9). 근접 정지는 `CloseStop` 기본값에서 `gap`만 바꾼다(작동 상한 `vmax` 2.0, 상자 폭 0.15, 빔 8, 3프레임 그대로) |
 | 시드 | dev 301951–301952, 3랩(W009와 같은 시드: `B@g05`는 W009 `B_c8`을 다시 만든 것과 같아야 한다). 판정 시드 3099xx는 쓰지 않는다. |
 | 시간 상한 | 60분(벽시계). 예상 25–35분(W009 300회가 11분, 이번에 LAD가 있으면 672회) |
@@ -56,6 +56,9 @@ ls final_k9map/lab/reports/W011.md
 grep -c 'LADDER_END' final_k9map/lab/reports/W011_files/ladder_progress.txt
 kill -0 "$(cat ~/projects/final_k9map_runs/W011/logs/ladder.pid)" 2>/dev/null && echo LADDER_RUNNING || echo LADDER_NOT_RUNNING
 grep '^DEPLOY' final_k9map/lab/reports/W011_files/deploy.txt
+ls final_k9map/lab/reports/W011b.md
+kill -0 "$(cat ~/projects/final_k9map_runs/W011b/logs/ladder.pid 2>/dev/null)" 2>/dev/null && echo W011B_RUNNING || echo W011B_NOT_RUNNING
+grep '^DEPLOY' final_k9map/lab/reports/W011b_files/deploy.txt
 sha256sum ~/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
 uptime
 nproc
@@ -71,6 +74,7 @@ ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8
 - **W011이 끝났다:** `W011.md`가 있고 `LADDER_NOT_RUNNING`이다. 사다리가 `LADDER_END`로 끝났으면 그 줄이 1개 이상이다.
   - W011이 다른 이유로 멈췄어도 `W011.md`가 있고 사다리 프로세스가 없으면 시작한다. 이때 `deploy.txt`가 없으면 LAD 없이 한다.
   - **W011이 아직 돌고 있으면 시작하지 않는다.** 보고도 쓰지 않는다. 다음 `git pull`(약 10분 뒤)에 다시 확인한다.
+- **W011b도 끝났다:** `W011b.md`가 있고(`해당 없음` 보고여도 된다) `W011B_NOT_RUNNING`이다. W011b는 W011 다음에 먼저 판단한다(사다리가 이 작업보다 먼저다). `W011b.md`가 없으면 기다린다.
 - `S_r7.ts`의 SHA256이 `bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b`
 - 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다.
 - `ps`는 위처럼 `comm`만 쓴다(명령줄 전체 금지, AGENTS 자원 규칙).
@@ -94,6 +98,8 @@ export PY=$HOME/venv/final/bin/python
 export BX=$HOME/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
 export TJ=$HOME/projects/final_k9map_runs/W005c/out/teach/T_out.json
 export F11=$HOME/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W011_files
+if [ -f "$F11/../W011b_files/deploy.txt" ]; then F11=$HOME/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W011b_files; fi
+echo "F11 $F11"
 export F9=$HOME/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W009_files
 source "$RUN/pkg/k9_knowhow_pkg/files/env_pkg.sh"
 export MZK_MAP=FinalIsland_20261215_out
@@ -255,7 +261,7 @@ cp "$RUN/out/opp/gap_summary.json" "$RUN/out/opp/g2.json" "$RUN/out/opp/smoke.js
 du -sh "$D"
 ```
 
-- `res_*.json` 원본과 `LAD_*.ts`는 실행 폴더에 둔다. 모델 파일은 복사하지 않는다(W011 사본이 있다).
+- `res_*.json` 원본과 `LAD_*.ts`는 실행 폴더에 둔다. 모델 파일은 복사하지 않는다(W011·W011b 사본이 있다).
 
 ## 통과 기준
 
@@ -266,7 +272,7 @@ du -sh "$D"
 
 ## 중단 기준
 
-- 상태가 `승인`이 아니면 시작하지 않는다. W011이 돌고 있으면 시작하지 않고 기다린다(보고 없음).
+- 상태가 `승인`이 아니면 시작하지 않는다. W011이나 W011b가 돌고 있거나 `W011b.md`가 없으면 시작하지 않고 기다린다(보고 없음).
 - 0–2단계 조건이 하나라도 다르거나 `LAD_SHA_BAD`이면 시작하지 않고 보고한다. 작동 확인 오류는 로그 전문을 보고한다.
 - 오류 실행이 나오면 자기 프로세스만 멈추고, 다시 돌리지 않고, 로그를 보고한다.
 - 60분을 넘으면 3단계 마지막 항목대로 한다.
@@ -285,4 +291,4 @@ du -sh "$D"
 
 - 결과를 보고 시나리오·거리 목록·시드·작동 상한을 바꾸는 것
 - 판정 시드(3099xx) 사용, 재학습, 새 모델 내보내기, `deploy/` 수정, `mzK_closestop.py` 수정, 실차 설정 변경, 패키지 설치
-- W011이 돌고 있을 때 시작하는 것, W005b2·W005c·W009·W011 실행 폴더 수정(읽기만 한다), 다른 프로세스 종료
+- W011·W011b가 돌고 있을 때 시작하는 것, W005b2·W005c·W009·W011·W011b 실행 폴더 수정(읽기만 한다), 다른 프로세스 종료
