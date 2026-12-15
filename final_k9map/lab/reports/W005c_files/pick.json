@@ -1,0 +1,36 @@
+{
+ "stage": "full",
+ "x9_pf_osc": 0.04796,
+ "osc_limit": 0.07194,
+ "rows": [
+  {
+   "tag": "vm03_fdec00.8_facc1.5_varKu12v6",
+   "passed": true,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 14.32,
+    "pf_lap": 10.27,
+    "pf_osc": 0.06453,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 16.07,
+    "pf_lap": 10.27,
+    "pf_osc": 0.06447,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 14.32,
+   "pf_lap": 10.27,
+   "pf_osc": 0.06447,
+   "osc_limit": 0.07194
+  }
+ ],
+ "choice": {
+  "tag": "vm03_fdec00.8_facc1.5_varKu12v6",
+  "rule": "passed: fastest PF 10-lap lap"
+ }
+}

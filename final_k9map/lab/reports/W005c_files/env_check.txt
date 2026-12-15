@@ -1,0 +1,1 @@
+FinalIsland_20261215_out /home/jiwonmoon/projects/final_k9map_runs/W005c/out/dagger (8.0, 4.0, 4.0) FinalIsland_20261215_out ((43.3, 1000000000.0), (-1000000000.0, 5.2))

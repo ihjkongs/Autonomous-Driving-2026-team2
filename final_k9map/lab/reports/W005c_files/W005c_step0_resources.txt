@@ -1,0 +1,46 @@
+2026-12-16 01:05:35 KST
+Already up to date.
+fddcef8 final_k9map: MORNING_BRIEF·LOCAL_STATE 갱신(W005a2 실패, W005b 중단, W005c·W005b2 지시서)
+4777b77 final_k9map: W005a2·W005b 검토 — 다음 순서 W005c → W005b2 → W007 → W008(W005b 재실행 안 함)
+8990de4 final_k9map: W005a2 실패(빠른 굽이 바깥 벽 충돌) → 새 지시서 W005c(교사 vmax 6.0·Ku 0.12, DAgger, dev; 후보 없으면 마지막 4회차) + W005b2(W005b 그대로, 입력 W005c), W007·W008(시작 전) 입력을 W005c·W005b2로, FINAL_DAY 시각 정정
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+-rw-r--r-- 1 jiwonmoon jiwonmoon 34264 Dec 15 23:01 /home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
+-rw-r--r-- 1 jiwonmoon jiwonmoon   227 Dec 16 00:25 /home/jiwonmoon/projects/final_k9map_runs/W004b/out/dev/osc_limit.json
+cba39c1ab29bd499a5262ffd89a46b9f7cd1d95fda75c906e63dd08907ad824d  /home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
+ 01:05:36 up 1 day, 12:39,  1 user,  load average: 0.08, 0.20, 0.94
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.1Gi        28Gi        16Mi       833Mi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   19G  938G   2% /
+C:\             465G  359G  106G  78% /mnt/c
+Wed Dec 16 01:05:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2070        On  |   00000000:01:00.0 Off |                  N/A |
+| 29%   30C    P8             20W /  225W |    1738MiB /   8192MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A              35      G   /Xwayland                             N/A      |
++-----------------------------------------------------------------------------------------+
+    PID %CPU     ELAPSED CMD
+ 337137  2.3    01:33:04 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 287592  1.4    05:36:34 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 337544  0.3    01:32:48 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-json --max-thinking-tokens=31999 --permission-prompt-tool=stdio --resume=32ae0454-991f-4743-9741-a7393b35a475 --setting-sources=user,project,local --include-partial-messages --debug --debug-to-stderr --enable-auth-status --no-chrome --replay-user-messages
+ 185936  0.1    14:50:34 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=Vp7pX5uLaOmZSaihcwjoYcnJniPnc48e8ZibjPWoTP4 --accept-server-license-terms --agent-host-bridge-port=43881 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-c70c12d1-0471-4d31-9cc1-63df434ebe58
+ 186111  0.0    14:50:31 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=ptyHost --logsPath /home/jiwonmoon/.vscode-server/data/logs/20261215T101501
+    646  0.0  1-12:28:34 ./code tunnel --name team2-lab-wsl
+ 186067  0.0    14:50:32 /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c1c08d4bc39acf595a956a93846b9cd257d466af/server/out/bootstrap-fork --type=agentHost --logsPath /home/jiwonmoon/.vscode-server/data/logs/20261215T101502 --user-data-dir /home/jiwonmoon/.vscode-server/data --telemetry-level all
