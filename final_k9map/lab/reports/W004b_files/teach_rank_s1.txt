@@ -1,0 +1,12 @@
+{"tag": "vm03_fdec00.8_facc1.5_varKu11", "n": 6, "done": 6, "clr_cm": 6.39, "pf_lap": 9.4, "pf_osc": 0.09724, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varKu11", "n": 6, "done": 6, "clr_cm": 8.53, "pf_lap": 9.42, "pf_osc": 0.09494, "fails": []}
+{"tag": "vm03_fdec00.8_facc1.5_varg90PF", "n": 6, "done": 6, "clr_cm": 8.56, "pf_lap": 9.57, "pf_osc": 0.08633, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varg90PF", "n": 6, "done": 6, "clr_cm": 9.23, "pf_lap": 9.6, "pf_osc": 0.08529, "fails": []}
+{"tag": "vm03_fdec00.8_facc1.5_varKu12", "n": 6, "done": 6, "clr_cm": 15.15, "pf_lap": 9.62, "pf_osc": 0.09599, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varKu12", "n": 6, "done": 6, "clr_cm": 12.08, "pf_lap": 9.65, "pf_osc": 0.09398, "fails": []}
+{"tag": "vm03_fdec00.8_facc1.5_varKu13", "n": 6, "done": 6, "clr_cm": 14.64, "pf_lap": 9.85, "pf_osc": 0.09648, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varKu13", "n": 6, "done": 6, "clr_cm": 13.31, "pf_lap": 9.87, "pf_osc": 0.09354, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varg85ep", "n": 6, "done": 6, "clr_cm": 9.03, "pf_lap": 9.95, "pf_osc": 0.07705, "fails": []}
+{"tag": "vm03_fdec00.8_facc1.5_varg85ep", "n": 6, "done": 6, "clr_cm": 9.66, "pf_lap": 9.95, "pf_osc": 0.07828, "fails": []}
+{"tag": "vm03_fdec00.8_facc1.5_varg90ep", "n": 6, "done": 6, "clr_cm": 2.67, "pf_lap": 9.57, "pf_osc": 0.08633, "fails": []}
+{"tag": "vm02_fdec00.8_facc1.5_varg90ep", "n": 6, "done": 6, "clr_cm": 2.19, "pf_lap": 9.6, "pf_osc": 0.08529, "fails": []}

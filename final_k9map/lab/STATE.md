@@ -1,16 +1,16 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-15 23:26 KST, 연구실 WSL Claude
+갱신: 2026-12-16 00:29 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W005a 23:20 종료). 다음 승인 지시서 대기(W005b 미게시). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
-| 저장공간 | C:(VHDX 볼륨) 여유 111G(df). `final_k9map_runs` 521MB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), 모두 MANIFEST_OK, 합계 1.6GB |
-| push | **실패.** 이 셸에 GitHub HTTPS 인증이 없다(`could not read Username`). 커밋은 로컬에 있다 |
+| 실행 중 작업 | W004b 00:25 종료. 다음은 W005a2(승인), 이어서 W005b → W007 → W008(모두 승인). 연구 브랜치 `lab_6h_20261214`는 12/14 21:15 finished. STOP 파일 없음 |
+| 저장공간 | C:(VHDX 볼륨) 여유 107G(df, 00:28). `final_k9map_runs` 2.2GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`(커밋 `c91e043`), 모두 MANIFEST_OK, 합계 2.2GB |
+| push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
 
@@ -22,6 +22,7 @@
 | W001 | 완료 22:56(중단 기준 해당 없음) | `reports/W001.md`, `reports/W001_files/` |
 | W004 | 완료 23:05(중단 기준 해당 없음). 교사 `teacher_rule_not_met` | `reports/W004.md`, `reports/W004_files/` |
 | W005a | 완료 23:20(중단 기준 해당 없음). **choice null**(자격 학생 없음) | `reports/W005a.md`, `reports/W005a_files/` |
+| W004b | 완료 00:25(중단 기준 해당 없음). 교사 vm03 Ku11 `teacher_rule_not_met`(관문 16/16, PF10 2/2) → W005a2 시작 조건 충족 | `reports/W004b.md`, `reports/W004b_files/` |
 
 ## W001 핵심 숫자
 
@@ -61,4 +62,10 @@
   - 결과: 둘 다 0/3, 8.9–9.0초에 (1.30–1.42, 1.36–1.56)에서 충돌. W004 교사 충돌 위치와 같다.
 - 결과: `choice: null`
 - 자원: 시스템 GPU used 최대 1950MiB(회차 1 학습은 표본 없음), RAM used 최대 3.0GiB
-- 다음 할 일: W005b 등 다음 승인 지시서와 노트북 검토를 기다린다. **push가 안 되므로 노트북은 결과를 볼 수 없다.**
+
+## W004b 핵심 숫자
+
+- 교사 변형 12개(gamma 0.85–0.9 / plan PF 고정 / PF+Ku 0.11–0.13) × vm02·vm03: 1차 점검 12개 모두 6/6 완주. W004 코너 충돌 사라짐.
+- 관문 상위 6개: 모두 16/16, PF10 2/2, 여유 6.4–15.2cm. PF10 osc 0.085–0.097 > 상한 0.07194(X9 PF osc 0.04796 × 1.5)라 규칙 통과 0개.
+- `T_out` = vm03_fdec00.8_facc1.5_varKu11(PF 랩 9.40초, 여유 6.39cm, `teacher_rule_not_met`). 최소 여유 지점은 W004 충돌 코너 부근(1.36, 2.26).
+- 좁힌 직선 구간 X9 dev: 3/3, 14.73초, 17.05cm, hp_rms 0.0402(W004 0.06583), 반전율 7.138(W004 6.661) → 상한 hp 0.0603 / sign 10.707

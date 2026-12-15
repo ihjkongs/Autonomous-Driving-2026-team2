@@ -1,0 +1,32 @@
+2026-12-16 00:15:14 KST
+Already up to date.
+1a752e64c2abc7e179c6698cd7c1dbc37dd76655 final_k9map/lab: W005a 보고 - DAgger 10회차 모두 빠른 점검 0/6, 교사와 같은 위치 충돌, choice null
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+-rw-r--r-- 1 jiwonmoon jiwonmoon 34264 Dec 15 23:01 /home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm02_v07.npz
+-rw-r--r-- 1 jiwonmoon jiwonmoon 34264 Dec 15 23:01 /home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
+IDENTICAL
+330409
+/bin/bash: line 14: kill: (330409) - No such process
+2026-12-15 23:17 [mzK/dOut] [r9] collected 60 eps (driver S_r8.ts, beta 0.0) rows 7352 outcomes {'PF:collision': 29, 'TM:collision': 31} (26s)
+2026-12-15 23:18 [mzK/dOut] [r9] trained loss 0.0127 rows 88981 sha f959558b77c5 (61s)
+2026-12-15 23:18 [mzK/dOut] [r9] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-15 23:18 [mzK/dOut] [r10] collected 60 eps (driver S_r9.ts, beta 0.0) rows 6969 outcomes {'PF:collision': 32, 'TM:collision': 28} (26s)
+2026-12-15 23:19 [mzK/dOut] [r10] trained loss 0.0131 rows 95950 sha de48d493c86c (63s)
+2026-12-15 23:19 [mzK/dOut] [r10] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+ 00:15:15 up 1 day, 11:48,  1 user,  load average: 0.05, 0.07, 0.09
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.1Gi        28Gi        16Mi       1.0Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   17G  940G   2% /
+C:\             465G  358G  108G  77% /mnt/c
+    PID %CPU     ELAPSED CMD
+ 337137  2.2       42:43 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8
+ 287592  1.6    04:46:13 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8
+ 345670  0.5       00:29 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 337544  0.2       42:27 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-js
+ 185936  0.1    14:00:13 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+ 186111  0.0    14:00:11 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a7
+    646  0.0  1-11:38:14 ./code tunnel --name team2-lab-wsl

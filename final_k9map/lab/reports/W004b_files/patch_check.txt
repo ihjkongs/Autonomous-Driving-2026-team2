@@ -1,0 +1,1 @@
+FinalIsland_20261215_out FinalIsland_20261215_out 50.9 [['metrics'], ['osc_metrics'], ['metrics'], ['wobble', 'Geo']] FinalIsland_20261215_out (8.0, 4.0, 4.0) ((43.3, 1000000000.0), (-1000000000.0, 5.2))

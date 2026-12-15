@@ -1,0 +1,161 @@
+{
+ "stage": "full",
+ "x9_pf_osc": 0.04796,
+ "osc_limit": 0.07194,
+ "rows": [
+  {
+   "tag": "vm02_fdec00.8_facc1.5_varg90PF",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 9.23,
+    "pf_lap": 9.6,
+    "pf_osc": 0.08529,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 9.23,
+    "pf_lap": 9.6,
+    "pf_osc": 0.08524,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 9.23,
+   "pf_lap": 9.6,
+   "pf_osc": 0.08524,
+   "osc_limit": 0.07194
+  },
+  {
+   "tag": "vm02_fdec00.8_facc1.5_varKu11",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 8.51,
+    "pf_lap": 9.42,
+    "pf_osc": 0.09494,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 8.52,
+    "pf_lap": 9.43,
+    "pf_osc": 0.09446,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 8.51,
+   "pf_lap": 9.43,
+   "pf_osc": 0.09446,
+   "osc_limit": 0.07194
+  },
+  {
+   "tag": "vm02_fdec00.8_facc1.5_varKu12",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 11.86,
+    "pf_lap": 9.65,
+    "pf_osc": 0.09398,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 12.08,
+    "pf_lap": 9.65,
+    "pf_osc": 0.09392,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 11.86,
+   "pf_lap": 9.65,
+   "pf_osc": 0.09392,
+   "osc_limit": 0.07194
+  },
+  {
+   "tag": "vm03_fdec00.8_facc1.5_varg90PF",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 8.56,
+    "pf_lap": 9.57,
+    "pf_osc": 0.08633,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 8.56,
+    "pf_lap": 9.58,
+    "pf_osc": 0.08613,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 8.56,
+   "pf_lap": 9.58,
+   "pf_osc": 0.08613,
+   "osc_limit": 0.07194
+  },
+  {
+   "tag": "vm03_fdec00.8_facc1.5_varKu11",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 6.39,
+    "pf_lap": 9.4,
+    "pf_osc": 0.09724,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 6.39,
+    "pf_lap": 9.4,
+    "pf_osc": 0.09725,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 6.39,
+   "pf_lap": 9.4,
+   "pf_osc": 0.09725,
+   "osc_limit": 0.07194
+  },
+  {
+   "tag": "vm03_fdec00.8_facc1.5_varKu12",
+   "passed": false,
+   "gate": {
+    "n": 16,
+    "done": 16,
+    "clr_cm": 15.15,
+    "pf_lap": 9.62,
+    "pf_osc": 0.09599,
+    "fails": []
+   },
+   "pf10": {
+    "n": 2,
+    "done": 2,
+    "clr_cm": 15.48,
+    "pf_lap": 9.63,
+    "pf_osc": 0.09611,
+    "fails": []
+   },
+   "done_all": 18,
+   "clr_cm": 15.15,
+   "pf_lap": 9.63,
+   "pf_osc": 0.09611,
+   "osc_limit": 0.07194
+  }
+ ],
+ "choice": {
+  "tag": "vm03_fdec00.8_facc1.5_varKu11",
+  "rule": "teacher_rule_not_met: most completions, clearance >= 3 cm, PF lap"
+ }
+}

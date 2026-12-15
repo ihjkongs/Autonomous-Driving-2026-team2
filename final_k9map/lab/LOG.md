@@ -111,3 +111,24 @@
 - **5단계:** `CHOICE none`, `MANIFEST_OK`, 597MB
 - **판정:** 중단 기준에는 해당하지 않는다. 모델 자격은 미충족(choice null)이다.
 - 보고: `reports/W005a.md`
+
+## 2026-12-16 00:12–00:14 — push 복구
+
+- 2026-12-15 23:32 무렵 이전 Claude 프로세스가 끝나 지시서 감시가 멈췄다. 00:12에 새 세션에서 확인했다.
+- clone 로컬 `credential.helper`를 Windows Git Credential Manager로 설정했다. 전역 설정은 바꾸지 않았다.
+- `pull --rebase` 후 push가 성공했다(`fc5fe29..1a752e6`). 그때까지 쌓인 W000–W005a 보고가 원격에 올라갔다.
+
+## 2026-12-16 00:15–00:26 — W004b 실행(커밋 `c91e043`, 실행 폴더 `~/projects/final_k9map_runs/W004b`)
+
+- **0단계(00:15:14):** `COMMIT_OK`, 호스트 `[OK]`, 교사선 두 파일, W004 `IDENTICAL`
+  - W005a(PID 330409)는 이미 23:19:26에 끝나 있었다. 그래서 STOP 파일은 만들지 않았다.
+- **1–2단계:** stage `[OK]`, overlay 19. `patch_check.txt`가 기대와 글자 단위로 같다.
+- **3단계(00:15:50–00:18:35):** 39 jobs. 12개 변형 모두 6/6 완주했다.
+  - 여유가 가장 작은 것은 g90ep 두 개(2.19·2.67cm)다.
+- **4단계(00:19:53–00:24:51):** 관문 상위 6개 모두 16/16, PF10 2/2였다. osc 조건 때문에 통과는 0개다.
+  - `T_out` = vm03_fdec00.8_facc1.5_varKu11(`teacher_rule_not_met`)
+- **5단계(00:24:57–00:25:47):** X9 3/3, 14.73초, hp_rms 0.0402, 반전율 7.138
+  - `osc_limit`: hp 0.0603 / sign 10.707
+- **6단계:** `MANIFEST_OK`. 실행 폴더 519MB, `W004b_files` 576KB
+- **판정:** 통과 기준을 충족했다(`teacher_rule_not_met`이지만 관문 16/16·PF10 2/2). → W005a2 시작
+- 보고: `reports/W004b.md`
