@@ -3,7 +3,7 @@
 | 항목 | 값 |
 |---|---|
 | 작업 ID | W013 |
-| 상태 | 승인(사용자, 2026-12-16 05:53–05:56 KST "BC 말고 강화학습(예: B나 사다리 결과 위에 잔차 SAC …)도 검토해. 새 방식은 별도 지시서·별도 폴더로 해서 기존 모델을 덮어쓰지 마. 연구실 자원이 겹치면 사다리를 먼저 끝내. 사다리와 자원이 겹치지 않으면 지시서로 내도 된다"). **W011·W011b·W012·W011c·W014·W011d가 모두 끝난 뒤에만 시작한다**(06:45 수정: W011c 추가. 07:37 수정: W014 추가, 사용자 07:3x "서 있는 차 접촉을 근본적으로 고치는 작업을 W013보다 먼저 해". 07:54 수정: W011d 추가, 사용자 "자원이 겹치면 사다리를 먼저 끝내") |
+| 상태 | 승인(사용자, 2026-12-16 05:53–05:56 KST "BC 말고 강화학습(예: B나 사다리 결과 위에 잔차 SAC …)도 검토해. 새 방식은 별도 지시서·별도 폴더로 해서 기존 모델을 덮어쓰지 마. 연구실 자원이 겹치면 사다리를 먼저 끝내. 사다리와 자원이 겹치지 않으면 지시서로 내도 된다"). **W011·W011b·W012·W011c·W014·W011d·W014b가 모두 끝난 뒤에만 시작한다**(06:45 수정: W011c 추가. 07:37 수정: W014 추가, 사용자 07:3x "서 있는 차 접촉을 근본적으로 고치는 작업을 W013보다 먼저 해". 07:54 수정: W011d 추가, 사용자 "자원이 겹치면 사다리를 먼저 끝내". 08:32 수정: W014b(사전 감속 개선 시뮬, W011d 뒤) 추가) |
 | 작성 | 노트북 Claude, 2026-12-16 06:20 KST(W011 실행 중, 결과를 보기 전). 06:45 KST 수정(W011 보고 06:32 뒤, 이 지시서 시작 전): W011c(6.5 단계 재시도 사다리)를 기다리고, 기반 모델을 W011c → W011b → W011 순서로 찾는다. 다른 것은 바꾸지 않았다. 07:54 KST 수정(W011c 보고 07:50 뒤, 이 지시서 시작 전): W011d(6.5 단계 세 번째, W014 뒤)를 기다리고, 기반 모델을 W011d → W011c → W011b → W011 순서로 찾는다. 다른 것은 바꾸지 않았다 |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 사다리 마지막 통과 모델(없으면 B)을 고정 기반으로 두고, 그 위에 잔차 SAC(조향 ±0.12rad, 속도 −1.5…+2.0m/s)를 학습한다. 사다리 한 단계와 같은 규칙으로 판정해서 더 빠르고 판정을 통과하면 새 후보 R1이 된다. |
@@ -62,7 +62,7 @@ grep -m1 '^| 상태 |' final_k9map/orders/W013_out_r1_residual_sac.md
 git merge-base --is-ancestor 3339450526842a6f884988427d99f4755e511958 HEAD && echo COMMIT_OK
 git diff --quiet e3c372d HEAD -- final_k9map/tools/ladder.py && echo LADDER_PY_SAME
 bash final_k9map/tools/host_guard.sh
-ls final_k9map/lab/reports/W011.md final_k9map/lab/reports/W011b.md final_k9map/lab/reports/W012.md final_k9map/lab/reports/W011c.md final_k9map/lab/reports/W014.md final_k9map/lab/reports/W011d.md
+ls final_k9map/lab/reports/W011.md final_k9map/lab/reports/W011b.md final_k9map/lab/reports/W012.md final_k9map/lab/reports/W011c.md final_k9map/lab/reports/W014.md final_k9map/lab/reports/W011d.md final_k9map/lab/reports/W014b.md
 for J in W011 W011b W011c W011d; do kill -0 "$(cat ~/projects/final_k9map_runs/$J/logs/ladder.pid 2>/dev/null)" 2>/dev/null && echo "$J RUNNING" || echo "$J NOT_RUNNING"; done
 ls final_k9map/rl/vprof/
 uptime
@@ -74,7 +74,7 @@ ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8
 
 - 상태 줄이 `승인`으로 시작해야 한다.
 - `COMMIT_OK`, `LADDER_PY_SAME`, 호스트 `[OK]`
-- **`W011.md`, `W011b.md`, `W012.md`, `W011c.md`, `W014.md`, `W011d.md`가 모두 있고 W011·W011b·W011c·W011d가 `NOT_RUNNING`이다.** W014 지시서가 아직 없거나 W014가 돌고 있으면 기다린다(W014 지시서는 노트북이 07:47에 push했다). W011d(`orders/W011d_out_ladder_r6.md`, 노트북 07:54 push)는 W014 다음에 돈다. W011d가 09:30 이후라 건너뛰어도 짧은 `W011d.md`(해당 없음)가 생긴다. 하나라도 아니면 시작하지 않는다. 보고도 쓰지 않고 다음 `git pull`(약 10분 뒤)에 다시 확인한다.
+- **`W011.md`, `W011b.md`, `W012.md`, `W011c.md`, `W014.md`, `W011d.md`, `W014b.md`가 모두 있고 W011·W011b·W011c·W011d가 `NOT_RUNNING`이다.** W014b(`orders/W014b_out_approach_slow_v3.md`, 노트북 08:32 push)는 W011d 다음에 돈다. `W014b.md`가 없으면 기다린다. W014 지시서가 아직 없거나 W014가 돌고 있으면 기다린다(W014 지시서는 노트북이 07:47에 push했다). W011d(`orders/W011d_out_ladder_r6.md`, 노트북 07:54 push)는 W014 다음에 돈다. W011d가 09:30 이후라 건너뛰어도 짧은 `W011d.md`(해당 없음)가 생긴다. 하나라도 아니면 시작하지 않는다. 보고도 쓰지 않고 다음 `git pull`(약 10분 뒤)에 다시 확인한다.
 - `rl/vprof/`에 `vprof_Ku11v60.npz` … `vprof_Ku12v80.npz` 10개가 있다.
 - GPU 사용 중인 프로세스가 없다. 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다. `ps`는 `comm`만 쓴다.
 
