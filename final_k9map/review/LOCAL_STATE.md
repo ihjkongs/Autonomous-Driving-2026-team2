@@ -321,3 +321,16 @@
 - 변경 파일: `tools/final_bag_check.py`, `deploy/FINAL_DAY.md`(4.2 랩 줄 설명), `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: 지시서, 배포 실행 코드, release_final.json, Jetson, 원본 bag
 - 모르는 것: W005b2 결과. 본선 트랙에서 랩 계측의 구분 비(예선 4.3–10.7)
+
+## 2026-12-16 02:24 KST 루프 틱 9 (노트북 Claude)
+
+- 요청: 15분 루프(연구실 보고 확인, 없으면 남은 노트북 작업, 아침 브리핑 덮어쓰기)
+- pull 결과(02:21): 새 보고 없음. origin 0e41284. W005b2 진행 중으로 봄.
+- 한 일: 근접 정지 본선 트랙 오탐 확인(`final_k9map/review/closestop_final_survey.md`)
+  - 자료: 12/15 본선 측량 녹화 `survey_model5_v1_20261215_203419`(Model5, 상한 1.5m/s, 읽기 전용), 궤적 `final_map_20261215_203419/map/trajectory.csv`(외곽 중심선과 같은 좌표계, 1차 주행 거리 중앙값 3.9cm)
+  - `closestop_bag_replay.py` 전체 재생: 노드 기본값 작동 14회. 12회는 주행 사이 정지 중(명령 0), 주행 중 2회는 지름길 분기(−2.41, 0.54, 왼쪽 조향 0.205)와 지름길 합류(−3.06, 4.55)
+  - 새 도구 `tools/closestop_route_margin.py`(속도 조건 무시, 프레임별 상자 안 빔 수): 외곽 정방향 5,433프레임(205m, 약 4랩)·역방향 4,155프레임(154m, 약 3랩) 모두 최대 0빔. 지름길 3·4차는 최대 127·112빔
+  - FINAL_DAY 0절 근접 정지 항목에 결과와 한계(측량선은 중앙 가까이 1.5m/s, 본선 모델의 저속 선은 미확인)를 넣었다.
+- 변경 파일: `review/closestop_final_survey.md`(새 파일), `tools/closestop_route_margin.py`(새 파일), `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: 지시서, 근접 정지 규칙·배포 실행 코드(해시 대상), release_final.json, Jetson, 원본 bag·지도
+- 모르는 것: W005b2 결과. 본선 모델이 2m/s 이하로 달릴 때(출발, 추종)의 선에서 근접 정지 오탐
