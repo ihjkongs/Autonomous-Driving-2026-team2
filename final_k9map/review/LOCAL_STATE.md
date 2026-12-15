@@ -440,3 +440,14 @@
 - 변경 파일: `deploy/FINAL_DAY.md`, `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: release_final.json, 모델, 배포 실행 코드, 지시서, Jetson
 - 모르는 것: Jetson에 `~/Autonomous-Driving-2026-team2`가 지금도 있는지(예선 README 기준으로는 있음), W009 승인 여부, 토큰 노출 대응
+
+## 2026-12-16 04:21 KST 루프 틱 17 (노트북 Claude): 새 보고 없음, 배포 파일 원격 확인
+
+- 요청: 15분 루프
+- pull 결과(04:21): 새 보고 없음(마지막 W008). HEAD 5b04e3b = origin. 연구실 대기, W009 초안(승인 대기)
+- 한 일: Jetson `git pull`로 받을 배포 자료를 origin 기준으로 확인(읽기만)
+  - `deploy/models/` 모델 4개(K9ref 3.1MB, X9·A2·B 2.4MB)와 SHA256SUMS가 git 일반 파일로 추적됨. .gitattributes LFS 없음, check-ignore 없음
+  - origin 블롭 SHA256 = release_final.json 등록값(4개 모두), 고정 배포 코드 8개(files)도 origin과 일치
+- 변경 파일: `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 바꾸지 않은 것: deploy, 지시서, Jetson
+- 모르는 것: W009 승인 여부, 토큰 노출 대응(사용자 결정), Jetson 실제 동작
