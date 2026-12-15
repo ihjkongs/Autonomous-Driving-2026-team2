@@ -451,3 +451,11 @@
 - 변경 파일: `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
 - 바꾸지 않은 것: deploy, 지시서, Jetson
 - 모르는 것: W009 승인 여부, 토큰 노출 대응(사용자 결정), Jetson 실제 동작
+
+## 2026-12-16 04:36 KST 루프 틱 18 (노트북 Claude): 새 보고 없음, 변경 없음
+
+- 요청: 15분 루프
+- pull 결과(04:36): 새 보고 없음(마지막 W008). HEAD 826580d = origin. 연구실 대기, W009 초안(승인 대기)
+- 한 일: MORNING_BRIEF 갱신 시각만 바꿈. 노트북 남은 작업(L-D 노드 사본, 실차 명령서, 인계 문서)은 앞 틱들에서 끝남. 아침 실차 기록과 W009 승인 여부를 기다림
+- 변경 파일: `review/MORNING_BRIEF.md`, `review/LOCAL_STATE.md`
+- 모르는 것: W009 승인 여부, 토큰 노출 대응(사용자 결정), Jetson 실제 동작
