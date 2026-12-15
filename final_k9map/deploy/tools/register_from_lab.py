@@ -43,7 +43,7 @@ def main():
     sums = {l.split()[1].lstrip('*'): l.split()[0] for l in lines(w7 / 'models/SHA256SUMS') if len(l.split()) == 2}
     drivers = {l.split('=', 1)[0] for l in lines(w8 / 'drivers.txt') if '=' in l}
     targets = {l.split()[0]: l.split()[1:] for l in lines(w7 / 'targets.txt') if l.split()}
-    a2why = next((l.split()[2] for l in lines(lab / 'W005b_files/a2.txt') if l.startswith('A2LABEL') and len(l.split()) > 2), None)
+    a2why = next((l.split()[2] for f in ('W005b2_files/a2.txt', 'W005b_files/a2.txt') for l in lines(lab / f) if l.startswith('A2LABEL') and len(l.split()) > 2), None)
     deploy = [l for l in lines(w8 / 'deploy.txt') if l.startswith('DEPLOY ')]
     notes = [l for l in lines(w8 / 'deploy.txt') if l.startswith('NOTE ')]
     if len(deploy) != 1: sys.exit('[STOP] deploy.txt needs exactly one DEPLOY line, found %d' % len(deploy))

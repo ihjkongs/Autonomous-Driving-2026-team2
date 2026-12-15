@@ -1,17 +1,17 @@
-# W007 — 외곽 모델 내보내기·계약·단독 판정(B = W005b, A2 = W005a2)
+# W007 — 외곽 모델 내보내기·계약·단독 판정(B = W005b2, A2 = W005c)
 
 | 항목 | 값 |
 |---|---|
 | 작업 ID | W007 |
 | 상태 | **승인** — PLAN 3·4절(W007 행, 판정 기준은 결과 전에 고정) |
-| 작성 | 노트북 Claude, 2026-12-16 00:12 KST. 00:25 KST 개정: 비상 대체 X9f 판정 추가(시작 전 개정). 00:40 KST 개정: W005b `choice`가 없으면 `choice_osc`(진동 대체)를 B로 판정, A2 대체 규칙에 진동 대체 순위 추가(시작 전 개정) |
+| 작성 | 노트북 Claude, 2026-12-16 00:12 KST. 00:25 KST 개정: 비상 대체 X9f 판정 추가(시작 전 개정). 00:40 KST 개정: W005b `choice`가 없으면 `choice_osc`(진동 대체)를 B로 판정, A2 대체 규칙에 진동 대체 순위 추가(시작 전 개정). **2026-12-16 01:01 KST 개정(시작 전): 입력을 W005a2·W005b → W005c·W005b2로 바꿈**(W005a2 학생 실패, 교사 최고 속도 6m/s로 다시 학습. 판정 규칙은 같다) |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 실차 후보 두 개를 판정 시드(3099xx)로 처음 잰다. |
-| | B = W005b `choice`(앞차 DAgger 학생), A2 = W005b가 시작점으로 쓴 W005a2 학생(단독 대체 모델) |
+| | B = W005b2 `choice`(앞차 DAgger 학생), A2 = W005b2가 시작점으로 쓴 W005c 학생(단독 대체 모델) |
 | | 계약 검사를 통과한 TS만 판정하고, 실차로 보낼 TS를 보고 사본에 넣는다. |
 | | X9f = 패키지 X9(B·A2의 시작 모델, 메타데이터 상한 6m/s)도 같은 시드로 판정한다. B·A2가 모두 떨어질 때의 비상 대체 후보다. 99d 계약(상한 8 기준)은 X9에 맞지 않아 하지 않는다. 노트북에 같은 파일이 이미 등록돼 있다(sha256 `02a3cf02…`). |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `48beeafb9b4250191c0d0417d4b39cdf72edc985` |
-| 입력 | 묶음 A, W004b `osc_limit.json`, W005a2·W005b 결과 |
+| 입력 | 묶음 A, W004b `osc_limit.json`, W005c·W005b2 결과 |
 | 학습 조합 / 노드 값 | 학습 8/4/4(K9) · 노드 미정 |
 | 시드 | 판정 D1 309901–05(PF 10랩), D2 309911–13(8 plant × 10랩, 24회), TM6 309921–26(TM 3랩) |
 | | 이 시드는 학습·선택에 쓴 적이 없다. 결과를 보고 다시 학습하거나 다른 회차를 고르지 않는다. |
@@ -37,17 +37,17 @@
 
 ```bash
 cd ~/projects/Autonomous-Driving-final-k9map
-git pull --ff-only
+git pull --ff-only || git pull --rebase
 git merge-base --is-ancestor 48beeafb9b4250191c0d0417d4b39cdf72edc985 HEAD && echo COMMIT_OK
 bash final_k9map/tools/host_guard.sh
 export W4=~/projects/final_k9map_runs/W004b
-export W5=~/projects/final_k9map_runs/W005a2
-export W6=~/projects/final_k9map_runs/W005b
+export W5=~/projects/final_k9map_runs/W005c
+export W6=~/projects/final_k9map_runs/W005b2
 cat "$W4/out/dev/osc_limit.json"
 cat "$W6/out/dev/choice.json" 2>/dev/null | head -30
 cat "$W6/out/a2.txt" 2>/dev/null
-kill -0 "$(cat "$W6/logs/dagger.pid")" 2>/dev/null && echo W005B_STILL_RUNNING
-ls final_k9map/lab/reports/ | grep -E "W005a2|W005b"
+kill -0 "$(cat "$W6/logs/dagger.pid")" 2>/dev/null && echo W005B2_STILL_RUNNING
+ls final_k9map/lab/reports/ | grep -E "W005c|W005b2"
 uptime
 nproc
 free -h
@@ -58,8 +58,9 @@ ps -eo pid,pcpu,etime,cmd --sort=-pcpu | head -8
 다음을 모두 만족해야 시작한다. 하나라도 아니면 시작하지 않고 보고한다.
 
 - `COMMIT_OK`, 호스트 `[OK]`
-- `W005B_STILL_RUNNING`이 나오지 않는다. W005b 보고(`W005b.md`)가 커밋돼 있다.
-  - W005b가 중단 기준으로 끝났어도 보고가 있으면 시작한다.
+- `W005B2_STILL_RUNNING`이 나오지 않는다. W005b2 보고(`W005b2.md`)가 커밋돼 있다.
+  - W005b2가 중단 기준으로 끝났어도 보고가 있으면 시작한다.
+  - W005c 교사가 W005c 3단계에서 떨어져 W005b2가 시작하지 않았으면 W007도 시작하지 않고 보고한다.
 - `osc_limit.json`이 있다.
 - 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다.
 
@@ -79,8 +80,8 @@ bash ~/projects/Autonomous-Driving-final-k9map/final_k9map/tools/stage_job.sh W0
 ```bash
 export RUN=~/projects/final_k9map_runs/W007
 export W4=~/projects/final_k9map_runs/W004b
-export W5=~/projects/final_k9map_runs/W005a2
-export W6=~/projects/final_k9map_runs/W005b
+export W5=~/projects/final_k9map_runs/W005c
+export W6=~/projects/final_k9map_runs/W005b2
 export PY=$HOME/venv/final/bin/python
 source "$RUN/pkg/k9_knowhow_pkg/files/env_pkg.sh"
 export MZK_MAP=FinalIsland_20261215_out
@@ -94,11 +95,11 @@ mkdir -p "$RUN/out/judge" "$RUN/out/models"
 
 판정 대상을 정한다.
 
-- **B:** W005b `choice.json`의 `choice` 라벨(`S_rN`) → `$W6/out/dagger/dOpp/ts/S_rN.ts`.
-  - `choice`가 null이면 `choice_osc`(진동 대체, W005b 6단계)를 쓴다. `targets.txt` 셋째 칸에 `choice_osc`가 찍힌다.
+- **B:** W005b2 `choice.json`의 `choice` 라벨(`S_rN`) → `$W6/out/dagger/dOpp/ts/S_rN.ts`.
+  - `choice`가 null이면 `choice_osc`(진동 대체, W005b2 6단계)를 쓴다. `targets.txt` 셋째 칸에 `choice_osc`가 찍힌다.
   - 둘 다 없거나 파일이 없으면 B는 없다.
-- **A2:** W005b `a2.txt`의 `A2TS`
-  - `a2.txt`가 없으면(W005b가 2단계 전에 멈춤) W005b 2단계와 같은 규칙으로 W005a2에서 고른다: `choice` → `rank_d1.json`의 첫 `S_r` → 진동 대체 순위의 첫 `S_r` → `cands.txt` 마지막 줄.
+- **A2:** W005b2 `a2.txt`의 `A2TS`
+  - `a2.txt`가 없으면(W005b2가 2단계 전에 멈춤) W005b2 2단계와 같은 규칙으로 W005c에서 고른다: `choice` → `rank_d1.json`의 첫 `S_r` → 진동 대체 순위의 첫 `S_r` → `cands.txt` 마지막 줄.
 
 ```bash
 cd "$SRC"
@@ -114,7 +115,7 @@ if c:
     print('B', p if p.exists() else 'MISSING', cw, c['label'])
 else: print('B none')
 a2 = [l.split()[1] for l in open(w6 / 'out/a2.txt') if l.startswith('A2TS')] if (w6 / 'out/a2.txt').exists() else []
-if a2: print('A2', a2[0], 'from_W005b_a2.txt')
+if a2: print('A2', a2[0], 'from_W005b2_a2.txt')
 else:
     dev = w5 / 'out/dev'; d = w5 / 'out/dagger/dOut'; lab = why = None
     ch = json.load(open(dev / 'choice.json')).get('choice') if (dev / 'choice.json').exists() else None
@@ -239,4 +240,4 @@ du -sh "$D"
 
 - 판정 결과를 보고 다시 학습하거나 다른 회차를 판정하는 것(판정 시드는 한 번만 쓴다)
 - 규칙·시드·CFG 변경, 실차 설정 변경, 패키지 설치
-- W005a2·W005b 실행 폴더 수정(읽기만 한다), 다른 프로세스 종료
+- W005a2·W005b·W005c·W005b2 실행 폴더 수정(읽기만 한다), 다른 프로세스 종료

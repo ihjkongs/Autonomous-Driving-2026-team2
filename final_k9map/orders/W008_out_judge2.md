@@ -6,7 +6,7 @@
 | 상태 | **승인** — PLAN 3·4절(W008 행, 시나리오와 판정 기준은 결과 전에 고정) |
 | 작성 | 노트북 Claude, 2026-12-16 00:20 KST |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
-| 목적 | W007 계약을 통과한 B(W005b)와 A2(W005a2)를 앞차가 있는 판정 시나리오로 잰다. |
+| 목적 | W007 계약을 통과한 B(W005b2)와 A2(W005c)를 앞차가 있는 판정 시나리오로 잰다. |
 | | 노드에 넣을 LiDAR 근접 정지(`mzK_closestop`, `stop=lidar`)를 켠 경우와 끈 경우(`none`)를 같은 시드로 비교한다. |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `48beeafb9b4250191c0d0417d4b39cdf72edc985`(W007과 같음) |
 | 입력 | W007 `targets.txt`·`contract.json`·`judge.json`, W004b `osc_limit.json` |
@@ -61,7 +61,7 @@
 
 ```bash
 cd ~/projects/Autonomous-Driving-final-k9map
-git pull --ff-only
+git pull --ff-only || git pull --rebase
 git merge-base --is-ancestor 48beeafb9b4250191c0d0417d4b39cdf72edc985 HEAD && echo COMMIT_OK
 bash final_k9map/tools/host_guard.sh
 export W7=~/projects/final_k9map_runs/W007
