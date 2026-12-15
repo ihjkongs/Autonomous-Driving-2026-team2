@@ -4,7 +4,7 @@
 |---|---|
 | 작업 ID | W007 |
 | 상태 | **승인** — PLAN 3·4절(W007 행, 판정 기준은 결과 전에 고정) |
-| 작성 | 노트북 Claude, 2026-12-16 00:12 KST. 00:25 KST 개정: 비상 대체 X9f 판정 추가(시작 전 개정) |
+| 작성 | 노트북 Claude, 2026-12-16 00:12 KST. 00:25 KST 개정: 비상 대체 X9f 판정 추가(시작 전 개정). 00:40 KST 개정: W005b `choice`가 없으면 `choice_osc`(진동 대체)를 B로 판정, A2 대체 규칙에 진동 대체 순위 추가(시작 전 개정) |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 실차 후보 두 개를 판정 시드(3099xx)로 처음 잰다. |
 | | B = W005b `choice`(앞차 DAgger 학생), A2 = W005b가 시작점으로 쓴 W005a2 학생(단독 대체 모델) |
@@ -94,9 +94,11 @@ mkdir -p "$RUN/out/judge" "$RUN/out/models"
 
 판정 대상을 정한다.
 
-- **B:** W005b `choice.json`의 `choice` 라벨(`S_rN`) → `$W6/out/dagger/dOpp/ts/S_rN.ts`. `choice`가 null이거나 파일이 없으면 B는 없다.
+- **B:** W005b `choice.json`의 `choice` 라벨(`S_rN`) → `$W6/out/dagger/dOpp/ts/S_rN.ts`.
+  - `choice`가 null이면 `choice_osc`(진동 대체, W005b 6단계)를 쓴다. `targets.txt` 셋째 칸에 `choice_osc`가 찍힌다.
+  - 둘 다 없거나 파일이 없으면 B는 없다.
 - **A2:** W005b `a2.txt`의 `A2TS`
-  - `a2.txt`가 없으면(W005b가 2단계 전에 멈춤) W005b 2단계와 같은 규칙으로 W005a2에서 고른다: `choice` → `rank_d1.json`의 첫 `S_r` → `cands.txt` 마지막 줄.
+  - `a2.txt`가 없으면(W005b가 2단계 전에 멈춤) W005b 2단계와 같은 규칙으로 W005a2에서 고른다: `choice` → `rank_d1.json`의 첫 `S_r` → 진동 대체 순위의 첫 `S_r` → `cands.txt` 마지막 줄.
 
 ```bash
 cd "$SRC"
@@ -105,10 +107,11 @@ import json, sys
 from pathlib import Path
 w6, w5 = Path(sys.argv[1]), Path(sys.argv[2])
 c6 = w6 / 'out/dev/choice.json'
-c = json.load(open(c6)).get('choice') if c6.exists() else None
+j6 = json.load(open(c6)) if c6.exists() else {}
+c, cw = (j6.get('choice'), 'choice') if j6.get('choice') else (j6.get('choice_osc'), 'choice_osc')
 if c:
     p = w6 / 'out/dagger/dOpp/ts' / ('S_r%s.ts' % c['label'].split('_r')[-1])
-    print('B', p if p.exists() else 'MISSING', c['label'])
+    print('B', p if p.exists() else 'MISSING', cw, c['label'])
 else: print('B none')
 a2 = [l.split()[1] for l in open(w6 / 'out/a2.txt') if l.startswith('A2TS')] if (w6 / 'out/a2.txt').exists() else []
 if a2: print('A2', a2[0], 'from_W005b_a2.txt')
@@ -117,8 +120,14 @@ else:
     ch = json.load(open(dev / 'choice.json')).get('choice') if (dev / 'choice.json').exists() else None
     rk = [l for l in (json.load(open(dev / 'rank_d1.json')).get('d1_ranking', []) if (dev / 'rank_d1.json').exists() else []) if l.startswith('S_r')]
     cl = [l.split('=')[0] for l in open(dev / 'cands.txt') if '=' in l] if (dev / 'cands.txt').exists() else []
+    ro = []
+    if (dev / 'rank_d1.json').exists():
+        R = json.load(open(dev / 'rank_d1.json')); cap = round(2.5 * R['osc']['x9_hp_rms'], 5)
+        x = [w for w in R['rows'] if w['label'].startswith('S_r') and w.get('d1_why') and all(s.startswith('hp ') for s in w['d1_why']) and w.get('hp_rms') is not None and w['hp_rms'] <= cap]
+        ro = [w['label'] for w in sorted(x, key=lambda w: (w['d1_lap'], -int(w['label'].split('_r')[-1])))]
     if ch: lab, why = ch['label'], 'choice'
     elif rk: lab, why = rk[0], 'd1_rank_first'
+    elif ro: lab, why = ro[0], 'd1_osc_only_first'
     elif cl: lab, why = cl[-1], 'last_cand'
     print('A2', (d / 'ts' / ('S_r%s.ts' % lab.split('_r')[-1])) if lab else 'none', why)
 EOF

@@ -4,7 +4,7 @@
 |---|---|
 | 작업 ID | W005b |
 | 상태 | **승인** — 사용자 계획(외곽만, 앞차를 인지하고 박지 않기, 추월 없음, 2026-12-15 밤 KST) |
-| 작성 | 노트북 Claude, 2026-12-15 23:55 KST |
+| 작성 | 노트북 Claude, 2026-12-15 23:55 KST. **00:40 KST 개정(시작 전, W004b 보고 반영): 진동 대체 단계 `choice_osc` 추가.** 원래 선택 규칙은 그대로이고, 자격 후보가 없을 때만 쓴다(6단계). 시작 학생 A2 규칙에도 같은 단계를 넣었다(2단계). |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | W005a2 학생에게 앞차 뒤에서 속도를 낮추는 것을 DAgger로 가르친다. 결과는 본선 주 후보(PLAN D4)다. |
 | | 순서: (1) 2대 코드 작동 확인 → (2) 교사 2대 점검 → (3) 앞차 DAgger → (4) 단독 D1 + 2대 점검 + D2·TM6로 선택 |
@@ -105,6 +105,10 @@ mkdir -p "$MZK_W" "$RUN/out/dev" "$RUN/out/opp"
 
 - W005a2 `choice.json`의 `choice`가 있으면 그것을 쓴다.
 - 없으면 `rank_d1.json`의 첫 번째를 쓴다.
+- 그것도 없으면 **진동 대체 순위**의 첫 번째를 쓴다(00:40 개정).
+  - 대상: `rank_d1.json`의 `rows` 중 D1 탈락 이유(`d1_why`)가 직선 진동 hp_rms 하나뿐이고, hp_rms가 X9의 2.5배 이하인 `S_r`
+  - 3/3 완주, 여유 4cm 이상, 감사 통과, 반전율 기준은 모두 만족한 후보다.
+  - 순서: D1 랩이 빠른 순, 같으면 나중 회차가 앞선다.
 - 그것도 없으면 `cands.txt`의 마지막 줄을 쓴다.
 
 ```bash
@@ -117,8 +121,14 @@ c = json.load(open(dev / 'choice.json')).get('choice') if (dev / 'choice.json').
 rk = json.load(open(dev / 'rank_d1.json')).get('d1_ranking', []) if (dev / 'rank_d1.json').exists() else []
 cl = [l.split('=')[0] for l in open(dev / 'cands.txt') if '=' in l] if (dev / 'cands.txt').exists() else []
 rk = [l for l in rk if l.startswith('S_r')]
+ro = []
+if (dev / 'rank_d1.json').exists():
+    R = json.load(open(dev / 'rank_d1.json')); cap = round(2.5 * R['osc']['x9_hp_rms'], 5)
+    x = [w for w in R['rows'] if w['label'].startswith('S_r') and w.get('d1_why') and all(s.startswith('hp ') for s in w['d1_why']) and w.get('hp_rms') is not None and w['hp_rms'] <= cap]
+    ro = [w['label'] for w in sorted(x, key=lambda w: (w['d1_lap'], -int(w['label'].split('_r')[-1])))]
 if c: lab, why = c['label'], 'choice'
 elif rk: lab, why = rk[0], 'd1_rank_first'
+elif ro: lab, why = ro[0], 'd1_osc_only_first'
 elif cl: lab, why = cl[-1], 'last_cand'
 if not lab: sys.exit('[STOP] no W005a2 student')
 r = lab.split('_r')[-1]
@@ -235,6 +245,14 @@ touch "$MZK_W/dOpp/STOP"
 - **최종:** D1 순위(빠른 순, 0.02초 안이면 나중 회차가 앞섬)대로 2대 관문을 통과한 `S_r` 후보 상위 2개의 D2·TM6를 잰다.
   - D2(8 plant × 301911 × 10랩)가 7/8 이상이고 TM6(301921–26 × 3랩)가 5/6 이상인 첫 후보를 고른다.
 - A2는 기준값으로만 잰다. 최종 후보가 아니다.
+- **진동 대체 단계 `choice_osc`**(2026-12-16 00:40 KST 추가, W005b 결과 전):
+  - **이유:** W004b 교사(vm03 Ku11)의 PF 직선 진동이 0.097로 X9(0.048)의 약 2배다. 교사를 흉내 낸 학생이 위 D1 진동 기준(X9 × 1.5)에서 모두 떨어지면 B가 없어진다.
+  - **쓰는 때:** D1 자격을 얻은 `S_r` 후보가 하나도 없을 때만 쓴다. 자격 후보가 하나라도 있으면 원래 규칙 그대로이고 `choice_osc`는 만들지 않는다.
+  - **대상:** D1 탈락 이유가 hp_rms 하나뿐이고 hp_rms ≤ 2.5 × X9(`rank_used.json`의 `hp_fallback_cap`)인 `S_r`
+    - 3/3 완주, 여유 4cm 이상, 감사 통과, 반전율 ≤ 1.5 × X9는 그대로 요구한다.
+  - **순서:** D1 랩이 빠른 순, 같으면 나중 회차가 앞선다.
+  - **이후 절차:** 같은 2대 관문, 같은 D2·TM6 기준을 거친다. 통과한 첫 후보를 `choice.json`의 `choice_osc`에 적는다. `choice`는 null로 남는다.
+  - 실차에서는 직선 흔들림을 단계 시험으로 확인할 대상이라는 표시다.
 
 ```bash
 cd "$SRC"
@@ -242,11 +260,22 @@ cd "$SRC"
 date '+%F %T' > "$RUN/logs/dev_start.txt"
 "$PY" mzK_dev.py dev run "$RUN/out/dev/d1.jsonl" 4 K9 D1 $(cat "$RUN/out/dev/cands.txt") "A2=$A2TS" > "$RUN/logs/dev_d1.log" 2>&1
 "$PY" mzK_select.py choose "$RUN/out/dev/rank_d1.json" "$W4/out/dev/osc_limit.json" "$RUN/out/dev/d1.jsonl" 2>&1 | tee "$RUN/logs/rank_d1.txt"
-DRV=$("$PY" -c "import json, os; r=json.load(open('$RUN/out/dev/rank_d1.json')); c=dict(l.strip().split('=',1) for l in open('$RUN/out/dev/cands.txt') if '=' in l); c['A2']=os.environ['A2TS']; L=[l for l in r['d1_ranking'] if l in c]; L=L+(['A2'] if 'A2' not in L else []); print(' '.join(l+'='+c[l] for l in L))")
+"$PY" - "$RUN/out/dev/rank_d1.json" "$RUN/out/dev/rank_used.json" <<'EOF' 2>&1 | tee "$RUN/logs/rank_used.txt"
+import json, sys
+r = json.load(open(sys.argv[1])); cap = round(2.5 * r['osc']['x9_hp_rms'], 5)
+L = [l for l in r['d1_ranking'] if l.startswith('S_r')]; mode = 'strict'
+if not L:
+    x = [w for w in r['rows'] if w['label'].startswith('S_r') and w.get('d1_why') and all(s.startswith('hp ') for s in w['d1_why']) and w.get('hp_rms') is not None and w['hp_rms'] <= cap]
+    L = [w['label'] for w in sorted(x, key=lambda w: (w['d1_lap'], -int(w['label'].split('_r')[-1])))]
+    mode = 'osc_fallback' if L else 'none'
+json.dump(dict(r, d1_ranking=L + [l for l in r['d1_ranking'] if not l.startswith('S_r')], mode=mode, hp_fallback_cap=cap), open(sys.argv[2], 'w'), indent=1, ensure_ascii=False)
+print('RANK_MODE', mode, 'hp_fallback_cap', cap, L)
+EOF
+DRV=$("$PY" -c "import json, os; r=json.load(open('$RUN/out/dev/rank_used.json')); c=dict(l.strip().split('=',1) for l in open('$RUN/out/dev/cands.txt') if '=' in l); c['A2']=os.environ['A2TS']; L=[l for l in r['d1_ranking'] if l in c]; L=L+(['A2'] if 'A2' not in L else []); print(' '.join(l+'='+c[l] for l in L))")
 echo "$DRV" | tee "$RUN/out/dev/opp_drivers.txt"
 "$PY" mzK_opp.py jobs "$RUN/out/opp/jobs_dev.json" check K9 PF,TM $DRV
 "$PY" mzK_opp.py run "$RUN/out/opp/dev_check.json" 4 3 301941,301942 "$RUN/out/opp/jobs_dev.json" > "$RUN/logs/dev_opp.log" 2>&1
-"$PY" mzK_opp.py gate "$RUN/out/opp/dev_gate.json" "$RUN/out/opp/dev_check.json" "$RUN/out/dev/rank_d1.json" 2>&1 | tee "$RUN/logs/dev_gate.txt"
+"$PY" mzK_opp.py gate "$RUN/out/opp/dev_gate.json" "$RUN/out/opp/dev_check.json" "$RUN/out/dev/rank_used.json" 2>&1 | tee "$RUN/logs/dev_gate.txt"
 TOP=$("$PY" -c "import json; g=json.load(open('$RUN/out/opp/dev_gate.json')); c=dict(l.strip().split('=',1) for l in open('$RUN/out/dev/cands.txt') if '=' in l); print(' '.join(l+'='+c[l] for l in [x for x in g['opp_pass'] if x.startswith('S_r')][:2]))")
 echo "$TOP" | tee "$RUN/out/dev/top2.txt"
 ```
@@ -261,11 +290,30 @@ echo "$TOP" | tee "$RUN/out/dev/top2.txt"
 cd "$SRC"
 "$PY" mzK_dev.py dev run "$RUN/out/dev/d2tm6.jsonl" 4 K9 D2,TM6 $TOP > "$RUN/logs/dev_d2tm6.log" 2>&1
 "$PY" mzK_select.py choose "$RUN/out/dev/choice.json" "$W4/out/dev/osc_limit.json" "$RUN/out/dev/d1.jsonl" "$RUN/out/dev/d2tm6.jsonl" 2>&1 | tee "$RUN/logs/choice.txt"
+"$PY" - "$RUN/out/dev/choice.json" "$RUN/out/dev/rank_used.json" "$RUN/out/opp/dev_gate.json" <<'EOF' 2>&1 | tee "$RUN/logs/choice_osc.txt"
+import json, sys
+c = json.load(open(sys.argv[1])); u = json.load(open(sys.argv[2])); g = json.load(open(sys.argv[3]))
+if c.get('choice') or u.get('mode') != 'osc_fallback':
+    print('CHOICE_OSC not_used', u.get('mode')); sys.exit(0)
+rows = {x['label']: x for x in c['rows']}; c['choice_osc'] = None
+for l in [x for x in g['opp_pass'] if x.startswith('S_r')]:
+    x = rows.get(l, {}); d2 = x.get('d2'); tm = x.get('tm6')
+    if not d2 or not tm: continue
+    n2, m2 = map(int, d2.split('/')); nt, mt = map(int, tm.split('/'))
+    if m2 == 8 and n2 >= 7 and mt == 6 and nt >= 5:
+        c['choice_osc'] = dict(label=l, d1_lap=x['d1_lap'], d1_clr=x['d1_clr'], hp_rms=x['hp_rms'], sign_rate=x['sign_rate'], d2=d2, d2_clr=x.get('d2_clr'),
+                               tm6=tm, tm6_clr=x.get('tm6_clr'), hp_limit=c['osc']['hp_limit'], hp_fallback_cap=u['hp_fallback_cap'],
+                               note='only D1 item failed: straight-line hp_rms above 1.5 x X9 (<= 2.5 x X9)')
+        break
+json.dump(c, open(sys.argv[1], 'w'), indent=1, ensure_ascii=False)
+print('CHOICE_OSC', json.dumps(c['choice_osc'], ensure_ascii=False))
+EOF
 "$PY" hj_dev99da.py table "$RUN/out/dev/d1.jsonl" "$RUN/out/dev/d2tm6.jsonl" --md "$RUN/out/dev/dev_table.md"
 date '+%F %T' > "$RUN/logs/dev_end.txt"
 ```
 
 - `choice.json`의 `choice`는 D2·TM6를 잰 후보(2대 관문 통과)만 될 수 있다.
+- `choice_osc`는 `rank_used.txt`의 `RANK_MODE`가 `osc_fallback`일 때만 생긴다. 같은 2대 관문과 D2·TM6 기준을 통과한 후보만 될 수 있다.
 
 ### 7. 고른 학생 기록과 결과 사본
 
@@ -274,9 +322,11 @@ cd "$SRC"
 "$PY" - "$RUN/out/dev/choice.json" "$MZK_W/dOpp" <<'EOF' 2>&1 | tee "$RUN/logs/chosen.txt"
 import hashlib, json, sys
 from pathlib import Path
-c = json.load(open(sys.argv[1])).get('choice'); d = Path(sys.argv[2])
+j = json.load(open(sys.argv[1])); d = Path(sys.argv[2])
+c = j.get('choice') or j.get('choice_osc')
 if not c:
     print('CHOICE none'); sys.exit(0)
+print('CHOSEN_FROM', 'choice' if j.get('choice') else 'choice_osc', c['label'])
 r = c['label'].split('_r')[-1]
 for p in (d / 'ts' / f'S_r{r}.ts', d / 'students' / f'S_r{r}.pt'):
     print(p, hashlib.sha256(p.read_bytes()).hexdigest())
@@ -300,7 +350,8 @@ du -sh "$D"
 - 교사 2대 점검에서 `T`가 `OPP_PASS`에 있다.
 - 회차가 3개 이상 끝났다. 회차별 수집 결과(`+opp` 포함)와 빠른 점검을 보고한다.
 - **W005b 모델 자격:** `choice.json`의 `choice`가 null이 아니다.
-  - null이어도 끝까지 보고한다.
+  - `choice`가 null이고 `choice_osc`가 있으면 **진동 대체 자격**이다. W007은 그것을 B로 판정한다. 보고 첫 요약에 "진동 대체"라고 쓴다.
+  - 둘 다 null이어도 끝까지 보고한다.
   - 그때 본선 후보는 PLAN D5(W005a2 + 근접 정지)가 된다.
 - `MANIFEST_OK`
 
@@ -322,7 +373,7 @@ du -sh "$D"
 - `t_gate.txt` 전문. 교사와 A2의 시나리오별 실패 위치를 포함한다.
 - `progress.log` 전문: 회차별 수집 결과(`+opp`별 결과 수), 손실, 빠른 점검, 회차별 벽시계
 - 최대 GPU 메모리와 RAM
-- `rank_d1.txt`, `dev_gate.txt`, `choice.txt`, `dev_table.md`, `chosen.txt`(sha256)
+- `rank_d1.txt`, `rank_used.txt`, `dev_gate.txt`, `choice.txt`, `choice_osc.txt`, `dev_table.md`, `chosen.txt`(sha256)
 - A2 대비 표:
   - 단독: D1 랩, 여유, 진동
   - 2대: 시나리오별 완주, 접촉, `n_stop`, `t_stop`
