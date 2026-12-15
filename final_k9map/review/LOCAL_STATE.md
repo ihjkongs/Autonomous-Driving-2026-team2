@@ -568,3 +568,24 @@
   - `review/closestop_gap_replay_20261216.md`에 적용 순서와 승인 시점 두 가지를 추가했다. `review/MORNING_BRIEF.md` 3·7절도 고쳤다.
 - 미변경: Jetson, `deploy/` 코드·등록(동결 파일 그대로), `k9_trial/`, `src/`, 실행 중인 W011
 - 모르는 것: W011 첫 단계 결과, 근접 정지 변경 승인 여부, 경기 시작 시각
+
+## 2026-12-16 06:46 KST — 반복 점검 27회차(노트북)
+
+- 새 연구실 보고: W011(커밋 7da8927·afb2099·2ff8c22, 보고 06:32). 06:36·06:39 `git pull`로 받음. W011b·W012·W013 보고는 아직 없다.
+- W011 검토:
+  - 교사 8종 모두 관문 16/16·PF10 2/2. 6.5 단계 교사는 Ku12v65(Ku11v65는 2대 점검 벽 3/36).
+  - DAgger 6회차(B에서 시작): 빠른 점검 6/6은 r4뿐(TM r3·r5 0/2, r6 1/2).
+  - S_r4 dev D1 10.05초(B 10.35), 2대 dev 완주 14/36·벽 4(B 16/36·벽 0). 벽 4회 모두 TM, (−10.0 ~ −10.1, 4.5), s ≈ 25.7(`none` 1, `sg3a` 1, `w5c39` 2).
+  - `STAGE_FAIL 6.5 no_dev_pick` → `DEPLOY B keep`. 판정 시드는 쓰지 않았다. 교사·학생·B 모두 서 있는 차에 0.66–1.06m/s로 닿음.
+  - 판단: 교사는 TM 벽 0이라 학생의 TM 추종 부족이다. 사다리가 중단 기준(단계 실패)에 걸려 멈췄으므로 원인을 고친 새 지시서를 냈다.
+- 한 일:
+  - 새 지시서 `orders/W011c_out_ladder_tm.md`(승인, W012 뒤, 09:00 뒤 새 단계 없음): 6.5 단계를 W011 S_r4에서 이어서 DAgger 6회차, W011 `dL65` 데이터 r1–r6 추가, `tm_share` 0.7, 모든 단계 Ku 0.12 교사만, 수집 시드 301500000 + 10000k. 통과 규칙·선택은 W011과 같다(PREV B).
+  - 새 도구 `tools/ladder_level.sh`(SHA256 8373b0ec…): `w011_ladder.sh` 사본에 환경 변수(LADDER_JSON, TEACH_DIR, SEED0, TM_SHARE, TM_W, INIT0_PT/TS/LABEL, EXTRA0)만 추가. `w011_ladder.sh`·`ladder.py`는 그대로(TOOLS_SAME 확인).
+  - W013(시작 전) 수정: W011c 보고와 W011c 비실행을 기다리고, 기반을 W011c → W011b → W011 순서로 찾는다. 교사 찾기는 기반을 고른 사다리의 `ladder_progress.txt`만 본다.
+  - PLAN.md(W011 끝, W011b 해당 없음 예상, W011c 행 추가, W013 선행 W011c), MORNING_BRIEF 덮어씀.
+- 검증(노트북, 가짜 시뮬 결과, 실제 시뮬 아님):
+  - ladder_level.sh: 모두 통과(DEPLOY D80, 6.5는 S_r4·추가 6개·tm 0.7·seed 301510000, 7.0은 W011c dL65 학생에서 시작), 7.0 판정 실패(DEPLOY D65), STOP_AFTER 지남(DEPLOY B keep). W011 실행 폴더는 바뀌지 않음.
+  - W013 기반 선택: W011c D80/D65/B, W011c 없음 → W011 B.
+  - 두 지시서 bash 블록 `bash -n` 통과, 지시서 안 mkladder.py가 시험본과 같음.
+- 미변경: Jetson, `deploy/`(동결 파일 그대로, 근접 정지 패치 미적용), `k9_trial/`, `src/`, `tools/w011_ladder.sh`·`tools/ladder.py`, W011b·W012 지시서
+- 모르는 것: W011c가 TM 코너 벽을 고칠지, W012 결과(07:30 전후 예상), 근접 정지 1.0m 승인 여부, 경기 시작 시각

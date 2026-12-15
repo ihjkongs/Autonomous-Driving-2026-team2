@@ -3,13 +3,13 @@
 | 항목 | 값 |
 |---|---|
 | 작업 ID | W013 |
-| 상태 | 승인(사용자, 2026-12-16 05:53–05:56 KST "BC 말고 강화학습(예: B나 사다리 결과 위에 잔차 SAC …)도 검토해. 새 방식은 별도 지시서·별도 폴더로 해서 기존 모델을 덮어쓰지 마. 연구실 자원이 겹치면 사다리를 먼저 끝내. 사다리와 자원이 겹치지 않으면 지시서로 내도 된다"). **W011·W011b·W012가 모두 끝난 뒤에만 시작한다** |
-| 작성 | 노트북 Claude, 2026-12-16 06:20 KST(W011 실행 중, 결과를 보기 전) |
+| 상태 | 승인(사용자, 2026-12-16 05:53–05:56 KST "BC 말고 강화학습(예: B나 사다리 결과 위에 잔차 SAC …)도 검토해. 새 방식은 별도 지시서·별도 폴더로 해서 기존 모델을 덮어쓰지 마. 연구실 자원이 겹치면 사다리를 먼저 끝내. 사다리와 자원이 겹치지 않으면 지시서로 내도 된다"). **W011·W011b·W012·W011c가 모두 끝난 뒤에만 시작한다**(06:45 수정: W011c 추가) |
+| 작성 | 노트북 Claude, 2026-12-16 06:20 KST(W011 실행 중, 결과를 보기 전). 06:45 KST 수정(W011 보고 06:32 뒤, 이 지시서 시작 전): W011c(6.5 단계 재시도 사다리)를 기다리고, 기반 모델을 W011c → W011b → W011 순서로 찾는다. 다른 것은 바꾸지 않았다 |
 | 실행 호스트 | 연구실 WSL DESKTOP-G6LDQDH |
 | 목적 | 사다리 마지막 통과 모델(없으면 B)을 고정 기반으로 두고, 그 위에 잔차 SAC(조향 ±0.12rad, 속도 −1.5…+2.0m/s)를 학습한다. 사다리 한 단계와 같은 규칙으로 판정해서 더 빠르고 판정을 통과하면 새 후보 R1이 된다. |
 | 코드 버전 | 브랜치 `research/final-k9map-20261215` 커밋 `3339450526842a6f884988427d99f4755e511958`(시뮬·SAC 코드 `hj_sac99da.py`는 패키지 원본 그대로) |
 | | 도구: 이 지시서가 들어 있는 커밋의 `final_k9map/tools/w013_sac.sh`(새, 노트북 작성), `tools/ladder.py`(W011과 같다), 시작 속도 분포 `final_k9map/rl/vprof/vprof_<교사>.npz`(새, 노트북 계산) |
-| 입력(읽기만) | 사다리 결과: `W011b_files/deploy.txt`가 있으면 W011b, 없으면 W011의 `deploy.txt`·`ladder_progress.txt`와 실행 폴더 `out/ladder/state.json` |
+| 입력(읽기만) | 사다리 결과: `W011c_files/deploy.txt`가 있으면 W011c, 그다음 W011b, 없으면 W011의 `deploy.txt`·`ladder_progress.txt`와 실행 폴더 `out/ladder/state.json` |
 | | 기반 모델 = 그 `state.json`의 `prev`(사다리 마지막 통과 모델, 없으면 B). 교사 시연 = 그 모델을 만든 교사 `W011/out/teach/lad/T_<교사>.json`(B면 W005c `out/teach/T_out.json`) |
 | | SAC 설정 틀: 패키지 `.local/hj/disposable/261207/99d/sac/A7/cfg.json`(K9 예선 A7) |
 | 학습 조합 / 노드 값 | 학습 8/4/4(K9), 속도 상한 8, 기반 출력 상한 8. 판정의 2대 시뮬 근접 정지는 `lidar`(지금 노드 값) |
@@ -62,8 +62,8 @@ grep -m1 '^| 상태 |' final_k9map/orders/W013_out_r1_residual_sac.md
 git merge-base --is-ancestor 3339450526842a6f884988427d99f4755e511958 HEAD && echo COMMIT_OK
 git diff --quiet e3c372d HEAD -- final_k9map/tools/ladder.py && echo LADDER_PY_SAME
 bash final_k9map/tools/host_guard.sh
-ls final_k9map/lab/reports/W011.md final_k9map/lab/reports/W011b.md final_k9map/lab/reports/W012.md
-for J in W011 W011b; do kill -0 "$(cat ~/projects/final_k9map_runs/$J/logs/ladder.pid 2>/dev/null)" 2>/dev/null && echo "$J RUNNING" || echo "$J NOT_RUNNING"; done
+ls final_k9map/lab/reports/W011.md final_k9map/lab/reports/W011b.md final_k9map/lab/reports/W012.md final_k9map/lab/reports/W011c.md
+for J in W011 W011b W011c; do kill -0 "$(cat ~/projects/final_k9map_runs/$J/logs/ladder.pid 2>/dev/null)" 2>/dev/null && echo "$J RUNNING" || echo "$J NOT_RUNNING"; done
 ls final_k9map/rl/vprof/
 uptime
 free -h
@@ -74,7 +74,7 @@ ps -eo pid,pcpu,etime,comm --sort=-pcpu | head -8
 
 - 상태 줄이 `승인`으로 시작해야 한다.
 - `COMMIT_OK`, `LADDER_PY_SAME`, 호스트 `[OK]`
-- **`W011.md`, `W011b.md`, `W012.md`가 모두 있고 W011·W011b가 `NOT_RUNNING`이다.** 하나라도 아니면 시작하지 않는다. 보고도 쓰지 않고 다음 `git pull`(약 10분 뒤)에 다시 확인한다.
+- **`W011.md`, `W011b.md`, `W012.md`, `W011c.md`가 모두 있고 W011·W011b·W011c가 `NOT_RUNNING`이다.** 하나라도 아니면 시작하지 않는다. 보고도 쓰지 않고 다음 `git pull`(약 10분 뒤)에 다시 확인한다.
 - `rl/vprof/`에 `vprof_Ku11v60.npz` … `vprof_Ku12v80.npz` 10개가 있다.
 - GPU 사용 중인 프로세스가 없다. 다른 작업이 CPU 2코어 이상을 계속 쓰지 않는다. `ps`는 `comm`만 쓴다.
 
@@ -95,6 +95,7 @@ bash ~/projects/Autonomous-Driving-final-k9map/final_k9map/tools/stage_job.sh W0
 export RUN=~/projects/final_k9map_runs/W013
 export W11=~/projects/final_k9map_runs/W011
 export W11B=~/projects/final_k9map_runs/W011b
+export W11C=~/projects/final_k9map_runs/W011c
 export W5C=~/projects/final_k9map_runs/W005c
 export K=~/projects/Autonomous-Driving-final-k9map/final_k9map
 export TOOLS=$K/tools
@@ -104,19 +105,19 @@ source "$RUN/pkg/k9_knowhow_pkg/files/env_pkg.sh"
 export MZK_MAP=FinalIsland_20261215_out
 mkdir -p "$RUN/out/sac" "$OUTF"
 "$PY" -c "import hj_eval_qual86 as E86, hj_env99da as V, hj_sac99da as H; print(E86.MAP, V.MAP, round(V.TL, 2), V.CL.shape, H.S98C.COMBOS['K9'])" 2>&1 | tee "$RUN/logs/env_check.txt"
-"$PY" - "$K/lab/reports/W011_files" "$K/lab/reports/W011b_files" "$W11" "$W11B" "$W5C" "$K/rl/vprof" "$RUN/out/base.json" "$RUN/out/state.json" <<'EOF' 2>&1 | tee "$RUN/logs/base.txt"
+"$PY" - "$K/lab/reports/W011_files" "$K/lab/reports/W011b_files" "$W11" "$W11B" "$W5C" "$K/rl/vprof" "$RUN/out/base.json" "$RUN/out/state.json" "$K/lab/reports/W011c_files" "$W11C" <<'EOF' 2>&1 | tee "$RUN/logs/base.txt"
 import json, sys
 from pathlib import Path
-F11, F11b, W11, W11b, W5C, VP, outb, outs = sys.argv[1:9]
+F11, F11b, W11, W11b, W5C, VP, outb, outs, F11c, W11c = sys.argv[1:11]
 src = None
-for F, W in ((F11b, W11b), (F11, W11)):
+for F, W in ((F11c, W11c), (F11b, W11b), (F11, W11)):
     if (Path(F) / 'deploy.txt').is_file() and (Path(W) / 'out/ladder/state.json').is_file(): src = (F, W); break
-if src is None: raise SystemExit('[STOP] no ladder deploy.txt + state.json (W011b, W011)')
+if src is None: raise SystemExit('[STOP] no ladder deploy.txt + state.json (W011c, W011b, W011)')
 st = json.load(open(Path(src[1]) / 'out/ladder/state.json')); p = st['prev']; tch = None
 if p['level'] is None:
     tch = 'W005c'; tj = str(Path(W5C) / 'out/teach/T_out.json'); vp = str(Path(VP) / 'vprof_Ku12v60.npz')
 else:
-    for F in (F11b, F11):
+    for F in (src[0],):
         f = Path(F) / 'ladder_progress.txt'
         if not f.is_file(): continue
         for l in f.read_text().splitlines():
@@ -152,7 +153,7 @@ sha256sum "$RTS" "$("$PY" -c "import json; print(json.load(open('$RUN/out/base.j
 FinalIsland_20261215_out FinalIsland_20261215_out 50.9 (340, 2) (8.0, 4.0, 4.0)
 ```
 
-- `base.txt`는 `BASE <모델> level <단계> d1_lap <랩> teacher <교사> ref B from <W011b_files 또는 W011_files>` 한 줄이어야 한다. `[STOP]`이면 멈추고 보고한다.
+- `base.txt`는 `BASE <모델> level <단계> d1_lap <랩> teacher <교사> ref B from <W011c_files, W011b_files 또는 W011_files>` 한 줄이어야 한다. W011c가 돌았으면 `from W011c_files`다. `[STOP]`이면 멈추고 보고한다.
 - `cfg.txt` 기대 출력(노트북에서 같은 코드로 확인, 06:22 KST):
 
 ```text
@@ -223,6 +224,6 @@ du -sh "$OUTF"
 
 ## 하지 않는 것
 
-- 사다리(W011·W011b) 실행 폴더와 사본 수정(읽기만 한다), 기존 모델 파일 덮어쓰기
+- 사다리(W011·W011b·W011c) 실행 폴더와 사본 수정(읽기만 한다), 기존 모델 파일 덮어쓰기
 - 결과를 보고 SAC 설정, 학습 시간, 후보, 시드, 판정 규칙을 바꾸는 것
 - `hj_sac99da.py`·`hj_env99da.py`·`tools/ladder.py` 수정, `deploy/` 수정, 실차 설정 변경, 패키지 설치, 다른 프로세스 종료
