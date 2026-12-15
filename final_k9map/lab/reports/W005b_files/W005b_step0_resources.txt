@@ -1,0 +1,97 @@
+2026-12-16 00:53:58 KST
+Already up to date.
+COMMIT_OK
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+{
+ "name": "T_out = vm03_fdec00.8_facc1.5_varKu11 (teacher_rule_not_met: most completions, clearance >= 3 cm, PF lap)",
+ "combo": "K9",
+ "tp": {
+  "gamma": 1.0,
+  "fdec": 1.0666666666666667,
+  "tpv": 0.05,
+  "Lp": 1.0,
+  "ff_acc": 1.0,
+  "lag_adapt": "tpv",
+  "steer_margin": 1.0,
+  "Th": 0.25,
+  "ff_win": 0.15,
+  "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+  "ffw_v": 0.2,
+  "facc": 1.5,
+  "vmax": 8.0,
+  "smooth_v": 0.0,
+  "smooth_v0": 4.0,
+  "plan_plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.11
+  }
+ }
+}{
+ "source": "/home/jiwonmoon/projects/final_k9map_runs/W004b/out/dev/base_d1.jsonl",
+ "label": "X9",
+ "x9_hp_rms": 0.0402,
+ "x9_sign_rate": 7.138,
+ "hp_limit": 0.0603,
+ "sign_limit": 10.707,
+ "x9_d1": "3/3",
+ "x9_lap": 14.73
+}{
+ "stage": "fallback_no_cands",
+ "choice": null,
+ "note": "mzK_select.py cands printed NONE (no round >= 3 completed its quick dev). Per W005a2 step 4: D1 only on the last 2 rounds (S_r9, S_r10); D1_RANKING [] so D2/TM6 skipped; final choice null. Written by the lab, not by mzK_select.",
+ "d1_file": "out/dev/d1.jsonl",
+ "rank_file": "out/dev/rank_d1.json",
+ "cands_fallback": [
+  "S_r9",
+  "S_r10"
+ ]
+}2026-12-16 00:43 [mzK/dOut] [r7] collected 60 eps (driver S_r6.ts, beta 0.0) rows 35703 outcomes {'TM:collision': 17, 'PF:complete': 9, 'PF:collision': 19, 'TM:complete': 15} (86s)
+2026-12-16 00:44 [mzK/dOut] [r7] trained loss 0.0177 rows 290475 sha e36a780f2cc9 (121s)
+2026-12-16 00:44 [mzK/dOut] [r7] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 5.3cm PC/L8.0:0/2 Nones 4.3cm
+2026-12-16 00:46 [mzK/dOut] [r8] collected 60 eps (driver S_r7.ts, beta 0.0) rows 37906 outcomes {'TM:collision': 13, 'PF:collision': 22, 'TM:complete': 15, 'PF:complete': 10} (89s)
+2026-12-16 00:46 [mzK/dOut] [r8] trained loss 0.0168 rows 328381 sha e7b1291e1a96 (123s)
+2026-12-16 00:46 [mzK/dOut] [r8] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 3.9cm PC/L8.0:0/2 Nones 0.4cm
+2026-12-16 00:48 [mzK/dOut] [r9] collected 60 eps (driver S_r8.ts, beta 0.0) rows 41377 outcomes {'PF:collision': 17, 'TM:complete': 16, 'PF:complete': 12, 'TM:collision': 15} (97s)
+2026-12-16 00:48 [mzK/dOut] [r9] trained loss 0.0164 rows 369758 sha 820bb532fad2 (132s)
+2026-12-16 00:49 [mzK/dOut] [r9] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:2/2 9.65s 5.3cm PC/L8.0:0/2 Nones 0.0cm
+2026-12-16 00:50 [mzK/dOut] [r10] collected 60 eps (driver S_r9.ts, beta 0.0) rows 37531 outcomes {'PF:complete': 13, 'TM:complete': 12, 'TM:collision': 16, 'PF:collision': 19} (91s)
+2026-12-16 00:51 [mzK/dOut] [r10] trained loss 0.0163 rows 407289 sha 854f7cbb12c4 (128s)
+2026-12-16 00:51 [mzK/dOut] [r10] devq(301801,301802, 3 laps): PF/L8.0:0/2 Nones 0.0cm TM/L8.0:0/2 Nones 0.0cm PC/L8.0:0/2 Nones 0.0cm
+/tmp/claude-1000/s/069323571698/scratchpad/w005b/b00.sh: line 11: kill: (348855) - No such process
+ 00:53:59 up 1 day, 12:27,  1 user,  load average: 0.53, 1.61, 1.95
+12
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.2Gi        25Gi        16Mi       4.0Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   18G  938G   2% /
+C:\             465G  359G  107G  78% /mnt/c
+Wed Dec 16 00:53:59 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 2070        On  |   00000000:01:00.0 Off |                  N/A |
+| 29%   31C    P8             20W /  225W |    1738MiB /   8192MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A              35      G   /Xwayland                             N/A      |
++-----------------------------------------------------------------------------------------+
+    PID %CPU     ELAPSED CMD
+ 337137  2.3    01:21:27 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 287592  1.4    05:24:57 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node --dns-result-order=ipv4first /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=extensionHost --transformURIs --useHostProxy=false
+ 337544  0.3    01:21:11 /home/jiwonmoon/.vscode-server/extensions/anthropic.claude-code-2.1.347-linux-x64/resources/native-binary/claude --output-format stream-json --verbose --input-format stream-json --max-thinking-tokens=31999 --permission-prompt-tool=stdio --resume=32ae0454-991f-4743-9741-a7393b35a475 --setting-sources=user,project,local --include-partial-messages --debug --debug-to-stderr --enable-auth-status --no-chrome --replay-user-messages
+ 348931  0.2       25:37 ugrep -G --ignore-files --hidden -I --encoding=UTF-8 --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.hg --exclude-dir=.bzr --exclude-dir=.jj --exclude-dir=.sl -J1 -E --line-buffered devq|Traceback|Error|error|STOP|stop|disk|OOM|Killed
+ 185936  0.1    14:38:57 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/server-main.js --connection-token=Vp7pX5uLaOmZSaihcwjoYcnJniPnc48e8ZibjPWoTP4 --accept-server-license-terms --agent-host-bridge-port=43881 --agent-host-bridge-host=127.0.0.1 --start-server --enable-remote-auto-shutdown --socket-path=/tmp/code-c70c12d1-0471-4d31-9cc1-63df434ebe58
+ 186111  0.0    14:38:55 /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/node /home/jiwonmoon/.vscode/cli/servers/Stable-c4453f8ea430795f941c1b2ff6c9321135a74a02/server/out/bootstrap-fork --type=ptyHost --logsPath /home/jiwonmoon/.vscode-server/data/logs/20261215T101501
+    646  0.0  1-12:16:58 ./code tunnel --name team2-lab-wsl

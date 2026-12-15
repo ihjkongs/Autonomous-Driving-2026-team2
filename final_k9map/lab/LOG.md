@@ -147,3 +147,14 @@
 - **5단계:** `CHOICE none`, `MANIFEST_OK`, 698MB(데이터 132MB)
 - **판정:** 중단 기준에는 해당하지 않는다. 모델 자격은 미충족(choice null)이다. 지시서에 따라 W005b로 넘어간다.
 - 보고: `reports/W005a2.md`
+
+## 2026-12-16 00:53–00:55 — W005b 중단(커밋 `db6a0d4`, 실행 폴더 `~/projects/final_k9map_runs/W005b`)
+
+- 지시서는 00:40 개정판(`choice_osc`)을 썼다. 시작 직전에 pull했다(HEAD `9bf4006`).
+- **0단계(00:53:58):** 조건을 모두 충족했다.
+- **1단계:** stage `[OK]`, overlay 20
+- **2단계:** `env_check.txt`가 기대와 같다.
+  - A2 선택 결과는 `[STOP] no W005a2 student`다. 네 가지 규칙(choice, rank_d1, 진동 대체, cands.txt)이 모두 비었다.
+- 지시서 문구("A2PT·A2TS가 없으면 멈추고 보고")대로 멈췄다. 시뮬·학습은 없다. 실행 폴더는 `MANIFEST_OK`, 516MB
+- 사용자 지시에 따라 W007은 시작하지 않는다. 노트북 지시서를 10분 간격으로 기다린다.
+- 보고: `reports/W005b.md`
