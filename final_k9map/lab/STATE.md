@@ -8,8 +8,8 @@
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
 | 실행 중 작업 | 없음. W011 06:27 종료(`STAGE_FAIL 6.5 no_dev_pick`, `DEPLOY B keep`). 10분 간격 `git pull`로 새 승인 지시서 대기(최대 3시간). STOP 파일 없음 |
-| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:52). `final_k9map_runs` 약 7.1GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`(커밋 `3339450`), 모두 MANIFEST_OK, 합계 약 7.1GB |
+| 저장공간 | C:(VHDX 볼륨) 여유 102G(df, 05:52). `final_k9map_runs` 7.6GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`(커밋 `3339450`), 모두 MANIFEST_OK, 합계 7.6GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
