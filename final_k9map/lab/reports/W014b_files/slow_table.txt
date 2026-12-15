@@ -1,0 +1,258 @@
+label | done/n | contact (standing) | v>2.0 / v<=2.0 at contact | wall | stall | error | false_stop(none) | false_slow(none) | lap_none | n_slow | t_slow s
+B@a10g05 | 18/56 | 37 (36) | 27 / 10 | 1 | 0 | 0 | 0 | 0 | 10.47 | 291 | 79.4
+B@ab1g05 | 18/56 | 37 (36) | 20 / 17 | 1 | 0 | 0 | 0 | 0 | 10.47 | 211 | 113.6
+B@ab3d15g05 | 19/56 | 37 (36) | 18 / 19 | 0 | 0 | 0 | 0 | 0 | 10.47 | 312 | 385.4
+B@ab3g05 | 18/56 | 37 (36) | 20 / 17 | 1 | 0 | 0 | 0 | 0 | 10.47 | 281 | 120.3
+B@ab3g10 | 19/56 | 36 (35) | 20 / 16 | 1 | 0 | 0 | 0 | 0 | 10.47 | 294 | 130.0
+B@g05 | 17/56 | 38 (36) | 30 / 8 | 1 | 0 | 0 | 0 | 0 | 10.47 | 0 | 0.0
+CHECK B@a10g05 ok
+CHECK B@ab1g05 ok
+CHECK B@ab3d15g05 ok
+CHECK B@ab3g05 ok
+CHECK B@ab3g10 ok
+SLOW_BEST B B@ab3g10 standing 35 contact 36 (g05 standing 36 contact 38)
+
+scenario x label: done/n contact n_slow
+scen | B@a10g05 | B@ab1g05 | B@ab3d15g05 | B@ab3g05 | B@ab3g10 | B@g05
+none | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0 | 4/4 0 0
+opp5 | 3/4 0 34 | 3/4 0 20 | 4/4 0 44 | 3/4 0 41 | 3/4 0 41 | 3/4 0 0
+slow2 | 3/4 1 45 | 3/4 1 38 | 3/4 1 54 | 3/4 1 39 | 3/4 1 40 | 2/4 2 0
+slow3 | 4/4 0 83 | 4/4 0 55 | 4/4 0 77 | 4/4 0 67 | 4/4 0 67 | 4/4 0 0
+slow4 | 4/4 0 92 | 4/4 0 62 | 4/4 0 101 | 4/4 0 98 | 4/4 0 98 | 4/4 0 0
+w2cex | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w2s27 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w2str | 0/4 4 5 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w3c15 | 0/4 4 3 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w5c21 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w5c39 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w5cex | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+w5hp | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 1/4 3 16 | 0/4 4 0
+w5str | 0/4 4 5 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 4 | 0/4 4 0
+
+FAIL PF|B@a10g05|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@a10g05|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@a10g05|w2s27 301951 collision_car s 27.0 v 3.02 gap 0.5 n_slow 1
+FAIL PF|B@a10g05|w2s27 301952 collision_car s 26.95 v 2.9 gap 0.55 n_slow 1
+FAIL PF|B@a10g05|w2str 301951 collision_car s 5.92 v 1.72 gap 0.63 n_slow 2
+FAIL PF|B@a10g05|w2str 301952 collision_car s 5.94 v 3.02 gap 0.61 n_slow 1
+FAIL PF|B@a10g05|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow 1
+FAIL PF|B@a10g05|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow 1
+FAIL PF|B@a10g05|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow 1
+FAIL PF|B@a10g05|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow 1
+FAIL PF|B@a10g05|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow 1
+FAIL PF|B@a10g05|w5c39 301952 collision_car s 38.41 v 1.49 gap 0.59 n_slow 1
+FAIL PF|B@a10g05|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@a10g05|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@a10g05|w5hp 301951 collision_car s 42.92 v 1.05 gap 0.63 n_slow 1
+FAIL PF|B@a10g05|w5hp 301952 collision_car s 42.93 v 0.96 gap 0.62 n_slow 1
+FAIL PF|B@a10g05|w5str 301951 collision_car s 5.92 v 1.72 gap 0.63 n_slow 2
+FAIL PF|B@a10g05|w5str 301952 collision_car s 5.94 v 3.02 gap 0.61 n_slow 1
+FAIL PF|B@ab1g05|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab1g05|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab1g05|w2s27 301951 collision_car s 26.94 v 1.14 gap 0.56 n_slow 1
+FAIL PF|B@ab1g05|w2s27 301952 collision_car s 26.95 v 1.74 gap 0.55 n_slow 1
+FAIL PF|B@ab1g05|w2str 301951 collision_car s 5.94 v 1.2 gap 0.61 n_slow 1
+FAIL PF|B@ab1g05|w2str 301952 collision_car s 5.94 v 1.21 gap 0.62 n_slow 1
+FAIL PF|B@ab1g05|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow 1
+FAIL PF|B@ab1g05|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow 1
+FAIL PF|B@ab1g05|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow 1
+FAIL PF|B@ab1g05|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow 1
+FAIL PF|B@ab1g05|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow 1
+FAIL PF|B@ab1g05|w5c39 301952 collision_car s 38.41 v 1.49 gap 0.59 n_slow 1
+FAIL PF|B@ab1g05|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab1g05|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab1g05|w5hp 301951 collision_car s 42.92 v 1.01 gap 0.63 n_slow 1
+FAIL PF|B@ab1g05|w5hp 301952 collision_car s 42.93 v 0.92 gap 0.62 n_slow 1
+FAIL PF|B@ab1g05|w5str 301951 collision_car s 5.94 v 1.2 gap 0.61 n_slow 1
+FAIL PF|B@ab1g05|w5str 301952 collision_car s 5.94 v 1.21 gap 0.62 n_slow 1
+FAIL PF|B@ab3d15g05|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3d15g05|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3d15g05|w2s27 301951 collision_car s 26.94 v 1.1 gap 0.56 n_slow 1
+FAIL PF|B@ab3d15g05|w2s27 301952 collision_car s 26.95 v 1.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3d15g05|w2str 301951 collision_car s 6.46 v 1.44 gap 0.31 n_slow 1
+FAIL PF|B@ab3d15g05|w2str 301952 collision_car s 6.48 v 1.32 gap 0.31 n_slow 1
+FAIL PF|B@ab3d15g05|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow 1
+FAIL PF|B@ab3d15g05|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3d15g05|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow 1
+FAIL PF|B@ab3d15g05|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow 1
+FAIL PF|B@ab3d15g05|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow 1
+FAIL PF|B@ab3d15g05|w5c39 301952 collision_car s 38.41 v 1.49 gap 0.59 n_slow 1
+FAIL PF|B@ab3d15g05|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3d15g05|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3d15g05|w5hp 301951 collision_car s 42.92 v 1.01 gap 0.63 n_slow 1
+FAIL PF|B@ab3d15g05|w5hp 301952 collision_car s 42.93 v 0.92 gap 0.62 n_slow 1
+FAIL PF|B@ab3d15g05|w5str 301951 collision_car s 6.46 v 1.44 gap 0.31 n_slow 1
+FAIL PF|B@ab3d15g05|w5str 301952 collision_car s 6.48 v 1.32 gap 0.31 n_slow 1
+FAIL PF|B@ab3g05|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3g05|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3g05|w2s27 301951 collision_car s 26.94 v 1.14 gap 0.56 n_slow 1
+FAIL PF|B@ab3g05|w2s27 301952 collision_car s 26.95 v 1.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3g05|w2str 301951 collision_car s 5.94 v 1.2 gap 0.61 n_slow 1
+FAIL PF|B@ab3g05|w2str 301952 collision_car s 5.94 v 1.21 gap 0.62 n_slow 1
+FAIL PF|B@ab3g05|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow 1
+FAIL PF|B@ab3g05|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3g05|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow 1
+FAIL PF|B@ab3g05|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow 1
+FAIL PF|B@ab3g05|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow 1
+FAIL PF|B@ab3g05|w5c39 301952 collision_car s 38.41 v 1.49 gap 0.59 n_slow 1
+FAIL PF|B@ab3g05|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3g05|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3g05|w5hp 301951 collision_car s 42.92 v 1.01 gap 0.63 n_slow 1
+FAIL PF|B@ab3g05|w5hp 301952 collision_car s 42.93 v 0.92 gap 0.62 n_slow 1
+FAIL PF|B@ab3g05|w5str 301951 collision_car s 5.94 v 1.2 gap 0.61 n_slow 1
+FAIL PF|B@ab3g05|w5str 301952 collision_car s 5.94 v 1.21 gap 0.62 n_slow 1
+FAIL PF|B@ab3g10|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3g10|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3g10|w2s27 301951 collision_car s 26.93 v 1.08 gap 0.57 n_slow 1
+FAIL PF|B@ab3g10|w2s27 301952 collision_car s 26.95 v 1.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3g10|w2str 301951 collision_car s 5.92 v 0.5 gap 0.63 n_slow 1
+FAIL PF|B@ab3g10|w2str 301952 collision_car s 5.93 v 0.45 gap 0.62 n_slow 1
+FAIL PF|B@ab3g10|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow 1
+FAIL PF|B@ab3g10|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow 1
+FAIL PF|B@ab3g10|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow 1
+FAIL PF|B@ab3g10|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow 1
+FAIL PF|B@ab3g10|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow 1
+FAIL PF|B@ab3g10|w5c39 301952 collision_car s 38.41 v 1.49 gap 0.59 n_slow 1
+FAIL PF|B@ab3g10|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow 1
+FAIL PF|B@ab3g10|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow 1
+FAIL PF|B@ab3g10|w5hp 301951 collision_car s 42.92 v 0.35 gap 0.63 n_slow 1
+FAIL PF|B@ab3g10|w5hp 301952 collision_car s 42.92 v 0.11 gap 0.63 n_slow 1
+FAIL PF|B@ab3g10|w5str 301951 collision_car s 5.92 v 0.5 gap 0.63 n_slow 1
+FAIL PF|B@ab3g10|w5str 301952 collision_car s 5.93 v 0.45 gap 0.62 n_slow 1
+FAIL PF|B@g05|w2cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow None
+FAIL PF|B@g05|w2cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow None
+FAIL PF|B@g05|w2s27 301951 collision_car s 27.0 v 3.02 gap 0.5 n_slow None
+FAIL PF|B@g05|w2s27 301952 collision_car s 26.95 v 2.9 gap 0.55 n_slow None
+FAIL PF|B@g05|w2str 301951 collision_car s 5.94 v 2.71 gap 0.62 n_slow None
+FAIL PF|B@g05|w2str 301952 collision_car s 5.94 v 3.02 gap 0.61 n_slow None
+FAIL PF|B@g05|w3c15 301951 collision_car s 14.64 v 4.72 gap 0.56 n_slow None
+FAIL PF|B@g05|w3c15 301952 collision_car s 14.65 v 4.74 gap 0.55 n_slow None
+FAIL PF|B@g05|w5c21 301951 collision_car s 21.1 v 4.65 gap 0.55 n_slow None
+FAIL PF|B@g05|w5c21 301952 collision_car s 21.09 v 4.59 gap 0.56 n_slow None
+FAIL PF|B@g05|w5c39 301951 collision_car s 38.4 v 1.53 gap 0.6 n_slow None
+FAIL PF|B@g05|w5c39 301952 collision_car s 38.41 v 1.51 gap 0.59 n_slow None
+FAIL PF|B@g05|w5cex 301951 collision_car s 10.01 v 4.42 gap 0.51 n_slow None
+FAIL PF|B@g05|w5cex 301952 collision_car s 10.02 v 4.46 gap 0.5 n_slow None
+FAIL PF|B@g05|w5hp 301951 collision_car s 42.92 v 1.77 gap 0.63 n_slow None
+FAIL PF|B@g05|w5hp 301952 collision_car s 42.94 v 1.82 gap 0.61 n_slow None
+FAIL PF|B@g05|w5str 301951 collision_car s 5.94 v 2.71 gap 0.62 n_slow None
+FAIL PF|B@g05|w5str 301952 collision_car s 5.94 v 3.02 gap 0.61 n_slow None
+FAIL TM|B@a10g05|opp5 301952 collision s 16.69 v 0.0 gap 2.63 n_slow 0
+FAIL TM|B@a10g05|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow 1
+FAIL TM|B@a10g05|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@a10g05|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@a10g05|w2s27 301951 collision_car s 26.99 v 4.21 gap 0.51 n_slow 1
+FAIL TM|B@a10g05|w2s27 301952 collision_car s 26.94 v 3.44 gap 0.56 n_slow 1
+FAIL TM|B@a10g05|w2str 301951 collision_car s 5.99 v 3.72 gap 0.59 n_slow 1
+FAIL TM|B@a10g05|w2str 301952 collision_car s 5.95 v 2.7 gap 0.61 n_slow 1
+FAIL TM|B@a10g05|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow 0
+FAIL TM|B@a10g05|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow 1
+FAIL TM|B@a10g05|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow 1
+FAIL TM|B@a10g05|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow 1
+FAIL TM|B@a10g05|w5c39 301951 collision_car s 38.44 v 1.91 gap 0.57 n_slow 1
+FAIL TM|B@a10g05|w5c39 301952 collision_car s 38.41 v 1.09 gap 0.6 n_slow 1
+FAIL TM|B@a10g05|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@a10g05|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@a10g05|w5hp 301951 collision_car s 42.94 v 1.32 gap 0.6 n_slow 1
+FAIL TM|B@a10g05|w5hp 301952 collision_car s 42.92 v 0.87 gap 0.61 n_slow 1
+FAIL TM|B@a10g05|w5str 301951 collision_car s 5.99 v 3.72 gap 0.59 n_slow 1
+FAIL TM|B@a10g05|w5str 301952 collision_car s 5.95 v 2.7 gap 0.61 n_slow 1
+FAIL TM|B@ab1g05|opp5 301952 collision s 16.69 v 0.0 gap 2.63 n_slow 0
+FAIL TM|B@ab1g05|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow 1
+FAIL TM|B@ab1g05|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab1g05|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab1g05|w2s27 301951 collision_car s 26.93 v 3.97 gap 0.57 n_slow 1
+FAIL TM|B@ab1g05|w2s27 301952 collision_car s 26.93 v 1.93 gap 0.57 n_slow 1
+FAIL TM|B@ab1g05|w2str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab1g05|w2str 301952 collision_car s 6.55 v 1.21 gap 0.31 n_slow 1
+FAIL TM|B@ab1g05|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow 1
+FAIL TM|B@ab1g05|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow 1
+FAIL TM|B@ab1g05|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow 1
+FAIL TM|B@ab1g05|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow 1
+FAIL TM|B@ab1g05|w5c39 301951 collision_car s 38.44 v 1.91 gap 0.57 n_slow 1
+FAIL TM|B@ab1g05|w5c39 301952 collision_car s 38.41 v 1.09 gap 0.6 n_slow 1
+FAIL TM|B@ab1g05|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab1g05|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab1g05|w5hp 301951 collision_car s 42.94 v 1.32 gap 0.6 n_slow 1
+FAIL TM|B@ab1g05|w5hp 301952 collision_car s 42.92 v 0.87 gap 0.61 n_slow 1
+FAIL TM|B@ab1g05|w5str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab1g05|w5str 301952 collision_car s 6.55 v 1.21 gap 0.31 n_slow 1
+FAIL TM|B@ab3d15g05|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow 1
+FAIL TM|B@ab3d15g05|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3d15g05|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3d15g05|w2s27 301951 collision_car s 26.93 v 3.97 gap 0.57 n_slow 1
+FAIL TM|B@ab3d15g05|w2s27 301952 collision_car s 26.93 v 1.93 gap 0.57 n_slow 1
+FAIL TM|B@ab3d15g05|w2str 301951 collision_car s 6.46 v 1.14 gap 0.3 n_slow 1
+FAIL TM|B@ab3d15g05|w2str 301952 collision_car s 6.59 v 1.14 gap 0.33 n_slow 1
+FAIL TM|B@ab3d15g05|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow 1
+FAIL TM|B@ab3d15g05|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow 1
+FAIL TM|B@ab3d15g05|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow 1
+FAIL TM|B@ab3d15g05|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow 1
+FAIL TM|B@ab3d15g05|w5c39 301951 collision_car s 38.44 v 1.91 gap 0.57 n_slow 1
+FAIL TM|B@ab3d15g05|w5c39 301952 collision_car s 38.41 v 1.09 gap 0.6 n_slow 1
+FAIL TM|B@ab3d15g05|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3d15g05|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3d15g05|w5hp 301951 collision_car s 42.94 v 1.32 gap 0.6 n_slow 1
+FAIL TM|B@ab3d15g05|w5hp 301952 collision_car s 42.92 v 0.87 gap 0.61 n_slow 1
+FAIL TM|B@ab3d15g05|w5str 301951 collision_car s 6.46 v 1.14 gap 0.3 n_slow 1
+FAIL TM|B@ab3d15g05|w5str 301952 collision_car s 6.59 v 1.14 gap 0.33 n_slow 1
+FAIL TM|B@ab3g05|opp5 301952 collision s 16.69 v 0.0 gap 2.63 n_slow 1
+FAIL TM|B@ab3g05|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow 1
+FAIL TM|B@ab3g05|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3g05|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3g05|w2s27 301951 collision_car s 26.93 v 3.97 gap 0.57 n_slow 1
+FAIL TM|B@ab3g05|w2s27 301952 collision_car s 26.93 v 1.93 gap 0.57 n_slow 1
+FAIL TM|B@ab3g05|w2str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab3g05|w2str 301952 collision_car s 6.55 v 1.21 gap 0.31 n_slow 1
+FAIL TM|B@ab3g05|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow 1
+FAIL TM|B@ab3g05|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow 1
+FAIL TM|B@ab3g05|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow 1
+FAIL TM|B@ab3g05|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow 1
+FAIL TM|B@ab3g05|w5c39 301951 collision_car s 38.44 v 1.91 gap 0.57 n_slow 1
+FAIL TM|B@ab3g05|w5c39 301952 collision_car s 38.41 v 1.09 gap 0.6 n_slow 1
+FAIL TM|B@ab3g05|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3g05|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3g05|w5hp 301951 collision_car s 42.94 v 1.32 gap 0.6 n_slow 1
+FAIL TM|B@ab3g05|w5hp 301952 collision_car s 42.92 v 0.87 gap 0.61 n_slow 1
+FAIL TM|B@ab3g05|w5str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab3g05|w5str 301952 collision_car s 6.55 v 1.21 gap 0.31 n_slow 1
+FAIL TM|B@ab3g10|opp5 301952 collision s 16.69 v 0.0 gap 2.63 n_slow 1
+FAIL TM|B@ab3g10|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow 1
+FAIL TM|B@ab3g10|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3g10|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3g10|w2s27 301951 collision_car s 26.93 v 3.97 gap 0.57 n_slow 1
+FAIL TM|B@ab3g10|w2s27 301952 collision_car s 26.93 v 1.93 gap 0.57 n_slow 1
+FAIL TM|B@ab3g10|w2str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab3g10|w2str 301952 collision_car s 6.57 v 1.44 gap 0.32 n_slow 1
+FAIL TM|B@ab3g10|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow 1
+FAIL TM|B@ab3g10|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow 1
+FAIL TM|B@ab3g10|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow 1
+FAIL TM|B@ab3g10|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow 1
+FAIL TM|B@ab3g10|w5c39 301951 collision_car s 38.44 v 1.91 gap 0.57 n_slow 1
+FAIL TM|B@ab3g10|w5c39 301952 collision_car s 38.4 v 0.98 gap 0.61 n_slow 1
+FAIL TM|B@ab3g10|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow 1
+FAIL TM|B@ab3g10|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow 1
+FAIL TM|B@ab3g10|w5hp 301951 collision_car s 42.93 v 1.15 gap 0.61 n_slow 1
+FAIL TM|B@ab3g10|w5str 301951 collision_car s 5.93 v 2.43 gap 0.63 n_slow 1
+FAIL TM|B@ab3g10|w5str 301952 collision_car s 6.57 v 1.44 gap 0.32 n_slow 1
+FAIL TM|B@g05|opp5 301952 collision s 16.69 v 0.0 gap 2.63 n_slow None
+FAIL TM|B@g05|slow2 301951 collision_car s 24.56 v 3.25 gap 0.6 n_slow None
+FAIL TM|B@g05|slow2 301952 collision_car s 24.49 v 3.73 gap 0.56 n_slow None
+FAIL TM|B@g05|w2cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow None
+FAIL TM|B@g05|w2cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow None
+FAIL TM|B@g05|w2s27 301951 collision_car s 26.99 v 4.21 gap 0.51 n_slow None
+FAIL TM|B@g05|w2s27 301952 collision_car s 26.94 v 3.44 gap 0.56 n_slow None
+FAIL TM|B@g05|w2str 301951 collision_car s 5.99 v 3.72 gap 0.59 n_slow None
+FAIL TM|B@g05|w2str 301952 collision_car s 5.95 v 2.7 gap 0.61 n_slow None
+FAIL TM|B@g05|w3c15 301951 collision_car s 14.71 v 4.96 gap 0.49 n_slow None
+FAIL TM|B@g05|w3c15 301952 collision_car s 14.68 v 4.46 gap 0.52 n_slow None
+FAIL TM|B@g05|w5c21 301951 collision_car s 21.09 v 4.91 gap 0.56 n_slow None
+FAIL TM|B@g05|w5c21 301952 collision_car s 21.1 v 4.06 gap 0.53 n_slow None
+FAIL TM|B@g05|w5c39 301951 collision_car s 38.44 v 1.92 gap 0.57 n_slow None
+FAIL TM|B@g05|w5c39 301952 collision_car s 38.42 v 1.17 gap 0.58 n_slow None
+FAIL TM|B@g05|w5cex 301951 collision_car s 10.03 v 5.16 gap 0.47 n_slow None
+FAIL TM|B@g05|w5cex 301952 collision_car s 9.99 v 4.66 gap 0.51 n_slow None
+FAIL TM|B@g05|w5hp 301951 collision_car s 42.92 v 2.0 gap 0.62 n_slow None
+FAIL TM|B@g05|w5hp 301952 collision_car s 42.94 v 1.73 gap 0.61 n_slow None
+FAIL TM|B@g05|w5str 301951 collision_car s 5.99 v 3.72 gap 0.59 n_slow None
+FAIL TM|B@g05|w5str 301952 collision_car s 5.95 v 2.7 gap 0.61 n_slow None

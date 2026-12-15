@@ -307,4 +307,8 @@
 - **0단계(08:44:32):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, `W014.md`·`W011d.md` 있음, `W011D_NOT_RUNNING`, W014 `res_all.json` 있음, B sha 일치, GPU 계산 프로세스 0)
 - **1–2단계(08:44:40–08:45:03):** stage `[OK]`, overlay 23. `env_check.txt`는 W014와 같고 끝에 `'arcs_extra': (), 'corr_k': 0.0, 'iso_sides': 2`만 더해짐. `jobs_slow.txt` 기대와 같음(168 jobs, 6변형). 작동 확인 2줄, Traceback 0
 - **3단계:** 08:45 시작(`ab3g05` → `ab1g05` → `g05` → `ab3d15g05` → `ab3g10` → `a10g05`)
+- **3단계(08:45:17–08:54:09):** 336회, Traceback·`outcome: error` 0
+- **4단계(08:54:24–08:54:28):** `SLOW_BEST B B@ab3g10 standing 35 contact 36`, `REPRO_W014 g05/a10g05 same 56 56`. 거짓 감속·거짓 정지 0
+- **5단계(08:54:35):** `MANIFEST_OK`. 사본 명령이 W014와 같은 `KeyError` → `res_all.json`만 빼고 다시 실행(보고에 적음). 사본 380KB
+- 판정 시드 안 씀. 보고: `reports/W014b.md`. 다음 W013(선행 조건 확인)
 

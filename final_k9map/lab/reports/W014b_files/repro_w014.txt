@@ -1,0 +1,2 @@
+REPRO_W014 g05 same 56 56 [] []
+REPRO_W014 a10g05 same 56 56 [] []

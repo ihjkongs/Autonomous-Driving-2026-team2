@@ -1,0 +1,28 @@
+2026-12-16 08:44:32 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 07:3x KST "서 있는 차 접촉을 근본적으로 고치는 작업을 W013(잔차 SAC)보다 먼저 해 … 배포 코드 변경과 Jetson 적용은 결과를 보고 내가 따로 승인한다" + 05:53–05:56 KST "자원이 겹치면 사다리를 먼저 끝내"). **W011d가 끝난 뒤(`W011d.md`가 있고 W011d가 돌지 않을 때)에만 시작한다. W013은 이 보고를 기다린다** |
+COMMIT_OK
+SIM_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W011d.md
+final_k9map/lab/reports/W014.md
+W011D_NOT_RUNNING
+/home/jiwonmoon/projects/final_k9map_runs/W014/out/opp/res_all.json
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+ 08:44:32 up 1 day, 20:18,  1 user,  load average: 0.33, 2.26, 2.77
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        25Gi       303Mi       4.6Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  931G   3% /
+C:\             465G  367G   98G  79% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1723 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 337137  2.1    09:12:01 MainThread
+ 337544  0.2    09:11:45 claude
+ 185936  0.1    22:29:31 MainThread
+ 186111  0.0    22:29:28 MainThread
+    646  0.0  1-20:07:31 code
+ 186067  0.0    22:29:29 MainThread
+ 337260  0.0    09:11:56 codex

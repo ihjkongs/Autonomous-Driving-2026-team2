@@ -1,0 +1,3 @@
+168 jobs ['B@a10g05', 'B@ab1g05', 'B@ab3d15g05', 'B@ab3g05', 'B@ab3g10', 'B@g05']
+['none', 'opp5', 'slow2', 'slow3', 'slow4', 'w2cex', 'w2s27', 'w2str', 'w3c15', 'w5c21', 'w5c39', 'w5cex', 'w5hp', 'w5str'] stop ['{"gap": 0.5}', '{"gap": 1.0}']
+slow ['null', '{"arcs_extra": [0.0], "corr_k": 0.06, "d_stop": 1.5, "reach": 6.0, "v_floor": 1.0, "wmax": 0.6}', '{"arcs_extra": [0.0], "corr_k": 0.06, "reach": 6.0, "v_floor": 1.0, "wmax": 0.6}', '{"arcs_extra": [0.0], "corr_k": 0.06, "reach": 6.0, "v_floor": 1.0}', '{"v_floor": 1.0}']
