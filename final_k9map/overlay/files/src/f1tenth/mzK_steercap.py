@@ -12,6 +12,7 @@ own limiter state (P98.lim.v) is lowered too, so the command re-accelerates from
     python mzK_steercap.py jobs OUT.json PLANTS LIMITS 'NAME=TS' ... [SC=tag,...]     solo ('none' scenario) jobs, label PLANT|NAME@L<limit>@<sc>
     python mzK_steercap.py run OUT.json WORKERS LAPS SEEDS JOBS.json
     python mzK_steercap.py table OUT_TXT RESULTS.json
+    python mzK_steercap.py pick OUT_TXT RESULTS.json                                    PLANT_CHECK / REAL_PICK (rules in pick())
 
 Plants: H.GATE names plus REAL_PLANTS below (fixed 2026-12-16 10:5x KST from the field bags, before any W015 result).
 """
@@ -143,6 +144,42 @@ def table(outf, resf):
     txt = '\n'.join(rows); open(outf, 'w').write(txt + '\n'); print(txt)
 
 
+def pick(outf, resf, plants=('R16a', 'R16b'), minclr_cm=3.0):
+    """Rules fixed 2026-12-16 10:4x KST before any W015 result.
+    PLANT_CHECK: B@L3.0@none (field 12/16: front-corner contact twice a lap at cap 3) on each real plant -> 'consistent' when the run set
+      has a collision or min clearance < minclr_cm, else 'too_good' (the real-plant sim is still optimistic; add margin to any pick).
+    REAL_PICK: a (driver, limit, sc) qualifies when on EVERY plant in `plants` all runs complete, wall 0, error 0 and min clearance
+      >= minclr_cm; ranked by the slower of the per-plant median laps (laps 2..). Printed separately for sc 'none' (no code change)
+      and for steer-cap variants."""
+    R = json.load(open(resf))['results']; D = {}
+    for r in R:
+        pn, dn, _ = r['label'].split('|'); D.setdefault(dn, {}).setdefault(pn, []).append(r)
+    out = []
+    for dn in ('B@L3.0@none', 'B@L5.0@none'):
+        for pn in plants:
+            rr = [r for r in D.get(dn, {}).get(pn, []) if r['outcome'] != 'error']
+            if not rr: out.append('PLANT_CHECK %s %s missing' % (dn, pn)); continue
+            col = sum(r['outcome'] == 'collision' for r in rr); mc = min(float(r.get('min_clearance_m') or 0.) for r in rr) * 100
+            out.append('PLANT_CHECK %s %s %s collision %d/%d minclr %.1f cm' % (dn, pn, 'consistent' if (col or mc < minclr_cm) else 'too_good', col, len(rr), mc))
+    cand = []
+    for dn, per in D.items():
+        ok = True; laps = []
+        for pn in plants:
+            rr = per.get(pn, [])
+            if not rr or any(r['outcome'] != 'complete' for r in rr) or min(float(r.get('min_clearance_m') or 0.) for r in rr) * 100 < minclr_cm:
+                ok = False; break
+            lp = [x for r in rr for x in r.get('lap_times_s', [])[1:]]
+            if not lp: ok = False; break
+            laps.append(float(np.median(lp)))
+        if ok: cand.append((max(laps), dn, laps))
+    cand.sort()
+    for grp, f in (('NOCODE', lambda d: d.endswith('@none')), ('SC', lambda d: not d.endswith('@none'))):
+        c = [x for x in cand if f(x[1])]
+        out.append('REAL_PICK_%s %s' % (grp, ' '.join('%s(%.2f; %s)' % (d, m, '/'.join('%.2f' % x for x in l)) for m, d, l in c[:3]) or 'none'))
+    out.append('QUALIFIED %d of %d' % (len(cand), len(D)))
+    txt = '\n'.join(out); open(outf, 'w').write(txt + '\n'); print(txt)
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'jobs':
@@ -159,5 +196,7 @@ if __name__ == '__main__':
             if r['outcome'] == 'error': print(r['label'], r['tb'][-600:])
     elif cmd == 'table':
         table(sys.argv[2], sys.argv[3])
+    elif cmd == 'pick':
+        pick(sys.argv[2], sys.argv[3])
     else:
         sys.exit(__doc__)
