@@ -1,0 +1,8 @@
+left s1-5     R17f clr 46.3 vmax 6.87 vmin 6.40 | R19s clr 47.0 vmax 7.08 vmin 6.68 | Oa8 clr 48.2 vmax 7.26 vmin 6.40 | Oc5 clr 49.0 vmax 7.32 vmin 6.69 | Oc2 clr 48.9 vmax 7.27 vmin 6.69
+bend s8.5-12  R17f clr 10.3 vmax 5.32 vmin 4.87 | R19s clr 29.0 vmax 5.05 vmin 4.42 | Oa8 clr 21.0 vmax 4.92 vmin 4.30 | Oc5 clr 20.2 vmax 5.14 vmin 4.53 | Oc2 clr 17.9 vmax 5.17 vmin 4.50
+s12-19        R17f clr 22.2 vmax 5.86 vmin 4.58 | R19s clr 28.1 vmax 5.56 vmin 4.20 | Oa8 clr 28.9 vmax 5.76 vmin 3.83 | Oc5 clr 28.1 vmax 5.80 vmin 4.03 | Oc2 clr 27.7 vmax 5.82 vmin 4.03
+S s19-28      R17f clr 12.4 vmax 6.59 vmin 5.35 | R19s clr 30.6 vmax 6.72 vmin 5.17 | Oa8 clr 37.1 vmax 7.04 vmin 5.28 | Oc5 clr 38.8 vmax 7.10 vmin 5.34 | Oc2 clr 38.5 vmax 7.11 vmin 5.30
+hp1 s28-35    R17f clr 14.4 vmax 5.71 vmin 2.10 | R19s clr 18.3 vmax 5.77 vmin 1.84 | Oa8 clr 14.8 vmax 6.57 vmin 2.11 | Oc5 clr 15.4 vmax 6.69 vmin 2.14 | Oc2 clr 16.3 vmax 6.69 vmin 2.16
+hp2 s35-41    R17f clr 13.8 vmax 2.99 vmin 1.97 | R19s clr 17.8 vmax 2.88 vmin 1.76 | Oa8 clr 24.5 vmax 3.27 vmin 2.05 | Oc5 clr 24.8 vmax 3.29 vmin 1.92 | Oc2 clr 22.9 vmax 3.30 vmin 1.94
+exit s41-45   R17f clr  2.4 vmax 4.55 vmin 2.29 | R19s clr 11.2 vmax 4.89 vmin 2.07 | Oa8 clr  2.9 vmax 5.01 vmin 2.08 | Oc5 clr  8.4 vmax 4.87 vmin 1.94 | Oc2 clr  4.6 vmax 4.88 vmin 1.97
+str s45-51    R17f clr 45.9 vmax 6.75 vmin 4.87 | R19s clr 44.7 vmax 6.87 vmin 4.90 | Oa8 clr 47.0 vmax 7.16 vmin 5.04 | Oc5 clr 48.9 vmax 7.19 vmin 4.89 | Oc2 clr 47.5 vmax 7.15 vmin 4.91

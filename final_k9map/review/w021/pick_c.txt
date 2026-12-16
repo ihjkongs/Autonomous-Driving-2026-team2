@@ -1,0 +1,5 @@
+TWO Oc5       move incomplete 0/36 contact 0 lap 20.30 | none incomplete 0/4 contact 0 lap 10.86 | stand incomplete 12/20 contact 12 lap 20.30
+TWO Oc2       move incomplete 0/36 contact 0 lap 20.31 | none incomplete 0/4 contact 0 lap 10.70 | stand incomplete 12/20 contact 12 lap 20.29
+TWO Oc3       move incomplete 0/36 contact 0 lap 20.31 | none incomplete 0/4 contact 0 lap 10.77 | stand incomplete 12/20 contact 12 lap 20.30
+TWO R19s      move incomplete 2/36 contact 2 lap 20.12 C4r/oL20:21.99,C4r/oL20:21.21 | none incomplete 0/4 contact 0 lap 10.92 | stand incomplete 16/20 contact 16 lap 20.29
+PICK Oc5 (R19s score 11.31, moving-car limit 3)
