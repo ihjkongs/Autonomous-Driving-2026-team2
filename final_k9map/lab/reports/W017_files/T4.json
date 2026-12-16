@@ -1,0 +1,26 @@
+{
+ "name": "T4 new line, vmax 6, plan Ku 0.120 (W017)",
+ "combo": "K9",
+ "tp": {
+  "gamma": 1.0,
+  "fdec": 1.0666666666666667,
+  "tpv": 0.05,
+  "Lp": 1.0,
+  "ff_acc": 1.0,
+  "lag_adapt": "tpv",
+  "steer_margin": 1.0,
+  "Th": 0.25,
+  "ff_win": 0.15,
+  "path": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new.npz",
+  "ffw_v": 0.2,
+  "facc": 1.5,
+  "vmax": 6.0,
+  "smooth_v": 0.0,
+  "smooth_v0": 4.0,
+  "plan_plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12
+  }
+ }
+}

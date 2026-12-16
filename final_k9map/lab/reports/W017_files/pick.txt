@@ -1,0 +1,12 @@
+REF R16@L5.0@none done 3/12 lap 12.01 minclr 1.1
+REF R16@L8.0@none done 4/12 lap 11.17 minclr 1.6
+CAND S_r3@L5.0@none         not qualified
+CAND S_r3@L6.0@none         not qualified
+CAND S_r3@L8.0@none         not qualified
+CAND S_r4@L5.0@none         not qualified
+CAND S_r4@L6.0@none         not qualified
+CAND S_r4@L8.0@none         not qualified
+CAND S_r5@L5.0@none         not qualified
+CAND S_r5@L6.0@none         not qualified
+CAND S_r5@L8.0@none         not qualified
+PICK none

@@ -3,3 +3,6 @@
 2026-12-16 15:27:22 LINE rc 0 LINE new line  tightest radius m: h1 0.80  h2 0.74  h3 0.83  c10 2.56  c15 2.23
 2026-12-16 15:27:50 TEACHER done 24 runs 25.9 s errors 0 -> TCHOICE T2
 2026-12-16 15:27:50 DAGGER start teacher T2 plant_dr {"Ku": [0.08, 0.15], "b": [-0.03, 0.02], "k": [1.11, 1.25], "loss": [0.94, 1.0], "p_delay": 0.3, "p_loss": 0.7, "s": [1.0, 1.07], "steer_tau": [0.03, 0.07]}
+2026-12-16 15:37:52 DAGGER end rc 0
+2026-12-16 15:39:42 EVAL done 108 runs 104.9 s errors 0 -> REF R16@L5.0@none done 3/12 lap 12.01 minclr 1.1;REF R16@L8.0@none done 4/12 lap 11.17 minclr 1.6; PICK none
+2026-12-16 15:39:42 W017_END PICK none

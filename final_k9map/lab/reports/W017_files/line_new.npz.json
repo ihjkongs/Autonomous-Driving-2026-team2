@@ -1,0 +1,1 @@
+{"inp": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new_lam02.npz", "margin": 0.1, "mode": "straight", "vfrac": 0.7, "ext": 1.0, "w_k": 0.05, "lam_e": 0.01, "masked_frac": 0.754, "lap_in": 11.141, "lap_out": 11.019, "infeasible": 0.0, "body_clr_min": 0.2106, "hp_in": [0.0782], "hp_out": [0.0779]}

@@ -1,0 +1,27 @@
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 15:04 KST. 노트북이 "연구실 재학습 W017을 시작하고 … 할까요?"라고 물은 데 대한 답: "시뮬과 차이가 있는 부분을 시뮬에 반영해서 학습을 시켜야할거같음. 지금 7.7 까지 나오는건 좋은 현상인거같은데, 랩타임이 빨라졌잖아."). 시뮬 학습·평가만 한다. 배포 코드·등록 파일·Jetson·실차 설정은 바꾸지 않는다. 다른 연구실 작업이 없으면 **바로 시작한다** |
+COMMIT_OK
+SIM_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz
+/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt
+/home/jiwonmoon/projects/final_k9map_runs/W016/out/w016/teach/T_R1.json
+a630a766ae4f5e879241493421cc6984e46ebb2574396315bd84190f71a2715a  /home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+ 15:24:48 up 2 days,  2:58,  1 user,  load average: 0.12, 0.08, 0.09
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        28Gi       304Mi       1.5Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   30G  927G   4% /
+C:\             465G  372G   94G  80% /mnt/c
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 2070, 1774 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 531820  2.0    02:01:15 MainThread
+ 532074  0.2    02:01:10 claude
+ 185936  0.1  1-05:09:47 MainThread
+ 186111  0.0  1-05:09:44 MainThread
+    646  0.0  2-02:47:47 code
+ 531919  0.0    02:01:11 codex
+ 186067  0.0  1-05:09:45 MainThread

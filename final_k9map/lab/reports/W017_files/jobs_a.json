@@ -1,0 +1,746 @@
+[
+ {
+  "label": "C1|R16@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C1|R16@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C1|R16@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|R16@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|R16@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|R16@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|R16@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|R16@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|R16@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|R16@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|R16@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|R16@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C1|B@L2.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 2.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C1|B@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C1|B@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|B@L2.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 2.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|B@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C2|B@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.148,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|B@L2.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 2.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|B@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|B@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|B@L2.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 2.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|B@L3.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 3.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|B@L5.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "model": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+   "limit": 5.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   }
+  },
+  "sc": null
+ }
+]

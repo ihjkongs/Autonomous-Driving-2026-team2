@@ -1,0 +1,8 @@
+TEACHER T0 old vmax 6 Ku 0.120
+TEACHER T1 old vmax 6 Ku 0.150
+TEACHER T2 old vmax 7 Ku 0.120
+TEACHER T3 old vmax 7 Ku 0.150
+TEACHER T4 new vmax 6 Ku 0.120
+TEACHER T5 new vmax 6 Ku 0.150
+TEACHER T6 new vmax 7 Ku 0.120
+TEACHER T7 new vmax 7 Ku 0.150
