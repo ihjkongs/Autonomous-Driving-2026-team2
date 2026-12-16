@@ -1,0 +1,4 @@
+Q06 dabb3642604e7635904da1657ded201061d4fd1f4863c9fcb824fd1cb70bcc76 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Q06.ts A8
+Q13 24d1825ce048b4037dfa6ddeafb3847c03b906f3087386a5a8d84d9e303080b4 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Q13.ts A8
+Q20 828142195706c8d7908683b0b4f1c99be26e3c2a9807228aeb2a179fe6ffbbce /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Q20.ts A8
+Qlast 0980f87bcd164182ae8c6a82ad5d13d297cb75cfcb22aad86e7954342dc4547f /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Qlast.ts A8

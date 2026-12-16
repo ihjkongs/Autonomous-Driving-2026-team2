@@ -1,3 +1,6 @@
 2026-12-17 04:46:43 W028b waiting for the END lines of W024L W025 W026 W027 W029 (skip: none; at most 21600 s)
 2026-12-17 05:52:40 W028b start wk 4 sac hours 0.34 x 3 checkpoint 400 s budget 7500 s, 7500 s left (END_AT 1797462000)
 2026-12-17 05:52:51 SAC Q start base A8 teacher Ta01 (7489 s left) W028_CFG base_vmax 10 cap 10 hours 0.34 checkpoint every 400 s workers 3 | residual steer +-0.12 speed +0.5/-1.5 | reward {"c_dd": 2.0, "c_dst": 0.5, 
+2026-12-17 06:14:01 SAC Q end rc 0
+2026-12-17 06:14:10 SAC Q exported 4 models (t 1209 n_tr 115766 n_up 85000 R 86.814 v 4.795 lap 10.206 crash 0.185 alpha 0.0002 gpu_mb 87)
+2026-12-17 06:14:12 SAC R start base B2 teacher Ta02 (6208 s left) W028_CFG base_vmax 10 cap 10 hours 0.34 checkpoint every 400 s workers 3 | residual steer +-0.12 speed +0.5/-1.5 | reward {"c_dd": 2.0, "c_dst": 0.5, 
