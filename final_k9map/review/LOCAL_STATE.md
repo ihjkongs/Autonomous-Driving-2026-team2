@@ -908,3 +908,11 @@
 - 검증: `preflight_final` R16 상한 3 통과, 상한 5 거부, 모델 5개 SHA256 OK. Jetson ROS에서는 실행하지 않았다.
 - 연구실: W016 보고서 도착(14:14), W016b 시작 전.
 - 미변경: Jetson(사용자가 `git pull` 해야 적용).
+
+## 2026-12-16 14:22 KST — W016b 검토(FULL 통과), R16 등록 상한 3 → 8(노트북 Claude)
+
+- 새 보고 W016b(14:19, 54회 오류 0, 264초): C1·C2에서도 S_r4·S_r5·S_r6 × 상한 8·5·3 모두 완주. **FIELD_CAND S_r6 상한 8 FULL 12.15초, 여유 12.6/12.9/16.0/16.0cm.** 상한 5 12.77초(12.8cm), 상한 3 17.70초(14.1cm).
+- 변경: `deploy/release_final.json` R16 `cap_max` 3 → 8과 상태 문구, `deploy/JETSON_QUICK.md` 0절(상한 5·8 명령), `review/MORNING_BRIEF.md`. 14:17에 사용자에게 통과하면 올리겠다고 알린 대로다. 기본 모델 B, 다른 모델, 배포 코드 해시는 그대로다.
+- 검증: `preflight_final` R16 상한 5·8 통과.
+- 미변경: Jetson. 새 실차 녹화는 아직 없다.
+- 모르는 점: R16 실차 성능.
