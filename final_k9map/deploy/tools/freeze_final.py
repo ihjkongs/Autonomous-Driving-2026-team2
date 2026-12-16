@@ -53,7 +53,7 @@ if a.default:
     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
     rel['default_model'] = a.default
 if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
-rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
+rel['closestop'] = dict(bumper=0.22, fov_deg=50., rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)')
 rel['files'] = {c: digest(ROOT / c) for c in CODE}
 RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
 (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))

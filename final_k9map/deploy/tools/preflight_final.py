@@ -55,6 +55,10 @@ def closestop_selftest():
     turn = [step(C, wall, .45, 1.0) for _ in range(4)]
     out['wall_0.48m_steer_0.45'] = turn
     if any(turn): raise ValueError('close-stop self-test: wall outside the steering arc stopped the car')
+    D = CloseStopAssist(lambda: 1.0); side = np.full(1080, 8., np.float32); ms = (ang > np.radians(51)) & (ang < np.radians(60)); side[ms] = .70
+    hp = [step(D, side, .44, 1.0) for _ in range(6)]   # hairpin side wall 0.70 m away at 51-60 deg (R16 cap 5/8 false stops)
+    out['side_wall_51_60deg_steer_0.44'] = hp
+    if any(hp): raise ValueError('close-stop self-test: hairpin side wall stopped the car (fov %s)' % D.params['fov_deg'])
     out['params'] = A.params
     return out
 

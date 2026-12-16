@@ -81,20 +81,25 @@
   {
    "t": "2026-12-16 14:21:49 KST",
    "note": "R16 등록 상한 3 -> 8: W016b(C1·C2) FULL 통과, 기본 모델 B 유지"
+  },
+  {
+   "t": "2026-12-16 15:09:56 KST",
+   "note": "근접 정지 감지 각도 60 -> 50도 (사용자 승인 2026-12-16 15:08 KST: \"헤어핀 구간에서 근접 정지 각도를 줄이는걸로 하고, r16은 8로 유지\")"
   }
  ],
  "closestop": {
   "bumper": 0.22,
-  "rule": "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden"
+  "fov_deg": 50.0,
+  "rule": "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)"
  },
  "files": {
-  "final_k9map/deploy/closestop_assist.py": "7d622bdd839d8334b8547f2bcca0e47a59d47f5586fbb214607292a5369a2322",
+  "final_k9map/deploy/closestop_assist.py": "e751f01bd67666dcd07622d10e6b05096fadd1b7c0b671c0d1c2c48fb9b73e62",
   "final_k9map/deploy/agent_closestop.py": "1bc3d0e7a1a27dd8e7dd41f935d2317c76ed4d124ec3cda75b53bc0083f7fb99",
   "final_k9map/deploy/agent_closestop.sh": "a4a7686ca5fb8a2100d30e933e3d9d60633a9587fc283e49cd1135854e3e20bf",
   "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842",
   "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
   "final_k9map/deploy/tools/final_profile.py": "f3848e4f1ba0171db68b58c736df7d9fc5d9f201ddc44534adeded6f8cae53ef",
   "final_k9map/deploy/tools/race_final.py": "6db175e7c961cb047f02d2eccd6b33c934d121c2c1514e59ec6d5899ada4a330",
-  "final_k9map/deploy/tools/preflight_final.py": "386d27a62e1f770dc04694e3036fe4415a93b8c443bfe37ecdf508126fa60f25"
+  "final_k9map/deploy/tools/preflight_final.py": "348d4daf993364a3e31e1b0ab9acdf6f089d23595b3b6d4b7a81973313d2b733"
  }
 }
