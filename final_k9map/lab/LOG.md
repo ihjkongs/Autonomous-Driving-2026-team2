@@ -342,3 +342,10 @@
 - **`c2`·`c4`·`c3`(11:00:07–11:14:16):** 오류 0, 합계 198회. 워커 2를 끝까지 씀
 - **4단계(11:14:25):** `REAL_PICK_NOCODE X9@L2.0@none(25.00; 24.78/25.00)`, `REAL_PICK_SC none`, `QUALIFIED 1 of 31`. `MANIFEST_OK`, 540MB, 사본 356KB. 전체 결과 push 11:15(`1007580`)
 - 중단 기준 해당 없음. 판정 시드 안 씀. 보고: `reports/W015.md`(11:15)
+
+## 2026-12-16 11:25– — W015b 실행 중(커밋 `0be05e0`, 실행 폴더 `~/projects/final_k9map_runs/W015b`)
+
+- 11:25 pull에서 W015b 지시서(승인)와 W016 초안(승인 대기)을 받았다. W016은 실행하지 않는다.
+- **0단계(11:25:47):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, `W015_DONE`). `W013_NOT_RUNNING` → `WK=4`(2단계 블록의 `WK=2`만 4로 바꿈)
+- **1–2단계(11:25:5x–11:26:21):** stage `[OK]`, overlay 25. B SHA256·`env_check.txt`·`jobs.txt`(35 jobs, 765 jobs·poses 153·track 50.9) 기대와 같음. 작동 확인 두 줄 모두 `errors 0`
+- **3–5단계:** 11:26:42 시작(PID 507301)
