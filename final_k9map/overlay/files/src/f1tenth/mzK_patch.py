@@ -28,6 +28,7 @@ WIN = {
     'FinalIsland_20261215_out': ((43.3, 1e9), (-1e9, 5.2)),
     'FinalIsland_20261216_out': ((43.3, 1e9), (-1e9, 5.2)),      # W017: same centreline, walls corrected from the 12/16 field LiDAR
     'FinalIsland_20261215_sc': (),          # not used for training; no oscillation window
+    'FinalIsland_20261216_sc': ((36.5, 1e9), (-1e9, 2.0)),          # W020 shortcut: bottom straight only, ends before the left turn into the channel
 }
 
 

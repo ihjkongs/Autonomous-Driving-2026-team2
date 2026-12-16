@@ -15,6 +15,11 @@ Lead car = agent 1 (nominal gym actuator, env-default LON), one of
         lat_run m to the left (+) / right (-), less where a wall is near (_offset_line; speed plan still from the centreline curvature;
         'lat' is then not used). Absent or 0 = the centreline as before.
         Why: the real opponent of the two-car drive 12/16 17:51 ran about 0.4 m beside the ego line and was not followed.
+  'route': 'out' (W020, 2026-12-16) -> the lead car drives the OUTER route (centreline of FinalIsland_20261216_out, same grid) while the ego map is
+        the shortcut: it starts `frac` of its own lap ahead of the ego, its pure pursuit / arc / progress use its own loop, and the route
+        guard is applied to the ego only. Use with 'polite' (the other car is expected to brake for a car right in front of it).
+Walls (W020): policy.p['map'] (pol key 'map') selects the map the episode runs on, e.g. FinalIsland_20261216_sc_e; centreline and teacher line stay
+  those of MZK_MAP (the variants share grid and centreline). Absent = MZK_MAP as before.
 LiDAR shape of the cars: hj_tacar (TA car 0.44 x 0.19 m, 0.28 m wide beyond 2 m); opp['shape'] = 'ta' (measured default), a dict of
 L/W/dx/Wf, or 'dr' (default; sampled per episode from hj_tacar.TA_DR). The collision box stays the gym's 0.57 x 0.29 m.
 Ego observation: the ego's own 1080 beams only, 4-frame chronological history as F1Wrapper.getObs (oldest first); with LiDAR delay the
@@ -144,6 +149,13 @@ def _offset_line(closed, lat, bitmap, origin, res, margin=.30):
     return np.vstack([q, q[:1]])
 
 
+def _route_loop(route):
+    """W020: closed centreline and arc of another route on the same grid ('out' = FinalIsland_20261216_out)."""
+    n = {'out': 'FinalIsland_20261216_out'}[route]
+    cl = np.loadtxt(Path(__file__).resolve().parent / 'installation/maps' / n / (n + '_centerline.csv'), delimiter=',')[:, :2]
+    closed = np.vstack([cl, cl[:1]]); return closed, np.r_[0., np.cumsum(np.linalg.norm(np.diff(closed, axis=0), axis=1))]
+
+
 def _place(closed, arc, s, lat):
     L = float(arc[-1]); t = s % L; i = min(max(int(np.searchsorted(arc, t) - 1), 0), len(closed) - 2)
     fr = (t - arc[i]) / (arc[i + 1] - arc[i]); q = closed[i] + fr * (closed[i + 1] - closed[i]); d = closed[i + 1] - closed[i]
@@ -161,7 +173,9 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
     from utils.racing_clearance import RasterBodyClearance
     from utils.policy_evaluation import ScanObservation
     if cap > 8.: raise ValueError('cap above 8')
-    name = name or S98.MAP; na = 2 if opp else 1
+    name = name or (getattr(policy, 'p', None) or {}).get('map') or S98.MAP; na = 2 if opp else 1
+    import f1tenth_gym.envs.base_classes as _bc
+    _bc.Simulator._mzk_opp_free = bool(opp and opp.get('route'))      # W020: route guard on the ego only (worker processes run one episode at a time)
     config = config_for(seed, max_steps); apply_experiment(config, S98.ENV)
     config.min_speed = 0.; config.max_speed = 8.; config.reset_config = {'type': 'cl_grid_static'}; config.num_agents = na
     if na == 2: config.lidar_frames = 4 * na; config.obs_dim = 4320 * na     # as fd2 (wrapper obs unused: the ego history is built below)
@@ -180,17 +194,22 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
 
         def pos_xy(x, y):
             _, _, fr, i = nearest_point_on_trajectory(np.array([x, y]), closed); return float(arc[i] + fr * (arc[i + 1] - arc[i]))
+        oclosed, oarc = _route_loop(opp['route']) if opp and opp.get('route') else (closed, arc); oL = float(oarc[-1])      # the lead car's own loop
+
+        def pos_o(x, y):
+            if oclosed is closed: return pos_xy(x, y)
+            _, _, fr, i = nearest_point_on_trajectory(np.array([x, y]), oclosed); return float(oarc[i] + fr * (oarc[i + 1] - oarc[i]))
         poses = core.sim.agent_poses.copy()
         if opp:        # 2-agent grid reset puts the ego next to the wall: ego back on the centreline as the 1-agent reset (fd2)
             poses[0, :3] = _place(closed, arc, pos_xy(poses[0, 0], poses[0, 1]), 0.)
         if start_pose is not None: poses[0, :3] = start_pose(np.array(poses[0, :3], float).copy())
         gap0 = None; OL = None
         if opp:
-            s0 = pos_xy(poses[0, 0], poses[0, 1]); fixed = 'at' in opp or 'at_rel' in opp
-            so = float(opp['at']) if 'at' in opp else (s0 + float(opp['at_rel'])) if 'at_rel' in opp else s0 + float(opp.get('frac', .3)) * L
+            s0 = pos_o(poses[0, 0], poses[0, 1]); fixed = 'at' in opp or 'at_rel' in opp
+            so = float(opp['at']) if 'at' in opp else (s0 + float(opp['at_rel'])) if 'at_rel' in opp else s0 + float(opp.get('frac', .3)) * oL
             if float(opp.get('lat_run', 0.)):      # W019: the lead car starts on and keeps to a shifted line
-                OL = _offset_line(closed, float(opp['lat_run']), core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
-            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))) if OL is None else _place(OL, arc, so, 0.); gap0 = round((so - s0) % L if fixed else ((so - s0 + L / 2) % L) - L / 2, 2)
+                OL = _offset_line(oclosed, float(opp['lat_run']), core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
+            poses[1, :3] = _place(oclosed, oarc, so, float(opp.get('lat', 0.))) if OL is None else _place(OL, oarc, so, 0.); gap0 = round((so - s0) % oL if fixed else ((so - s0 + oL / 2) % oL) - oL / 2, 2)
         if start_pose is not None or opp: obs, info = env.reset(seed=seed, options={'map': name, 'poses': poses})
         sensor = ScanObservation(config) if delay else None
         raw0 = sensor.observe(info['obs_dict'], 0) if sensor else info['obs_dict']
@@ -199,10 +218,10 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if hasattr(policy, 'bind'): policy.bind(core, ctx)
         track = core.track
         guard = RasterBodyClearance(track.occupancy_map, track.spec.origin, track.spec.resolution)
-        O = PP(closed, arc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.)), line=OL) if opp and opp['kind'] in ('pp', 'stopgo', 'wait') else None
+        O = PP(oclosed, oarc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.)), line=OL) if opp and opp['kind'] in ('pp', 'stopgo', 'wait') else None
         t_trig = None; gd = float(np.hypot(poses[0, 0] - poses[1, 0], poses[0, 1] - poses[1, 1])) if opp else np.inf
         raw = info['obs_dict']; prev = pos_xy(raw['poses_x'][0], raw['poses_y'][0]); prog = 0.; t0 = float(core.current_time)
-        oprev = pos_xy(raw['poses_x'][1], raw['poses_y'][1]) if opp else 0.; oprog = 0.
+        oprev = pos_o(raw['poses_x'][1], raw['poses_y'][1]) if opp else 0.; oprog = 0.
         cross = []; rows = []; outcome = 'timeout'; minclr = np.inf; minat = None; slow = 0
         sq = deque([0.] * (steer_delay + 1), maxlen=steer_delay + 1); lag = [0.]
         opp_dead = False; stopping = False; n_stop = 0; t_stop = 0.; mingap = np.inf; near = 0; cloc = None
@@ -266,7 +285,7 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
             rows.append((tb - t0, st[0], st[1], st[3], cmd[0], cmd[1], c, prog, float(pspeed)))
             col = np.asarray(raw['collisions']).reshape(-1); gd = np.inf
             if opp:
-                s1 = np.asarray(core.sim.agents[1].state, float); oc = pos_xy(s1[0], s1[1]); oprog += (oc - oprev + L / 2) % L - L / 2; oprev = oc
+                s1 = np.asarray(core.sim.agents[1].state, float); oc = pos_o(s1[0], s1[1]); oprog += (oc - oprev + oL / 2) % oL - oL / 2; oprev = oc
                 gd = float(np.hypot(st[0] - s1[0], st[1] - s1[1])); mingap = min(mingap, gd); near += int(gd < 2.5)
                 if col[1] and not col[0] and gd > .75 and not opp_dead: opp_dead = True
             lap = len(cross) + 1
@@ -297,7 +316,7 @@ def sample_opp(rng, spec=None):
     0.15-0.5 lap ahead (PLAN 0.1; 0.15 L = 7.6 m so a random start at speed can still stop); car shape from hj_tacar.TA_DR.
     spec lat_run > 0 (W019): the lead car keeps a lateral offset while it moves (pp: U(-lat_run, lat_run), one extra draw; stop-and-go / wait:
     the offset it stands at). With lat_run 0 (default) nothing is drawn and the samples are the same as before."""
-    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3, p_wait=0., at_rel=(7., 40.), trig=(3., 5.), lat_run=0.), **(spec or {}))
+    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3, p_wait=0., at_rel=(7., 40.), trig=(3., 5.), lat_run=0., p_out=0., v_out=(2., 5.), frac_out=(.08, .6)), **(spec or {}))
     o = dict(kind='pp', v=round(float(rng.uniform(*sp['v'])), 2), alat=float(rng.choice([3., 4., 5.])), frac=round(float(rng.uniform(*sp['frac'])), 3),
              lat=0., shape='dr')
     if rng.rand() < sp['p_stopgo']:
@@ -309,6 +328,9 @@ def sample_opp(rng, spec=None):
     if float(sp['lat_run']) > 0.:      # W019 (no draw when lat_run is 0)
         if o['kind'] == 'pp': o['lat'] = round(float(rng.uniform(-sp['lat_run'], sp['lat_run'])), 3)
         o['lat_run'] = o['lat']
+    if float(sp['p_out']) > 0. and rng.rand() < float(sp['p_out']):      # W020 (no draw when p_out is 0): a car on the outer route that we meet again at the merge
+        la = round(float(rng.uniform(-sp['lat_run'], sp['lat_run'])), 3) if float(sp['lat_run']) > 0. else 0.
+        o = dict(kind='pp', route='out', polite=True, v=round(float(rng.uniform(*sp['v_out'])), 2), alat=float(rng.choice([3., 4., 5.])), frac=round(float(rng.uniform(*sp['frac_out'])), 3), lat=la, lat_run=la, shape='dr')
     return o
 
 
@@ -341,6 +363,14 @@ SETS = {
              ('oL20', dict(kind='pp', v=2.0, alat=4., frac=.3, lat=.3, lat_run=.3)), ('oR20', dict(kind='pp', v=2.0, alat=4., frac=.3, lat=-.3, lat_run=-.3)),
              ('oL28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=.3, lat_run=.3)), ('oR28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=-.3, lat_run=-.3)),
              ('oL35', dict(kind='pp', v=3.5, alat=5., frac=.3, lat=.3, lat_run=.3)), ('oR35', dict(kind='pp', v=3.5, alat=5., frac=.3, lat=-.3, lat_run=-.3))],
+    # W020 2-car set on the shortcut (fixed 2026-12-16 21:0x KST before any W020 result): pp / offset cars take the shortcut too, m* drive the outer route
+    # and meet the ego again at the merge, sg3a stands 3 s first (report only).
+    'sc2': [('none', None),
+            ('pp2', dict(kind='pp', v=2.0, alat=4., frac=.3)), ('pp3', dict(kind='pp', v=3.0, alat=4., frac=.3)), ('pp45', dict(kind='pp', v=4.5, alat=5., frac=.3)),
+            ('oL28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=.3, lat_run=.3)), ('oR28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=-.3, lat_run=-.3)),
+            ('m28', dict(kind='pp', route='out', polite=True, v=2.8, alat=4., frac=.15)), ('m35', dict(kind='pp', route='out', polite=True, v=3.5, alat=4., frac=.3)),
+            ('m45', dict(kind='pp', route='out', polite=True, v=4.5, alat=5., frac=.2)), ('m50', dict(kind='pp', route='out', polite=True, v=5.0, alat=5., frac=.45)),
+            ('sg3a', dict(kind='stopgo', stop_s=3., v=3., alat=4., frac=.25))],
 }
 
 

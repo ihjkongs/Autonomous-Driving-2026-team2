@@ -41,12 +41,12 @@ def _mzk_route_guard():
         else:
             name=Path(str(getattr(map,'filepath','') or '')).name
             name=name[:-4] if name.endswith('_map') else name
-        self._mzk_on=(name==MAP)
+        self._mzk_on=(name==MAP or name.startswith(MAP+'_'))      # W020: wall variants <MAP>_x share the grid and the route mask
         return orig_set_map(self,map)
     def step(self,control_inputs):
         out=orig_step(self,control_inputs)
         if getattr(self,'_mzk_on',False):
-            for i in range(self.num_agents):
+            for i in range(1 if getattr(bc.Simulator,'_mzk_opp_free',False) else self.num_agents):      # W020: a lead car on the other route
                 c=int(np.floor((self.agent_poses[i,0]-ox)/res));r=int(np.floor((self.agent_poses[i,1]-oy)/res))
                 if not(0<=r<H and 0<=c<W and ok[r,c]):
                     self.collisions[i]=1.0;self._mzk_violations=getattr(self,'_mzk_violations',0)+1

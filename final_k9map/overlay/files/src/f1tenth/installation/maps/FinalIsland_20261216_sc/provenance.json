@@ -1,0 +1,51 @@
+{
+ "name": "FinalIsland_20261216_sc",
+ "tool": "final_k9map/tools/make_sc_maps.py",
+ "walls": "narrow (free in day AND evening AND, in the channel box, survey)",
+ "day_map_sha256": "25d7091ab02d677c91c4bde9e645daa4a9b9fcd614289083293045f592ac2034",
+ "survey_bag": "survey_model5_v1_20261215_203419",
+ "survey_frames": 368,
+ "evening_bag": "drive_final_R19s_cson_limit8_a4_d7_cpu_20261216_195846",
+ "evening_frames": 1221,
+ "channel_box": [
+  -3.95,
+  -1.15,
+  1.0,
+  5.15
+ ],
+ "virtual_walls_m": [
+  [
+   [
+    -1.85,
+    -0.8
+   ],
+   [
+    -1.85,
+    1.2
+   ]
+  ],
+  [
+   [
+    -2.2,
+    4.8
+   ],
+   [
+    -2.2,
+    6.5
+   ]
+  ]
+ ],
+ "channel_width_m": {
+  "A": 0.86,
+  "B": 0.71,
+  "C": 0.76,
+  "D": 0.73
+ },
+ "centreline": {
+  "length_m": 42.546,
+  "min_clearance_m": 0.345,
+  "channel_min_radius_m": 0.878,
+  "lap_min_radius_m": 0.685
+ },
+ "map_sha256": "ea0138d185d2ddf1889a3730b755ea0f602d7fabf76b4588b74910855b76b83b"
+}

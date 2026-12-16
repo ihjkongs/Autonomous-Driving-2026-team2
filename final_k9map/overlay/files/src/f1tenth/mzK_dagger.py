@@ -11,6 +11,8 @@ Changes vs hj_dagger98a (everything else is the same code):
     overrides of mzK_opp.FOLLOW). episodes.json rows gain opp / contact / n_stop; the round log key becomes FAM+opp:OUTCOME for them.
   * real-car plant family (W016, 2026-12-16; inactive unless CFG plant_dr is set): see _sample_real; episodes with a drawn 'loss' run
     through mzK_calib.LossWrap (hard-steer speed loss). cond rows gain 'loss' only in that mode.
+  * wall variants (W020, 2026-12-16; inactive unless CFG maps is set): CFG maps {map name: weight} -> each episode runs on one of them (own
+    RandomState(seed + 8888)); centreline, teacher line and quick dev stay those of MZK_MAP. episodes.json rows gain 'map'.
 The map itself comes from hj_eval_qual86.MAP (sitecustomize redirect); route guard and straight-line window from mzK_patch.
 --- original docstring follows ---
 98a COPY of hj_dagger97b.py (original untouched) for a limit combo (CFG combo K0..K4, BRIEF_98_COMMON). Changes:
@@ -125,6 +127,9 @@ def _episode(job):
         pol['start_path'] = tp['path']
     else:
         lat = float(rng.uniform(-.12, .12)); yaw = float(rng.uniform(-.08, .08))
+    mp = None
+    if CFG.get('maps'):
+        mn = sorted(CFG['maps']); mw = np.array([float(CFG['maps'][m]) for m in mn]); mp = mn[int(np.random.RandomState(seed + 8888).choice(len(mn), p=mw / mw.sum()))]; pol['map'] = mp
     opp = None
     if float(CFG.get('p_opp', 0.)) > 0.:
         import mzK_opp as OPP
@@ -142,7 +147,7 @@ def _episode(job):
         else:
             def sp(p): p[0] += -lat * np.sin(p[2]); p[1] += lat * np.cos(p[2]); p[2] += yaw; return p
         if opp is not None: r, _ = OPP.drive_opp(seed, Pd, opp=opp, stop=CFG.get('opp_stop', 'priv'), laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
-        else: r, _ = S98.drive98(seed, Pd, laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
+        else: r, _ = S98.drive98(seed, Pd, **(dict(name=mp) if mp else {}), laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
     except Exception: r = dict(outcome='error', progress_m=None, tb=traceback.format_exc()[-800:], min_clearance_m=None)
     R = P.rec; n = len(R['u'])
     if n < 5: return dict(round=rnd, idx=idx, seed=seed, cond=cond, opp=opp, outcome='error', tb=r.get('tb'), rows=0)
@@ -152,6 +157,7 @@ def _episode(job):
                         out=np.asarray(R['out'], np.float32))
     out = dict(round=rnd, idx=idx, seed=seed, cond=cond, start=pol.get('start'), outcome=r['outcome'], progress_m=r.get('progress_m'),
                minclr=r.get('min_clearance_m'), lap_times=r.get('lap_times_s'), rows=n, file=str(f), tb=r.get('tb'))
+    if mp: out['map'] = mp
     if opp is not None: out.update(opp=opp, contact=r.get('contact'), n_stop=r.get('n_stop'), mingap=r.get('mingap'), follow_lim_frac=r.get('follow_lim_frac'))
     return out
 
