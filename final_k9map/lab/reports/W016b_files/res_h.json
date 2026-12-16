@@ -1,0 +1,3514 @@
+{
+ "results": [
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.3,
+    12.35,
+    12.32,
+    12.32,
+    12.32
+   ],
+   "min_clearance_m": 0.12949833739815259,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.79,
+   "mean_speed": 3.94,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2506,
+   "t": 62.62,
+   "cloc": null,
+   "label": "C1|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.936,
+   "v_max": 5.79,
+   "sat": 0.0,
+   "st_head": 0.0266,
+   "st_nst": 0.0864,
+   "st_fst": 0.0864,
+   "st_yaw": 0.3877,
+   "st_v": 5.46,
+   "st_psp": 5.6,
+   "st_early_psp": 5.62,
+   "v_p95": 5.73
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.3,
+    12.32,
+    12.32,
+    12.35,
+    12.32
+   ],
+   "min_clearance_m": 0.12536366792174083,
+   "min_clearance_at": [
+    -15.24,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.79,
+   "mean_speed": 3.94,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2506,
+   "t": 62.62,
+   "cloc": null,
+   "label": "C1|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.937,
+   "v_max": 5.79,
+   "sat": 0.0,
+   "st_head": 0.0268,
+   "st_nst": 0.0871,
+   "st_fst": 0.0871,
+   "st_yaw": 0.3896,
+   "st_v": 5.47,
+   "st_psp": 5.6,
+   "st_early_psp": 5.62,
+   "v_p95": 5.74
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.33,
+    12.32,
+    12.37,
+    12.32,
+    12.35
+   ],
+   "min_clearance_m": 0.12775095176996304,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.79,
+   "mean_speed": 3.94,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2509,
+   "t": 62.7,
+   "cloc": null,
+   "label": "C1|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.933,
+   "v_max": 5.79,
+   "sat": 0.0,
+   "st_head": 0.0266,
+   "st_nst": 0.0872,
+   "st_fst": 0.0872,
+   "st_yaw": 0.3865,
+   "st_v": 5.47,
+   "st_psp": 5.6,
+   "st_early_psp": 5.63,
+   "v_p95": 5.73
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.75,
+    12.87,
+    12.85,
+    12.87,
+    12.9
+   ],
+   "min_clearance_m": 0.12749344809369545,
+   "min_clearance_at": [
+    -15.28,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.78,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2611,
+   "t": 65.25,
+   "cloc": null,
+   "label": "C1|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.779,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0261,
+   "st_nst": 0.0659,
+   "st_fst": 0.0659,
+   "st_yaw": 0.3488,
+   "st_v": 4.9,
+   "st_psp": 5.59,
+   "st_early_psp": 5.64,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.73,
+    12.85,
+    12.85,
+    12.87,
+    12.87
+   ],
+   "min_clearance_m": 0.12814885973930867,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.78,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2608,
+   "t": 65.17,
+   "cloc": null,
+   "label": "C1|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.782,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0262,
+   "st_nst": 0.0656,
+   "st_fst": 0.0656,
+   "st_yaw": 0.348,
+   "st_v": 4.9,
+   "st_psp": 5.59,
+   "st_early_psp": 5.64,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.73,
+    12.85,
+    12.85,
+    12.87,
+    12.85
+   ],
+   "min_clearance_m": 0.12972789108315308,
+   "min_clearance_at": [
+    -15.22,
+    -0.35,
+    43.6
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.78,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2607,
+   "t": 65.15,
+   "cloc": null,
+   "label": "C1|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.782,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0259,
+   "st_nst": 0.0667,
+   "st_fst": 0.0667,
+   "st_yaw": 0.3489,
+   "st_v": 4.9,
+   "st_psp": 5.59,
+   "st_early_psp": 5.65,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.35,
+    17.72,
+    17.72,
+    17.73,
+    17.73
+   ],
+   "min_clearance_m": 0.13748213597446546,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.75,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3571,
+   "t": 89.25,
+   "cloc": null,
+   "label": "C1|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.751,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0101,
+   "st_nst": 0.0291,
+   "st_fst": 0.0291,
+   "st_yaw": 0.2027,
+   "st_v": 3.0,
+   "st_psp": 5.45,
+   "st_early_psp": 5.58,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.33,
+    17.72,
+    17.72,
+    17.73,
+    17.73
+   ],
+   "min_clearance_m": 0.1361070046499271,
+   "min_clearance_at": [
+    -16.28,
+    -0.4,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.75,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3570,
+   "t": 89.23,
+   "cloc": null,
+   "label": "C1|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.752,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0104,
+   "st_nst": 0.0304,
+   "st_fst": 0.0304,
+   "st_yaw": 0.2049,
+   "st_v": 3.0,
+   "st_psp": 5.45,
+   "st_early_psp": 5.58,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    11.95,
+    11.97,
+    12.0
+   ],
+   "min_clearance_m": 0.1274202271222668,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.07,
+   "mean_speed": 4.05,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2437,
+   "t": 60.9,
+   "cloc": null,
+   "label": "C2|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.048,
+   "v_max": 6.07,
+   "sat": 0.0,
+   "st_head": 0.0277,
+   "st_nst": 0.0969,
+   "st_fst": 0.0969,
+   "st_yaw": 0.4029,
+   "st_v": 5.73,
+   "st_psp": 5.61,
+   "st_early_psp": 5.63,
+   "v_p95": 6.01
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    12.0,
+    11.97,
+    12.0
+   ],
+   "min_clearance_m": 0.12754199916133202,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.06,
+   "mean_speed": 4.05,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2439,
+   "t": 60.95,
+   "cloc": null,
+   "label": "C2|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.045,
+   "v_max": 6.06,
+   "sat": 0.0,
+   "st_head": 0.028,
+   "st_nst": 0.0984,
+   "st_fst": 0.0984,
+   "st_yaw": 0.405,
+   "st_v": 5.72,
+   "st_psp": 5.6,
+   "st_early_psp": 5.63,
+   "v_p95": 6.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.98,
+    12.0,
+    11.97,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.128713550513498,
+   "min_clearance_at": [
+    -15.26,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.06,
+   "mean_speed": 4.05,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2439,
+   "t": 60.95,
+   "cloc": null,
+   "label": "C2|S_r4@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.046,
+   "v_max": 6.06,
+   "sat": 0.0,
+   "st_head": 0.028,
+   "st_nst": 0.0981,
+   "st_fst": 0.0981,
+   "st_yaw": 0.4048,
+   "st_v": 5.72,
+   "st_psp": 5.61,
+   "st_early_psp": 5.63,
+   "v_p95": 6.01
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.35,
+    17.72,
+    17.72,
+    17.73,
+    17.73
+   ],
+   "min_clearance_m": 0.1373971351492903,
+   "min_clearance_at": [
+    -16.28,
+    -0.4,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.75,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3571,
+   "t": 89.25,
+   "cloc": null,
+   "label": "C1|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.751,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0106,
+   "st_nst": 0.0322,
+   "st_fst": 0.0322,
+   "st_yaw": 0.2082,
+   "st_v": 3.0,
+   "st_psp": 5.45,
+   "st_early_psp": 5.59,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.35,
+    12.45,
+    12.47,
+    12.47,
+    12.45
+   ],
+   "min_clearance_m": 0.12687840490581492,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.9,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2529,
+   "t": 63.2,
+   "cloc": null,
+   "label": "C2|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.901,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0273,
+   "st_nst": 0.0748,
+   "st_fst": 0.0748,
+   "st_yaw": 0.3695,
+   "st_v": 5.14,
+   "st_psp": 5.6,
+   "st_early_psp": 5.64,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.35,
+    12.45,
+    12.45,
+    12.45,
+    12.47
+   ],
+   "min_clearance_m": 0.1270128882127988,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.9,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2528,
+   "t": 63.17,
+   "cloc": null,
+   "label": "C2|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.902,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0272,
+   "st_nst": 0.0737,
+   "st_fst": 0.0737,
+   "st_yaw": 0.3673,
+   "st_v": 5.13,
+   "st_psp": 5.6,
+   "st_early_psp": 5.64,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.38,
+    12.45,
+    12.45,
+    12.47,
+    12.45
+   ],
+   "min_clearance_m": 0.12744767749967975,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.9,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2529,
+   "t": 63.2,
+   "cloc": null,
+   "label": "C2|S_r4@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.9,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0276,
+   "st_nst": 0.0763,
+   "st_fst": 0.0763,
+   "st_yaw": 0.3786,
+   "st_v": 5.15,
+   "st_psp": 5.59,
+   "st_early_psp": 5.64,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.68,
+    17.05,
+    17.02,
+    17.03,
+    17.03
+   ],
+   "min_clearance_m": 0.14106350214139862,
+   "min_clearance_at": [
+    -16.32,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.86,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3433,
+   "t": 85.8,
+   "cloc": null,
+   "label": "C2|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.864,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0111,
+   "st_nst": 0.0325,
+   "st_fst": 0.0325,
+   "st_yaw": 0.2166,
+   "st_v": 3.15,
+   "st_psp": 5.47,
+   "st_early_psp": 5.6,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.68,
+    17.02,
+    17.02,
+    17.03,
+    17.03
+   ],
+   "min_clearance_m": 0.14108814284807092,
+   "min_clearance_at": [
+    -16.34,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3432,
+   "t": 85.78,
+   "cloc": null,
+   "label": "C2|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.864,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0112,
+   "st_nst": 0.0311,
+   "st_fst": 0.0311,
+   "st_yaw": 0.2151,
+   "st_v": 3.15,
+   "st_psp": 5.47,
+   "st_early_psp": 5.59,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.23,
+    12.22,
+    12.25,
+    12.22,
+    12.22
+   ],
+   "min_clearance_m": 0.1286929014210716,
+   "min_clearance_at": [
+    -15.26,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.83,
+   "mean_speed": 3.97,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2487,
+   "t": 62.15,
+   "cloc": null,
+   "label": "C1|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.965,
+   "v_max": 5.83,
+   "sat": 0.0,
+   "st_head": 0.0269,
+   "st_nst": 0.0936,
+   "st_fst": 0.0936,
+   "st_yaw": 0.4065,
+   "st_v": 5.5,
+   "st_psp": 5.64,
+   "st_early_psp": 5.65,
+   "v_p95": 5.77
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.68,
+    17.02,
+    17.02,
+    17.03,
+    17.03
+   ],
+   "min_clearance_m": 0.1402700883969018,
+   "min_clearance_at": [
+    -16.33,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3432,
+   "t": 85.78,
+   "cloc": null,
+   "label": "C2|S_r4@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.865,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.011,
+   "st_nst": 0.0299,
+   "st_fst": 0.0299,
+   "st_yaw": 0.2118,
+   "st_v": 3.15,
+   "st_psp": 5.47,
+   "st_early_psp": 5.59,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.2,
+    12.27,
+    12.25,
+    12.22,
+    12.25
+   ],
+   "min_clearance_m": 0.12620576857173202,
+   "min_clearance_at": [
+    -15.24,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.82,
+   "mean_speed": 3.96,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2489,
+   "t": 62.2,
+   "cloc": null,
+   "label": "C1|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.962,
+   "v_max": 5.82,
+   "sat": 0.0,
+   "st_head": 0.0268,
+   "st_nst": 0.0938,
+   "st_fst": 0.0938,
+   "st_yaw": 0.4059,
+   "st_v": 5.5,
+   "st_psp": 5.64,
+   "st_early_psp": 5.65,
+   "v_p95": 5.77
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.23,
+    12.27,
+    12.22,
+    12.25,
+    12.22
+   ],
+   "min_clearance_m": 0.12826410996094248,
+   "min_clearance_at": [
+    -15.27,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.83,
+   "mean_speed": 3.96,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2489,
+   "t": 62.2,
+   "cloc": null,
+   "label": "C1|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.962,
+   "v_max": 5.83,
+   "sat": 0.0,
+   "st_head": 0.0269,
+   "st_nst": 0.0935,
+   "st_fst": 0.0935,
+   "st_yaw": 0.4058,
+   "st_v": 5.51,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 5.77
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.7,
+    12.82,
+    12.82,
+    12.85,
+    12.82
+   ],
+   "min_clearance_m": 0.12780232124283672,
+   "min_clearance_at": [
+    -15.27,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.79,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2602,
+   "t": 65.02,
+   "cloc": null,
+   "label": "C1|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.787,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0262,
+   "st_nst": 0.0685,
+   "st_fst": 0.0685,
+   "st_yaw": 0.3581,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.7,
+    12.85,
+    12.82,
+    12.82,
+    12.8
+   ],
+   "min_clearance_m": 0.1284732156601093,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.79,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2601,
+   "t": 65.0,
+   "cloc": null,
+   "label": "C1|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.788,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0261,
+   "st_nst": 0.068,
+   "st_fst": 0.068,
+   "st_yaw": 0.3564,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.7,
+    12.82,
+    12.82,
+    12.82,
+    12.82
+   ],
+   "min_clearance_m": 0.12580348199898422,
+   "min_clearance_at": [
+    -15.27,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.79,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2601,
+   "t": 65.0,
+   "cloc": null,
+   "label": "C1|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.79,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0261,
+   "st_nst": 0.0673,
+   "st_fst": 0.0673,
+   "st_yaw": 0.3565,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.9,
+    11.92,
+    11.87,
+    11.87,
+    11.92
+   ],
+   "min_clearance_m": 0.12704500222675108,
+   "min_clearance_at": [
+    -15.26,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.1,
+   "mean_speed": 4.08,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2421,
+   "t": 60.5,
+   "cloc": null,
+   "label": "C2|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.075,
+   "v_max": 6.1,
+   "sat": 0.0,
+   "st_head": 0.0289,
+   "st_nst": 0.1025,
+   "st_fst": 0.1025,
+   "st_yaw": 0.4211,
+   "st_v": 5.75,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 6.05
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.33,
+    17.7,
+    17.7,
+    17.7,
+    17.7
+   ],
+   "min_clearance_m": 0.13905185816867238,
+   "min_clearance_at": [
+    -16.31,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.75,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3566,
+   "t": 89.13,
+   "cloc": null,
+   "label": "C1|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.754,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0091,
+   "st_nst": 0.0261,
+   "st_fst": 0.0261,
+   "st_yaw": 0.1962,
+   "st_v": 3.0,
+   "st_psp": 5.51,
+   "st_early_psp": 5.6,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.33,
+    17.7,
+    17.7,
+    17.7,
+    17.7
+   ],
+   "min_clearance_m": 0.13939820046816542,
+   "min_clearance_at": [
+    -16.31,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.75,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3566,
+   "t": 89.13,
+   "cloc": null,
+   "label": "C1|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.754,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0092,
+   "st_nst": 0.0273,
+   "st_fst": 0.0273,
+   "st_yaw": 0.1972,
+   "st_v": 3.0,
+   "st_psp": 5.5,
+   "st_early_psp": 5.6,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.3,
+    17.7,
+    17.7,
+    17.7,
+    17.7
+   ],
+   "min_clearance_m": 0.1399903142104454,
+   "min_clearance_at": [
+    -16.31,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.76,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3565,
+   "t": 89.1,
+   "cloc": null,
+   "label": "C1|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.755,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0094,
+   "st_nst": 0.0286,
+   "st_fst": 0.0286,
+   "st_yaw": 0.2004,
+   "st_v": 3.0,
+   "st_psp": 5.5,
+   "st_early_psp": 5.6,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.9,
+    11.92,
+    11.9,
+    11.9,
+    11.9
+   ],
+   "min_clearance_m": 0.1287548427734832,
+   "min_clearance_at": [
+    -15.3,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 6.1,
+   "mean_speed": 4.07,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2422,
+   "t": 60.52,
+   "cloc": null,
+   "label": "C2|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.072,
+   "v_max": 6.1,
+   "sat": 0.0,
+   "st_head": 0.0285,
+   "st_nst": 0.1026,
+   "st_fst": 0.1026,
+   "st_yaw": 0.4179,
+   "st_v": 5.75,
+   "st_psp": 5.64,
+   "st_early_psp": 5.65,
+   "v_p95": 6.05
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.93,
+    11.9,
+    11.9,
+    11.9,
+    11.92
+   ],
+   "min_clearance_m": 0.12534314832990104,
+   "min_clearance_at": [
+    -15.22,
+    -0.35,
+    43.6
+   ],
+   "peak_speed": 6.12,
+   "mean_speed": 4.07,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2423,
+   "t": 60.55,
+   "cloc": null,
+   "label": "C2|S_r5@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.071,
+   "v_max": 6.12,
+   "sat": 0.0,
+   "st_head": 0.0285,
+   "st_nst": 0.1032,
+   "st_fst": 0.1032,
+   "st_yaw": 0.4166,
+   "st_v": 5.75,
+   "st_psp": 5.64,
+   "st_early_psp": 5.65,
+   "v_p95": 6.04
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.3,
+    12.42,
+    12.4,
+    12.4,
+    12.4
+   ],
+   "min_clearance_m": 0.1267155879102267,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.6
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.92,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2518,
+   "t": 62.92,
+   "cloc": null,
+   "label": "C2|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.916,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0275,
+   "st_nst": 0.0763,
+   "st_fst": 0.0763,
+   "st_yaw": 0.3796,
+   "st_v": 5.14,
+   "st_psp": 5.64,
+   "st_early_psp": 5.67,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.3,
+    12.4,
+    12.4,
+    12.42,
+    12.42
+   ],
+   "min_clearance_m": 0.12734092473256453,
+   "min_clearance_at": [
+    -15.21,
+    -0.35,
+    43.6
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.92,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2519,
+   "t": 62.95,
+   "cloc": null,
+   "label": "C2|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.914,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0276,
+   "st_nst": 0.0769,
+   "st_fst": 0.0769,
+   "st_yaw": 0.38,
+   "st_v": 5.14,
+   "st_psp": 5.64,
+   "st_early_psp": 5.68,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.33,
+    12.4,
+    12.42,
+    12.42,
+    12.4
+   ],
+   "min_clearance_m": 0.12840290239018814,
+   "min_clearance_at": [
+    -15.22,
+    -0.35,
+    43.6
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.92,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2520,
+   "t": 62.97,
+   "cloc": null,
+   "label": "C2|S_r5@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.913,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0276,
+   "st_nst": 0.0783,
+   "st_fst": 0.0783,
+   "st_yaw": 0.3869,
+   "st_v": 5.15,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.65,
+    16.97,
+    17.0,
+    17.0,
+    17.0
+   ],
+   "min_clearance_m": 0.140050348237992,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3426,
+   "t": 85.63,
+   "cloc": null,
+   "label": "C2|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.868,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0103,
+   "st_nst": 0.0289,
+   "st_fst": 0.0289,
+   "st_yaw": 0.2093,
+   "st_v": 3.15,
+   "st_psp": 5.52,
+   "st_early_psp": 5.62,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.65,
+    17.0,
+    17.0,
+    16.98,
+    17.03
+   ],
+   "min_clearance_m": 0.14145753458365548,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3427,
+   "t": 85.65,
+   "cloc": null,
+   "label": "C2|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.868,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0104,
+   "st_nst": 0.0299,
+   "st_fst": 0.0299,
+   "st_yaw": 0.2109,
+   "st_v": 3.15,
+   "st_psp": 5.53,
+   "st_early_psp": 5.62,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.63,
+    17.0,
+    17.0,
+    17.0,
+    17.0
+   ],
+   "min_clearance_m": 0.14104565655592438,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3426,
+   "t": 85.63,
+   "cloc": null,
+   "label": "C2|S_r5@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.868,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0103,
+   "st_nst": 0.0286,
+   "st_fst": 0.0286,
+   "st_yaw": 0.208,
+   "st_v": 3.15,
+   "st_psp": 5.52,
+   "st_early_psp": 5.63,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.15,
+    12.15,
+    12.17,
+    12.17,
+    12.17
+   ],
+   "min_clearance_m": 0.12740567343738352,
+   "min_clearance_at": [
+    -15.29,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.83,
+   "mean_speed": 3.99,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2474,
+   "t": 61.82,
+   "cloc": null,
+   "label": "C1|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.989,
+   "v_max": 5.83,
+   "sat": 0.0,
+   "st_head": 0.0272,
+   "st_nst": 0.0935,
+   "st_fst": 0.0935,
+   "st_yaw": 0.407,
+   "st_v": 5.5,
+   "st_psp": 5.64,
+   "st_early_psp": 5.65,
+   "v_p95": 5.77
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.13,
+    12.17,
+    12.15,
+    12.15,
+    12.17
+   ],
+   "min_clearance_m": 0.12629226545463343,
+   "min_clearance_at": [
+    -15.3,
+    -0.36,
+    43.5
+   ],
+   "peak_speed": 5.83,
+   "mean_speed": 3.99,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2472,
+   "t": 61.77,
+   "cloc": null,
+   "label": "C1|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.991,
+   "v_max": 5.83,
+   "sat": 0.0,
+   "st_head": 0.0269,
+   "st_nst": 0.0929,
+   "st_fst": 0.0929,
+   "st_yaw": 0.4045,
+   "st_v": 5.5,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 5.78
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.15,
+    12.15,
+    12.15,
+    12.15,
+    12.12
+   ],
+   "min_clearance_m": 0.12633722427356794,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.83,
+   "mean_speed": 4.0,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2470,
+   "t": 61.72,
+   "cloc": null,
+   "label": "C1|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.993,
+   "v_max": 5.83,
+   "sat": 0.0,
+   "st_head": 0.027,
+   "st_nst": 0.0931,
+   "st_fst": 0.0931,
+   "st_yaw": 0.4054,
+   "st_v": 5.51,
+   "st_psp": 5.65,
+   "st_early_psp": 5.66,
+   "v_p95": 5.78
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.68,
+    12.77,
+    12.77,
+    12.77,
+    12.75
+   ],
+   "min_clearance_m": 0.12806064985680926,
+   "min_clearance_at": [
+    -15.24,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.81,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2591,
+   "t": 64.75,
+   "cloc": null,
+   "label": "C1|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.805,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0265,
+   "st_nst": 0.0678,
+   "st_fst": 0.0678,
+   "st_yaw": 0.3578,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.69,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.65,
+    12.77,
+    12.77,
+    12.8,
+    12.77
+   ],
+   "min_clearance_m": 0.12801535509209763,
+   "min_clearance_at": [
+    -15.26,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.81,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2592,
+   "t": 64.77,
+   "cloc": null,
+   "label": "C1|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.804,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0264,
+   "st_nst": 0.0677,
+   "st_fst": 0.0677,
+   "st_yaw": 0.3596,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.65,
+    12.77,
+    12.75,
+    12.77,
+    12.8
+   ],
+   "min_clearance_m": 0.1282054036856026,
+   "min_clearance_at": [
+    -15.23,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 3.81,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2591,
+   "t": 64.75,
+   "cloc": null,
+   "label": "C1|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.806,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0263,
+   "st_nst": 0.0677,
+   "st_fst": 0.0677,
+   "st_yaw": 0.3596,
+   "st_v": 4.91,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.3,
+    17.7,
+    17.7,
+    17.68,
+    17.7
+   ],
+   "min_clearance_m": 0.1409313745675258,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.76,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3564,
+   "t": 89.08,
+   "cloc": null,
+   "label": "C1|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.756,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0093,
+   "st_nst": 0.0288,
+   "st_fst": 0.0288,
+   "st_yaw": 0.2042,
+   "st_v": 3.0,
+   "st_psp": 5.51,
+   "st_early_psp": 5.63,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.3,
+    17.7,
+    17.7,
+    17.68,
+    17.7
+   ],
+   "min_clearance_m": 0.14125881802639295,
+   "min_clearance_at": [
+    -16.27,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.76,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3564,
+   "t": 89.08,
+   "cloc": null,
+   "label": "C1|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.756,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0092,
+   "st_nst": 0.0288,
+   "st_fst": 0.0288,
+   "st_yaw": 0.2033,
+   "st_v": 3.0,
+   "st_psp": 5.51,
+   "st_early_psp": 5.63,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.88,
+    11.87,
+    11.87,
+    11.85,
+    11.85
+   ],
+   "min_clearance_m": 0.12931175162569544,
+   "min_clearance_at": [
+    -15.24,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.11,
+   "mean_speed": 4.09,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2414,
+   "t": 60.32,
+   "cloc": null,
+   "label": "C2|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.087,
+   "v_max": 6.11,
+   "sat": 0.0,
+   "st_head": 0.0286,
+   "st_nst": 0.1011,
+   "st_fst": 0.1011,
+   "st_yaw": 0.4193,
+   "st_v": 5.76,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 6.04
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    18.33,
+    17.7,
+    17.67,
+    17.7,
+    17.7
+   ],
+   "min_clearance_m": 0.14058814642999784,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.0,
+   "mean_speed": 2.76,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3565,
+   "t": 89.1,
+   "cloc": null,
+   "label": "C1|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.0,
+    "loss": null
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.756,
+   "v_max": 3.0,
+   "sat": 0.0,
+   "st_head": 0.0091,
+   "st_nst": 0.0283,
+   "st_fst": 0.0283,
+   "st_yaw": 0.2027,
+   "st_v": 3.0,
+   "st_psp": 5.51,
+   "st_early_psp": 5.63,
+   "v_p95": 3.0
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.88,
+    11.85,
+    11.9,
+    11.85,
+    11.85
+   ],
+   "min_clearance_m": 0.129265068632908,
+   "min_clearance_at": [
+    -15.24,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.1,
+   "mean_speed": 4.09,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2414,
+   "t": 60.32,
+   "cloc": null,
+   "label": "C2|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.089,
+   "v_max": 6.1,
+   "sat": 0.001,
+   "st_head": 0.0285,
+   "st_nst": 0.1008,
+   "st_fst": 0.1008,
+   "st_yaw": 0.4169,
+   "st_v": 5.76,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 6.04
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    12.85,
+    11.87,
+    11.85,
+    11.85,
+    11.87
+   ],
+   "min_clearance_m": 0.13392676328166866,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 6.1,
+   "mean_speed": 4.09,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2413,
+   "t": 60.3,
+   "cloc": null,
+   "label": "C2|S_r6@L8.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 4.091,
+   "v_max": 6.1,
+   "sat": 0.0,
+   "st_head": 0.0284,
+   "st_nst": 0.1016,
+   "st_fst": 0.1016,
+   "st_yaw": 0.417,
+   "st_v": 5.76,
+   "st_psp": 5.65,
+   "st_early_psp": 5.65,
+   "v_p95": 6.04
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.28,
+    12.37,
+    12.37,
+    12.4,
+    12.37
+   ],
+   "min_clearance_m": 0.12936694561131543,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.93,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 2513,
+   "t": 62.8,
+   "cloc": null,
+   "label": "C2|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.928,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0275,
+   "st_nst": 0.0775,
+   "st_fst": 0.0775,
+   "st_yaw": 0.382,
+   "st_v": 5.14,
+   "st_psp": 5.64,
+   "st_early_psp": 5.68,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.28,
+    12.37,
+    12.4,
+    12.37,
+    12.37
+   ],
+   "min_clearance_m": 0.12809763316985026,
+   "min_clearance_at": [
+    -15.25,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.93,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2513,
+   "t": 62.8,
+   "cloc": null,
+   "label": "C2|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.926,
+   "v_max": 5.25,
+   "sat": 0.001,
+   "st_head": 0.0275,
+   "st_nst": 0.0787,
+   "st_fst": 0.0787,
+   "st_yaw": 0.3864,
+   "st_v": 5.15,
+   "st_psp": 5.63,
+   "st_early_psp": 5.68,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    13.28,
+    12.37,
+    12.4,
+    12.37,
+    12.37
+   ],
+   "min_clearance_m": 0.13009143720286398,
+   "min_clearance_at": [
+    -15.26,
+    -0.35,
+    43.5
+   ],
+   "peak_speed": 5.25,
+   "mean_speed": 3.93,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 2513,
+   "t": 62.8,
+   "cloc": null,
+   "label": "C2|S_r6@L5.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 5.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 3.926,
+   "v_max": 5.25,
+   "sat": 0.0,
+   "st_head": 0.0275,
+   "st_nst": 0.0785,
+   "st_fst": 0.0785,
+   "st_yaw": 0.3879,
+   "st_v": 5.15,
+   "st_psp": 5.64,
+   "st_early_psp": 5.68,
+   "v_p95": 5.25
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.65,
+    17.0,
+    17.02,
+    17.03,
+    17.0
+   ],
+   "min_clearance_m": 0.14316183163893392,
+   "min_clearance_at": [
+    -16.31,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3429,
+   "t": 85.7,
+   "cloc": null,
+   "label": "C2|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.868,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0103,
+   "st_nst": 0.0291,
+   "st_fst": 0.0291,
+   "st_yaw": 0.2117,
+   "st_v": 3.15,
+   "st_psp": 5.53,
+   "st_early_psp": 5.65,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.65,
+    17.0,
+    17.0,
+    17.0,
+    17.0
+   ],
+   "min_clearance_m": 0.14058140904088234,
+   "min_clearance_at": [
+    -16.29,
+    -0.4,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.5,
+   "track_m": 50.9,
+   "steps": 3427,
+   "t": 85.65,
+   "cloc": null,
+   "label": "C2|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.869,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0104,
+   "st_nst": 0.0296,
+   "st_fst": 0.0296,
+   "st_yaw": 0.2123,
+   "st_v": 3.15,
+   "st_psp": 5.53,
+   "st_early_psp": 5.64,
+   "v_p95": 3.15
+  },
+  {
+   "map": "FinalIsland_20261215_out",
+   "seed": 301953,
+   "outcome": "complete",
+   "laps_done": 5,
+   "lap_times_s": [
+    17.65,
+    17.0,
+    17.02,
+    17.0,
+    17.03
+   ],
+   "min_clearance_m": 0.14269489942103464,
+   "min_clearance_at": [
+    -16.3,
+    -0.39,
+    42.5
+   ],
+   "peak_speed": 3.15,
+   "mean_speed": 2.87,
+   "progress_m": 254.6,
+   "track_m": 50.9,
+   "steps": 3429,
+   "t": 85.7,
+   "cloc": null,
+   "label": "C2|S_r6@L3.0@none|none",
+   "plant": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.148,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.05,
+    "loss": 0.955
+   },
+   "pol": {
+    "model": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+    "limit": 3.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 7.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 7.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 7.0
+    }
+   },
+   "v_mean": 2.868,
+   "v_max": 3.15,
+   "sat": 0.0,
+   "st_head": 0.0103,
+   "st_nst": 0.0283,
+   "st_fst": 0.0283,
+   "st_yaw": 0.2109,
+   "st_v": 3.15,
+   "st_psp": 5.53,
+   "st_early_psp": 5.64,
+   "v_p95": 3.15
+  }
+ ]
+}

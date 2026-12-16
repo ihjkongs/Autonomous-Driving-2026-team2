@@ -1,0 +1,29 @@
+2026-12-16 14:14:29 KST
+From https://github.com/ihjkongs/Autonomous-Driving-2026-team2
+   22944f3..6881d12  research/final-k9map-20261215 -> origin/research/final-k9map-20261215
+Updating 22944f3..6881d12
+Fast-forward
+ final_k9map/review/LOCAL_STATE.md   |  9 +++++++++
+ final_k9map/review/MORNING_BRIEF.md | 37 +++++++++++++++----------------------
+ 2 files changed, 24 insertions(+), 22 deletions(-)
+| 상태 | 승인(사용자, 2026-12-16 14:13 KST 확인: "연구실에서 돌고있는동안 추가평가 해보자"). W016은 14:12에 끝났으므로(`W016_END RPICK S_r6@L8.0@none`) **바로 시작한다.** 시뮬 평가만 한다. 배포 코드·등록 파일·Jetson·실차 설정은 바꾸지 않는다 |
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+2026-12-16 14:12:35 W016_END RPICK S_r6@L8.0@none a630a766ae4f5e879241493421cc6984e46ebb2574396315bd84190f71a2715a
+S_r4=/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r4.ts
+S_r5=/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r5.ts
+S_r6=/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts
+/home/jiwonmoon/projects/final_k9map_runs/W016/out/w016/res_e.json
+    PID %CPU     ELAPSED COMMAND
+ 531820  2.3       50:56 MainThread
+ 532074  0.2       50:51 claude
+ 185936  0.1  1-03:59:28 MainThread
+ 186111  0.0  1-03:59:25 MainThread
+    646  0.0  2-01:37:28 code
+ 531919  0.0       50:52 codex
+ 531809  0.0       50:56 MainThread
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   29G  928G   3% /
+C:\             465G  371G   95G  80% /mnt/c
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        25Gi       304Mi       4.1Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi

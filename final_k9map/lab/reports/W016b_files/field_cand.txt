@@ -1,0 +1,10 @@
+FULL     S_r6@L8.0@none           lap 12.15 minclr C1-C4 12.6/12.9/16.0/16.0 cm  
+FULL     S_r5@L8.0@none           lap 12.23 minclr C1-C4 12.6/12.5/15.8/15.9 cm  
+FULL     S_r4@L8.0@none           lap 12.32 minclr C1-C4 12.5/12.7/15.8/15.8 cm  
+FULL     S_r6@L5.0@none           lap 12.77 minclr C1-C4 12.8/12.8/16.1/16.1 cm  
+FULL     S_r5@L5.0@none           lap 12.82 minclr C1-C4 12.6/12.7/15.9/15.9 cm  
+FULL     S_r4@L5.0@none           lap 12.86 minclr C1-C4 12.7/12.7/15.8/15.7 cm  
+FULL     S_r5@L3.0@none           lap 17.70 minclr C1-C4 13.9/14.0/16.5/17.2 cm  
+FULL     S_r6@L3.0@none           lap 17.70 minclr C1-C4 14.1/14.1/15.6/15.9 cm  
+FULL     S_r4@L3.0@none           lap 17.73 minclr C1-C4 13.6/14.0/17.2/16.7 cm  
+FIELD_CAND S_r6@L8.0@none FULL 12.15
