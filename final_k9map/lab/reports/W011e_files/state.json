@@ -1,0 +1,138 @@
+{
+ "ref": {
+  "name": "B",
+  "src": "W005b2 S_r7",
+  "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+  "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+  "sha_expect": "bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b",
+  "d1_lap": 10.35,
+  "done": 18,
+  "n": 40,
+  "contact": 22,
+  "wall": 0,
+  "sha_ok": true
+ },
+ "prev": {
+  "label": "B",
+  "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+  "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+  "d1_lap": 10.35,
+  "level": null
+ },
+ "history": [
+  {
+   "level": "6.5",
+   "label": "none",
+   "ts": "-",
+   "pt": "-",
+   "passed": false,
+   "why": [
+    "judge None d1 None d1_clr None d2 None tm6 None",
+    "judge2 n None",
+    "judge2 done None < REF 18",
+    "judge2 wall None",
+    "judge2 false_stop None",
+    "d1_lap None not < PREV B 10.35"
+   ],
+   "d1_lap": null,
+   "d1_clr": null,
+   "d2": null,
+   "tm6": null,
+   "hp_rms": null,
+   "judge2": {
+    "n": null,
+    "done": null,
+    "contact": null,
+    "wall": null,
+    "stalled": null,
+    "false_stop": null,
+    "lap_none": null,
+    "passed": null
+   },
+   "prev": "B"
+  },
+  {
+   "level": "6.5",
+   "label": "none",
+   "ts": "-",
+   "pt": "-",
+   "passed": false,
+   "why": [
+    "judge None d1 None d1_clr None d2 None tm6 None",
+    "judge2 n None",
+    "judge2 done None < REF 18",
+    "judge2 wall None",
+    "judge2 false_stop None",
+    "d1_lap None not < PREV B 10.35"
+   ],
+   "d1_lap": null,
+   "d1_clr": null,
+   "d2": null,
+   "tm6": null,
+   "hp_rms": null,
+   "judge2": {
+    "n": null,
+    "done": null,
+    "contact": null,
+    "wall": null,
+    "stalled": null,
+    "false_stop": null,
+    "lap_none": null,
+    "passed": null
+   },
+   "prev": "B"
+  },
+  {
+   "level": "6.5",
+   "label": "D65",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/ts/S_r3.ts",
+   "pt": "/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r3.pt",
+   "passed": false,
+   "why": [
+    "judge2 wall 2"
+   ],
+   "d1_lap": 10.07,
+   "d1_clr": 11.23,
+   "d2": "24/24",
+   "tm6": "6/6",
+   "hp_rms": 0.07419,
+   "judge2": {
+    "n": 40,
+    "done": 18,
+    "contact": 20,
+    "wall": 2,
+    "stalled": 0,
+    "false_stop": 0,
+    "lap_none": 10.21,
+    "passed": false
+   },
+   "prev": "B"
+  },
+  {
+   "level": "6.5",
+   "label": "D65",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W011e/out/dagger/dL65/ts/S_r3.ts",
+   "pt": "/home/jiwonmoon/projects/final_k9map_runs/W011e/out/dagger/dL65/students/S_r3.pt",
+   "passed": false,
+   "why": [
+    "judge2 wall 2"
+   ],
+   "d1_lap": 10.1,
+   "d1_clr": 14.77,
+   "d2": "23/24",
+   "tm6": "6/6",
+   "hp_rms": 0.07453,
+   "judge2": {
+    "n": 40,
+    "done": 18,
+    "contact": 20,
+    "wall": 2,
+    "stalled": 0,
+    "false_stop": 0,
+    "lap_none": 10.235,
+    "passed": false
+   },
+   "prev": "B"
+  }
+ ]
+}

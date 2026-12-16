@@ -1,0 +1,1 @@
+RANK_MODE osc_fallback hp_fallback_cap 0.1005 ['S_r3', 'S_r6', 'S_r5']
