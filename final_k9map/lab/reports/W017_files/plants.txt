@@ -1,0 +1,5 @@
+REPRO C1 clean field runs False, R16@8 tight/crash at s 13-18 in 0/3
+REPRO C2 clean field runs False, R16@8 tight/crash at s 13-18 in 0/3
+REPRO C3 clean field runs False, R16@8 tight/crash at s 13-18 in 0/3
+REPRO C4 clean field runs True, R16@8 tight/crash at s 13-18 in 0/3
+PLANTS C4

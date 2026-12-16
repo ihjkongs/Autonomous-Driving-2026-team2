@@ -1,0 +1,2 @@
+2026-12-16 15:25:21 W017 start rounds 5 seed0 301820000 wk 4 gpu_frac 0.279 map FinalIsland_20261216_out
+2026-12-16 15:26:58 FIELD done 72 runs 94.6 s errors 0 -> PLANTS C4
