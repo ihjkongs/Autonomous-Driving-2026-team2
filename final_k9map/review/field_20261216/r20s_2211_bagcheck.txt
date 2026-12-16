@@ -1,0 +1,8 @@
+== drive_final_R20s_cson_limit8_a4_d7_cpu_20261216_221129
+  기록 24.6 s, 명령속도>0.3 구간 14.0 s, /drive 48.9 Hz
+  명령속도(제한기 후) 최대 6.25, p95 5.38 m/s; 바퀴 환산 최대 5.14 m/s (지면 속도 아님)
+  설정: 모델 R20s, 근접 정지 on, 상한 8.0, 가속 4.0, 감속 7.0
+  근접 정지 래퍼: 켜짐
+  근접 정지 작동: 0회 
+  직선 흔들림: hp_rms 0.1394 rad, sign_rate 8.89 /s (직선 추정 1구간, 1.1 s)
+  랩: 계산 못 함(no recurring scene found (fewer than 2 laps?))

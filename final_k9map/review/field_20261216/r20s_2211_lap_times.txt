@@ -1,0 +1,3 @@
+r20s_2211
+  segment 1 (l 10.4 - s 24.5) gate s=20.0: crossings [17.08] | laps []
+  segment 1 (l 10.4 - s 24.5) gate s= 0.0: crossings [11.1] | laps []

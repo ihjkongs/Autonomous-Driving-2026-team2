@@ -1,0 +1,2 @@
+== /home/jiwon/projects/drive_final_R20s_cson_limit8_a4_d7_cpu_20261216_221129/drive_final_R20s_cson_limit8_a4_d7_cpu_20261216_221129_0.db3  24.5 s, cmd max 6.25, wheel max 5.14 m/s (wheel = ERPM/3350, not ground)
+contact events (body box, < 3 cm): 0   moving clearance p1 6.6 cm, min 5.0 cm (sim minclr), frames < 3 cm 0
