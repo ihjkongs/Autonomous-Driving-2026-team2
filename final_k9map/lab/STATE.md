@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 21:30 KST, 연구실 WSL Claude
+갱신: 2026-12-16 22:02 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W020 21:28 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 실행 중 작업 | **W022**(22:02:11 시작, PID 646335, 시간 상한 90분). 통로 여유를 늘린 지름길 재학습(교사 36개 → DAgger 9회차) |
 | 저장공간 | C:(VHDX 볼륨) 여유 91G(df, 21:30). `final_k9map_runs` 17.4GB, `final_k9map_inputs` 191MB(15GB 한도는 21:06 해제) |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`), 모두 MANIFEST_OK, 합계 17.4GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`), `W022`(커밋 `41729d8`, 실행 중), W022 외 모두 MANIFEST_OK, 합계 17.4GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -50,6 +50,7 @@
 | W019 | 완료 19:07(보고 19:09, dev 시드, 판정 시드 안 씀, 오류 0). 옆으로 비켜 달리는 앞차를 넣은 DAgger 4회차씩 → **`PICK_f R19f_S_r3`**(단독 11.20초 17.5cm, `off2` 28/28, 부모 R17f 13/28), **`PICK_s R19s_S_r4`**(11.42초 19.2cm, `off2` 28/28, 부모 R17s 17/28). 둘 다 앞차를 지나가지 않고 따라간다. 서 있는 차 0/16, 2/16. R19s는 C1·C2 상한 8에서 부모보다 나빠짐(C2 2/3). 실차 확인·등록 전 | `reports/W019.md`, `reports/W019_files/`(`models/final_out_R19f_S_r3.ts` `51c63fd1…`, `final_out_R19s_S_r4.ts` `dda54ffa…`) |
 | W019c | 완료 19:08(복사만). W019 후보 3개(R19f `S_r3`, R19s `S_r3`·`S_r4`) | `reports/W019c.md`, `reports/W019c_files/models/` |
 | W020 | 완료 21:28(보고 21:30, dev 시드, 판정 시드 안 씀). 지름길 지도(벽 3종)에서 R19s 이어 학습 → **`PICK_s none`, `PICK_f none`(내보낸 모델 없음)**. 후보 `S_r7`·`S_r8`은 C1–C4 × 벽 3종 모두 완주했지만 통로 출구 s 9.2 여유가 0.8–2.4cm(저녁 벽 5.8–6.7cm)로 기준 5cm 미달. 빠른 교사 T3–T5는 충돌이 많아 가지 f 시작 안 함. 사용자 요청으로 `S_r8`을 실차 시험용으로 복사(21:37, 규칙 미통과, 등록 전) | `reports/W020.md`, `reports/W020_files/`(`models/final_sc_R20s_S_r8_field_test.ts` `2f862b14…`) |
+| W022 | **실행 중**(22:02:11 시작). W020 `S_r8`에서 이어 학습, 통로만 느린 계획·실측 바퀴 응답. 판정 시드 안 씀 | (진행 기록 `reports/W022_files/w022_progress.txt`) |
 
 ## W001 핵심 숫자
 

@@ -1,0 +1,33 @@
+{
+ "name": "C20 outer, line w022_C.npz, plan acc 4.00 dec 5.00 Ku 0.135 vmax 7.5 (W021)",
+ "combo": "K9",
+ "tp": {
+  "gamma": 1.0,
+  "tpv": 0.05,
+  "Lp": 1.0,
+  "ff_acc": 1.0,
+  "lag_adapt": "tpv",
+  "steer_margin": 1.0,
+  "Th": 0.25,
+  "ff_win": 0.15,
+  "ffw_v": 0.2,
+  "smooth_v": 0.0,
+  "smooth_v0": 4.0,
+  "vmax": 7.5,
+  "path": "/home/jiwonmoon/projects/final_k9map_runs/W022/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/w022_C.npz",
+  "facc": 2.0,
+  "fdec": 1.667,
+  "plan_plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.135,
+   "zones": [
+    [
+     2.0,
+     11.0,
+     0.24
+    ]
+   ]
+  }
+ }
+}
