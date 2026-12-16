@@ -37,6 +37,18 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 - 닿거나 흔들리면 S. 되돌릴 때는 B 상한 2(2절 명령)를 쓴다.
 - 앞차는 세우지 않는다. 서 있는 차에 닿는 문제는 B와 같다.
 
+### `[STOP] 실제 데이터 수신 끊김: /drive` (14:28 R16 첫 시도, 14:38 추가)
+
+- 뜻: 모델 노드의 명령이 0.2초 넘게 끊겨 창1이 주행을 끝냈다. L 전이면 차는 달리지 않은 것이다. 모델·상한 문제라는 근거는 없다.
+- 유력하지만 확정은 아닌 원인: 녹화·키보드 창을 여는 순간의 부하. 오전 B 상한 5 녹화에서는 녹화를 켠 지 0.9초에 노드가 0.18초 멈췄다.
+- 대처: 창1을 다시 실행한다. `[READY]` 뒤 5초 → 창3(키보드) → 5초 → 창2(녹화) → 5초, **창1이 살아 있으면** L.
+- **달리는 동안에는 새 SSH·녹화·키보드 창이나 `ros2` 명령을 열지 않는다.** 주행 중에 같은 정지가 걸리면 랩이 끊긴다.
+- 또 나오면 바로 아래를 실행해 출력을 노트북에 보낸다(가장 최근 실행, 읽기만):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && python3 -c "import json,glob,os; d=max(glob.glob('final_k9map/deploy/local/sessions/*'),key=os.path.getmtime); s=json.load(open(d+'/runtime.json')); print(d,{k:s.get(k) for k in ('stop_reason','message_counts','discarded_stale_samples','last_source_age_s','voltage')})"
+```
+
 ## 1. 준비 (창1에서 한 번)
 
 폴더가 없을 때(처음):

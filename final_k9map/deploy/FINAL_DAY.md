@@ -148,7 +148,9 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 ```
 
-근접 정지 상태를 따로 보고 싶을 때(선택):
+창은 `[READY]` 뒤에 하나씩, 5초쯤 간격을 두고 연다. 창1이 살아 있는지 보고 L을 누른다. **달리는 동안에는 새 창이나 `ros2` 명령을 열지 않는다.** 여는 순간의 부하로 모델 노드가 멈칫하면 창1이 주행을 끝낼 수 있다(7절 `수신 끊김`).
+
+근접 정지 상태를 따로 보고 싶을 때(선택, L 전에 연다):
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && source /opt/ros/foxy/setup.bash && source install/setup.bash && ROS_DOMAIN_ID=2 ros2 topic echo /agent/assist_status
@@ -332,6 +334,9 @@ cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k
 
 - `[FAIL] Deploy file changed after freeze`: 노트북이 등록한 뒤 코드가 바뀌었다. `git pull`로 최신을 받는다. 그래도 나오면 노트북에 알린다.
 - `등록된 모델이 아닙니다`: `release_final.json`에 그 모델이 없다. `--model K9ref --speed 2`로 실행 경로만 시험할 수 있다.
-- `모델 …의 등록 상한은 … m/s입니다`: 그 모델에 등록된 상한보다 `--speed`가 높다(K9ref 2, X9 6, A2·B 8). `--speed`를 낮춘다.
+- `모델 …의 등록 상한은 … m/s입니다`: 그 모델에 등록된 상한보다 `--speed`가 높다(K9ref 2, X9 6, A2·B·R16 8). `--speed`를 낮춘다.
 - 주행 창이 `agent_node` 종료로 멈춘다: `final_k9map/deploy/local/sessions/<시각>/launch.log` 끝 40줄을 노트북에 보낸다.
+- `[STOP] 실제 데이터 수신 끊김: /drive`: 모델 노드의 명령이 0.2초 넘게 끊겨 창1이 주행을 끝냈다. 창1을 다시 실행한다. 반복되면 `JETSON_QUICK.md` 0절의 확인 명령 출력을 노트북에 보낸다.
 - 근접 정지를 의심하면 같은 조건으로 `--no-closestop`을 실행해 비교한다.
+
+개정: 14:38 KST. 3절에 창 여는 순서, 7절에 `/drive` 수신 끊김을 넣었다(R16 첫 시도). R16 시험 명령은 `JETSON_QUICK.md` 0절에 있다. 코드·등록 파일은 바꾸지 않았다.
