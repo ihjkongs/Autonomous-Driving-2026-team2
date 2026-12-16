@@ -1,0 +1,319 @@
+{
+ "results": [
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4000,
+   "plant": "N",
+   "q": {
+    "k": 1.09,
+    "b": -0.0097,
+    "Ku": 0.096,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 19.09713647724371,
+   "laps": [],
+   "clr": 20.442623224440645,
+   "v6": null,
+   "vtop": 6.609382152557373,
+   "clr_bend": 36.65182112996449,
+   "clr_c15": 32.772218038709866,
+   "clr_exit": null
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4000,
+   "plant": "E",
+   "q": {
+    "k": 1.26,
+    "b": -0.0125,
+    "Ku": 0.13,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 18.647146216888583,
+   "laps": [],
+   "clr": 14.617695741673998,
+   "v6": null,
+   "vtop": 6.536409378051758,
+   "clr_bend": 31.23275330097084,
+   "clr_c15": 31.466080275855575,
+   "clr_exit": null
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4000,
+   "plant": "C3",
+   "q": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.12,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 18.947144616915082,
+   "laps": [],
+   "clr": 14.0597251940306,
+   "v6": null,
+   "vtop": 6.613190174102783,
+   "clr_bend": 28.749166295560563,
+   "clr_c15": 31.621004940585635,
+   "clr_exit": null
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4400,
+   "plant": "N",
+   "q": {
+    "k": 1.09,
+    "b": -0.0097,
+    "Ku": 0.096,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 17.897173830086192,
+   "laps": [],
+   "clr": 15.012396711453505,
+   "v6": null,
+   "vtop": 7.196646213531494,
+   "clr_bend": 23.032589563819386,
+   "clr_c15": 23.87307845929641,
+   "clr_exit": null
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 4.0,
+   "dec": 7.0,
+   "erpm": 3350,
+   "plant": "N",
+   "q": {
+    "k": 1.09,
+    "b": -0.0097,
+    "Ku": 0.096,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "complete",
+   "end_s": 50.649752624083625,
+   "laps": [
+    11.6,
+    11.55
+   ],
+   "clr": 16.899206912893135,
+   "v6": 6.082942485809326,
+   "vtop": 7.16501522064209,
+   "clr_bend": 32.83704237333896,
+   "clr_c15": 31.87213594027545,
+   "clr_exit": 16.899206912893135
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4400,
+   "plant": "E",
+   "q": {
+    "k": 1.26,
+    "b": -0.0125,
+    "Ku": 0.13,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 19.09713647724371,
+   "laps": [],
+   "clr": 17.27445498168812,
+   "v6": null,
+   "vtop": 6.9628753662109375,
+   "clr_bend": 17.741025976440028,
+   "clr_c15": 36.77137950537812,
+   "clr_exit": null
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 4.0,
+   "dec": 7.0,
+   "erpm": 3350,
+   "plant": "C3",
+   "q": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.12,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "complete",
+   "end_s": 50.499752728010634,
+   "laps": [
+    11.55,
+    11.57
+   ],
+   "clr": 17.525545334197783,
+   "v6": 6.073132514953613,
+   "vtop": 7.155267238616943,
+   "clr_bend": 32.27557126419669,
+   "clr_c15": 33.78504430846089,
+   "clr_exit": 17.525545334197783
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 4.0,
+   "dec": 7.0,
+   "erpm": 3350,
+   "plant": "E",
+   "q": {
+    "k": 1.26,
+    "b": -0.0125,
+    "Ku": 0.13,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "complete",
+   "end_s": 50.649752624083625,
+   "laps": [
+    11.6,
+    11.57
+   ],
+   "clr": 18.59834813910213,
+   "v6": 6.0296735763549805,
+   "vtop": 7.157778739929199,
+   "clr_bend": 32.86480500555143,
+   "clr_c15": 33.40540666108625,
+   "clr_exit": 18.59834813910213
+  },
+  {
+   "name": "R19s",
+   "ts": "/home/jiwonmoon/projects/final_k9map_runs/W023b/src/final_k9map/deploy/models/final_out_R19s_S_r4.ts",
+   "act": "car",
+   "acc": 5.0,
+   "dec": 7.0,
+   "erpm": 4400,
+   "plant": "C3",
+   "q": {
+    "k": 1.18,
+    "b": -0.011,
+    "Ku": 0.12,
+    "s": 1.02,
+    "steer_delay": 1,
+    "steer_tau": 0.04
+   },
+   "lon": {
+    "deceleration": 9.0,
+    "time_constant": 0.28,
+    "delay": 0.04
+   },
+   "gain": 0.94,
+   "wall": "e",
+   "seed": 301991,
+   "outcome": "collision",
+   "end_s": 17.747181993435042,
+   "laps": [],
+   "clr": 14.296297723760029,
+   "v6": null,
+   "vtop": 7.10207986831665,
+   "clr_bend": 16.724244289334983,
+   "clr_c15": 22.53977774199811,
+   "clr_exit": null
+  }
+ ]
+}

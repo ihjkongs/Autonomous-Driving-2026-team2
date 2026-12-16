@@ -1,0 +1,42 @@
+R19s: limits, gain 3350, motor as it is (30 A)
+  8/8/6  gain 3350 complete 12/12 lap 11.71 (-0.24 vs 8/4/7) | clearance min  16.4 bend  25.0 c15  33.3 hairpin exit  16.4 cm | speed at s 6 5.88 top 7.02 | SAFE
+  8/6/6  gain 3350 complete 12/12 lap 11.78 (-0.18 vs 8/4/7) | clearance min  16.6 bend  23.5 c15  33.3 hairpin exit  16.6 cm | speed at s 6 5.87 top 7.02 | -
+  8/8/7  gain 3350 complete 12/12 lap 11.78 (-0.17 vs 8/4/7) | clearance min  16.5 bend  22.8 c15  32.4 hairpin exit  16.5 cm | speed at s 6 5.81 top 7.02 | -
+  8/8/8  gain 3350 complete 12/12 lap 11.80 (-0.15 vs 8/4/7) | clearance min  16.3 bend  22.0 c15  32.5 hairpin exit  16.3 cm | speed at s 6 5.80 top 7.01 | -
+  8/5/6  gain 3350 complete 12/12 lap 11.82 (-0.14 vs 8/4/7) | clearance min  16.5 bend  24.1 c15  32.8 hairpin exit  16.5 cm | speed at s 6 5.85 top 7.03 | SAFE
+  8/6/7  gain 3350 complete 12/12 lap 11.84 (-0.12 vs 8/4/7) | clearance min  16.4 bend  21.9 c15  32.0 hairpin exit  16.4 cm | speed at s 6 5.82 top 7.03 | -
+  8/8/10 gain 3350 complete 12/12 lap 11.85 (-0.10 vs 8/4/7) | clearance min  16.4 bend  19.5 c15  31.3 hairpin exit  16.4 cm | speed at s 6 5.78 top 7.01 | -
+  8/6/8  gain 3350 complete 12/12 lap 11.87 (-0.09 vs 8/4/7) | clearance min  16.4 bend  21.9 c15  31.9 hairpin exit  16.4 cm | speed at s 6 5.79 top 7.02 | -
+  8/5/7  gain 3350 complete 12/12 lap 11.89 (-0.07 vs 8/4/7) | clearance min  16.7 bend  22.8 c15  32.0 hairpin exit  16.7 cm | speed at s 6 5.81 top 7.02 | -
+  8/6/10 gain 3350 complete 12/12 lap 11.89 (-0.07 vs 8/4/7) | clearance min  16.4 bend  19.8 c15  31.0 hairpin exit  16.4 cm | speed at s 6 5.77 top 7.01 | -
+  8/4/6  gain 3350 complete 12/12 lap 11.90 (-0.06 vs 8/4/7) | clearance min  16.9 bend  25.9 c15  32.1 hairpin exit  16.9 cm | speed at s 6 5.85 top 7.03 | SAFE
+  8/5/8  gain 3350 complete 12/12 lap 11.92 (-0.04 vs 8/4/7) | clearance min  16.6 bend  22.2 c15  31.9 hairpin exit  16.6 cm | speed at s 6 5.80 top 7.01 | -
+  8/5/10 gain 3350 complete 12/12 lap 11.95 (-0.01 vs 8/4/7) | clearance min  16.9 bend  21.9 c15  31.2 hairpin exit  16.9 cm | speed at s 6 5.77 top 7.00 | -
+  8/4/7  gain 3350 complete 12/12 lap 11.96 (+0.00 vs 8/4/7) | clearance min  16.9 bend  24.7 c15  31.9 hairpin exit  16.9 cm | speed at s 6 5.79 top 7.03 | SAFE
+  8/4/8  gain 3350 complete 12/12 lap 12.00 (+0.04 vs 8/4/7) | clearance min  17.0 bend  24.5 c15  31.3 hairpin exit  17.0 cm | speed at s 6 5.79 top 7.02 | SAFE
+  8/4/10 gain 3350 complete 12/12 lap 12.04 (+0.08 vs 8/4/7) | clearance min  16.7 bend  22.6 c15  30.9 hairpin exit  16.7 cm | speed at s 6 5.75 top 7.00 | -
+  8/3/8  gain 3350 complete 12/12 lap 12.18 (+0.22 vs 8/4/7) | clearance min  17.6 bend  21.4 c15  32.6 hairpin exit  17.6 cm | speed at s 6 5.72 top 7.00 | -
+FASTEST_SAFE R19s limits, gain 3350, motor as it is (30 A) | 8/8/6 gain 3350 11.71 s
+R19s: ERPM gain, motor as it is
+  8/4/7  gain 3800 complete  2/12 lap 10.30 (-1.65 vs 8/4/7) | clearance min   0.8 bend  23.7 c15  11.9 hairpin exit   0.8 cm | speed at s 6 7.06 top 7.46 | - stopped at s 23,24,35,42
+  8/6/8  gain 3560 complete  9/12 lap 10.94 (-1.01 vs 8/4/7) | clearance min   3.5 bend  20.6 c15  26.1 hairpin exit  12.0 cm | speed at s 6 6.18 top 7.37 | - stopped at s 23,24
+  8/5/7  gain 3560 complete 12/12 lap 11.19 (-0.77 vs 8/4/7) | clearance min   4.7 bend  19.9 c15  30.1 hairpin exit  12.2 cm | speed at s 6 6.22 top 7.38 | -
+  8/4/7  gain 3560 complete 12/12 lap 11.28 (-0.67 vs 8/4/7) | clearance min  14.9 bend  21.4 c15  31.2 hairpin exit  14.9 cm | speed at s 6 6.20 top 7.37 | -
+  8/6/8  gain 3350 complete 12/12 lap 11.87 (-0.09 vs 8/4/7) | clearance min  16.4 bend  21.9 c15  31.9 hairpin exit  16.4 cm | speed at s 6 5.79 top 7.02 | -
+  8/5/7  gain 3350 complete 12/12 lap 11.89 (-0.07 vs 8/4/7) | clearance min  16.7 bend  22.8 c15  32.0 hairpin exit  16.7 cm | speed at s 6 5.81 top 7.02 | -
+  8/4/7  gain 3350 complete 12/12 lap 11.96 (+0.00 vs 8/4/7) | clearance min  16.9 bend  24.7 c15  31.9 hairpin exit  16.9 cm | speed at s 6 5.79 top 7.03 | SAFE
+  8/4/7  gain 4000 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   0.4 bend  17.8 c15   7.8 hairpin exit   0.4 cm | speed at s 6 nan top 6.95 | - stopped at s 14,19,23,24,35,42
+  8/4/7  gain 4400 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   4.9 bend   4.9 c15   8.3 hairpin exit -99.0 cm | speed at s 6 nan top 6.92 | - stopped at s 14,18,19
+  8/5/7  gain 3800 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   1.4 bend  19.6 c15  21.4 hairpin exit   1.4 cm | speed at s 6 nan top 6.77 | - stopped at s 19,23,24,41,42
+  8/5/7  gain 4000 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   3.8 bend  22.1 c15   3.8 hairpin exit -99.0 cm | speed at s 6 nan top 6.90 | - stopped at s 18,19,23,24
+  8/5/7  gain 4400 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   0.0 bend  13.8 c15   0.0 hairpin exit -99.0 cm | speed at s 6 nan top 7.03 | - stopped at s 14,18,19,23
+  8/6/8  gain 3800 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   1.2 bend  20.6 c15  20.0 hairpin exit   1.2 cm | speed at s 6 nan top 6.78 | - stopped at s 19,23,24,35,42
+  8/6/8  gain 4000 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   5.3 bend  20.3 c15   7.9 hairpin exit -99.0 cm | speed at s 6 nan top 6.79 | - stopped at s 19,23,24
+  8/6/8  gain 4400 complete  0/12 lap   nan (+nan vs 8/4/7) | clearance min   0.0 bend  16.9 c15   0.0 hairpin exit -99.0 cm | speed at s 6 nan top 7.11 | - stopped at s 18,19
+FASTEST_SAFE R19s ERPM gain, motor as it is | 8/4/7 gain 3350 11.96 s
+R19s: limits, gain 3350, motor current limit raised
+  8/8/8  gain 3350 complete 12/12 lap 11.78 (-0.17 vs 8/4/7) | clearance min  16.4 bend  25.2 c15  31.8 hairpin exit  16.4 cm | speed at s 6 5.81 top 7.01 | SAFE
+  8/6/8  gain 3350 complete 12/12 lap 11.84 (-0.10 vs 8/4/7) | clearance min  16.3 bend  23.4 c15  32.1 hairpin exit  16.3 cm | speed at s 6 5.79 top 7.02 | -
+  8/5/7  gain 3350 complete 12/12 lap 11.86 (-0.09 vs 8/4/7) | clearance min  16.7 bend  25.4 c15  32.3 hairpin exit  16.7 cm | speed at s 6 5.82 top 7.02 | SAFE
+  8/4/7  gain 3350 complete 12/12 lap 11.95 (+0.00 vs 8/4/7) | clearance min  16.9 bend  25.5 c15  31.9 hairpin exit  16.9 cm | speed at s 6 5.81 top 7.03 | SAFE
+FASTEST_SAFE R19s limits, gain 3350, motor current limit raised | 8/8/8 gain 3350 11.78 s

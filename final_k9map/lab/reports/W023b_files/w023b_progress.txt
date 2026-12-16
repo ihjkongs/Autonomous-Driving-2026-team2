@@ -1,0 +1,4 @@
+2026-12-17 00:28:19 W023b start wk 4
+2026-12-17 00:28:38 FIRST done 9 runs, errors 0
+2026-12-17 00:34:04 GRID done 396 runs, errors 0
+2026-12-17 00:34:04 W023b_END FASTEST_SAFE R19s limits, gain 3350, motor as it is (30 A) | 8/8/6 gain 3350 11.71 s;FASTEST_SAFE R19s ERPM gain, motor as it is | 8/4/7 gain 3350 11.96 s;FASTEST_SAFE R19s limits, gain 3350, motor current limit raised | 8/8/8 gain 3350 11.78 s;
