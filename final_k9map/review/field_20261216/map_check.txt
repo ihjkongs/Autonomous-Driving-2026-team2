@@ -1,0 +1,8 @@
+drive_final_R16_cson_limit5_a4_d7_ frames 111 corner 12
+  recorded  speed p50 3.43 p95 6.46 >6 14.4% | vs recorded p50 +0.00 mean +0.00 |.| 0.00, corner s12-18 +0.00 | |steer diff| p50 0.000 
+  old map   speed p50 2.97 p95 5.59 >6  0.0% | vs recorded p50 -0.40 mean -0.52 |.| 0.57, corner s12-18 -0.94 | |steer diff| p50 0.060 | range |err| p50 7.3 cm, bias +6.1 cm, real longer 9.0%, shorter 0.1%
+  new map   speed p50 3.42 p95 6.51 >6 12.6% | vs recorded p50 +0.07 mean +0.06 |.| 0.31, corner s12-18 -0.11 | |steer diff| p50 0.052 | range |err| p50 4.7 cm, bias -1.7 cm, real longer 2.9%, shorter 0.8%
+drive_final_R16_cson_limit8_a4_d7_ frames 118 corner 16
+  recorded  speed p50 3.11 p95 6.65 >6 11.0% | vs recorded p50 +0.00 mean +0.00 |.| 0.00, corner s12-18 +0.00 | |steer diff| p50 0.000 
+  old map   speed p50 2.83 p95 5.77 >6  0.8% | vs recorded p50 -0.28 mean -0.40 |.| 0.46, corner s12-18 -0.55 | |steer diff| p50 0.072 | range |err| p50 7.3 cm, bias +6.6 cm, real longer 11.1%, shorter 0.2%
+  new map   speed p50 3.18 p95 6.42 >6 11.0% | vs recorded p50 +0.06 mean +0.04 |.| 0.30, corner s12-18 +0.05 | |steer diff| p50 0.063 | range |err| p50 4.6 cm, bias -1.3 cm, real longer 3.8%, shorter 1.0%

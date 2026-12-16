@@ -6,6 +6,18 @@
 
 - 결과: 상한 3 접촉 0, **상한 5 5랩 접촉 0(약 12.0초)**, 상한 8은 s≈15.7 오른쪽 벽에 박음. 자세한 내용은 `review/field_20261216/R16_FIELD.md`.
 - **상한 8은 쓰지 않는다. `--speed`를 빼면 8로 달리니 꼭 적는다.**
+- **15:10 근접 정지 감지 각도를 60° → 50°로 바꿨다**(헤어핀 벽 오작동 수정). 달리기 전에 한 번 받고 검사한다(`[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R16 --speed 5
+```
+
+- 받은 뒤 상한 5로 10랩 녹화. `Close-range stop engaged`가 헤어핀에서 또 나오는지 본다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 5
+```
+
 - 다음은 상한 4.5로 10랩, 녹화:
 
 ```bash
