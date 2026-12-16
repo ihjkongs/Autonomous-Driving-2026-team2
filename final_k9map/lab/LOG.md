@@ -513,6 +513,8 @@
 - 07:30:36 자동 시작(PID 807383)
 - 07:30:36 `QUALIFY Q20 Qlast`. 07:35:38 `W032_END SACCAR Q20`. push `9caf8e1`. `MANIFEST_OK` 07:35:57, 631MB. 보고 `reports/W032.md`(07:36)
 
-## 2026-12-17 07:36– — W033(커밋 `d7cd3ae`, 실행 폴더 `~/projects/final_k9map_runs/W033`) 진행 중
+## 2026-12-17 07:36–07:39 — W033(커밋 `d7cd3ae`, 실행 폴더 `~/projects/final_k9map_runs/W033`)
 
 - 07:36:09 자동 시작(PID 816812)
+- 07:39:26 `W033_END UNLOCK5CHOICE Q20 lap 10.09`. push `b264f08`. `MANIFEST_OK` 07:39:42, 631MB. 보고 `reports/W033.md`(07:40)
+- 대기 중인 지시서 없음. 새 지시서 확인을 10분 간격으로 다시 시작(최대 3시간)
