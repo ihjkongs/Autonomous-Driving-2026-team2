@@ -78,11 +78,20 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.2
 ```
 
-노트북에서 접촉·조향 반응 분석(녹화를 가져온 뒤, 약 45초):
+**노트북 터미널에서**(Jetson 아님) 가장 최근 녹화 가져오기. Jetson 비밀번호를 두 번 묻는다. `_settings` 폴더는 뺀다(11:4x 추가):
 
 ```bash
-cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py ~/projects/<녹화 폴더 이름>
+scp -r "team2@10.106.0.206:$(ssh team2@10.106.0.206 'ls -td ~/drive_final_* | grep -v _settings | head -1')" ~/projects/
 ```
+
+노트북에서 접촉·조향 반응 분석(방금 가져온 녹화, 약 45초):
+
+```bash
+cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py "$(ls -td ~/projects/drive_final_* | grep -v _settings | head -1)"
+```
+
+- 출력의 `min … cm (sim minclr)`를 보정 시뮬 예측과 비교한다(W015b C3·C4, B): 상한 2 → 13.9–14.3cm(실차 13.8cm), 2.2 → 13.0–13.2cm, 2.5 → 8.3–8.5cm.
+- 잠정 기준(실차로 검증된 경계 아님): 접촉 0이고 최소 여유가 예측보다 3cm 넘게 작지 않으면 다음 상한으로 간다. 다음 상한 값은 `review/MORNING_BRIEF.md`에 적는다.
 
 ## 4. 단독 주행 상한 올리기 (11:31 개정)
 
