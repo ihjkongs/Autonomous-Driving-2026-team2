@@ -1,0 +1,9940 @@
+{
+ "results": [
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.06360849403327155,
+   "min_clearance_at": [
+    -17.01,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|d",
+   "v_p95": 6.77,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.89
+    ],
+    "chan": [
+     1.3,
+     1.1
+    ],
+    "exit": [
+     1.26,
+     1.15
+    ],
+    "hp": [
+     1.83,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.48,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.07193760532698154,
+   "min_clearance_at": [
+    -17.02,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|d",
+   "v_p95": 6.75,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.9
+    ],
+    "chan": [
+     1.3,
+     1.09
+    ],
+    "exit": [
+     1.27,
+     1.17
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.75,
+    11.8
+   ],
+   "min_clearance_m": 0.06101720628814454,
+   "min_clearance_at": [
+    -17.01,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.03,
+   "mean_speed": 3.35,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|n",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.68,
+     0.91
+    ],
+    "chan": [
+     1.34,
+     1.09
+    ],
+    "exit": [
+     1.23,
+     1.18
+    ],
+    "hp": [
+     1.83,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.58,
+    11.77,
+    11.77
+   ],
+   "min_clearance_m": 0.07200239840960683,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.07,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|n",
+   "v_p95": 6.73,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.91
+    ],
+    "chan": [
+     1.32,
+     1.09
+    ],
+    "exit": [
+     1.23,
+     1.19
+    ],
+    "hp": [
+     1.84,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.72,
+    11.7
+   ],
+   "min_clearance_m": 0.07492962029980886,
+   "min_clearance_at": [
+    -16.95,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1439,
+   "t": 35.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|e",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.89
+    ],
+    "chan": [
+     1.34,
+     1.09
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.87,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.33,
+    11.52,
+    11.45
+   ],
+   "min_clearance_m": 0.07131575257798062,
+   "min_clearance_at": [
+    -2.9,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.26,
+   "mean_speed": 3.44,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1413,
+   "t": 35.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|n",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.06
+    ],
+    "exit": [
+     1.25,
+     1.16
+    ],
+    "hp": [
+     1.84,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.65,
+    11.65
+   ],
+   "min_clearance_m": 0.0731782380345326,
+   "min_clearance_at": [
+    -16.94,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 7.08,
+   "mean_speed": 3.38,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1434,
+   "t": 35.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V4@L8.0|e",
+   "v_p95": 6.77,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.89
+    ],
+    "chan": [
+     1.36,
+     1.06
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.87,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.35,
+    11.45,
+    11.5
+   ],
+   "min_clearance_m": 0.07238034420775281,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.25,
+   "mean_speed": 3.44,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1413,
+   "t": 35.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|n",
+   "v_p95": 6.87,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.25,
+     1.16
+    ],
+    "hp": [
+     1.84,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.2,
+    11.37,
+    11.4
+   ],
+   "min_clearance_m": 0.06083684257886964,
+   "min_clearance_at": [
+    -17.01,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 7.24,
+   "mean_speed": 3.47,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1400,
+   "t": 34.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|d",
+   "v_p95": 6.9,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.04
+    ],
+    "exit": [
+     1.29,
+     1.15
+    ],
+    "hp": [
+     1.87,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.2,
+    11.37,
+    11.45
+   ],
+   "min_clearance_m": 0.052714628185581494,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.22,
+   "mean_speed": 3.46,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1402,
+   "t": 35.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|d",
+   "v_p95": 6.92,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.86
+    ],
+    "chan": [
+     1.38,
+     1.04
+    ],
+    "exit": [
+     1.29,
+     1.12
+    ],
+    "hp": [
+     1.86,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.2,
+    11.4,
+    11.35
+   ],
+   "min_clearance_m": 0.056647383220278194,
+   "min_clearance_at": [
+    -16.94,
+    4.58,
+    26.0
+   ],
+   "peak_speed": 7.3,
+   "mean_speed": 3.47,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1399,
+   "t": 34.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|e",
+   "v_p95": 6.91,
+   "zones": {
+    "mouth": [
+     1.84,
+     0.85
+    ],
+    "chan": [
+     1.43,
+     1.03
+    ],
+    "exit": [
+     1.27,
+     1.16
+    ],
+    "hp": [
+     1.88,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.23,
+    11.4,
+    11.27
+   ],
+   "min_clearance_m": 0.04793464443859818,
+   "min_clearance_at": [
+    -16.94,
+    4.6,
+    25.9
+   ],
+   "peak_speed": 7.3,
+   "mean_speed": 3.47,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1397,
+   "t": 34.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V4@L8.0|e",
+   "v_p95": 6.92,
+   "zones": {
+    "mouth": [
+     1.91,
+     0.85
+    ],
+    "chan": [
+     1.46,
+     1.0
+    ],
+    "exit": [
+     1.27,
+     1.16
+    ],
+    "hp": [
+     1.89,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.06951906949672942,
+   "min_clearance_at": [
+    -2.88,
+    4.21,
+    9.2
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.11
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.9,
+    11.95
+   ],
+   "min_clearance_m": 0.07559466849899919,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1473,
+   "t": 36.8,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     1.99,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.9,
+    11.92
+   ],
+   "min_clearance_m": 0.07562080685655229,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1473,
+   "t": 36.8,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.85
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     1.98,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.07012102862646728,
+   "min_clearance_at": [
+    -2.88,
+    4.21,
+    9.2
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1476,
+   "t": 36.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.87,
+    11.87
+   ],
+   "min_clearance_m": 0.11052654938434929,
+   "min_clearance_at": [
+    -16.99,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 6.59,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1469,
+   "t": 36.7,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     2.01,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.65,
+    11.7
+   ],
+   "min_clearance_m": 0.07147246710057345,
+   "min_clearance_at": [
+    -2.88,
+    4.21,
+    9.2
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|n",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.05
+    ],
+    "exit": [
+     1.35,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.9,
+    11.87
+   ],
+   "min_clearance_m": 0.10544102487705573,
+   "min_clearance_at": [
+    -16.98,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1470,
+   "t": 36.72,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V4@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     2.02,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.07320616343607375,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.84
+    ],
+    "chan": [
+     1.5,
+     1.06
+    ],
+    "exit": [
+     1.35,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.65,
+    11.62
+   ],
+   "min_clearance_m": 0.07220963201682777,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.37,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|d",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.84
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.39,
+     1.14
+    ],
+    "hp": [
+     2.01,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.65,
+    11.65
+   ],
+   "min_clearance_m": 0.1178256154673138,
+   "min_clearance_at": [
+    -2.51,
+    3.81,
+    8.6
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.37,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1443,
+   "t": 36.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|e",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.83,
+     0.84
+    ],
+    "chan": [
+     1.53,
+     1.02
+    ],
+    "exit": [
+     1.37,
+     1.14
+    ],
+    "hp": [
+     2.05,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.62,
+    11.67
+   ],
+   "min_clearance_m": 0.07531744374509902,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|d",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.84
+    ],
+    "chan": [
+     1.48,
+     1.04
+    ],
+    "exit": [
+     1.39,
+     1.14
+    ],
+    "hp": [
+     2.01,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.67,
+    11.65
+   ],
+   "min_clearance_m": 0.11613800315610481,
+   "min_clearance_at": [
+    -2.51,
+    3.8,
+    8.6
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.37,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1442,
+   "t": 36.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V4@L8.0|e",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.83
+    ],
+    "chan": [
+     1.53,
+     1.04
+    ],
+    "exit": [
+     1.36,
+     1.14
+    ],
+    "hp": [
+     2.05,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.05,
+    12.0
+   ],
+   "min_clearance_m": 0.07770737408866064,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.67,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|n",
+   "v_p95": 6.33,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.89
+    ],
+    "chan": [
+     1.42,
+     1.09
+    ],
+    "exit": [
+     1.32,
+     1.19
+    ],
+    "hp": [
+     2.0,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.1,
+    11.97,
+    12.0
+   ],
+   "min_clearance_m": 0.07648780495215708,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|n",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.17
+    ],
+    "hp": [
+     1.99,
+     2.83
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.07997204860825666,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1477,
+   "t": 36.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.36,
+     1.18
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.05,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.07998209036982609,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.67,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1480,
+   "t": 36.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.09
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.01,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.07186095356769273,
+   "min_clearance_at": [
+    -16.18,
+    -0.47,
+    34.2
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1452,
+   "t": 36.27,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|n",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.08065512241719333,
+   "min_clearance_at": [
+    -16.23,
+    -0.44,
+    34.2
+   ],
+   "peak_speed": 6.63,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1475,
+   "t": 36.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.86
+    ],
+    "chan": [
+     1.47,
+     1.07
+    ],
+    "exit": [
+     1.33,
+     1.17
+    ],
+    "hp": [
+     2.02,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.0814944502080307,
+   "min_clearance_at": [
+    -16.2,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V4@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.86
+    ],
+    "chan": [
+     1.47,
+     1.08
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.83,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.07124591535642921,
+   "min_clearance_at": [
+    -16.18,
+    -0.47,
+    34.2
+   ],
+   "peak_speed": 6.75,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1455,
+   "t": 36.35,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.86
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     2.04,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.72,
+    11.67
+   ],
+   "min_clearance_m": 0.06588957997643273,
+   "min_clearance_at": [
+    -16.26,
+    -0.51,
+    34.1
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|d",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.86
+    ],
+    "chan": [
+     1.5,
+     1.02
+    ],
+    "exit": [
+     1.39,
+     1.15
+    ],
+    "hp": [
+     2.06,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.65,
+    11.7
+   ],
+   "min_clearance_m": 0.07871431320962563,
+   "min_clearance_at": [
+    -16.25,
+    -0.49,
+    34.1
+   ],
+   "peak_speed": 6.77,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.86
+    ],
+    "chan": [
+     1.49,
+     1.02
+    ],
+    "exit": [
+     1.39,
+     1.15
+    ],
+    "hp": [
+     2.06,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.67,
+    11.7
+   ],
+   "min_clearance_m": 0.055407798497814076,
+   "min_clearance_at": [
+    -16.17,
+    -0.48,
+    34.2
+   ],
+   "peak_speed": 6.75,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.85,
+     0.84
+    ],
+    "chan": [
+     1.56,
+     1.02
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.060952687031690544,
+   "min_clearance_at": [
+    -16.18,
+    -0.48,
+    34.2
+   ],
+   "peak_speed": 6.75,
+   "mean_speed": 3.38,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V4@L8.0|e",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.84,
+     0.83
+    ],
+    "chan": [
+     1.54,
+     1.04
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.63,
+    11.85,
+    11.85
+   ],
+   "min_clearance_m": 0.06994913771813747,
+   "min_clearance_at": [
+    -17.0,
+    4.67,
+    25.7
+   ],
+   "peak_speed": 6.98,
+   "mean_speed": 3.33,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1454,
+   "t": 36.32,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|n",
+   "v_p95": 6.64,
+   "zones": {
+    "mouth": [
+     1.64,
+     0.91
+    ],
+    "chan": [
+     1.31,
+     1.11
+    ],
+    "exit": [
+     1.23,
+     1.19
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.06174748678837424,
+   "min_clearance_at": [
+    -17.0,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1443,
+   "t": 36.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|d",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.9
+    ],
+    "chan": [
+     1.31,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.82,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.63,
+    11.85,
+    11.85
+   ],
+   "min_clearance_m": 0.07356330544233013,
+   "min_clearance_at": [
+    -2.91,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.99,
+   "mean_speed": 3.33,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1454,
+   "t": 36.32,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|n",
+   "v_p95": 6.65,
+   "zones": {
+    "mouth": [
+     1.62,
+     0.91
+    ],
+    "chan": [
+     1.29,
+     1.11
+    ],
+    "exit": [
+     1.23,
+     1.19
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.07384612911350247,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.04,
+   "mean_speed": 3.37,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1443,
+   "t": 36.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|d",
+   "v_p95": 6.77,
+   "zones": {
+    "mouth": [
+     1.64,
+     0.9
+    ],
+    "chan": [
+     1.29,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.82,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.65,
+    11.7
+   ],
+   "min_clearance_m": 0.06938804346891043,
+   "min_clearance_at": [
+    -16.96,
+    4.6,
+    25.9
+   ],
+   "peak_speed": 7.11,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|e",
+   "v_p95": 6.77,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.9
+    ],
+    "chan": [
+     1.33,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.87,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.33,
+    11.5,
+    11.47
+   ],
+   "min_clearance_m": 0.07533544933095349,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.24,
+   "mean_speed": 3.43,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1413,
+   "t": 35.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|n",
+   "v_p95": 6.85,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.9
+    ],
+    "chan": [
+     1.39,
+     1.02
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.4,
+    11.5,
+    11.52
+   ],
+   "min_clearance_m": 0.0736674576530502,
+   "min_clearance_at": [
+    -2.91,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.23,
+   "mean_speed": 3.43,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1418,
+   "t": 35.42,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|n",
+   "v_p95": 6.85,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.06
+    ],
+    "exit": [
+     1.25,
+     1.17
+    ],
+    "hp": [
+     1.83,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.67,
+    11.67
+   ],
+   "min_clearance_m": 0.059357837568722205,
+   "min_clearance_at": [
+    -16.93,
+    4.57,
+    26.0
+   ],
+   "peak_speed": 7.1,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V5@L8.0|e",
+   "v_p95": 6.77,
+   "zones": {
+    "mouth": [
+     1.66,
+     0.9
+    ],
+    "chan": [
+     1.32,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.87,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.23,
+    11.4,
+    11.42
+   ],
+   "min_clearance_m": 0.05909545498229395,
+   "min_clearance_at": [
+    -17.0,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 7.21,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1403,
+   "t": 35.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|d",
+   "v_p95": 6.89,
+   "zones": {
+    "mouth": [
+     1.82,
+     0.88
+    ],
+    "chan": [
+     1.39,
+     1.05
+    ],
+    "exit": [
+     1.27,
+     1.15
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.18,
+    11.4,
+    11.45
+   ],
+   "min_clearance_m": 0.09409215645096015,
+   "min_clearance_at": [
+    -15.58,
+    -0.45,
+    34.8
+   ],
+   "peak_speed": 7.34,
+   "mean_speed": 3.47,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1402,
+   "t": 35.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|e",
+   "v_p95": 6.91,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.89
+    ],
+    "chan": [
+     1.39,
+     1.04
+    ],
+    "exit": [
+     1.26,
+     1.16
+    ],
+    "hp": [
+     1.9,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.23,
+    11.45,
+    11.45
+   ],
+   "min_clearance_m": 0.05734644737416472,
+   "min_clearance_at": [
+    -17.0,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.19,
+   "mean_speed": 3.45,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1406,
+   "t": 35.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|d",
+   "v_p95": 6.87,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.88
+    ],
+    "chan": [
+     1.4,
+     1.04
+    ],
+    "exit": [
+     1.27,
+     1.15
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.42,
+    11.37
+   ],
+   "min_clearance_m": 0.10088387518004181,
+   "min_clearance_at": [
+    -15.53,
+    -0.44,
+    34.9
+   ],
+   "peak_speed": 7.32,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1404,
+   "t": 35.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V5@L8.0|e",
+   "v_p95": 6.91,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.06
+    ],
+    "exit": [
+     1.26,
+     1.15
+    ],
+    "hp": [
+     1.9,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.02,
+    11.97
+   ],
+   "min_clearance_m": 0.07314494016191556,
+   "min_clearance_at": [
+    -2.9,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.27,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1482,
+   "t": 37.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     1.97,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.07330253015346426,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.31,
+     1.17
+    ],
+    "hp": [
+     1.97,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.07509133410155318,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1476,
+   "t": 36.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     1.97,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.07515550129200646,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1474,
+   "t": 36.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|d",
+   "v_p95": 6.33,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.85
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     1.96,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.10089712526255634,
+   "min_clearance_at": [
+    -16.97,
+    4.57,
+    25.9
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1474,
+   "t": 36.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.32,
+     1.17
+    ],
+    "hp": [
+     2.01,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.10798181609130787,
+   "min_clearance_at": [
+    -16.97,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1476,
+   "t": 36.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V5@L8.0|e",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.16
+    ],
+    "hp": [
+     2.02,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.0749289978106733,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.76,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|n",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.86
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     2.0,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.75,
+    11.72
+   ],
+   "min_clearance_m": 0.0756561810084717,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1450,
+   "t": 36.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.86
+    ],
+    "chan": [
+     1.49,
+     1.06
+    ],
+    "exit": [
+     1.34,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.72,
+    11.65
+   ],
+   "min_clearance_m": 0.0699215835991666,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.8,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1444,
+   "t": 36.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|d",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.86
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.7,
+    11.65
+   ],
+   "min_clearance_m": 0.0765723697257528,
+   "min_clearance_at": [
+    -17.02,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 6.78,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1444,
+   "t": 36.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.67,
+    11.7
+   ],
+   "min_clearance_m": 0.1196166367221068,
+   "min_clearance_at": [
+    -2.5,
+    3.8,
+    8.6
+   ],
+   "peak_speed": 6.76,
+   "mean_speed": 3.36,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.86
+    ],
+    "chan": [
+     1.5,
+     1.04
+    ],
+    "exit": [
+     1.36,
+     1.14
+    ],
+    "hp": [
+     2.05,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.12052579608596793,
+   "min_clearance_at": [
+    -2.5,
+    3.8,
+    8.6
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V5@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.03
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    12.05,
+    12.05
+   ],
+   "min_clearance_m": 0.07964033016124335,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.64,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1488,
+   "t": 37.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.31,
+     1.19
+    ],
+    "hp": [
+     1.98,
+     2.85
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.13,
+    12.05,
+    12.02
+   ],
+   "min_clearance_m": 0.07941124539837749,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1489,
+   "t": 37.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.31,
+     1.19
+    ],
+    "hp": [
+     1.98,
+     2.85
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.02,
+    12.02
+   ],
+   "min_clearance_m": 0.08103587073054232,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.66,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|d",
+   "v_p95": 6.33,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.19
+    ],
+    "hp": [
+     1.98,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.0821700157655615,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.68,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.09
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     1.98,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.08667052072752834,
+   "min_clearance_at": [
+    -16.15,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.3,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|e",
+   "v_p95": 6.34,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.89
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.8,
+    11.77
+   ],
+   "min_clearance_m": 0.08031309622807403,
+   "min_clearance_at": [
+    -16.21,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.76,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1456,
+   "t": 36.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|n",
+   "v_p95": 6.46,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.05,
+    11.97,
+    11.97
+   ],
+   "min_clearance_m": 0.07670850156967914,
+   "min_clearance_at": [
+    -16.21,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.67,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1481,
+   "t": 37.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V5@L8.0|e",
+   "v_p95": 6.34,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.89
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.8,
+    11.82
+   ],
+   "min_clearance_m": 0.08249276083964449,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.35,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1460,
+   "t": 36.47,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|n",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     2.0,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.08150902394906089,
+   "min_clearance_at": [
+    -2.88,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.78,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1454,
+   "t": 36.32,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.77,
+    11.75
+   ],
+   "min_clearance_m": 0.07322527272248525,
+   "min_clearance_at": [
+    -16.2,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.77,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|e",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.86
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.77,
+    11.72
+   ],
+   "min_clearance_m": 0.0818312517402248,
+   "min_clearance_at": [
+    -2.88,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.79,
+   "mean_speed": 3.35,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.83,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.06952160842488145,
+   "min_clearance_at": [
+    -16.23,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.8,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1454,
+   "t": 36.32,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V5@L8.0|e",
+   "v_p95": 6.46,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.17
+    ],
+    "hp": [
+     2.05,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.8,
+    11.8
+   ],
+   "min_clearance_m": 0.04759883232093804,
+   "min_clearance_at": [
+    -16.99,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 7.0,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1447,
+   "t": 36.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|n",
+   "v_p95": 6.67,
+   "zones": {
+    "mouth": [
+     1.61,
+     0.92
+    ],
+    "chan": [
+     1.29,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.83,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.6,
+    11.77,
+    11.8
+   ],
+   "min_clearance_m": 0.05911198914170001,
+   "min_clearance_at": [
+    -17.01,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.34,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|n",
+   "v_p95": 6.71,
+   "zones": {
+    "mouth": [
+     1.6,
+     0.92
+    ],
+    "chan": [
+     1.28,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.72,
+    11.75
+   ],
+   "min_clearance_m": 0.047386731433144036,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.7
+   ],
+   "peak_speed": 7.0,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|d",
+   "v_p95": 6.71,
+   "zones": {
+    "mouth": [
+     1.67,
+     0.9
+    ],
+    "chan": [
+     1.3,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.16
+    ],
+    "hp": [
+     1.82,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.58,
+    11.7,
+    11.72
+   ],
+   "min_clearance_m": 0.04761515233404696,
+   "min_clearance_at": [
+    -16.99,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.98,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|d",
+   "v_p95": 6.72,
+   "zones": {
+    "mouth": [
+     1.68,
+     0.89
+    ],
+    "chan": [
+     1.29,
+     1.11
+    ],
+    "exit": [
+     1.25,
+     1.16
+    ],
+    "hp": [
+     1.82,
+     2.67
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.7,
+    11.65
+   ],
+   "min_clearance_m": 0.05963194633590833,
+   "min_clearance_at": [
+    -16.94,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|e",
+   "v_p95": 6.75,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.88,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.35,
+    11.47,
+    11.52
+   ],
+   "min_clearance_m": 0.07407459810260646,
+   "min_clearance_at": [
+    -2.9,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.24,
+   "mean_speed": 3.43,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1415,
+   "t": 35.35,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|n",
+   "v_p95": 6.84,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.26,
+     1.16
+    ],
+    "hp": [
+     1.84,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.67,
+    11.67
+   ],
+   "min_clearance_m": 0.06127996476013846,
+   "min_clearance_at": [
+    -16.94,
+    4.58,
+    26.0
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V6@L8.0|e",
+   "v_p95": 6.76,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.9
+    ],
+    "chan": [
+     1.31,
+     1.1
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.87,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.4,
+    11.55,
+    11.57
+   ],
+   "min_clearance_m": 0.07369686301432929,
+   "min_clearance_at": [
+    -2.9,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.26,
+   "mean_speed": 3.42,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1422,
+   "t": 35.52,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|n",
+   "v_p95": 6.84,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.06
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.84,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.37,
+    11.45
+   ],
+   "min_clearance_m": 0.03621248024407988,
+   "min_clearance_at": [
+    -16.98,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.21,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1404,
+   "t": 35.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|d",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.37,
+     1.05
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.35,
+    11.5,
+    11.4
+   ],
+   "min_clearance_m": 0.05856960750663933,
+   "min_clearance_at": [
+    -17.0,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.21,
+   "mean_speed": 3.44,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1411,
+   "t": 35.25,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|d",
+   "v_p95": 6.87,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.42,
+    11.37
+   ],
+   "min_clearance_m": 0.09717813020792687,
+   "min_clearance_at": [
+    -15.5,
+    -0.45,
+    34.9
+   ],
+   "peak_speed": 7.33,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1403,
+   "t": 35.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|e",
+   "v_p95": 6.92,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.37,
+     1.04
+    ],
+    "exit": [
+     1.26,
+     1.17
+    ],
+    "hp": [
+     1.9,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.3,
+    11.4,
+    11.4
+   ],
+   "min_clearance_m": 0.0878200808481417,
+   "min_clearance_at": [
+    -16.96,
+    4.57,
+    26.0
+   ],
+   "peak_speed": 7.35,
+   "mean_speed": 3.45,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1405,
+   "t": 35.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V6@L8.0|e",
+   "v_p95": 6.89,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.27,
+     1.16
+    ],
+    "hp": [
+     1.9,
+     2.67
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    12.0
+   ],
+   "min_clearance_m": 0.06752762167303569,
+   "min_clearance_at": [
+    -17.01,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.27,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1480,
+   "t": 36.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.67,
+     0.88
+    ],
+    "chan": [
+     1.4,
+     1.11
+    ],
+    "exit": [
+     1.33,
+     1.17
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.05,
+    12.0,
+    11.97
+   ],
+   "min_clearance_m": 0.06821934811525973,
+   "min_clearance_at": [
+    -17.01,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.54,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1482,
+   "t": 37.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|n",
+   "v_p95": 6.29,
+   "zones": {
+    "mouth": [
+     1.68,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.06962847426731152,
+   "min_clearance_at": [
+    -17.02,
+    4.71,
+    25.7
+   ],
+   "peak_speed": 6.59,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1474,
+   "t": 36.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.86
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    11.95
+   ],
+   "min_clearance_m": 0.06979029136010488,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.68,
+     0.88
+    ],
+    "chan": [
+     1.4,
+     1.11
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     1.98,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.92,
+    11.95
+   ],
+   "min_clearance_m": 0.08177598553463392,
+   "min_clearance_at": [
+    -16.96,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 6.48,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1475,
+   "t": 36.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|e",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     2.01,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.75,
+    11.72
+   ],
+   "min_clearance_m": 0.07545659414270904,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1452,
+   "t": 36.27,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|n",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     2.01,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    12.0
+   ],
+   "min_clearance_m": 0.08465341031132045,
+   "min_clearance_at": [
+    -16.96,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 6.48,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V6@L8.0|e",
+   "v_p95": 6.28,
+   "zones": {
+    "mouth": [
+     1.65,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.07588685367831034,
+   "min_clearance_at": [
+    -2.88,
+    4.21,
+    9.2
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1456,
+   "t": 36.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.35,
+     1.15
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.68,
+    11.67,
+    11.65
+   ],
+   "min_clearance_m": 0.06338667439902072,
+   "min_clearance_at": [
+    -17.01,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|d",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.67,
+    11.67
+   ],
+   "min_clearance_m": 0.06457937803627438,
+   "min_clearance_at": [
+    -17.01,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1444,
+   "t": 36.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.08
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.10263738034106702,
+   "min_clearance_at": [
+    -16.98,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1447,
+   "t": 36.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|e",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.11131890822723794,
+   "min_clearance_at": [
+    -16.98,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 6.63,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V6@L8.0|e",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.85
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    12.07,
+    12.07
+   ],
+   "min_clearance_m": 0.08025063435868142,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.26,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1490,
+   "t": 37.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.68,
+     0.89
+    ],
+    "chan": [
+     1.4,
+     1.11
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.85
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.1,
+    12.05,
+    12.07
+   ],
+   "min_clearance_m": 0.07977111764048903,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.26,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1490,
+   "t": 37.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|n",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.65,
+     0.9
+    ],
+    "chan": [
+     1.4,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.97,
+    11.97
+   ],
+   "min_clearance_m": 0.08264399384827893,
+   "min_clearance_at": [
+    -2.9,
+    4.24,
+    9.3
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1480,
+   "t": 36.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.0,
+    11.97
+   ],
+   "min_clearance_m": 0.0814746290867659,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1481,
+   "t": 37.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.89
+    ],
+    "chan": [
+     1.41,
+     1.09
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     1.98,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.05,
+    12.02
+   ],
+   "min_clearance_m": 0.08927546514630524,
+   "min_clearance_at": [
+    -16.14,
+    -0.45,
+    34.3
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1485,
+   "t": 37.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.66,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.32,
+     1.19
+    ],
+    "hp": [
+     2.01,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.1,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.09517413958415787,
+   "min_clearance_at": [
+    -16.18,
+    -0.43,
+    34.2
+   ],
+   "peak_speed": 6.56,
+   "mean_speed": 3.27,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1485,
+   "t": 37.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V6@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.11
+    ],
+    "exit": [
+     1.32,
+     1.19
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.83,
+    11.82,
+    11.85
+   ],
+   "min_clearance_m": 0.08142652837254831,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.34,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1461,
+   "t": 36.5,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|n",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.86
+    ],
+    "chan": [
+     1.48,
+     1.06
+    ],
+    "exit": [
+     1.34,
+     1.15
+    ],
+    "hp": [
+     2.0,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.88,
+    11.85,
+    11.8
+   ],
+   "min_clearance_m": 0.08251169920334506,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.33,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1462,
+   "t": 36.52,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.86
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.08277839176448194,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.35,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1454,
+   "t": 36.32,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.86
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.77,
+    11.8
+   ],
+   "min_clearance_m": 0.06274750909987659,
+   "min_clearance_at": [
+    -16.23,
+    -0.47,
+    34.2
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1456,
+   "t": 36.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|e",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.85
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.35,
+     1.15
+    ],
+    "hp": [
+     2.06,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.75,
+    11.77
+   ],
+   "min_clearance_m": 0.08268313980057128,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|d",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.86
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.8,
+    11.77
+   ],
+   "min_clearance_m": 0.0706586276872947,
+   "min_clearance_at": [
+    -16.2,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1458,
+   "t": 36.42,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V6@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.05,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.58,
+    11.82,
+    11.82
+   ],
+   "min_clearance_m": 0.0683457220492381,
+   "min_clearance_at": [
+    -17.02,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.0,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1450,
+   "t": 36.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|n",
+   "v_p95": 6.67,
+   "zones": {
+    "mouth": [
+     1.61,
+     0.92
+    ],
+    "chan": [
+     1.28,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.062328435615929066,
+   "min_clearance_at": [
+    -17.01,
+    4.71,
+    25.7
+   ],
+   "peak_speed": 6.99,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1440,
+   "t": 35.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|d",
+   "v_p95": 6.72,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.89
+    ],
+    "chan": [
+     1.3,
+     1.11
+    ],
+    "exit": [
+     1.26,
+     1.16
+    ],
+    "hp": [
+     1.83,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.58,
+    11.75,
+    11.72
+   ],
+   "min_clearance_m": 0.06287766740827802,
+   "min_clearance_at": [
+    -17.01,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.03,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1443,
+   "t": 36.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|d",
+   "v_p95": 6.72,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.9
+    ],
+    "chan": [
+     1.29,
+     1.11
+    ],
+    "exit": [
+     1.26,
+     1.16
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.6,
+    11.8,
+    11.8
+   ],
+   "min_clearance_m": 0.06967662144118797,
+   "min_clearance_at": [
+    -17.02,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.0,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|n",
+   "v_p95": 6.69,
+   "zones": {
+    "mouth": [
+     1.6,
+     0.93
+    ],
+    "chan": [
+     1.28,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.84,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.08612706645214736,
+   "min_clearance_at": [
+    -16.96,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 7.1,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1443,
+   "t": 36.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|e",
+   "v_p95": 6.73,
+   "zones": {
+    "mouth": [
+     1.65,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.12
+    ],
+    "exit": [
+     1.24,
+     1.17
+    ],
+    "hp": [
+     1.88,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.33,
+    11.5,
+    11.47
+   ],
+   "min_clearance_m": 0.0793499814779578,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.29,
+   "mean_speed": 3.44,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1413,
+   "t": 35.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|n",
+   "v_p95": 6.86,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.05
+    ],
+    "exit": [
+     1.26,
+     1.17
+    ],
+    "hp": [
+     1.86,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.38,
+    11.47,
+    11.52
+   ],
+   "min_clearance_m": 0.07814921127449032,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.31,
+   "mean_speed": 3.43,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1416,
+   "t": 35.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|n",
+   "v_p95": 6.85,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.05
+    ],
+    "exit": [
+     1.26,
+     1.18
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.6,
+    11.72,
+    11.77
+   ],
+   "min_clearance_m": 0.07984065252330418,
+   "min_clearance_at": [
+    -16.95,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V7@L8.0|e",
+   "v_p95": 6.73,
+   "zones": {
+    "mouth": [
+     1.67,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.12
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.88,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.4,
+    11.42
+   ],
+   "min_clearance_m": 0.047806974188449376,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.25,
+   "mean_speed": 3.45,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1404,
+   "t": 35.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|d",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.88
+    ],
+    "chan": [
+     1.37,
+     1.06
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.86,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.4,
+    11.4
+   ],
+   "min_clearance_m": 0.049321916597716856,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.25,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1403,
+   "t": 35.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|d",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.04
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.88,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.33,
+    11.45,
+    11.42
+   ],
+   "min_clearance_m": 0.08199842084339348,
+   "min_clearance_at": [
+    -16.97,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 7.34,
+   "mean_speed": 3.44,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1409,
+   "t": 35.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|e",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.06
+    ],
+    "exit": [
+     1.27,
+     1.15
+    ],
+    "hp": [
+     1.9,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.33,
+    11.42,
+    11.47
+   ],
+   "min_clearance_m": 0.08589312136500846,
+   "min_clearance_at": [
+    -16.96,
+    4.57,
+    26.0
+   ],
+   "peak_speed": 7.33,
+   "mean_speed": 3.44,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1410,
+   "t": 35.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V7@L8.0|e",
+   "v_p95": 6.85,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.37,
+     1.05
+    ],
+    "exit": [
+     1.27,
+     1.16
+    ],
+    "hp": [
+     1.92,
+     2.67
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.0766982284330131,
+   "min_clearance_at": [
+    -17.02,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1482,
+   "t": 37.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.41,
+     1.11
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     1.98,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    11.97,
+    12.0
+   ],
+   "min_clearance_m": 0.07686817482577116,
+   "min_clearance_at": [
+    -17.02,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1483,
+   "t": 37.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.86
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     1.97,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.07692569920241286,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1477,
+   "t": 36.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.85
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     1.99,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    11.97
+   ],
+   "min_clearance_m": 0.07787346233701775,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.43,
+     1.11
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     1.98,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    12.0,
+    11.97
+   ],
+   "min_clearance_m": 0.09379781459424101,
+   "min_clearance_at": [
+    -16.96,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 6.51,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1480,
+   "t": 36.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|e",
+   "v_p95": 6.28,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.12
+    ],
+    "exit": [
+     1.33,
+     1.17
+    ],
+    "hp": [
+     2.01,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.72,
+    11.75
+   ],
+   "min_clearance_m": 0.07500364490152844,
+   "min_clearance_at": [
+    -17.01,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1452,
+   "t": 36.27,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|n",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.75,
+    11.7
+   ],
+   "min_clearance_m": 0.07656687598182964,
+   "min_clearance_at": [
+    -17.01,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|n",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.84
+    ],
+    "chan": [
+     1.51,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.97,
+    12.02
+   ],
+   "min_clearance_m": 0.09545393398095196,
+   "min_clearance_at": [
+    -16.96,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.5,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1482,
+   "t": 37.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V7@L8.0|e",
+   "v_p95": 6.28,
+   "zones": {
+    "mouth": [
+     1.67,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.11
+    ],
+    "exit": [
+     1.32,
+     1.16
+    ],
+    "hp": [
+     2.01,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.72,
+    11.67
+   ],
+   "min_clearance_m": 0.07367771767470938,
+   "min_clearance_at": [
+    -17.02,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|d",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.83
+    ],
+    "chan": [
+     1.49,
+     1.08
+    ],
+    "exit": [
+     1.38,
+     1.12
+    ],
+    "hp": [
+     2.02,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.72,
+    11.7
+   ],
+   "min_clearance_m": 0.07416815053308053,
+   "min_clearance_at": [
+    -17.03,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|d",
+   "v_p95": 6.4,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.84
+    ],
+    "chan": [
+     1.49,
+     1.06
+    ],
+    "exit": [
+     1.38,
+     1.14
+    ],
+    "hp": [
+     2.0,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.7,
+    11.75
+   ],
+   "min_clearance_m": 0.09566658443757929,
+   "min_clearance_at": [
+    -16.96,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.63,
+   "mean_speed": 3.35,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1450,
+   "t": 36.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|e",
+   "v_p95": 6.4,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.09673159467793382,
+   "min_clearance_at": [
+    -16.96,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.35,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1447,
+   "t": 36.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V7@L8.0|e",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    12.05,
+    12.02
+   ],
+   "min_clearance_m": 0.08359874534976139,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1487,
+   "t": 37.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.13,
+    12.02,
+    12.07
+   ],
+   "min_clearance_m": 0.0837824344927861,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.26,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1490,
+   "t": 37.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.33,
+     1.2
+    ],
+    "hp": [
+     1.98,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.08,
+    11.97,
+    12.02
+   ],
+   "min_clearance_m": 0.08252629686280112,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.83
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.0,
+    12.02
+   ],
+   "min_clearance_m": 0.08245019077229991,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1483,
+   "t": 37.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     2.0,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.82,
+    11.77
+   ],
+   "min_clearance_m": 0.08586958462359558,
+   "min_clearance_at": [
+    -2.9,
+    4.24,
+    9.3
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1459,
+   "t": 36.45,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.35,
+     1.17
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.02,
+    12.0
+   ],
+   "min_clearance_m": 0.08384849440335308,
+   "min_clearance_at": [
+    -16.2,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.28,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1483,
+   "t": 37.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.11
+    ],
+    "exit": [
+     1.33,
+     1.17
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.1,
+    12.0,
+    12.02
+   ],
+   "min_clearance_m": 0.0823539752746385,
+   "min_clearance_at": [
+    -16.16,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.56,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1486,
+   "t": 37.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V7@L8.0|e",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.17
+    ],
+    "hp": [
+     2.01,
+     2.82
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.9,
+    11.8,
+    11.8
+   ],
+   "min_clearance_m": 0.0853828440923785,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.34,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1461,
+   "t": 36.5,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|n",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.08579820580900156,
+   "min_clearance_at": [
+    -2.89,
+    4.24,
+    9.3
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1452,
+   "t": 36.27,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|d",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.86
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.38,
+     1.16
+    ],
+    "hp": [
+     2.03,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.83,
+    11.72,
+    11.75
+   ],
+   "min_clearance_m": 0.08295002275908607,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|d",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.03
+    ],
+    "exit": [
+     1.38,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.07314973871836683,
+   "min_clearance_at": [
+    -16.18,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.52,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.77,
+    11.75
+   ],
+   "min_clearance_m": 0.06148380756818583,
+   "min_clearance_at": [
+    -16.19,
+    -0.47,
+    34.2
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1456,
+   "t": 36.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V7@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.04
+    ],
+    "exit": [
+     1.36,
+     1.18
+    ],
+    "hp": [
+     2.05,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.48,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.055530206411190774,
+   "min_clearance_at": [
+    -17.0,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.05,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1440,
+   "t": 35.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|n",
+   "v_p95": 6.72,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.9
+    ],
+    "chan": [
+     1.3,
+     1.11
+    ],
+    "exit": [
+     1.25,
+     1.17
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.7,
+    11.75
+   ],
+   "min_clearance_m": 0.05650428874880173,
+   "min_clearance_at": [
+    -16.99,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 7.03,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1441,
+   "t": 36.0,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|n",
+   "v_p95": 6.71,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.9
+    ],
+    "chan": [
+     1.3,
+     1.11
+    ],
+    "exit": [
+     1.24,
+     1.18
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.05714664702439538,
+   "min_clearance_at": [
+    -17.0,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1436,
+   "t": 35.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|d",
+   "v_p95": 6.75,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.3,
+     1.1
+    ],
+    "exit": [
+     1.26,
+     1.17
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.67,
+    11.67
+   ],
+   "min_clearance_m": 0.05526177465530258,
+   "min_clearance_at": [
+    -17.0,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.04,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|d",
+   "v_p95": 6.76,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.9
+    ],
+    "chan": [
+     1.3,
+     1.07
+    ],
+    "exit": [
+     1.26,
+     1.17
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.48,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.09102799442812887,
+   "min_clearance_at": [
+    -16.97,
+    4.57,
+    26.0
+   ],
+   "peak_speed": 7.11,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|e",
+   "v_p95": 6.73,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.11
+    ],
+    "exit": [
+     1.26,
+     1.15
+    ],
+    "hp": [
+     1.9,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.37,
+    11.45
+   ],
+   "min_clearance_m": 0.07453909886452242,
+   "min_clearance_at": [
+    -2.91,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.27,
+   "mean_speed": 3.46,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1405,
+   "t": 35.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|n",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.05
+    ],
+    "exit": [
+     1.26,
+     1.16
+    ],
+    "hp": [
+     1.87,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.65,
+    11.67
+   ],
+   "min_clearance_m": 0.08288461678034428,
+   "min_clearance_at": [
+    -16.95,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 7.09,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V8@L8.0|e",
+   "v_p95": 6.75,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.89
+    ],
+    "chan": [
+     1.32,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.89,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.5,
+    11.42
+   ],
+   "min_clearance_m": 0.0744420310061242,
+   "min_clearance_at": [
+    -2.91,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.26,
+   "mean_speed": 3.45,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1409,
+   "t": 35.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|n",
+   "v_p95": 6.86,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.35,
+     1.06
+    ],
+    "exit": [
+     1.26,
+     1.15
+    ],
+    "hp": [
+     1.86,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.42,
+    11.42
+   ],
+   "min_clearance_m": 0.07441518219183425,
+   "min_clearance_at": [
+    -2.89,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 7.22,
+   "mean_speed": 3.47,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1405,
+   "t": 35.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|d",
+   "v_p95": 6.91,
+   "zones": {
+    "mouth": [
+     1.83,
+     0.86
+    ],
+    "chan": [
+     1.38,
+     1.04
+    ],
+    "exit": [
+     1.27,
+     1.15
+    ],
+    "hp": [
+     1.89,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.42,
+    11.45
+   ],
+   "min_clearance_m": 0.070961684726586,
+   "min_clearance_at": [
+    -17.01,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.25,
+   "mean_speed": 3.46,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1407,
+   "t": 35.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|d",
+   "v_p95": 6.9,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.86
+    ],
+    "chan": [
+     1.39,
+     1.02
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.88,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.18,
+    11.32,
+    11.32
+   ],
+   "min_clearance_m": 0.07017456584741351,
+   "min_clearance_at": [
+    -16.96,
+    4.6,
+    25.9
+   ],
+   "peak_speed": 7.3,
+   "mean_speed": 3.48,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1394,
+   "t": 34.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|e",
+   "v_p95": 6.89,
+   "zones": {
+    "mouth": [
+     1.85,
+     0.86
+    ],
+    "chan": [
+     1.4,
+     1.04
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.93,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.15,
+    11.37,
+    11.32
+   ],
+   "min_clearance_m": 0.05118085093093044,
+   "min_clearance_at": [
+    -16.93,
+    4.58,
+    26.0
+   ],
+   "peak_speed": 7.31,
+   "mean_speed": 3.47,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1395,
+   "t": 34.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V8@L8.0|e",
+   "v_p95": 6.9,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.86
+    ],
+    "chan": [
+     1.37,
+     1.05
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.92,
+     2.63
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.0725654421592224,
+   "min_clearance_at": [
+    -17.01,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1476,
+   "t": 36.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|n",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.16
+    ],
+    "hp": [
+     2.0,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.95,
+    11.92
+   ],
+   "min_clearance_m": 0.07056331469540332,
+   "min_clearance_at": [
+    -17.01,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1477,
+   "t": 36.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|n",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.93,
+    11.9,
+    11.92
+   ],
+   "min_clearance_m": 0.0738443322772408,
+   "min_clearance_at": [
+    -17.02,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.29,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1471,
+   "t": 36.75,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.86
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.9,
+    11.9
+   ],
+   "min_clearance_m": 0.07376598619964427,
+   "min_clearance_at": [
+    -17.02,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1472,
+   "t": 36.77,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.08
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     1.99,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.93,
+    11.9,
+    11.9
+   ],
+   "min_clearance_m": 0.10228921913653968,
+   "min_clearance_at": [
+    -16.97,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.55,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1470,
+   "t": 36.72,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.09
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     2.04,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.9,
+    11.9
+   ],
+   "min_clearance_m": 0.09950790434101224,
+   "min_clearance_at": [
+    -16.96,
+    4.54,
+    26.0
+   ],
+   "peak_speed": 6.56,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1472,
+   "t": 36.77,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V8@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.85
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.06765048452306335,
+   "min_clearance_at": [
+    -17.02,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.83
+    ],
+    "chan": [
+     1.48,
+     1.08
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.07062126055656018,
+   "min_clearance_at": [
+    -17.01,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.35,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.65,
+    11.67
+   ],
+   "min_clearance_m": 0.06620054665382993,
+   "min_clearance_at": [
+    -17.01,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1442,
+   "t": 36.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|d",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.02
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.67,
+    11.7
+   ],
+   "min_clearance_m": 0.06736853005278672,
+   "min_clearance_at": [
+    -17.01,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1445,
+   "t": 36.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|d",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.84
+    ],
+    "chan": [
+     1.51,
+     1.04
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.68,
+    11.62,
+    11.62
+   ],
+   "min_clearance_m": 0.11957152416016804,
+   "min_clearance_at": [
+    -16.16,
+    -0.41,
+    34.2
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1438,
+   "t": 35.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|e",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.38,
+     1.14
+    ],
+    "hp": [
+     2.07,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.62,
+    11.62
+   ],
+   "min_clearance_m": 0.10243505675944525,
+   "min_clearance_at": [
+    -16.97,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.69,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1439,
+   "t": 35.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V8@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.04
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.07,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.97,
+    11.95
+   ],
+   "min_clearance_m": 0.07958071028874182,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.57,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1476,
+   "t": 36.87,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.07
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    12.0,
+    11.97
+   ],
+   "min_clearance_m": 0.08115417813451799,
+   "min_clearance_at": [
+    -2.88,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1480,
+   "t": 36.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|n",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.33,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.05,
+    12.0,
+    12.0
+   ],
+   "min_clearance_m": 0.07949627509435012,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1483,
+   "t": 37.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.33,
+     1.19
+    ],
+    "hp": [
+     2.01,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.08042383790950372,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.29,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|d",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     2.01,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.07222128924414163,
+   "min_clearance_at": [
+    -16.2,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.59,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|e",
+   "v_p95": 6.34,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.35,
+     1.17
+    ],
+    "hp": [
+     2.03,
+     2.83
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.75,
+    11.8
+   ],
+   "min_clearance_m": 0.08141644094862278,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|n",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     2.04,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.97,
+    11.97
+   ],
+   "min_clearance_m": 0.07768873470383997,
+   "min_clearance_at": [
+    -16.2,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.58,
+   "mean_speed": 3.29,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V8@L8.0|e",
+   "v_p95": 6.32,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     2.03,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.83,
+    11.75,
+    11.72
+   ],
+   "min_clearance_m": 0.08158805809477142,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1453,
+   "t": 36.3,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|n",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.86
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     2.03,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.08193466833058152,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1450,
+   "t": 36.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|d",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.08251683948232781,
+   "min_clearance_at": [
+    -2.88,
+    4.22,
+    9.3
+   ],
+   "peak_speed": 6.71,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|d",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.7,
+    11.67
+   ],
+   "min_clearance_m": 0.04834201586045561,
+   "min_clearance_at": [
+    -16.2,
+    -0.49,
+    34.2
+   ],
+   "peak_speed": 6.72,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1447,
+   "t": 36.15,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.77,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.02
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.73,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.06319100255938614,
+   "min_clearance_at": [
+    -16.2,
+    -0.47,
+    34.2
+   ],
+   "peak_speed": 6.7,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1446,
+   "t": 36.12,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V8@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.06,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.55,
+    11.77,
+    11.75
+   ],
+   "min_clearance_m": 0.05017752664404411,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.7
+   ],
+   "peak_speed": 7.0,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1444,
+   "t": 36.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|n",
+   "v_p95": 6.69,
+   "zones": {
+    "mouth": [
+     1.63,
+     0.91
+    ],
+    "chan": [
+     1.3,
+     1.11
+    ],
+    "exit": [
+     1.25,
+     1.17
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.75,
+    11.75
+   ],
+   "min_clearance_m": 0.04978520676585204,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.6
+   ],
+   "peak_speed": 7.02,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1442,
+   "t": 36.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|n",
+   "v_p95": 6.71,
+   "zones": {
+    "mouth": [
+     1.67,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.19
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.45,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.048997646574713415,
+   "min_clearance_at": [
+    -17.0,
+    4.71,
+    25.7
+   ],
+   "peak_speed": 7.01,
+   "mean_speed": 3.38,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|d",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.89
+    ],
+    "chan": [
+     1.3,
+     1.09
+    ],
+    "exit": [
+     1.27,
+     1.17
+    ],
+    "hp": [
+     1.85,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.7,
+    11.72
+   ],
+   "min_clearance_m": 0.05803687871490764,
+   "min_clearance_at": [
+    -17.0,
+    4.69,
+    25.7
+   ],
+   "peak_speed": 7.01,
+   "mean_speed": 3.37,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1438,
+   "t": 35.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|d",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.29,
+     1.1
+    ],
+    "exit": [
+     1.27,
+     1.18
+    ],
+    "hp": [
+     1.85,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.3,
+    11.45,
+    11.5
+   ],
+   "min_clearance_m": 0.07903015895430153,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.23,
+   "mean_speed": 3.44,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1411,
+   "t": 35.25,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|n",
+   "v_p95": 6.87,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.05
+    ],
+    "exit": [
+     1.27,
+     1.17
+    ],
+    "hp": [
+     1.88,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.5,
+    11.67,
+    11.67
+   ],
+   "min_clearance_m": 0.07546904613506088,
+   "min_clearance_at": [
+    -16.96,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 7.07,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1435,
+   "t": 35.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|e",
+   "v_p95": 6.74,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.9
+    ],
+    "chan": [
+     1.32,
+     1.1
+    ],
+    "exit": [
+     1.25,
+     1.18
+    ],
+    "hp": [
+     1.88,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.3,
+    11.45,
+    11.47
+   ],
+   "min_clearance_m": 0.06379050857166772,
+   "min_clearance_at": [
+    -17.01,
+    4.7,
+    25.7
+   ],
+   "peak_speed": 7.25,
+   "mean_speed": 3.44,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1410,
+   "t": 35.22,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|n",
+   "v_p95": 6.86,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.88
+    ],
+    "chan": [
+     1.36,
+     1.05
+    ],
+    "exit": [
+     1.27,
+     1.18
+    ],
+    "hp": [
+     1.87,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.53,
+    11.67,
+    11.7
+   ],
+   "min_clearance_m": 0.07545422473880399,
+   "min_clearance_at": [
+    -16.96,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 7.07,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1437,
+   "t": 35.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3|V9@L8.0|e",
+   "v_p95": 6.75,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.89
+    ],
+    "chan": [
+     1.31,
+     1.11
+    ],
+    "exit": [
+     1.26,
+     1.15
+    ],
+    "hp": [
+     1.87,
+     2.68
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.23,
+    11.42,
+    11.45
+   ],
+   "min_clearance_m": 0.07873741657584311,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.18,
+   "mean_speed": 3.47,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1405,
+   "t": 35.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|d",
+   "v_p95": 6.91,
+   "zones": {
+    "mouth": [
+     1.81,
+     0.88
+    ],
+    "chan": [
+     1.38,
+     1.04
+    ],
+    "exit": [
+     1.29,
+     1.15
+    ],
+    "hp": [
+     1.89,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.25,
+    11.42,
+    11.42
+   ],
+   "min_clearance_m": 0.07868736684037803,
+   "min_clearance_at": [
+    -2.9,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 7.2,
+   "mean_speed": 3.46,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1405,
+   "t": 35.1,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|d",
+   "v_p95": 6.9,
+   "zones": {
+    "mouth": [
+     1.82,
+     0.86
+    ],
+    "chan": [
+     1.39,
+     1.04
+    ],
+    "exit": [
+     1.29,
+     1.14
+    ],
+    "hp": [
+     1.89,
+     2.72
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.4,
+    11.37
+   ],
+   "min_clearance_m": 0.07269592873848268,
+   "min_clearance_at": [
+    -16.95,
+    4.58,
+    25.9
+   ],
+   "peak_speed": 7.3,
+   "mean_speed": 3.45,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1403,
+   "t": 35.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|e",
+   "v_p95": 6.88,
+   "zones": {
+    "mouth": [
+     1.82,
+     0.85
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.9,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.28,
+    11.37,
+    11.4
+   ],
+   "min_clearance_m": 0.08102638275252551,
+   "min_clearance_at": [
+    -16.97,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 7.28,
+   "mean_speed": 3.46,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1403,
+   "t": 35.05,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4|V9@L8.0|e",
+   "v_p95": 6.87,
+   "zones": {
+    "mouth": [
+     1.8,
+     0.86
+    ],
+    "chan": [
+     1.38,
+     1.05
+    ],
+    "exit": [
+     1.28,
+     1.15
+    ],
+    "hp": [
+     1.92,
+     2.65
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    12.0,
+    11.95
+   ],
+   "min_clearance_m": 0.06716406455446257,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1478,
+   "t": 36.92,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.16
+    ],
+    "hp": [
+     1.99,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    12.0,
+    11.95
+   ],
+   "min_clearance_m": 0.06790071491066076,
+   "min_clearance_at": [
+    -17.0,
+    4.68,
+    25.7
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.27,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.86
+    ],
+    "chan": [
+     1.41,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     1.98,
+     2.77
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.92,
+    11.92
+   ],
+   "min_clearance_m": 0.07067345483054062,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1475,
+   "t": 36.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|d",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.7,
+     0.86
+    ],
+    "chan": [
+     1.43,
+     1.09
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.9,
+    11.95,
+    11.9
+   ],
+   "min_clearance_m": 0.06843505265208982,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.61,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1471,
+   "t": 36.75,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.86
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.0,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.9,
+    11.92
+   ],
+   "min_clearance_m": 0.08255538696832815,
+   "min_clearance_at": [
+    -16.96,
+    4.59,
+    25.9
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1472,
+   "t": 36.77,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.71,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.16
+    ],
+    "hp": [
+     2.0,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.07959824009299049,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.75,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.86
+    ],
+    "chan": [
+     1.47,
+     1.06
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.92,
+    11.92
+   ],
+   "min_clearance_m": 0.08706753248278333,
+   "min_clearance_at": [
+    -16.96,
+    4.56,
+    26.0
+   ],
+   "peak_speed": 6.6,
+   "mean_speed": 3.29,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1474,
+   "t": 36.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C3r|V9@L8.0|e",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.86
+    ],
+    "chan": [
+     1.42,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.17
+    ],
+    "hp": [
+     2.01,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.78,
+    11.72,
+    11.7
+   ],
+   "min_clearance_m": 0.07087747783394144,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.75,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|n",
+   "v_p95": 6.41,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.06
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.02,
+     2.75
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.68,
+    11.67,
+    11.62
+   ],
+   "min_clearance_m": 0.06571405865313859,
+   "min_clearance_at": [
+    -17.02,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.37,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1440,
+   "t": 35.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|d",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.02
+    ],
+    "exit": [
+     1.39,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.65,
+    11.67
+   ],
+   "min_clearance_m": 0.06465409545861174,
+   "min_clearance_at": [
+    -17.01,
+    4.72,
+    25.6
+   ],
+   "peak_speed": 6.78,
+   "mean_speed": 3.36,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1442,
+   "t": 36.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|d",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.84
+    ],
+    "chan": [
+     1.5,
+     1.04
+    ],
+    "exit": [
+     1.39,
+     1.15
+    ],
+    "hp": [
+     2.01,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.62,
+    11.65
+   ],
+   "min_clearance_m": 0.08976319005614934,
+   "min_clearance_at": [
+    -16.95,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.73,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1440,
+   "t": 35.97,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.84
+    ],
+    "chan": [
+     1.5,
+     1.04
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.04,
+     2.73
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.7,
+    11.67,
+    11.65
+   ],
+   "min_clearance_m": 0.08678402476615468,
+   "min_clearance_at": [
+    -16.95,
+    4.55,
+    26.0
+   ],
+   "peak_speed": 6.74,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1442,
+   "t": 36.02,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "C4r|V9@L8.0|e",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.79,
+     0.83
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.06,
+     2.7
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    12.02,
+    12.02
+   ],
+   "min_clearance_m": 0.0843876565714179,
+   "min_clearance_at": [
+    -2.9,
+    4.24,
+    9.3
+   ],
+   "peak_speed": 6.63,
+   "mean_speed": 3.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|n",
+   "v_p95": 6.29,
+   "zones": {
+    "mouth": [
+     1.69,
+     0.88
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.33,
+     1.17
+    ],
+    "hp": [
+     1.99,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.05,
+    12.0,
+    12.02
+   ],
+   "min_clearance_m": 0.08442095372699765,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.63,
+   "mean_speed": 3.28,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1484,
+   "t": 37.07,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|n",
+   "v_p95": 6.3,
+   "zones": {
+    "mouth": [
+     1.73,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.34,
+     1.18
+    ],
+    "hp": [
+     1.99,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.95,
+    11.95,
+    11.95
+   ],
+   "min_clearance_m": 0.08384392404387038,
+   "min_clearance_at": [
+    -2.87,
+    4.22,
+    9.2
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1475,
+   "t": 36.85,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.86
+    ],
+    "chan": [
+     1.43,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.0,
+    11.95,
+    12.0
+   ],
+   "min_clearance_m": 0.08460858736869543,
+   "min_clearance_at": [
+    -2.89,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.62,
+   "mean_speed": 3.29,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|d",
+   "v_p95": 6.31,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.0,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.98,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.06945387880937992,
+   "min_clearance_at": [
+    -16.21,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.64,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1477,
+   "t": 36.9,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|e",
+   "v_p95": 6.34,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.1
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    13.03,
+    11.95,
+    11.97
+   ],
+   "min_clearance_m": 0.07575133438899972,
+   "min_clearance_at": [
+    -16.2,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.64,
+   "mean_speed": 3.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1479,
+   "t": 36.95,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M1r|V9@L8.0|e",
+   "v_p95": 6.33,
+   "zones": {
+    "mouth": [
+     1.72,
+     0.88
+    ],
+    "chan": [
+     1.44,
+     1.09
+    ],
+    "exit": [
+     1.35,
+     1.18
+    ],
+    "hp": [
+     2.02,
+     2.8
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.8,
+    11.77
+   ],
+   "min_clearance_m": 0.08627557757913418,
+   "min_clearance_at": [
+    -16.2,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.78,
+   "mean_speed": 3.35,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1456,
+   "t": 36.37,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.74,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.06
+    ],
+    "exit": [
+     1.36,
+     1.15
+    ],
+    "hp": [
+     2.0,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.85,
+    11.75,
+    11.82
+   ],
+   "min_clearance_m": 0.08526201627533447,
+   "min_clearance_at": [
+    -16.2,
+    -0.45,
+    34.2
+   ],
+   "peak_speed": 6.74,
+   "mean_speed": 3.35,
+   "progress_m": 127.8,
+   "track_m": 42.5,
+   "steps": 1458,
+   "t": 36.42,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|n",
+   "v_p95": 6.42,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.86
+    ],
+    "chan": [
+     1.5,
+     1.05
+    ],
+    "exit": [
+     1.36,
+     1.16
+    ],
+    "hp": [
+     2.02,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.08487190336313091,
+   "min_clearance_at": [
+    -2.88,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.77,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|d",
+   "v_p95": 6.45,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.5,
+     1.02
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.02,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_d",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.7,
+    11.72
+   ],
+   "min_clearance_m": 0.08476800222311628,
+   "min_clearance_at": [
+    -2.88,
+    4.23,
+    9.3
+   ],
+   "peak_speed": 6.74,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1448,
+   "t": 36.17,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|d",
+   "v_p95": 6.43,
+   "zones": {
+    "mouth": [
+     1.78,
+     0.85
+    ],
+    "chan": [
+     1.51,
+     1.02
+    ],
+    "exit": [
+     1.38,
+     1.15
+    ],
+    "hp": [
+     2.03,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301951,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.75,
+    11.72,
+    11.72
+   ],
+   "min_clearance_m": 0.0610585443270043,
+   "min_clearance_at": [
+    -16.17,
+    -0.48,
+    34.2
+   ],
+   "peak_speed": 6.74,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.76,
+     0.85
+    ],
+    "chan": [
+     1.49,
+     1.06
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.78
+    ]
+   }
+  },
+  {
+   "map": "FinalIsland_20261216_sc_e",
+   "seed": 301952,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    12.8,
+    11.7,
+    11.7
+   ],
+   "min_clearance_m": 0.06436028747596322,
+   "min_clearance_at": [
+    -16.23,
+    -0.46,
+    34.2
+   ],
+   "peak_speed": 6.74,
+   "mean_speed": 3.36,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1449,
+   "t": 36.2,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "label": "M2r|V9@L8.0|e",
+   "v_p95": 6.44,
+   "zones": {
+    "mouth": [
+     1.75,
+     0.85
+    ],
+    "chan": [
+     1.48,
+     1.05
+    ],
+    "exit": [
+     1.37,
+     1.15
+    ],
+    "hp": [
+     2.05,
+     2.77
+    ]
+   }
+  }
+ ]
+}
