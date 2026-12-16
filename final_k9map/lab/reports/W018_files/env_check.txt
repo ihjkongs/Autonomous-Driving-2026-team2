@@ -1,0 +1,3 @@
+FinalIsland_20261216_out FinalIsland_20261216_out 8 8.0 8.0 ((43.3, 1000000000.0), (-1000000000.0, 5.2)) (8.0, 4.0, 4.0) ['C1', 'C2', 'C3', 'C4']
+25d7091ab02d677c91c4bde9e645daa4a9b9fcd614289083293045f592ac2034  /home/jiwonmoon/projects/final_k9map_runs/W018/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/FinalIsland_20261216_out_map.png
+{"Ku": [0.08, 0.15], "b": [-0.03, 0.02], "k": [1.11, 1.25], "loss": [0.94, 1.0], "p_delay": 0.3, "p_loss": 0.7, "s": [1.0, 1.07], "steer_tau": [0.03, 0.07]}

@@ -1,0 +1,542 @@
+[
+ {
+  "label": "C3|T1@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 6.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|T1@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 6.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|T2@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.12
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|T2@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.12
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|T3@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|T3@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W004/out/tline/out_vm03_v07.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|T5@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 6.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|T5@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 6.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C3|T7@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.0
+  },
+  "loss": null,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ },
+ {
+  "label": "C4|T7@L8.0@none|none",
+  "plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.12,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.05
+  },
+  "loss": 0.955,
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 7.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 7.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 7.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "fdec": 1.0666666666666667,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W017/out/w017/line_new.npz",
+    "ffw_v": 0.2,
+    "facc": 1.5,
+    "vmax": 7.0,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {}
+  },
+  "sc": null
+ }
+]

@@ -1,0 +1,543 @@
+[
+ {
+  "round": 1,
+  "eps": 60,
+  "rows": 65076,
+  "total_rows": 65076,
+  "outcomes": {
+   "R+opp:collision": 5,
+   "R+opp:complete": 15,
+   "R+opp:collision_car": 9,
+   "TM+opp:collision_car": 3,
+   "R:complete": 12,
+   "R:collision": 13,
+   "TM+opp:complete": 1,
+   "TM:complete": 1,
+   "R+opp:timeout": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+  "loss": 0.011422992559149862,
+  "export": {
+   "sha256": "e6dc38b85bc0d2b120baf3f38be6cdee53329a95e0d9d5aed14009bce2b5e5a7",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.998357772827148,
+   "speed_max": 7.999994277954102
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.7,
+    9.2
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    8.3
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.71,
+    13.6
+   ]
+  },
+  "beta": 0.3,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/w018/teach/T7.json",
+   "tm_share": 0.1,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "sub": "dP",
+   "lon_wide_p": 0.5,
+   "seed_base": 301840000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.5,
+   "opp_stop": "priv",
+   "follow": {},
+   "extra_dirs": [],
+   "plant_dr": {
+    "Ku": [
+     0.08,
+     0.15
+    ],
+    "b": [
+     -0.03,
+     0.02
+    ],
+    "k": [
+     1.11,
+     1.25
+    ],
+    "loss": [
+     0.94,
+     1.0
+    ],
+    "p_delay": 0.3,
+    "p_loss": 0.7,
+    "s": [
+     1.0,
+     1.07
+    ],
+    "steer_tau": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  "wall": 118
+ },
+ {
+  "round": 2,
+  "eps": 60,
+  "rows": 85374,
+  "total_rows": 150450,
+  "outcomes": {
+   "R+opp:complete": 23,
+   "R:complete": 14,
+   "R:collision": 9,
+   "R+opp:collision": 4,
+   "TM+opp:complete": 1,
+   "TM+opp:collision": 1,
+   "TM:collision": 2,
+   "R+opp:collision_car": 3,
+   "TM:complete": 3
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/dagger/dP/students/S_r1.pt",
+  "loss": 0.011751856418326496,
+  "export": {
+   "sha256": "5500092f84097edb5382259df54a8de055a12e02bd13bb2d2821b54d2a236fc6",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.999863624572754,
+   "speed_max": 7.999999046325684
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.51,
+    9.5
+   ],
+   "TM/L8.0": [
+    "0/2",
+    null,
+    6.9
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.61,
+    13.1
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/w018/teach/T7.json",
+   "tm_share": 0.1,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "sub": "dP",
+   "lon_wide_p": 0.5,
+   "seed_base": 301840000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.5,
+   "opp_stop": "priv",
+   "follow": {},
+   "extra_dirs": [],
+   "plant_dr": {
+    "Ku": [
+     0.08,
+     0.15
+    ],
+    "b": [
+     -0.03,
+     0.02
+    ],
+    "k": [
+     1.11,
+     1.25
+    ],
+    "loss": [
+     0.94,
+     1.0
+    ],
+    "p_delay": 0.3,
+    "p_loss": 0.7,
+    "s": [
+     1.0,
+     1.07
+    ],
+    "steer_tau": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  "wall": 135
+ },
+ {
+  "round": 3,
+  "eps": 60,
+  "rows": 95203,
+  "total_rows": 245653,
+  "outcomes": {
+   "R+opp:complete": 24,
+   "R:complete": 15,
+   "R:collision": 6,
+   "TM:complete": 3,
+   "R+opp:collision_car": 3,
+   "TM+opp:collision_car": 1,
+   "TM:collision": 3,
+   "R+opp:timeout": 3,
+   "R+opp:collision": 1,
+   "TM+opp:collision": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/dagger/dP/students/S_r2.pt",
+  "loss": 0.011463415860198438,
+  "export": {
+   "sha256": "85595c0f5030bc1e608b523bc4aec7be7c404d40f35d25ae7ee7b86d4d175e2c",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.999972343444824,
+   "speed_max": 8.0
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.54,
+    13.1
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.84,
+    11.0
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.8,
+    15.1
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/w018/teach/T7.json",
+   "tm_share": 0.1,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "sub": "dP",
+   "lon_wide_p": 0.5,
+   "seed_base": 301840000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.5,
+   "opp_stop": "priv",
+   "follow": {},
+   "extra_dirs": [],
+   "plant_dr": {
+    "Ku": [
+     0.08,
+     0.15
+    ],
+    "b": [
+     -0.03,
+     0.02
+    ],
+    "k": [
+     1.11,
+     1.25
+    ],
+    "loss": [
+     0.94,
+     1.0
+    ],
+    "p_delay": 0.3,
+    "p_loss": 0.7,
+    "s": [
+     1.0,
+     1.07
+    ],
+    "steer_tau": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  "wall": 146
+ },
+ {
+  "round": 4,
+  "eps": 60,
+  "rows": 94251,
+  "total_rows": 339904,
+  "outcomes": {
+   "R+opp:timeout": 2,
+   "R+opp:complete": 22,
+   "R:collision": 7,
+   "R:complete": 19,
+   "R+opp:collision": 2,
+   "TM:complete": 3,
+   "R+opp:collision_car": 3,
+   "TM+opp:timeout": 1,
+   "TM+opp:collision": 1
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/dagger/dP/students/S_r3.pt",
+  "loss": 0.011782384331338108,
+  "export": {
+   "sha256": "bf3f7ee627fcf14023ccfc136aed9db77ec6c19362bc9ab80f57e95663a87f28",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.999995231628418,
+   "speed_max": 8.0
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.46,
+    14.3
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.86,
+    9.4
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.55,
+    14.2
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/w018/teach/T7.json",
+   "tm_share": 0.1,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "sub": "dP",
+   "lon_wide_p": 0.5,
+   "seed_base": 301840000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.5,
+   "opp_stop": "priv",
+   "follow": {},
+   "extra_dirs": [],
+   "plant_dr": {
+    "Ku": [
+     0.08,
+     0.15
+    ],
+    "b": [
+     -0.03,
+     0.02
+    ],
+    "k": [
+     1.11,
+     1.25
+    ],
+    "loss": [
+     0.94,
+     1.0
+    ],
+    "p_delay": 0.3,
+    "p_loss": 0.7,
+    "s": [
+     1.0,
+     1.07
+    ],
+    "steer_tau": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  "wall": 143
+ },
+ {
+  "round": 5,
+  "eps": 60,
+  "rows": 88130,
+  "total_rows": 428034,
+  "outcomes": {
+   "R+opp:timeout": 3,
+   "R+opp:complete": 15,
+   "R:complete": 22,
+   "R+opp:collision_car": 9,
+   "TM:complete": 3,
+   "TM+opp:complete": 2,
+   "TM:collision": 1,
+   "R+opp:collision": 2,
+   "R:collision": 3
+  },
+  "init": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/dagger/dP/students/S_r4.pt",
+  "loss": 0.01252345495019108,
+  "export": {
+   "sha256": "a579907590fccda15628458f0b0c5a522a509c1e62f48deb2617bf2eaf3d8711",
+   "max_abs_diff": 0.0,
+   "speed_min": 7.999993801116943,
+   "speed_max": 8.0
+  },
+  "devq": {
+   "PF/L8.0": [
+    "2/2",
+    10.48,
+    13.8
+   ],
+   "TM/L8.0": [
+    "2/2",
+    10.88,
+    3.1
+   ],
+   "PC/L8.0": [
+    "2/2",
+    10.59,
+    14.5
+   ]
+  },
+  "beta": 0.0,
+  "cfg": {
+   "combo": "K9",
+   "upd": 5000,
+   "lr": 0.0001,
+   "bs": 256,
+   "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W018/out/w018/teach/T7.json",
+   "tm_share": 0.1,
+   "limits": [
+    8.0
+   ],
+   "laps": 3,
+   "n_ep": 60,
+   "recent_w": 2.0,
+   "p_rand": 0.5,
+   "beta": {
+    "1": 0.3,
+    "default": 0.0
+   },
+   "init": "X9",
+   "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/students/S_r6.pt",
+   "rounds_used": null,
+   "p_sd": 0.3,
+   "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger/dR/ts/S_r6.ts",
+   "sub": "dP",
+   "lon_wide_p": 0.5,
+   "seed_base": 301840000,
+   "workers": 3,
+   "gpu_frac": 0.279,
+   "w_tc": 0.0,
+   "devq_seeds": "301801,301802",
+   "min_free_gb": 20,
+   "p_opp": 0.5,
+   "opp_stop": "priv",
+   "follow": {},
+   "extra_dirs": [],
+   "plant_dr": {
+    "Ku": [
+     0.08,
+     0.15
+    ],
+    "b": [
+     -0.03,
+     0.02
+    ],
+    "k": [
+     1.11,
+     1.25
+    ],
+    "loss": [
+     0.94,
+     1.0
+    ],
+    "p_delay": 0.3,
+    "p_loss": 0.7,
+    "s": [
+     1.0,
+     1.07
+    ],
+    "steer_tau": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  "wall": 137
+ }
+]
