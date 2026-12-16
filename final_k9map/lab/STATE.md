@@ -49,7 +49,7 @@
 | W018 | 완료 17:34(보고 17:35, dev 시드, 판정 시드 안 씀, 오류 0). 교사 `T7`(계획 Ku 0.15) + R16에서 DAgger 5회차 → **`PICK_SAFE S_r4@L8.0@none`**(R17s) 느린 쪽 랩 **11.40초**, 여유 18.7cm, 충돌 코너 4.26–4.33m/s(R16 4.62–4.63), C1·C2도 모두 완주. `PICK_FAST S_r5@L8.0@none`(R17f, W017) 11.12초 18.0cm. 2대 dev2 R17s 17/36 **벽 1**, R17f 20/36, R16 9/36. 실차 확인 전 | `reports/W018.md`, `reports/W018_files/`(`models/final_out_R17s_S_r4.ts` `bf3f7ee6…`, `final_out_R17f_S_r5.ts` `4cc9f375…`) |
 | W019 | 완료 19:07(보고 19:09, dev 시드, 판정 시드 안 씀, 오류 0). 옆으로 비켜 달리는 앞차를 넣은 DAgger 4회차씩 → **`PICK_f R19f_S_r3`**(단독 11.20초 17.5cm, `off2` 28/28, 부모 R17f 13/28), **`PICK_s R19s_S_r4`**(11.42초 19.2cm, `off2` 28/28, 부모 R17s 17/28). 둘 다 앞차를 지나가지 않고 따라간다. 서 있는 차 0/16, 2/16. R19s는 C1·C2 상한 8에서 부모보다 나빠짐(C2 2/3). 실차 확인·등록 전 | `reports/W019.md`, `reports/W019_files/`(`models/final_out_R19f_S_r3.ts` `51c63fd1…`, `final_out_R19s_S_r4.ts` `dda54ffa…`) |
 | W019c | 완료 19:08(복사만). W019 후보 3개(R19f `S_r3`, R19s `S_r3`·`S_r4`) | `reports/W019c.md`, `reports/W019c_files/models/` |
-| W020 | 완료 21:28(보고 21:30, dev 시드, 판정 시드 안 씀). 지름길 지도(벽 3종)에서 R19s 이어 학습 → **`PICK_s none`, `PICK_f none`(내보낸 모델 없음)**. 후보 `S_r7`·`S_r8`은 C1–C4 × 벽 3종 모두 완주했지만 통로 출구 s 9.2 여유가 0.8–2.4cm(저녁 벽 5.8–6.7cm)로 기준 5cm 미달. 빠른 교사 T3–T5는 충돌이 많아 가지 f 시작 안 함 | `reports/W020.md`, `reports/W020_files/` |
+| W020 | 완료 21:28(보고 21:30, dev 시드, 판정 시드 안 씀). 지름길 지도(벽 3종)에서 R19s 이어 학습 → **`PICK_s none`, `PICK_f none`(내보낸 모델 없음)**. 후보 `S_r7`·`S_r8`은 C1–C4 × 벽 3종 모두 완주했지만 통로 출구 s 9.2 여유가 0.8–2.4cm(저녁 벽 5.8–6.7cm)로 기준 5cm 미달. 빠른 교사 T3–T5는 충돌이 많아 가지 f 시작 안 함. 사용자 요청으로 `S_r8`을 실차 시험용으로 복사(21:37, 규칙 미통과, 등록 전) | `reports/W020.md`, `reports/W020_files/`(`models/final_sc_R20s_S_r8_field_test.ts` `2f862b14…`) |
 
 ## W001 핵심 숫자
 

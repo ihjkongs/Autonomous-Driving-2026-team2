@@ -418,3 +418,4 @@
 - **교사(–21:09:51):** 144회 오류 0, `s TCHOICE T1 RELAXED`, `f TCHOICE none`. push `b6ccb65`. 2대(–21:10:34) PF 22/22, TM 1/22. push `4513d77`
 - **가지 s(21:10:34–21:28:45):** DAgger 8회차 rc 0(`error`로 센 회차 1, 기록 5줄 미만), 단독 96회 오류 0 → `PICK s none`. 가지 f 시작 안 함 → `PICK f none`. `W020_END`. push `e87b4ff`
 - **4단계(21:29:11):** `MANIFEST_OK`, 790MB. STOP 만들지 않음. 중단 기준 해당 없음. 보고: `reports/W020.md`(21:30)
+- **21:37(사용자 요청, 복사만):** `S_r8`을 `W020_files/models/final_sc_R20s_S_r8_field_test.ts`로 복사했다. 규칙 미통과 모델이고 등록은 하지 않았다
