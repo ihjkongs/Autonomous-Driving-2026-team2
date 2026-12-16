@@ -6,3 +6,7 @@ R06 1d0f70556b8cebfdbb32dbf59fa9cd5c143cb2d73ceb4d312b7c0d2f9c6a4a28 /home/jiwon
 R13 952cfdb48ed4b7ef2366ff1c74b2c8fc8e0b82b9aee64b6a9b4c388c9ee224d1 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/R13.ts B2
 R20 b88ab999ebdb2e461b86a1e155f70bae750af5bd99dc1b25312770112a5d18d2 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/R20.ts B2
 Rlast e338f674d3098af49785518fcdfc471448712afa9d0356b1d61c4369d3dfd2e6 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Rlast.ts B2
+P06 7936b046bc8a81ce7c7f61007270a2037990782177b065b7f784105a9ec1c8a7 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/P06.ts S3
+P13 79b3c56114ea129722097c373f55c0bb5983d1010f0418e2f679e59218269d6d /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/P13.ts S3
+P20 472c8c2e83c325c8cda726665d28298dde0776620eb2b1f7063d8954f3ff0763 /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/P20.ts S3
+Plast 876eea5bd44b286896bdc7f9a3c052807ac0b962c60c1f183af1fb81c3a925ef /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Plast.ts S3
