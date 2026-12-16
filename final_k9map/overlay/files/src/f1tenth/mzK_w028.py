@@ -6,8 +6,8 @@ mzK_w024 is unchanged.  Changed here, in memory:
   * every SAC episode draws the car's motor (30 A: 3.0-3.6 m/s2).  W024 drew the raised motor (5.5-7.0) in half of the episodes; the user decided on 02:47 not to raise the current limit.
   * cfg: the SAC config of mzK_w024.sac_cfg, then the keys of OVER_JSON (checkpoint interval, residual range).  The residual range is read by the workers and by the export from
     this config (hj_sac99da: r_st steering +-rad, r_vp speed-up m/s, r_vn slow-down m/s), so no package code is changed.
-    Why a smaller speed-up is tried: in W024 all 41 two-car failures of K0019m are contacts with the other car at 1.65-1.85 m/s; the SAC environment has no other car, and the
-    residual adds speed (up to +2 m/s) to a base that had slowed down for the car in front.  S3 is already fast (10.16 s), so it needs little speed-up.
+    Why a smaller speed-up is tried: in W024 all 41 two-car failures of K0019m are contacts with the other car, at a median 2.0 m/s (0.99-5.63; the 12 contacts of R21: 0.21-0.55 m/s).
+    The SAC environment has no other car, and the residual adds speed (up to +2 m/s), also where the base had slowed down for the car in front (an assumption, not measured).  S3 is already fast (10.16 s), so it needs little speed-up.
 
 CLI (cwd src/f1tenth):
   check | cfg OUT.json TEMPLATE.json BASE.ts TEACHER.json VPROF.npz HOURS [OVER_JSON] | train CFG.json OUTDIR | export CK.pt OUT.ts [NOTE]
