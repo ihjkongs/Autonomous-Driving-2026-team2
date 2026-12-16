@@ -2,6 +2,45 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 000000. R19f·R19s 시험: 옆으로 비킨 앞차도 따라가는 모델 (12/16 19:2x 추가)
+
+사용자 승인(19:2x)으로 등록한 실차 시험용 모델이다(기본 아님). **실차에서 달린 적이 없다.**
+
+- **R19f:** R17f에서 이어 학습했다. 혼자 달릴 때는 R17f와 같을 것으로 본다(시뮬 랩 11.20초 대 11.12초). 달라진 점은 앞차가 진행선 옆으로 비켜 있어도 줄이고 따라간다는 것이다. **추월하지 않는다.** 느린 차 뒤에서는 그 차 속도로 돈다.
+- **R19s:** R17s에서 같은 학습을 했다. R17s 계열은 실차에서 달린 적이 없으므로 R19f 다음에 본다.
+- 볼 것: (1) 혼자 상한 8로 달려 랩이 R17f(11.4–11.9초)와 같은지, (2) 다른 차 뒤에서 줄이고 따라가는지, 옆으로 지나가려 하지 않는지.
+- 서 있는 차는 이 모델로 나아지지 않았다. 근접 정지에 맡긴다.
+
+받기와 검사(창1, 한 번):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R19f --speed 8
+```
+
+R19f 혼자 달릴 때(창1):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19f --speed 8
+```
+
+R19f 다른 차와 달릴 때(창1, 아까 2대 주행과 같은 상한 4):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19f --speed 4
+```
+
+R19s 검사와 주행 준비(창1):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R19s --speed 8
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 8
+```
+
+녹화(창2)와 키보드(창3)는 000절 4·5번과 같다.
+
 ## 00000. 스캔 보정 적용 뒤 받기, R17s 시험 (12/16 19:1x 추가)
 
 사용자 승인(19:1x)으로 두 가지가 들어갔다. **Jetson에서 `git pull`을 해야 적용된다.**

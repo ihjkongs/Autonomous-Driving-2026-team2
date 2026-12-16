@@ -1219,3 +1219,12 @@
 - 문서: `deploy/JETSON_QUICK.md` 00000절(받기·검사·R17f·R17s 명령, 보정 설명), 브리핑 갱신.
 - 미변경: Jetson(사용자가 `git pull`해야 적용), 그 밖의 등록 파일 6개, 기본 모델.
 - 모르는 점: 보정의 실차 동작(녹화 재생만 확인), R17s 실차 주행.
+
+## 2026-12-16 19:21 KST — 사용자 승인(19:2x "ㅇㅇ 푸시해"): R19f·R19s 등록
+
+- 요청: 내 질문 "R19f와 R19s를 실차 시험용(기본 모델 아님, 등록 상한 8)으로 등록해 push할까요?"에 "ㅇㅇ 푸시해. 그동안 방금 너가 준 명령어를 해볼건데, 이건 17f야? 아까 한게 17f아닌가?". 답: 앞의 두 명령은 아까 달린 R17f와 같고 pull로 스캔 보정만 더해진다, 뒤의 두 명령이 R17s다.
+- 등록(`freeze_final.py --add … --status … --cap-max …`): R19f = `deploy/models/final_out_R19f_S_r3.ts`(SHA256 51c63fd1…99feb7d), R19s = `deploy/models/final_out_R19s_S_r4.ts`(dda54ffa…5a66455). 둘 다 max_speed 8, cap_max 8, 실차 시험용. 기본 모델 B 그대로. 코드 해시는 바뀌지 않았다.
+- 검증(노트북): `preflight_final.py` R19f·R19s × 상한 8·4, 근접 정지 on 모두 `passed True`(추론 중앙 6.1–6.4ms, 최대 9.7–13.2ms).
+- 문서: `deploy/JETSON_QUICK.md` 000000절(R19f·R19s 명령과 볼 것), 브리핑 갱신.
+- 미변경: Jetson(사용자가 `git pull`해야 적용), 배포 코드.
+- 모르는 점: 새 모델 셋(R17s, R19f, R19s)의 실차 주행, 스캔 보정의 실차 동작.
