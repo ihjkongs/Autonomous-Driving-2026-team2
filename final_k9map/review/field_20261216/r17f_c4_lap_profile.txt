@@ -1,0 +1,45 @@
+drive_final_R17f_cson_limit4_a4_d7_cpu_20261216_175109
+  frames 6731, global searches 63, fit p50/p99 0.024/0.057 m
+  dropped 169 frames with a bad map fit (> 4.5 cm)
+  start s 21.8, driven 11.64 laps
+  lap times (s=0 to s=0): [70.31, 16.42, 14.02, 16.93, 50.0, 36.29, 14.07, 54.69, 19.23, 17.43, 17.13] crossings [49.2, 119.5, 136.0, 150.0, 166.9, 216.9, 253.2, 267.3, 322.0, 341.2, 358.6, 375.7]
+  lap 0 min: s 43.1 t  47.46 clr 19.8 cm side R wheel 2.78 cmd 3.77 steer +0.15 lat -0.32 | peak wheel 3.78
+  lap 1 min: s 42.5 t 117.98 clr 19.1 cm side R wheel 2.77 cmd 3.61 steer +0.19 lat -0.29 | peak wheel 3.81
+  lap 2 min: s 42.8 t 131.44 clr 18.5 cm side R wheel 2.82 cmd 3.61 steer +0.20 lat -0.39 | peak wheel 3.84
+  lap 3 min: s 38.9 t 146.17 clr 16.8 cm side R wheel 2.06 cmd 2.19 steer +0.02 lat -0.07 | peak wheel 3.80
+  lap 4 min: s 38.8 t 161.34 clr 19.2 cm side R wheel 2.19 cmd 2.58 steer +0.00 lat -0.07 | peak wheel 3.84
+  lap 5 min: s 31.4 t 195.77 clr  4.4 cm side R wheel 0.61 cmd 1.46 steer +0.45 lat -0.50 | peak wheel 3.83
+  lap 6 min: s  3.2 t 239.52 clr 13.8 cm side R wheel 0.53 cmd 1.36 steer +0.27 lat -0.25 | peak wheel 3.81
+  lap 7 min: s 42.5 t 264.80 clr 19.5 cm side R wheel 2.77 cmd 3.80 steer +0.25 lat -0.29 | peak wheel 3.84
+  lap 8 min: s  2.0 t 286.62 clr  0.0 cm side R wheel 1.25 cmd 0.61 steer +0.03 lat -0.23 | peak wheel 3.82
+  lap 9 min: s 16.7 t 329.46 clr  0.0 cm side R wheel 0.51 cmd 1.37 steer +0.48 lat -0.49 | peak wheel 3.82
+  lap 10 min: s 38.8 t 354.60 clr 19.7 cm side R wheel 2.24 cmd 2.81 steer +0.00 lat -0.07 | peak wheel 3.71
+  lap 11 min: s 38.9 t 371.13 clr 20.1 cm side R wheel 2.30 cmd 2.69 steer +0.02 lat -0.04 | peak wheel 3.73
+  lap 12 min: s  3.7 t 375.84 clr 19.6 cm side R wheel 3.61 cmd 4.00 steer +0.02 lat +0.18 | peak wheel 3.61
+  s bin: min clr cm (p50 of per-lap minima) side | wheel p50 min-max | cmd p50 | steer p50
+      0   36.7 ( 48.1) R | 3.50  0.57-3.83 | 3.95 | +0.04
+      2    0.0 ( 41.6) R | 2.36  0.51-3.82 | 3.01 | +0.03
+      4   41.6 ( 49.1) R | 3.03  0.58-3.82 | 4.00 | +0.02
+      6   44.4 ( 48.6) R | 3.74  1.72-3.83 | 4.00 | +0.22
+      8   30.5 ( 35.7) L | 3.69  3.17-3.82 | 4.00 | +0.21
+     10   34.5 ( 37.3) R | 3.68  3.59-3.75 | 4.00 | +0.24
+     12   30.5 ( 32.5) L | 3.65  3.56-3.77 | 3.97 | +0.25
+     14   26.7 ( 32.0) R | 3.66  1.26-3.75 | 4.00 | +0.29
+     16    0.0 ( 28.3) R | 3.60  0.51-3.71 | 4.00 | +0.15
+     18   45.7 ( 51.2) R | 3.60  2.19-3.79 | 3.92 | -0.05
+     20   43.0 ( 46.2) R | 3.37  0.50-3.79 | 3.85 | -0.13
+     22   42.6 ( 50.1) R | 3.57  1.21-3.77 | 4.00 | -0.09
+     24   34.4 ( 38.7) R | 3.53  1.84-3.79 | 3.72 | +0.04
+     26   34.1 ( 37.9) R | 3.19  1.57-3.81 | 3.62 | +0.05
+     28   49.2 ( 53.0) L | 3.56  2.56-3.81 | 3.62 | +0.03
+     30    4.4 ( 30.2) R | 2.51  0.61-3.70 | 2.26 | +0.13
+     32   18.2 ( 25.2) R | 1.71  0.53-3.64 | 1.82 | +0.36
+     34   17.7 ( 21.6) L | 1.91  1.49-2.65 | 2.42 | +0.14
+     36   26.7 ( 28.0) R | 1.81  1.43-2.63 | 1.83 | -0.42
+     38   16.8 ( 22.5) R | 2.18  1.49-2.56 | 2.51 | +0.06
+     40   40.0 ( 43.8) R | 2.02  1.87-2.37 | 2.34 | +0.43
+     42    5.8 ( 19.8) R | 2.82  0.51-3.84 | 3.61 | +0.16
+     44   21.2 ( 26.2) R | 3.55  0.97-3.84 | 4.00 | +0.01
+     46   43.1 ( 50.4) R | 3.27  0.55-3.83 | 3.53 | +0.04
+     48   29.9 ( 41.5) R | 2.89  0.55-3.82 | 3.32 | +0.03
+     50   36.5 ( 47.6) R | 3.43  1.44-3.81 | 3.58 | +0.02

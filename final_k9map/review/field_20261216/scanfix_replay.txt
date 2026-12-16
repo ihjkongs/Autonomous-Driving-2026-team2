@@ -1,0 +1,5 @@
+SYNTHETIC_OK limit 60
+R17f_cson_limit4_a4_d7_cpu_20261216_1751: scans 16020 | rejected by the node as recorded 41 | after the repair 0 (repaired 41, most invalid rays in one scan 33)
+   model output on 31 repaired scans against clean scans 0.1 s away: |steer diff| p50 0.001 max 0.220 rad, |speed diff| p50 0.02 max 3.91 m/s (clean scans 0.2 s apart differ by p50 0.004 rad, 0.02 m/s)
+R16_cson_limit8_a4_d7_cpu_20261216_14411: scans 3747 | rejected by the node as recorded 1 | after the repair 0 (repaired 1, most invalid rays in one scan 1)
+   model output on 1 repaired scans against clean scans 0.1 s away: |steer diff| p50 0.000 max 0.000 rad, |speed diff| p50 0.00 max 0.00 m/s (clean scans 0.2 s apart differ by p50 0.001 rad, 0.16 m/s)

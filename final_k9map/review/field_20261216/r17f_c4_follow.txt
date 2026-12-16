@@ -1,0 +1,10 @@
+R17f_cson_limit4_a4_d7_cpu_20261216_175109 | frames with a good pose 3281 (328 s)
+  another object within 4 m in view: 2063 frames (63%), beams labelled not-on-map: 71459 in all, per frame p50 33
+  ahead within +-20 deg while moving: 333 frames (33 s)
+    distance to it: p5 1.16 p25 1.67 p50 2.12 p75 2.74 m | own wheel speed p50 3.24 m/s
+    distance 0.6-1.0 m:   11 frames, own wheel p10/p50/p90 0.77/2.29/3.10, speed command p50 3.19
+    distance 1.0-1.5 m:   46 frames, own wheel p10/p50/p90 1.46/2.05/3.33, speed command p50 2.18
+    distance 1.5-2.5 m:  165 frames, own wheel p10/p50/p90 1.49/3.22/3.75, speed command p50 3.45
+    distance 2.5-4.0 m:  111 frames, own wheel p10/p50/p90 2.27/3.55/3.81, speed command p50 3.89
+  width of the nearest cluster seen at 0.5-2 m ahead: p10 0.18 p50 0.20 p90 0.45 m (n 1001)
+  frames with error-coded beams (< 0.02 m): 5; of these with another object in view: 5

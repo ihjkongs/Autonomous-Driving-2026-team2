@@ -1121,3 +1121,18 @@
 - 판단: 상한 6은 그 진입 속도를 누르지 못한다. 상한 5여야 누르지만 근거가 약하다. R17s 실차 시험 권고는 그대로다.
 - 변경 파일: `review/field_20261216/R17F_FIELD.md`(절 추가), `review/MORNING_BRIEF.md`(갱신 시각), 이 기록. 미변경: 지시서, 배포 코드, `release_final.json`, Jetson.
 - 모르는 점: R17s 등록 승인 여부, 물체에 실제로 닿았는지, VESC 상태 중복의 원인.
+
+## 2026-12-16 18:07 KST — R17f 두 대 주행 분석(상한 4), 스캔 거부 문제 발견, 보정 패치 준비(미적용)
+
+- 요청(사용자, 17:5x–18:0x): "지금 실차 속도상한 4, 3 정도의 상대차랑 같이 주행을 쭉 해봤거든 나는 상한 4로. 이거 데이터 가져와서 분석좀 해보자." / "가져옴. 한 두번정도 박은듯? 이제 실제 상대 차량의 라이다 데이터도 있으니까 이걸 이용하면 좀 더 강건한 모델을 만들 수 있을거같은데?(벽과 차의 구분 등)"
+- 녹화: `~/projects/drive_final_R17f_cson_limit4_a4_d7_cpu_20261216_175109`(401초, 11.6랩, Jetson 커밋 eaa8ccf).
+- 결과(`review/field_20261216/R17F_2CAR.md`):
+  - `range_min`(0.02m)보다 작은 오류 값(0.004m)이 든 스캔 41개. 노드가 스캔을 거부하고 주행을 해제한 것이 5번(48.6, 172.4, 286.6, 290.5, 376.8초). 앞의 둘은 상대 차가 1.5–1.7m에 있고 접촉이 없었다.
+  - 접촉: 376.1초 직선에서 상대 차 왼쪽으로 지나가다 옆 접촉(바퀴 3.7m/s, 여유 0.9cm) → 376.7초 왼쪽 벽. 286.6초 s 2.0에서 상대 차와 0cm(1.3m/s).
+  - 근접 정지 작동 0번. 따라가기 거리 중앙 2.1m, 1.0–1.5m에서 바퀴 2.05m/s로 스스로 줄였다.
+  - 상대 차의 LiDAR 폭 중앙 0.20m로 시뮬 모양(0.19m)과 같다. `/odom`은 39Hz로 정상(중복 없음).
+- 준비한 것(적용 안 함): `review/scanfix_deploy.patch`(등록 파일 `deploy/closestop_assist.py`, `deploy/agent_closestop.py`). 오류 줄기 60개 이하를 가장 가까운 정상 줄기로 바꾼다. `git apply --check` 통과, 합성 시험 통과, 녹화 재생에서 거부 41 → 0.
+- 새 파일: `R17F_2CAR.md`, `scripts/scan_reject.py`, `scripts/follow_stats.py`, `scripts/scanfix_replay.py`, 출력 `r17f_c4_events.txt`·`r17f_c4_follow.txt`·`r17f_c4_lap_profile.txt`·`scanfix_replay.txt`, 패치 1개. 변경: `review/MORNING_BRIEF.md`, 이 기록.
+- 미변경: 등록된 배포 코드, `release_final.json`, 지시서, Jetson. R17s는 등록하지 않았다.
+- 승인 요청: 스캔 보정 패치 적용·등록, R17s 등록.
+- 모르는 점: 오류 값의 물리적 원인(상대 LiDAR 간섭인지 표면 반사인지), 패치의 실차 동작, 상대 차의 실제 속도와 위치.
