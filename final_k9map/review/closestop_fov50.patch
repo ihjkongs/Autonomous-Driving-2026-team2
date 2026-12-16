@@ -1,0 +1,38 @@
+diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 14:54:31.000000000 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 15:00:00.858478539 +0900
+@@ -15,7 +15,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
+-REAL_CAR = dict(bumper=0.22)
++REAL_CAR = dict(bumper=0.22, fov_deg=50.)   # 60 -> 50 deg: hairpin side wall at 51-60 deg (review/field_20261216/FALSE_STOP.md)
+ 
+ 
+ def load_rule():
+diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 14:54:31.000000000 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 15:00:00.858478539 +0900
+@@ -53,7 +53,7 @@
+     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
+     rel['default_model'] = a.default
+ if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
+-rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
++rel['closestop'] = dict(bumper=0.22, fov_deg=50., rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)')
+ rel['files'] = {c: digest(ROOT / c) for c in CODE}
+ RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
+ (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
+diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 14:54:31.000000000 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 15:00:00.858478539 +0900
+@@ -55,6 +55,10 @@
+     turn = [step(C, wall, .45, 1.0) for _ in range(4)]
+     out['wall_0.48m_steer_0.45'] = turn
+     if any(turn): raise ValueError('close-stop self-test: wall outside the steering arc stopped the car')
++    D = CloseStopAssist(lambda: 1.0); side = np.full(1080, 8., np.float32); ms = (ang > np.radians(51)) & (ang < np.radians(60)); side[ms] = .70
++    hp = [step(D, side, .44, 1.0) for _ in range(6)]   # hairpin side wall 0.70 m away at 51-60 deg (R16 cap 5/8 false stops)
++    out['side_wall_51_60deg_steer_0.44'] = hp
++    if any(hp): raise ValueError('close-stop self-test: hairpin side wall stopped the car (fov %s)' % D.params['fov_deg'])
+     out['params'] = A.params
+     return out
+ 
