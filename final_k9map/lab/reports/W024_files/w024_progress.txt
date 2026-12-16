@@ -10,3 +10,5 @@
 2026-12-17 02:46:20 STUDENT outer SBEST_amp none;SBEST_car none;SCHOICE none; score 99 | S refR21    pass score 11.41 | amp lap 11.40 complete 12/12 clearance 10.1 cm (FCr 4/4 11.42 10.1cm FEr 4/4 11.37 11.7cm FNr 4/4 11.40 11.1cm) | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm FEr 4/4 11.43 11;
 2026-12-17 02:46:20 STUDENT shortcut skipped (shortcut training 0, 10810 s left)
 2026-12-17 02:46:24 SAC start route out base refR21 (SAC_CFG base_vmax 8 cap 10 hours 0.75 workers 3 reward {"c_dst": 0.5, "c_dd": 2.0, "w_wall": 0.5, "wall": 0.1, "near": 0)
+2026-12-17 03:32:01 SAC end rc 0
+2026-12-17 03:34:32 SAC RBEST_amp K0019m 10.19;RBEST_car K0019m 10.29;RCHOICE K0019m; | R K0019m    pass score 10.24 | amp lap 10.19 complete 12/12 clearance  7.7 cm (FCr 4/4 10.26 7.7cm FEr 4/4 10.09 8.2cm FNr 4/4 10.21 8.2cm) | car lap 10.29 complete 12/12 clearance  9.5 cm (FCr 4/4 10.37 9.5cm FEr 4/4 10.15 9.9cm ;R refBase   pass score 11.41 | amp lap 11.40 complete 12/12 clearance 10.1 cm (FCr 4/4 11.42 10.1cm FEr 4/4 11.37 11.7cm FNr 4/4 11.40 11.1cm) | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm FEr 4/4 11.43 11;

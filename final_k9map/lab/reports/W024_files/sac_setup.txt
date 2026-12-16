@@ -1,0 +1,2 @@
+VPROF 340 points s 0.0-50.8 of 50.9 v 1.63-7.00
+SAC_CFG base_vmax 8 cap 10 hours 0.75 workers 3 reward {"c_dst": 0.5, "c_dd": 2.0, "w_wall": 0.5, "wall": 0.1, "near": 0.045, "pen": 10.0}
