@@ -13,9 +13,34 @@ the speed limiter's last command (the node has no odometry), as in the bag repla
 import importlib.util
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[2]
 RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
 REAL_CAR = dict(bumper=0.22, fov_deg=50.)   # 60 -> 50 deg: hairpin side wall at 51-60 deg (review/field_20261216/FALSE_STOP.md)
+
+
+SCAN_FIX_MAX = 60   # of 1081 rays. With more invalid rays the scan is left as it is and the node rejects it as before
+
+
+def repair_ranges(ranges, range_min, limit=SCAN_FIX_MAX):
+    """Rays below range_min are LiDAR error codes, not distances: 0.004 m on 1-33 rays per scan next to another car (two-car bag
+    2026-12-16 17:51, review/field_20261216/R17F_2CAR.md). The unchanged node rejects such a scan and disarms the drive until l is
+    pressed again. Up to `limit` of them are replaced by the nearest valid ray in angle (the shorter range on a tie).
+    Returns (ranges as float64 array, number of invalid rays, repaired?). NaN is not touched (the node still rejects it)."""
+    r = np.array(ranges, dtype=np.float64)
+    bad = r < float(range_min)
+    n = int(bad.sum())
+    if n == 0 or n > limit:
+        return r, n, False
+    good = np.flatnonzero(~bad & ~np.isnan(r))
+    if len(good) == 0:
+        return r, n, False
+    idx = np.flatnonzero(bad); pos = np.searchsorted(good, idx)
+    left = good[np.clip(pos - 1, 0, len(good) - 1)]; right = good[np.clip(pos, 0, len(good) - 1)]
+    dl = np.where(pos > 0, idx - left, np.inf); dr = np.where(pos < len(good), right - idx, np.inf)
+    r[idx] = np.where(dl < dr, r[left], np.where(dr < dl, r[right], np.minimum(r[left], r[right])))
+    return r, n, True
 
 
 def load_rule():

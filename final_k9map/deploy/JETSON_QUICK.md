@@ -2,6 +2,38 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 00000. 스캔 보정 적용 뒤 받기, R17s 시험 (12/16 19:1x 추가)
+
+사용자 승인(19:1x)으로 두 가지가 들어갔다. **Jetson에서 `git pull`을 해야 적용된다.**
+
+- **스캔 보정:** 다른 차 근처에서 LiDAR가 오류 값(0.004m)을 내도 주행이 풀리지 않는다. 한 스캔에서 60줄기까지 이웃 값으로 메운다. 메우면 창1에 `Scan repaired: …`가 1초에 한 번까지 나온다. 근접 정지를 켠 주행(기본)에만 들어간다. `--no-closestop`으로 띄우면 예전처럼 주행이 풀린다.
+- **R17s 등록(실차 시험용, 기본 아님):** W018 학생이다. R17f가 상한 8에서 닿은 굽이(s 10.4)를 시뮬에서 0.2–0.25m/s 느리게 돈다. **실차에서 달린 적이 없다.**
+- 실차에서 확인된 적이 없는 수정이다. 녹화 재생으로는 거부 41 → 0을 확인했다. 첫 주행은 차 한 대로 평소처럼 달려 이상이 없는지 본다.
+
+받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R17f --speed 8
+```
+
+R17f 주행 준비(창1):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R17f --speed 8
+```
+
+R17s 검사와 주행 준비(창1). `[READY] … 모델 R17s … 상한8`을 확인한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R17s --speed 8
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R17s --speed 8
+```
+
+녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 다른 차와 달릴 때는 두 명령의 `--speed 8`을 `--speed 4`로 바꾼다.
+
 ## 0000. R17f(W017 학생) 실차 시험 (12/16 17:2x 추가)
 
 사용자 요청(17:1x)으로 등록한 실차 시험용 모델이다(기본 아님). 고친 지도로 다시 학습한 W017 `S_r5`다.
@@ -10,7 +42,7 @@
 
 - 상한 8 단독: 랩 11.44–11.91초. 약 21랩에 벽 접촉 1번(s 10.4). R16이 박은 코너는 여유 11–34cm였다. 헤어핀 오작동 0번.
 - 상한 4, 다른 차와 함께: 주행이 5번 풀렸고 접촉이 1–2번 있었다.
-- **다른 차 근처에서 차가 갑자기 서고 창1에 `Scan rejected … drive disarmed, press l again`이 나오면 키보드 창에서 L을 다시 누른다.** 상대 차 근처에서 LiDAR가 오류 값을 내면 노드가 주행을 푼다. 고장이 아니다. 막는 패치는 준비돼 있고 아직 적용하지 않았다(`review/scanfix_deploy.patch`).
+- **다른 차 근처에서 차가 갑자기 서고 창1에 `Scan rejected … drive disarmed, press l again`이 나오면 키보드 창에서 L을 다시 누른다.** 상대 차 근처에서 LiDAR가 오류 값을 내면 노드가 주행을 푼다. 고장이 아니다. 19:1x에 막는 수정을 넣었다(00000절). 받은 뒤에도 이 줄이 나오면 한 스캔의 오류 줄기가 60개를 넘은 경우다.
 - 옆으로 비킨 느린 차는 줄이지 않고 지나가려 한다. 좁은 곳에서는 S로 세운다.
 
 받기와 검사(창1, 한 번):

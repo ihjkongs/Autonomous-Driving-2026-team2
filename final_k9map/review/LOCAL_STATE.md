@@ -1209,3 +1209,13 @@
 
 - 연구실 W019c: 단독 규칙을 통과한 후보 3개(`R19f_S_r3`, `R19s_S_r3`, `R19s_S_r4`)를 `lab/reports/W019c_files/models/`에 복사. 고른 두 모델의 SHA256은 `W019_files/models/`와 같다(51c63fd1…, dda54ffa…). 학습·시뮬 없음.
 - 연구실에 승인된 대기 지시서 없음. W019 보고서 `W019.md`는 아직 없다.
+
+## 2026-12-16 19:15 KST — 사용자 승인(19:1x): 스캔 보정 적용, R17s 등록
+
+- 승인: 18:1x에 자동 승인 단계에서 막혔던 명령 한 줄을 사용자가 그대로 허용했다(스캔 보정 패치 적용 → `freeze_final.py --refresh` → R17s 등록). 그 명령만 실행했다. R19f·R19s 등록은 이 승인에 없다.
+- 변경(배포, 등록 대상): `deploy/closestop_assist.py`(`repair_ranges`, 한 스캔 60줄기까지 이웃 값으로 메움), `deploy/agent_closestop.py`(`getObs`를 보정 뒤 원래 변환으로 교체, 1초에 한 번 경고). 적용 내용은 `review/scanfix_deploy.patch`와 같다.
+- 등록: `deploy/release_final.json`에 코드 해시 2개 갱신(closestop_assist da077ffd…, agent_closestop 313132cb…), 모델 R17s 추가(`deploy/models/final_out_R17s_S_r4.ts`, SHA256 bf3f7ee6…63a87f28, max_speed 8, cap_max 8, 실차 시험용). 기본 모델 B 그대로. `deploy/models/SHA256SUMS` 한 줄 추가.
+- 검증(노트북): `preflight_final.py` R17f@8·R17s@8·B@2 근접 정지 on 모두 `passed True`(추론 중앙 5.9–6.0ms, 최대 10–17ms). 적용된 코드로 `scanfix_replay.py` 재실행: 합성 통과, 2대 녹화 거부 41 → 0. 보정 함수 시간 정상 스캔 6µs, 오류 줄기 5개 44µs(노트북).
+- 문서: `deploy/JETSON_QUICK.md` 00000절(받기·검사·R17f·R17s 명령, 보정 설명), 브리핑 갱신.
+- 미변경: Jetson(사용자가 `git pull`해야 적용), 그 밖의 등록 파일 6개, 기본 모델.
+- 모르는 점: 보정의 실차 동작(녹화 재생만 확인), R17s 실차 주행.

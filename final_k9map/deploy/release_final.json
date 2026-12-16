@@ -60,6 +60,16 @@
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). 고친 지도(12/16)로 다시 학습한 W017 S_r5. 시뮬 C3·C4 5랩x3회 모두 완주: 상한 8 11.1초 여유 18cm, 5 12.3초 18cm. C1·C2는 0/3. 실차 미확인. 상한 8 충돌 코너(s 13-17) 속도는 R16과 거의 같음. 서 있는 앞차 접촉은 B와 같음",
    "cap_max": 8.0
+  },
+  "R17s": {
+   "file": "final_k9map/deploy/models/final_out_R17s_S_r4.ts",
+   "sha256": "bf3f7ee627fcf14023ccfc136aed9db77ec6c19362bc9ab80f57e95663a87f28",
+   "source": "final_k9map/lab/reports/W018_files/models/final_out_R17s_S_r4.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). W018 SAFE 학생 S_r4(빠른 코너를 덜 세게 도는 교사). 실차 미주행(12/16 18:2x 등록)",
+   "cap_max": 8.0
   }
  },
  "default_model": "B",
@@ -103,8 +113,8 @@
   "rule": "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)"
  },
  "files": {
-  "final_k9map/deploy/closestop_assist.py": "e751f01bd67666dcd07622d10e6b05096fadd1b7c0b671c0d1c2c48fb9b73e62",
-  "final_k9map/deploy/agent_closestop.py": "1bc3d0e7a1a27dd8e7dd41f935d2317c76ed4d124ec3cda75b53bc0083f7fb99",
+  "final_k9map/deploy/closestop_assist.py": "da077ffde9d79e1e0e6bda7e19c82b93ea7fb9cf56edb40fe8dd1c69ef417f5a",
+  "final_k9map/deploy/agent_closestop.py": "313132cb95e8475f86f8410c0ba5ffda94583310b666b023289e5cbeb537c2bd",
   "final_k9map/deploy/agent_closestop.sh": "a4a7686ca5fb8a2100d30e933e3d9d60633a9587fc283e49cd1135854e3e20bf",
   "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842",
   "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
