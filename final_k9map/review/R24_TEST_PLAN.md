@@ -1,10 +1,11 @@
-# 새 모델 실차 시험 계획 (초안, 노트북 Claude, 2026-12-17 04:55 KST, W030 결과로 05:4x에 고침)
+# 새 모델 실차 시험 계획 (초안, 노트북 Claude, 2026-12-17 04:55 KST, W030 결과로 05:4x에, W032 결과로 07:42에 고침)
 
 **아직 쓸 수 없다.** 모델 등록을 사용자가 승인하고 노트북이 등록·push한 뒤에만 아래 명령이 동작한다. 지금은 `R24a`·`R24s`·`R24b`라는 이름이 등록부에 없다. 등록하면 이 내용을 `deploy/JETSON_QUICK.md` 맨 위로 옮긴다.
 
 ## 무엇을 시험하나
 
 - 대상: `A8`을 `R24a`로 등록한 것(W030 결과에 미리 정한 규칙을 적용한 제안, `review/W030_REVIEW.md`). 다른 모델이면 이름만 바뀐다(`R24s` = `S6`, `R24c` = `A5`).
+- **둘째 대상(07:42 추가): `Q20`을 `R24q`로 등록한 것.** `A8`에 잔차 SAC를 20분 얹은 모델이다(W028b·W032, `review/W031_W032_REVIEW.md`). 시뮬에서 상한 6 11.08초(`A8` 11.35초), 상한 5 12.16초, 상한 8 10.23초이고 벽 여유는 `A8`과 같거나 크다. 다른 차와의 결과는 R21·`A8`과 같다(12/60). 실차 녹화 스캔에 넣어 보면 조향은 `A8`과 같고 속도만 한 바퀴 내내 0.1m/s쯤 높다. **그래서 `A8`이 상한 6을 깨끗하게 돈 뒤에만 시험한다.** 서 있는 차에 닿을 때 속도가 `A8`보다 높다(시뮬 1.16 대 0.67m/s).
 - 설정: 가속 4, 감속 7(지금 값 그대로, 옵션을 주지 않는다), 근접 정지 켬, ERPM 게인 3350 그대로.
 - 기대(시뮬 벽 4종 24회, 실차 미검증): 상한 5 12.39초, 상한 6 11.35초, 상한 8 10.42초(R21은 12.98 / 12.00 / 11.37초). R21 실차는 상한 6에서 11.75–11.80초다. 시뮬 차이가 그대로 옮겨지면 상한 6에서 11.1–11.2초쯤이다.
 - 위험: 새 모델은 코너를 R21보다 빨리 돈다. 시뮬에서 첫 직선 끝 굽이(s 9–12) 최저 속도가 상한 5에서 4.48m/s(R21 4.24), 상한 6에서 4.62(4.29), 상한 8에서 4.76(4.42)이다. 시뮬은 그 굽이의 벽 여유를 10–20cm 크게 본다. 실차 R21은 굽이 진입(s 6) 바퀴 속도가 5.7m/s 이상일 때 닿았다(여유 0–1cm). 상한 5는 바퀴 속도가 5.0m/s를 넘지 않아 그 아래이고, 상한 6은 경계다. 그래서 낮은 상한부터 올린다.
@@ -13,11 +14,12 @@
 
 ## 순서(한 단계에 주행 2분, 가져오기와 분석 5분쯤)
 
-| 단계 | 상한 | 바퀴 | 다음 단계로 가는 조건 |
+| 단계 | 모델·상한 | 바퀴 | 다음 단계로 가는 조건 |
 |---|---|---|---|
-| 1 | 5 | 3 | 벽 접촉 0, 첫 직선 끝 굽이와 헤어핀 출구의 여유 10cm 이상(녹화로 확인) |
-| 2 | 6 | 5 | 같은 조건. 랩이 R21 상한 6(11.75–11.80초)보다 빠른지 본다. 통과하면 경기 후보 |
-| 3(선택) | 8 | 3 | 단계 2 녹화에서 굽이 여유가 모든 통과에서 15cm 이상일 때만 한다. 한 번이라도 닿으면 상한 6으로 돌아간다 |
+| 1 | `R24a`(`A8`) 상한 5 | 3 | 벽 접촉 0, 첫 직선 끝 굽이와 헤어핀 출구의 여유 10cm 이상(녹화로 확인) |
+| 2 | `R24a`(`A8`) 상한 6 | 5 | 같은 조건. 랩이 R21 상한 6(11.75–11.80초)보다 빠른지 본다. 통과하면 경기 후보 |
+| 3(선택) | `R24q`(`Q20`) 상한 6 | 5 | 단계 2 녹화에서 굽이 여유가 모든 통과에서 15cm 이상일 때만 한다. 벽 접촉 0이고 랩이 단계 2보다 빠르면 경기 후보. 한 번이라도 닿으면 `R24a` 상한 6으로 돌아간다 |
+| 4(권하지 않음) | 8 | 3 | 오늘은 하지 않는 것을 권한다. 한다면 단계 2·3이 모두 깨끗하고 굽이 여유가 15cm 이상일 때만 |
 
 - 바로 멈출 때: 벽에 닿았다, 벽 앞에서 근접 정지가 걸렸다, 화면에 `[STOP]`이 나왔다. `s`는 직선에서 누른다.
 - 시간이 한 단계뿐이면 새 모델은 시험하지 않고 R21 상한 6을 쓴다(한 번도 달려 보지 않은 모델을 상한 6부터 시작하지 않는다).
@@ -48,7 +50,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 ```
 
-단계 2와 3은 창1에서 Ctrl+C로 끝낸 뒤 `--speed 6`, `--speed 8`로 `check`와 `start`를 다시 한다:
+단계 2는 창1에서 Ctrl+C로 끝낸 뒤 `--speed 6`으로 `check`와 `start`를 다시 한다(녹화와 키보드 창도 다시 연다):
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R24a --speed 6
@@ -58,12 +60,14 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24a --speed 6
 ```
 
+단계 3(선택, `R24q`가 등록된 뒤에만 동작한다):
+
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R24a --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R24q --speed 6
 ```
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24a --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24q --speed 6
 ```
 
 녹화 가져오기(노트북 터미널, 단계가 끝날 때마다):
