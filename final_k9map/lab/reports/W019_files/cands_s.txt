@@ -1,0 +1,2 @@
+S_r3=/home/jiwonmoon/projects/final_k9map_runs/W019/out/dagger/dTs/ts/S_r3.ts
+S_r4=/home/jiwonmoon/projects/final_k9map_runs/W019/out/dagger/dTs/ts/S_r4.ts

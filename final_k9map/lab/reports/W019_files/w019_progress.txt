@@ -11,3 +11,9 @@
 2026-12-16 18:52:05 PICK f R19f_S_r3 | PARENT2 R17f dev2 done 20/36 contact 16 wall 0 | off2 done 13/28 contact 14 wall 1 | CAND2 R19f_S_r3 dev2 done 20/36 contact 16 wall 0 | off2 done 28/28 contact 0 wall 0 | eligible, gain +15 runs;
 2026-12-16 18:52:05 MODEL final_out_R19f_S_r3.ts 51c63fd19c2f052e3eb7f4a51606bfeb3311bbb8e6d81e023b1ea597c99feb7d (R19f_S_r3)
 2026-12-16 18:52:05 DAGGER s start parent R17s teacher T7 sub dTs seed0 301860000
+2026-12-16 19:02:30 DAGGER s end rc 0
+2026-12-16 19:04:26 EVAL s done 72 runs 111.2 s errors 0
+2026-12-16 19:07:34 EVAL2 s dev2: wall 75 off2: wall 101
+2026-12-16 19:07:34 PICK s R19s_S_r4 | PARENT2 R17s dev2 done 17/36 contact 18 wall 1 | off2 done 17/28 contact 11 wall 0 | CAND2 R19s_S_r3 dev2 done 19/36 contact 17 wall 0 | off2 done 27/28 contact 1 wall 0 | eligible, gain +12 runs;CAND2 R19s_S_r4 dev2 done 19/36 contact 17 wall 0 | off2 done 28/28 contact 0 wall 0 | eligible, gain +13 runs;
+2026-12-16 19:07:34 MODEL final_out_R19s_S_r4.ts dda54ffa516d2b121661db08ce0bcdae666283a63b6d636c076adeea85a66455 (R19s_S_r4)
+2026-12-16 19:07:34 W019_END  PICK_f R19f_S_r3 PICK_s R19s_S_r4

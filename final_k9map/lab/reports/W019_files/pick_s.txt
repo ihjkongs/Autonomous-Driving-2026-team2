@@ -1,0 +1,11 @@
+PARENT S_r4@L8.0@none on C3/C4: lap 11.40 minclr 18.7
+SOLO S_r3 qualified lap 11.42 minclr 19.0 kept (lap within +0.20 s of the parent)
+SOLO S_r4 qualified lap 11.42 minclr 19.2 kept (lap within +0.20 s of the parent)
+TWO R19s_S_r3=/home/jiwonmoon/projects/final_k9map_runs/W019/out/dagger/dTs/ts/S_r3.ts R19s_S_r4=/home/jiwonmoon/projects/final_k9map_runs/W019/out/dagger/dTs/ts/S_r4.ts
+PARENT2 R17s dev2 done 17/36 contact 18 wall 1 | off2 done 17/28 contact 11 wall 0
+GAP2 R17s off2 lead-car runs 24: closest centre distance min 0.30 median 0.42 m, went past the lead car in 10, lead car hit a wall in 0
+CAND2 R19s_S_r3 dev2 done 19/36 contact 17 wall 0 | off2 done 27/28 contact 1 wall 0 | eligible, gain +12 runs
+GAP2 R19s_S_r3 off2 lead-car runs 24: closest centre distance min 0.35 median 1.48 m, went past the lead car in 0, lead car hit a wall in 0
+CAND2 R19s_S_r4 dev2 done 19/36 contact 17 wall 0 | off2 done 28/28 contact 0 wall 0 | eligible, gain +13 runs
+GAP2 R19s_S_r4 off2 lead-car runs 24: closest centre distance min 1.19 median 1.49 m, went past the lead car in 0, lead car hit a wall in 0
+PICK_s R19s_S_r4

@@ -1,0 +1,29 @@
+{"label": "PF|R19s_S_r3|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.48, "minclr": 15.3, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oL20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 25.1, "minclr": 20.5, "mingap": 1.41, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 21.3, "mingap": 1.473, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 20.0, "mingap": 1.418, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.13, "minclr": 21.7, "mingap": 1.496, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.15, "minclr": 17.6, "mingap": 1.452, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r3|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.84, "minclr": 22.2, "mingap": 1.622, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.91, "minclr": 0.0, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|oL20", "done": "1/2", "contact": 1, "wall": 0, "stalled": 0, "lap": 25.1, "minclr": 10.2, "mingap": 0.347, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": [["collision_car", {"s": 27.15, "x": -11.49, "y": 4.9, "v": 3.57, "gap": 0.35}]]}
+{"label": "TM|R19s_S_r3|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 10.2, "mingap": 1.482, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 10.2, "mingap": 1.479, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.13, "minclr": 10.2, "mingap": 1.507, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.15, "minclr": 10.2, "mingap": 1.511, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r3|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.84, "minclr": 10.2, "mingap": 1.639, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.48, "minclr": 16.1, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oL20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 25.12, "minclr": 21.1, "mingap": 1.41, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 21.9, "mingap": 1.49, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 21.0, "mingap": 1.415, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.13, "minclr": 22.2, "mingap": 1.514, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.15, "minclr": 17.7, "mingap": 1.448, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19s_S_r4|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.82, "minclr": 23.3, "mingap": 1.635, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.97, "minclr": 2.2, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oL20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 25.11, "minclr": 7.3, "mingap": 1.192, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 7.3, "mingap": 1.402, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 7.3, "mingap": 1.468, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.13, "minclr": 7.3, "mingap": 1.523, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.15, "minclr": 7.3, "mingap": 1.495, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19s_S_r4|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.84, "minclr": 7.3, "mingap": 1.654, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+wall 101
