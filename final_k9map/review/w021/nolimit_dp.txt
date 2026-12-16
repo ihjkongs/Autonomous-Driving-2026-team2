@@ -1,0 +1,49 @@
+measured grip | tau .29/.16, 3.3/8 | instant accel and brake (plan) 10.26
+measured grip | tau .45/.16, 3.3/8 | instant accel and brake (plan) 10.26
+measured grip | tau .29/.16, 6/9 | instant accel and brake (plan) 9.80
+hairpin-exit grip | tau .29/.16, 3.3/8 | instant accel and brake (plan) 9.61
+hairpin-exit grip | tau .45/.16, 3.3/8 | instant accel and brake (plan) 9.61
+hairpin-exit grip | tau .29/.16, 6/9 | instant accel and brake (plan) 9.15
+measured grip      tau .29/.16, 3.3/8   ramp 4/7    lap 10.76 (+0.00)  over corner limit 1.004  command step per scan 0.18 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 5/7    lap 10.66 (-0.10)  over corner limit 1.004  command step per scan 0.18 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 6/8    lap 10.58 (-0.18)  over corner limit 1.003  command step per scan 0.20 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 8/8    lap 10.51 (-0.25)  over corner limit 1.002  command step per scan 0.20 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 8/12   lap 10.44 (-0.32)  over corner limit 1.003  command step per scan 0.30 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 20/20  lap 10.37 (-0.39)  over corner limit 1.002  command step per scan 0.50 m/s
+measured grip      tau .29/.16, 3.3/8   ramp 80/80  lap 10.49 (-0.27)  over corner limit 1.002  command step per scan 2.00 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 4/7    lap 10.95 (+0.00)  over corner limit 1.004  command step per scan 0.18 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 5/7    lap 10.80 (-0.15)  over corner limit 1.004  command step per scan 0.18 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 6/8    lap 10.66 (-0.29)  over corner limit 1.004  command step per scan 0.20 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 8/8    lap 10.58 (-0.38)  over corner limit 1.003  command step per scan 0.20 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 8/12   lap 10.50 (-0.45)  over corner limit 1.003  command step per scan 0.30 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 20/20  lap 10.39 (-0.56)  over corner limit 1.002  command step per scan 0.50 m/s
+measured grip      tau .45/.16, 3.3/8   ramp 80/80  lap 10.45 (-0.51)  over corner limit 1.002  command step per scan 2.00 m/s
+measured grip      tau .29/.16, 6/9     ramp 4/7    lap 10.70 (+0.00)  over corner limit 1.004  command step per scan 0.18 m/s
+measured grip      tau .29/.16, 6/9     ramp 5/7    lap 10.48 (-0.22)  over corner limit 1.003  command step per scan 0.18 m/s
+measured grip      tau .29/.16, 6/9     ramp 6/8    lap 10.30 (-0.39)  over corner limit 1.003  command step per scan 0.20 m/s
+measured grip      tau .29/.16, 6/9     ramp 8/8    lap 10.18 (-0.51)  over corner limit 1.002  command step per scan 0.20 m/s
+measured grip      tau .29/.16, 6/9     ramp 8/12   lap 10.08 (-0.62)  over corner limit 1.002  command step per scan 0.30 m/s
+measured grip      tau .29/.16, 6/9     ramp 20/20  lap 9.95 (-0.75)  over corner limit 1.002  command step per scan 0.50 m/s
+measured grip      tau .29/.16, 6/9     ramp 80/80  lap 9.96 (-0.74)  over corner limit 1.003  command step per scan 2.00 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 4/7    lap 10.11 (+0.00)  over corner limit 1.003  command step per scan 0.18 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 5/7    lap 10.01 (-0.10)  over corner limit 1.003  command step per scan 0.18 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 6/8    lap 9.90 (-0.21)  over corner limit 1.002  command step per scan 0.20 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 8/8    lap 9.85 (-0.25)  over corner limit 1.003  command step per scan 0.20 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 8/12   lap 9.78 (-0.33)  over corner limit 1.003  command step per scan 0.30 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 20/20  lap 9.70 (-0.41)  over corner limit 1.000  command step per scan 0.50 m/s
+hairpin-exit grip  tau .29/.16, 3.3/8   ramp 80/80  lap 9.79 (-0.31)  over corner limit 1.002  command step per scan 2.00 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 4/7    lap 10.27 (+0.00)  over corner limit 1.005  command step per scan 0.18 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 5/7    lap 10.15 (-0.13)  over corner limit 1.003  command step per scan 0.18 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 6/8    lap 10.00 (-0.27)  over corner limit 1.002  command step per scan 0.20 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 8/8    lap 9.92 (-0.35)  over corner limit 1.004  command step per scan 0.20 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 8/12   lap 9.84 (-0.44)  over corner limit 1.003  command step per scan 0.30 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 20/20  lap 9.71 (-0.56)  over corner limit 1.001  command step per scan 0.50 m/s
+hairpin-exit grip  tau .45/.16, 3.3/8   ramp 80/80  lap 9.76 (-0.51)  over corner limit 1.001  command step per scan 2.00 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 4/7    lap 10.06 (+0.00)  over corner limit 1.001  command step per scan 0.18 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 5/7    lap 9.85 (-0.20)  over corner limit 1.003  command step per scan 0.18 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 6/8    lap 9.66 (-0.39)  over corner limit 1.004  command step per scan 0.20 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 8/8    lap 9.54 (-0.52)  over corner limit 1.002  command step per scan 0.20 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 8/12   lap 9.43 (-0.63)  over corner limit 1.002  command step per scan 0.30 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 20/20  lap 9.27 (-0.79)  over corner limit 1.001  command step per scan 0.50 m/s
+hairpin-exit grip  tau .29/.16, 6/9     ramp 80/80  lap 9.26 (-0.80)  over corner limit 1.001  command step per scan 2.00 m/s
+NOLIMIT_DP_DONE
