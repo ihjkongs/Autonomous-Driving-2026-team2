@@ -2,7 +2,9 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
-## 00. R16 다음 시험 (15:0x 추가, 지금 이것부터)
+## 00. R16 다음 시험 (15:0x 추가)
+
+- **15:3x 사용자 결정: R16 상한 5 추가 시험은 하지 않는다. 경기는 12/17 오전이다.** 아래 주행 명령은 필요할 때만 쓴다. 받기·검사 명령은 다음에 차를 켤 때 한 번 실행한다.
 
 - 결과: 상한 3 접촉 0, **상한 5 5랩 접촉 0(약 12.0초)**, 상한 8은 s≈15.7 오른쪽 벽에 박음. 자세한 내용은 `review/field_20261216/R16_FIELD.md`.
 - **상한 8은 쓰지 않는다. `--speed`를 빼면 8로 달리니 꼭 적는다.**
@@ -12,13 +14,13 @@
 cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R16 --speed 5
 ```
 
-- 받은 뒤 상한 5로 10랩 녹화. `Close-range stop engaged`가 헤어핀에서 또 나오는지 본다:
+- (선택) 상한 5로 10랩 녹화. `Close-range stop engaged`가 헤어핀에서 또 나오는지 본다:
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 5
 ```
 
-- 다음은 상한 4.5로 10랩, 녹화:
+- (선택) 상한 4.5로 10랩, 녹화:
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 4.5

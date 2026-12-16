@@ -1,0 +1,28 @@
+R16_cson_limit3_a4_d7_cpu_20 968
+R16_cson_limit5_a4_d7_cpu_20 720
+R16_cson_limit8_a4_d7_cpu_20 939
+B_cson_limit2_a4_d7_cpu_2026 2991
+steady steer only (change < 0.06 in 0.2 s). measured/predicted curvature median: C1(Ku .148)  C3(Ku .12) | measured radius m p50 | n
+  |u| 0.20-0.30  v 1.2-1.6    1.09   1.04 | R 1.33 | wheel/ground 1.03 | 18
+  |u| 0.20-0.30  v 1.6-2.0    1.01   0.94 | R 1.86 | wheel/ground 0.93 | 65
+  |u| 0.20-0.30  v 2.0-2.4    1.10   1.02 | R 1.92 | wheel/ground 0.87 | 167
+  |u| 0.20-0.30  v 2.4-3.0    1.20   1.09 | R 1.96 | wheel/ground 0.91 | 74
+  |u| 0.20-0.30  v 3.0-4.0    1.18   1.04 | R 2.52 | wheel/ground 0.88 | 63
+  |u| 0.20-0.30  v 4.0-5.5    1.11   0.95 | R 4.17 | wheel/ground 0.90 | 83
+  |u| 0.30-0.40  v 1.6-2.0    0.96   0.90 | R 1.23 | wheel/ground 0.91 | 22
+  |u| 0.30-0.40  v 2.0-2.4    1.07   0.98 | R 1.24 | wheel/ground 0.84 | 36
+  |u| 0.30-0.40  v 2.4-3.0    1.09   0.99 | R 1.41 | wheel/ground 0.84 | 58
+  |u| 0.30-0.40  v 3.0-4.0    1.06   0.94 | R 2.00 | wheel/ground 0.89 | 62
+  |u| 0.30-0.40  v 4.0-5.5    1.07   0.92 | R 2.77 | wheel/ground 0.98 | 65
+  |u| 0.40-0.46  v 1.2-1.6    0.94   0.90 | R 0.81 | wheel/ground 0.98 | 25
+  |u| 0.40-0.46  v 1.6-2.0    1.00   0.94 | R 0.89 | wheel/ground 0.94 | 120
+  |u| 0.40-0.46  v 2.0-2.4    0.96   0.89 | R 1.05 | wheel/ground 0.84 | 133
+  |u| 0.40-0.46  v 2.4-3.0    0.95   0.86 | R 1.23 | wheel/ground 0.78 | 30
+  |u| 0.40-0.46  v 3.0-4.0    0.86   0.75 | R 2.07 | wheel/ground 1.04 | 24
+  |u| 0.40-0.46  v 4.0-5.5    0.94   0.80 | R 2.60 | wheel/ground 1.02 | 94
+  |u| 0.46-0.49  v 1.2-1.6    1.00   0.95 | R 0.72 | wheel/ground 0.92 | 36
+  |u| 0.46-0.49  v 1.6-2.0    0.95   0.89 | R 0.84 | wheel/ground 0.96 | 287
+  |u| 0.46-0.49  v 2.0-2.4    0.98   0.90 | R 0.95 | wheel/ground 0.90 | 227
+  |u| 0.46-0.49  v 2.4-3.0    1.03   0.94 | R 1.02 | wheel/ground 0.84 | 47
+  |u| 0.46-0.49  v 3.0-4.0    0.58   0.50 | R 3.01 | wheel/ground 1.02 | 20
+  |u| 0.46-0.49  v 4.0-5.5    0.94   0.81 | R 2.53 | wheel/ground 1.01 | 39
