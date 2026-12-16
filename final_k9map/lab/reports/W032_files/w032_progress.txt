@@ -1,1 +1,4 @@
 2026-12-17 07:03:24 W032 waiting for the END lines of W028b W031 (skip: none; at most 21600 s)
+2026-12-17 07:30:36 W032 start wk 4 at most 3 models budget 1500 s
+2026-12-17 07:30:36 QUALIFY Q20 Qlast | 6 models read
+2026-12-17 07:30:38 MODELS Q20 Qlast refA8 refR21

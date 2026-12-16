@@ -503,6 +503,11 @@
 - 07:25:12 `W028b_END`. push `b3d103a`. `MANIFEST_OK` 07:25:33, 955MB. 보고 `reports/W028b.md`(07:27)
 - 07:25:59 W033 대기 시작(PID 816812). 예비 자동 push에 W033을 넣었다
 
-## 2026-12-17 07:25– — W031(커밋 `f2c2ce8`, 실행 폴더 `~/projects/final_k9map_runs/W031`) 진행 중
+## 2026-12-17 07:25–07:29 — W031(커밋 `f2c2ce8`, 실행 폴더 `~/projects/final_k9map_runs/W031`)
 
 - 07:25:51 자동 시작(PID 791725)
+- 07:29:49 `W031_END UNLOCK4 A8 YES`. 다섯 모델 모두 24/24. push `a8d1107`. `MANIFEST_OK` 07:30:11, 630MB. 보고 `reports/W031.md`(07:30)
+
+## 2026-12-17 07:30– — W032(커밋 `31d8b3f`, 실행 폴더 `~/projects/final_k9map_runs/W032`) 진행 중
+
+- 07:30:36 자동 시작(PID 807383)
