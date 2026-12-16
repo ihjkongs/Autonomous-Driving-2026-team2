@@ -1,0 +1,7 @@
+CAR refR21  | limit 8: pass lap 11.37 complete 24/24 clearance 11.7 cm | limit 6: pass lap 12.00 complete 24/24 clearance 11.5 cm | limit 5: pass lap 12.98 complete 24/24 clearance 11.7 cm | with a car: not complete 12/60 (W030; R21 there 12/60) OK | ref
+CAR S6      | limit 8: pass lap 10.34 complete 24/24 clearance  6.3 cm | limit 6: pass lap 11.34 complete 24/24 clearance 10.6 cm | limit 5: pass lap 12.40 complete 24/24 clearance 10.4 cm | with a car: not complete 12/60 (W027; R21 there 12/60) OK | CAR_OK
+CAR B2      | limit 8: pass lap 10.39 complete 24/24 clearance  6.5 cm | limit 6: pass lap 11.61 complete 24/24 clearance 11.0 cm | limit 5: pass lap 12.64 complete 24/24 clearance 11.1 cm | with a car: not complete 13/60 (W027; R21 there 12/60) NO | alone_only
+CAR A8      | limit 8: pass lap 10.42 complete 24/24 clearance  6.9 cm | limit 6: pass lap 11.35 complete 24/24 clearance 10.9 cm | limit 5: pass lap 12.39 complete 24/24 clearance 10.9 cm | with a car: not complete 12/60 (W030; R21 there 12/60) OK | CAR_OK
+CAR A5      | limit 8: pass lap 10.45 complete 24/24 clearance  8.7 cm | limit 6: pass lap 11.45 complete 24/24 clearance 10.3 cm | limit 5: pass lap 12.52 complete 24/24 clearance 10.3 cm | with a car: not complete 12/60 (W030; R21 there 12/60) OK | CAR_OK
+CARCHOICE S6
+CARSAFE A5

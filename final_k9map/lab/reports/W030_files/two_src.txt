@@ -1,0 +1,6 @@
+TWO2 S6        alone lap 10.32 clearance  6.6 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | OK | from W027
+TWO2 B2        alone lap 10.33 clearance 11.7 cm | with a car: not complete 13/60 (none 0/4 offset 0/24 online 0/12 standing 13/16 stopgo 0/4) | NO | from W027
+TWO2 refR21w27    alone lap 11.70 clearance 11.8 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | ref | from W027
+TWO2 A5        with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | from W030
+TWO2 A8        with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | from W030
+TWO2 refR21    with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | from W030
