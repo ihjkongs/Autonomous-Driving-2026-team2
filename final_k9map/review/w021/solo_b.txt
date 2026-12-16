@@ -1,0 +1,6 @@
+SOLO R19s      pass score 11.31 | C3 9/9 11.41 clr 14.8 st0 C3r 9/9 11.45 clr 16.4 st0 C4 9/9 11.12 clr 15.3 st0 C4r 9/9 11.17 clr 16.3 st0 M1r 9/9 11.50 clr 11.7 st0 M2r 9/9 11.25 clr 11.3 st0
+SOLO Ob3       fail score 10.51 | C3 9/9 10.40 clr 5.1 st0 C3r 9/9 10.60 clr 7.4 st0 C4 9/9 10.20 clr 4.2 st0 C4r 9/9 10.42 clr 6.3 st0 M1r 0/9 - clr 1.2 st0 M2r 0/9 - clr 1.0 st0
+SOLO Ob4       fail score 10.58 | C3 9/9 10.47 clr 4.7 st0 C3r 9/9 10.68 clr 7.8 st0 C4 9/9 10.30 clr 4.2 st0 C4r 9/9 10.47 clr 7.1 st0 M1r 0/9 - clr 2.0 st0 M2r 0/9 - clr 0.8 st0
+SOLO Ob2       fail score 10.61 | C3 9/9 10.52 clr 5.5 st0 C3r 9/9 10.71 clr 7.9 st0 C4 9/9 10.30 clr 4.4 st0 C4r 9/9 10.50 clr 7.5 st0 M1r 0/9 - clr 1.6 st0 M2r 0/9 - clr 1.9 st0
+SOLO Ob5       fail score 10.61 | C3 9/9 10.51 clr 5.0 st0 C3r 9/9 10.70 clr 8.3 st0 C4 9/9 10.37 clr 3.6 st0 C4r 9/9 10.52 clr 8.3 st0 M1r 0/9 - clr 1.2 st0 M2r 0/9 - clr 1.2 st0
+TWO 
