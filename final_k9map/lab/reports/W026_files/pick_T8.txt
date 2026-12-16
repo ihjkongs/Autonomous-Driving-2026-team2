@@ -1,0 +1,9 @@
+T Ta02      pass score 10.02 | car lap 10.02 complete 6/6 clearance  6.7 cm (FCr 2/2 10.05 9.5cm FEr 2/2 10.02 8.5cm FNr 2/2 10.00 6.7cm)
+T Tb02      pass score 10.03 | car lap 10.03 complete 6/6 clearance  5.7 cm (FCr 2/2 10.05 8.2cm FEr 2/2 10.02 5.7cm FNr 2/2 10.02 6.7cm)
+T Ta01      pass score 10.10 | car lap 10.10 complete 6/6 clearance 11.1 cm (FCr 2/2 10.13 11.4cm FEr 2/2 10.12 12.5cm FNr 2/2 10.06 11.1cm)
+T Tb01      pass score 10.11 | car lap 10.11 complete 6/6 clearance  9.6 cm (FCr 2/2 10.13 12.3cm FEr 2/2 10.12 10.5cm FNr 2/2 10.09 9.6cm)
+T Tb00      pass score 10.32 | car lap 10.32 complete 6/6 clearance 11.7 cm (FCr 2/2 10.35 12.9cm FEr 2/2 10.32 11.7cm FNr 2/2 10.29 12.5cm)
+T Ta00      pass score 10.33 | car lap 10.33 complete 6/6 clearance 12.0 cm (FCr 2/2 10.35 12.4cm FEr 2/2 10.34 12.0cm FNr 2/2 10.30 12.2cm)
+T refR21    pass score 11.43 | car lap 11.43 complete 6/6 clearance 10.3 cm (FCr 2/2 11.40 10.3cm FEr 2/2 11.43 11.8cm FNr 2/2 11.45 11.1cm)
+TBEST_car Ta02 10.02
+TCHOICE Ta02
