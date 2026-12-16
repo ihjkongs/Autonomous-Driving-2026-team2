@@ -3,3 +3,6 @@
 2026-12-16 22:08:32 DAGGER start teacher C20
 2026-12-16 22:30:23 DAGGER end rc 0
 2026-12-16 22:33:46 SOLO done 216 runs 194.2 s errors 0 | SOLO V8        pass score 11.79 clr 5.1 mid 4.8 | C3 6/6 1;SOLO V5        pass score 11.82 clr 5.7 mid 7.0 | C3 6/6 1;SOLO V4        fail score 11.78 clr 4.8 mid 5.5 | C3 6/6 1;SOLO V9        fail score 11.79 clr 4.9 mid 6.1 | C3 6/6 1;SOLO V6        fail score 11.83 clr 3.6 mid 6.3 | C3 6/6 1;SOLO V7        fail score 11.84 clr 4.8 mid 6.1 | C3 6/6 1;TWO V8 V5;
+2026-12-16 22:35:57 TWO V5        move incomplete 5/36 contact 5 lap 17.41 C3r/m28:10.68,C3r/m45:10.14,C3r/m45:10.12,C4r/m50:10.14,C4r/m50:10.21 | none incomplete 0/4 contact 0 lap 11.87  | stand incomplete 0/4 contact 0 lap 17.47 ;TWO V8        move incomplete 7/36 contact 7 lap 17.42 C3r/m28:10.73,C3r/m45:10.36,C3r/m45:10.38,C3r/m50:10.15,C3r/m50:10.18,C4r/m50:10.42,C4r/m50:10.45 | none incomplete 0/4 contact 0 lap 11.82  | stand incomplete 0/4 contact 0 lap 17.48 ;PICK none;
+2026-12-16 22:35:58 MODEL final_sc_R22s_V8_not_picked.ts b3d7bcff713e0727031a03768b8124721c32b0bbe70f1cb778aeb89ee7b8689f
+2026-12-16 22:35:58 W022_END PICK none
