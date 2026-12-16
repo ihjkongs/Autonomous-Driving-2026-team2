@@ -14,8 +14,11 @@ Steps (written 2026-12-16 08:4x KST after W014 showed the DEFAULT rule did not r
   3. set APPROACH_REAL_CAR and the freeze note to bumper 0.22 + the variant; make preflight's approach self-test derive its expected
      cap and the side-car offset from the variant (the DEFAULT test hard-codes 3.77 m/s and a car 0.45 m to the side, which a corridor
      widened with distance (corr_k) is meant to catch)
+  3b. field switch (09:1x KST): if the file final_k9map/deploy/APPROACH_OFF exists when the node starts, the approach slow-down is off
+     and only the close-range stop runs (warn log at start; preflight reports approach_node off). touch it and restart to disable,
+     delete it and restart to enable. final.sh starts the node with env -i, so an environment variable would not reach it.
   4. diff the trees into OUT.patch, re-apply it to a fresh export, and run the patched approach self-test there (CloseStopAssist on
-     synthetic scans; no torch, ROS or simulator)
+     synthetic scans; no torch, ROS or simulator), plus the node start with a fake f1tenth_stack.agent_node with and without APPROACH_OFF
 """
 import ast, json, os, shutil, subprocess, sys, tempfile
 
@@ -62,7 +65,24 @@ def edit(tree, label, over, gap10):
     new = ("rel['approach'] = dict(bumper=0.22%s, variant=%r, rule='final_k9map/overlay/files/src/f1tenth/mzK_approach.py DEFAULT "
            "overridden by deploy/closestop_assist.APPROACH_REAL_CAR (W014b %s); runs inside the close-stop assist')" % (pylit(over), label, label))
     open(ff, 'w', encoding='utf-8').write(s.replace(line, new))
+    ac = os.path.join(tree, 'final_k9map/deploy/agent_closestop.py')
+    sub1(ac, "sys.path.insert(0, str(Path(__file__).resolve().parent))\n",
+         "sys.path.insert(0, str(Path(__file__).resolve().parent))\n"
+         "APPROACH_OFF = Path(__file__).resolve().parent / 'APPROACH_OFF'   # field switch: touch + restart = approach slow-down off\n")
+    sub1(ac, "    self.left_assist = CloseStopAssist(lambda: self.speed_limiter.speed, limiter=self.speed_limiter)\n",
+         "    off = APPROACH_OFF.exists()\n"
+         "    self.left_assist = CloseStopAssist(lambda: self.speed_limiter.speed, limiter=self.speed_limiter, approach=not off)\n")
+    sub1(ac, "    self.get_logger().info('Approach slow-down enabled (final_k9map W014): %s rule=%s' % (\n"
+             "        json.dumps(self.left_assist.approach_params, sort_keys=True), self.left_assist.AP.__file__))\n",
+         "    if off:\n"
+         "        self.get_logger().warn('Approach slow-down DISABLED: %s exists (close-range stop only; delete it and restart to enable)' % APPROACH_OFF)\n"
+         "    else:\n"
+         "        self.get_logger().info('Approach slow-down enabled (final_k9map W014b): %s rule=%s' % (\n"
+         "            json.dumps(self.left_assist.approach_params, sort_keys=True), self.left_assist.AP.__file__))\n")
     pf = os.path.join(tree, 'final_k9map/deploy/tools/preflight_final.py')
+    sub1(pf, "        report['approach_selftest'] = approach_selftest() if a.closestop == 'on' else 'off'\n",
+         "        report['approach_selftest'] = approach_selftest() if a.closestop == 'on' else 'off'\n"
+         "        report['approach_node'] = 'off (final_k9map/deploy/APPROACH_OFF exists)' if (Path(__file__).resolve().parents[1] / 'APPROACH_OFF').exists() else 'on'\n")
     s = open(pf, encoding='utf-8').read(); a = s.index('def approach_selftest():'); b = s.index('\n\n\ndef ', a)
     s = s[:a] + SELFTEST + s[b:]
     open(pf, 'w', encoding='utf-8').write(s)
@@ -112,6 +132,34 @@ def selftest(tree):
     return res
 
 
+def node_mock(tree):
+    """Start the patched agent_closestop with a fake f1tenth_stack.agent_node: approach on without APPROACH_OFF, off with it."""
+    dep = os.path.join(tree, 'final_k9map/deploy'); fake = os.path.join(tree, 'fake_pkg', 'f1tenth_stack')
+    os.makedirs(fake, exist_ok=True); open(os.path.join(fake, '__init__.py'), 'w').close()
+    open(os.path.join(fake, 'agent_node.py'), 'w').write(
+        "class _Log:\n    def __init__(self): self.lines = []\n"
+        "    def info(self, m): self.lines.append(('info', m))\n    def warn(self, m): self.lines.append(('warn', m))\n"
+        "class _Lim:\n    speed = 5.0\n"
+        "class AgentNode:\n    def __init__(self): self.left_assist = None; self.speed_limiter = _Lim(); self._log = _Log(); self.last_assist_state = None\n"
+        "    def get_logger(self): return self._log\n    def report_assist_state(self): self.last_assist_state = self.left_assist.state\n"
+        "def main(): pass\n")
+    code = ("import sys, json; sys.path[:0] = [%r, %r]; import agent_closestop as A, f1tenth_stack.agent_node as AN; n = AN.AgentNode(); "
+            "print(json.dumps(dict(off_file=A.APPROACH_OFF.exists(), ap=n.left_assist.ap is not None, logs=n._log.lines)))") % (os.path.join(tree, 'fake_pkg'), dep)
+    res = {}
+    for k in ('on', 'off'):
+        flag = os.path.join(dep, 'APPROACH_OFF')
+        if k == 'off': open(flag, 'w').close()
+        r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True)
+        if os.path.exists(flag): os.remove(flag)
+        if r.returncode: raise SystemExit('node mock %s failed: %s' % (k, r.stderr[-800:]))
+        res[k] = json.loads(r.stdout.strip().splitlines()[-1])
+    if not (res['on']['ap'] and not res['on']['off_file'] and not res['off']['ap'] and res['off']['off_file']
+            and any(l[0] == 'warn' and 'DISABLED' in l[1] for l in res['off']['logs'])
+            and any('Approach slow-down enabled' in l[1] for l in res['on']['logs'])):
+        raise SystemExit('node mock: APPROACH_OFF switch not as expected: %s' % res)
+    return res
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; gap10 = '--gap10' in sys.argv
     if len(args) != 3: raise SystemExit(__doc__)
@@ -134,11 +182,12 @@ def main():
         export(C)
         if gap10: apply(C, os.path.join(REVIEW, 'closestop_gap10.patch'))
         apply(C, os.path.abspath(out))
-        res = selftest(C)
+        res = selftest(C); nm = node_mock(C)
         prm = res.pop('params')
         print('PATCH', out, 'lines', d.stdout.count('\n'))
         print('VARIANT', label, json.dumps({k: prm[k] for k in sorted(set(over) | {'bumper'})}))
         for k, v in res.items(): print('SELFTEST', k, v)
+        for k in ('on', 'off'): print('NODE_MOCK', k, 'approach', nm[k]['ap'], [l[0] + ': ' + l[1][:70] for l in nm[k]['logs']])
         print('SELFTEST_OK')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
