@@ -2,3 +2,7 @@
 2026-12-17 07:30:36 W032 start wk 4 at most 3 models budget 1500 s
 2026-12-17 07:30:36 QUALIFY Q20 Qlast | 6 models read
 2026-12-17 07:30:38 MODELS Q20 Qlast refA8 refR21
+2026-12-17 07:32:26 ALONE limit 6 ramp 4/7: Q20 pass 11.08 24/24 11.4 cm;Qlast pass 11.08 24/24 11.3 cm;refA8 pass 11.35 24/24 10.7 cm;refR21 pass 12.00 24/24 11.9 cm;
+2026-12-17 07:34:08 ALONE limit 5 ramp 4/7: Qlast pass 12.15 24/24 11.2 cm;Q20 pass 12.16 24/24 11.4 cm;refA8 pass 12.38 24/24 11.0 cm;refR21 pass 12.97 24/24 11.7 cm;
+2026-12-17 07:35:38 ALONE limit 8 ramp 4/7: Q20 pass 10.23 24/24 11.1 cm;Qlast pass 10.25 24/24 11.3 cm;refA8 pass 10.42 24/24 7.0 cm;refR21 pass 11.38 24/24 11.7 cm;
+2026-12-17 07:35:38 W032_END SACCAR Q20 | 2 LOW_OK | elapsed 302 s

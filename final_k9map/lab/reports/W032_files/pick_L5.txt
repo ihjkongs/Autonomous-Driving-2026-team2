@@ -1,0 +1,6 @@
+S Qlast     pass score 12.15 | car lap 12.15 complete 24/24 clearance 11.2 cm (FCr 8/8 12.17 11.4cm FEr 8/8 12.15 12.4cm FNr 8/8 12.12 11.2cm)
+S Q20       pass score 12.16 | car lap 12.16 complete 24/24 clearance 11.4 cm (FCr 8/8 12.20 11.6cm FEr 8/8 12.15 12.6cm FNr 8/8 12.12 11.4cm)
+S refA8     pass score 12.38 | car lap 12.38 complete 24/24 clearance 11.0 cm (FCr 8/8 12.40 11.0cm FEr 8/8 12.37 12.2cm FNr 8/8 12.38 11.0cm)
+S refR21    pass score 12.97 | car lap 12.97 complete 24/24 clearance 11.7 cm (FCr 8/8 12.97 11.9cm FEr 8/8 12.97 12.7cm FNr 8/8 12.97 11.7cm)
+SBEST_car Qlast 12.15
+SCHOICE Qlast

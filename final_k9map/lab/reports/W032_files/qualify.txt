@@ -1,0 +1,7 @@
+QUAL P20    | limit 8 ramp 12/9: pass lap 10.06 complete 24/24 clearance  8.8 cm (refA8 -0.23 s) | ramp 4/7: pass lap 10.16 complete 24/24 clearance  9.9 cm (refA8 -0.25 s) | with a car: NO NO | no
+QUAL Plast  | limit 8 ramp 12/9: pass lap 10.08 complete 24/24 clearance  9.7 cm (refA8 -0.21 s) | ramp 4/7: pass lap 10.22 complete 24/24 clearance 10.4 cm (refA8 -0.19 s) | with a car: not run | no
+QUAL Q20    | limit 8 ramp 12/9: pass lap 10.15 complete 24/24 clearance  7.9 cm (refA8 -0.14 s) | ramp 4/7: pass lap 10.24 complete 24/24 clearance 11.0 cm (refA8 -0.17 s) | with a car: OK | YES
+QUAL Qlast  | limit 8 ramp 12/9: pass lap 10.14 complete 24/24 clearance  8.1 cm (refA8 -0.15 s) | ramp 4/7: pass lap 10.24 complete 24/24 clearance 11.1 cm (refA8 -0.17 s) | with a car: OK | YES
+QUAL R13    | limit 8 ramp 12/9: fail lap 10.10 complete 24/24 clearance  2.2 cm (refA8 -0.19 s) | ramp 4/7: pass lap 10.26 complete 24/24 clearance  9.7 cm (refA8 -0.15 s) | with a car: not run | no
+QUAL Rlast  | limit 8 ramp 12/9: fail lap 10.03 complete 21/24 clearance  0.0 cm (refA8 -0.26 s) | ramp 4/7: pass lap 10.21 complete 24/24 clearance 11.6 cm (refA8 -0.20 s) | with a car: NO | no
+QUALIFY Q20 Qlast

@@ -1,0 +1,5 @@
+LOW refA8   | limit 8: pass lap 10.42 complete 24/24 clearance  7.0 cm | limit 6: pass lap 11.35 complete 24/24 clearance 10.7 cm | limit 5: pass lap 12.38 complete 24/24 clearance 11.0 cm | at limit 6 against refA8: +0.00 s | ref
+LOW refR21  | limit 8: pass lap 11.38 complete 24/24 clearance 11.7 cm | limit 6: pass lap 12.00 complete 24/24 clearance 11.9 cm | limit 5: pass lap 12.97 complete 24/24 clearance 11.7 cm | at limit 6 against refA8: +0.65 s | ref
+LOW Q20     | limit 8: pass lap 10.23 complete 24/24 clearance 11.1 cm | limit 6: pass lap 11.08 complete 24/24 clearance 11.4 cm | limit 5: pass lap 12.16 complete 24/24 clearance 11.4 cm | at limit 6 against refA8: -0.27 s | LOW_OK
+LOW Qlast   | limit 8: pass lap 10.25 complete 24/24 clearance 11.3 cm | limit 6: pass lap 11.08 complete 24/24 clearance 11.3 cm | limit 5: pass lap 12.15 complete 24/24 clearance 11.2 cm | at limit 6 against refA8: -0.27 s | LOW_OK
+SACCAR Q20
