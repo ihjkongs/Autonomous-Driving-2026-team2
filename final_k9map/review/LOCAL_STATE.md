@@ -737,3 +737,8 @@
 - 문서: `review/MORNING_BRIEF.md`(머리·1·8절), `PLAN.md`(W011e 줄, W013 실행 중)
 - 미변경: Jetson, 등록 파일, 패치 미적용, 실행 중 W013 지시서
 - 모르는 것: Jetson 무선 카드 상태(`lspci` 결과), W013 결과(~11:15), 사전 감속·근접 정지 1.0m 승인 여부, 경기 시작 시각
+
+## 2026-12-16 10:09 KST — 현장 기록(사용자)
+
+- 사용자 10:09: "`final.sh start --model K9ref --speed 2` 이거 먼저 해봤는데 잘 작동함" → Jetson에 `~/Autonomous-Driving-final-k9map`가 있고 `start`의 사전 검사(preflight·등록 파일 해시)를 통과했다는 뜻. 근접 정지 상자 시험(4.1절 2–4번) 결과, Jetson HEAD, 무선 상태는 아직 모름
+- 미변경: Jetson(노트북이 적용한 것 없음), 등록 파일

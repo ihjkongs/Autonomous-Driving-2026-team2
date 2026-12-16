@@ -1,6 +1,7 @@
 # 아침 브리핑 (노트북 Claude, 15분마다 덮어씀)
 
 마지막 갱신: **2026-12-16 10:07 KST**(10:07 확인: W011e 보고 받음, W013 실행 중(09:57 시작). 사용자 현장: Jetson이 Wi-Fi 장치(wlan0)를 인식 못 함)
+- **현장 10:09: K9ref 상한 2 바퀴 띄움 `start`가 잘 작동했다(사용자).** 다음은 근접 정지 상자 시험 확인 → 무선 정지 수단 확인 → B 상한 3 단독
 - **기본 모델은 B로 확정이다(오늘 더 빠른 사다리 모델 없음).** 등록본 해시가 HEAD와 같다. Jetson 명령은 `deploy/JETSON_QUICK.md`
 - **현장 문제(09:4x–10:0x): Jetson에서 `wlan0`이 안 보인다(`ls /sys/class/net`에 docker0·dummy0·eth0·l4tbr0·lo 등만).** Wi-Fi 설정 문제가 아니라 무선 카드(Intel, `iwlwifi`)가 인식되지 않은 것으로 본다. `lspci | grep -iE "network|wireless"` 결과를 기다린다.
   - 준비 작업은 USB 케이블 SSH(`ssh team2@192.168.55.1`, Jetson 마이크로 USB ↔ 노트북)로 할 수 있다. 코드는 그 연결로 `scp` 하거나 USB 메모리로 옮긴다(`JETSON_QUICK.md` 7절).
