@@ -1,0 +1,205 @@
+{
+  "job": "W020",
+  "commit": "e8fe259a6d4b505ad84239e5476c2f969e1f6bbe",
+  "package_archive_sha256": "a5d2c093053a79d13b6f6edf36c7fb9902283c2c66b51aa402cd8f423c5716c5",
+  "package_manifest_checked": true,
+  "overlay_added": [
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_centerline.csv",
+      "sha256": "50d8be91d655c63aae1f67c60851116d45b34c803eefea1775a27f2b63365f4b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_map.png",
+      "sha256": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_map.yaml",
+      "sha256": "0c8b791a54171144584780c00cf9136137b2b1448ebfbd4473832335fbf1a416"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_route.png",
+      "sha256": "3472904bb21502f54a2f838bf697d0a1820817bb1c429f836c38e560fcfccfa2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/provenance.json",
+      "sha256": "04b22be78d7ac1ff703e487e9b7e65764e9e6cc30c768d11aeeddc7a6bcf9cbe"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_centerline.csv",
+      "sha256": "8f8e053360cae8d5b084ddd117c643a1ffd7a7f9a17cf6378e974e00f1fc43ea"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_map.png",
+      "sha256": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_map.yaml",
+      "sha256": "d8e542c0815e279749f6bde1086db0bc1180ccbd8842c8f9dbf38b224af4e963"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_route.png",
+      "sha256": "98c5eed0f2d5601e8cced21226cae5922328c1dae603677ed12d86166f3b78c7"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/provenance.json",
+      "sha256": "8b5fdb1e3821501f62ed76c41285965815983090980f03c2c20d8ed10639edb2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/FinalIsland_20261216_out_centerline.csv",
+      "sha256": "50d8be91d655c63aae1f67c60851116d45b34c803eefea1775a27f2b63365f4b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/FinalIsland_20261216_out_map.png",
+      "sha256": "25d7091ab02d677c91c4bde9e645daa4a9b9fcd614289083293045f592ac2034"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/FinalIsland_20261216_out_map.yaml",
+      "sha256": "a07ab38ba9c229541ac8c157c9109db546b1a2623db1b5fdcd5b990944d4a914"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/FinalIsland_20261216_out_route.png",
+      "sha256": "3472904bb21502f54a2f838bf697d0a1820817bb1c429f836c38e560fcfccfa2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_out/provenance.json",
+      "sha256": "fbc8a64804fc4ce860c2f6c44e9c385383f248d94457dc124f1b7d3fce4a18e6"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_centerline.csv",
+      "sha256": "46b1437b89b2ccb6fe89964fe4010dab4578593dceebcb0ee1b69761ea4d50e3"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+      "sha256": "dd51a518ff50dc7884a3193f07141722d2a22981dfcb9821d31d74eda31ea4c9"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_map.png",
+      "sha256": "ea0138d185d2ddf1889a3730b755ea0f602d7fabf76b4588b74910855b76b83b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_map.yaml",
+      "sha256": "bedb3322a9e048f669f5834d653e9a52068fe6e90f602e8ee0874b837827f6f4"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_route.png",
+      "sha256": "9a1b40f82a87bc2f357647000240c89e3c34364ad510144f3922881f2bda176b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/provenance.json",
+      "sha256": "e1ff53629c52000ec3cf74166715cf4cb149a88083f7d8810e20e906d5f16436"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_d/FinalIsland_20261216_sc_d_centerline.csv",
+      "sha256": "46b1437b89b2ccb6fe89964fe4010dab4578593dceebcb0ee1b69761ea4d50e3"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_d/FinalIsland_20261216_sc_d_map.png",
+      "sha256": "25d7091ab02d677c91c4bde9e645daa4a9b9fcd614289083293045f592ac2034"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_d/FinalIsland_20261216_sc_d_map.yaml",
+      "sha256": "2f6b56b6950e042ad8ddb1260e68b1835667ffbdd71d3a7cf084316f75fb6453"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_d/FinalIsland_20261216_sc_d_route.png",
+      "sha256": "9a1b40f82a87bc2f357647000240c89e3c34364ad510144f3922881f2bda176b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_d/provenance.json",
+      "sha256": "91dda10c27df5f3b1bb3b0b2949fb21a0f95431a89c89578a0926b47ed7c10e9"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_e/FinalIsland_20261216_sc_e_centerline.csv",
+      "sha256": "46b1437b89b2ccb6fe89964fe4010dab4578593dceebcb0ee1b69761ea4d50e3"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_e/FinalIsland_20261216_sc_e_map.png",
+      "sha256": "5485b778c74bcfd9cc4069acd308373674d150ee112913f780b851317077c45e"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_e/FinalIsland_20261216_sc_e_map.yaml",
+      "sha256": "f55326bbff58a178a97975ae48f64800af0a18f9fc49b5ca31f2a1c8ea09904a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_e/FinalIsland_20261216_sc_e_route.png",
+      "sha256": "9a1b40f82a87bc2f357647000240c89e3c34364ad510144f3922881f2bda176b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc_e/provenance.json",
+      "sha256": "643834954c84068ff1a81e6710e8b8b41e4402b2b07feb46ecb66a52b5245220"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_approach.py",
+      "sha256": "da0580b01f558b2907e75940689a165a389ef99a00cbbe24c776a11ec4e16ec6"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py",
+      "sha256": "ac98e97a4781b967beb9b1caad76b86c3c2cab88d10865c6f1282f80fa911be4"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_boundK.py",
+      "sha256": "2277908bcbe5362d3e8e6b0533e3eaffefb08559589510b927342dbcb61e5d13"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_calib.py",
+      "sha256": "37e8d50c9e0e949e0f3770ff5cbefe3c5fe54f1a53b5f254bfa5fc38911314cb"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_closestop.py",
+      "sha256": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_dagger.py",
+      "sha256": "8ddc1dd162a80739dbaced3ffb8beadc128920952c1891e5e3c97aeba0343081"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_dev.py",
+      "sha256": "a07abbbcabd2aa41af55cae314d5f936dddc15ae8b91dfd0b87984bed0d1b6be"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_eval_qual86.py",
+      "sha256": "60c8aacac76f2b68be47e75bd2a31163621e29ec265159c83e84e3857d4c2af1"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_opp.py",
+      "sha256": "22b084f7a8f3b9f530296e9299107259b09e540ed35a424e7f9f35fe42d76525"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_patch.py",
+      "sha256": "50c820faf2cb546bb06ab3c68c25b721b8f5fa5ea93fe09fb30fd15217b9c552"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_select.py",
+      "sha256": "3e368ea2c39299104bcab7de3b70fe1881eb59a56d13de2333022b31bdbc52de"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_slow.py",
+      "sha256": "ec507024230e2f6b08c74c06b16fee3d52c9f5257bfa1836930473e8abd45e1d"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_steercap.py",
+      "sha256": "c3253ded3c77daf4a94b79ad38509832cd58b66ddd39c7025fffb25e66dabc9a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_tsweep.py",
+      "sha256": "1b556df3c5968a896677957ec4d965e447d7e1a1cfaa46d0a36f241c27df8a11"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_w017.py",
+      "sha256": "51123034e3fba3c3544f33c4153414611354bce78164a86efd465155c06b7061"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_w020.py",
+      "sha256": "6757bf5c3cb4f0f56e2cbfd4c77ca20cee56c928429e888f6fce98b77cfef403"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/sitecustomize.py",
+      "sha256": "68a184b67b16ab1a8e3f535dc17db228a78c637c93d75d71f5ab8b34500b11b7"
+    }
+  ],
+  "host": "DESKTOP-G6LDQDH",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "created_kst": "2026-12-16T21:07:49+09:00",
+  "src_readonly": true,
+  "note": "staging only; no training or simulation was run by this script"
+}

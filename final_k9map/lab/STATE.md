@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 21:08 KST, 연구실 WSL Claude
+갱신: 2026-12-16 21:30 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | **W020**(21:08:22 시작, PID 631982, 시간 상한 110분). 지름길·앞차 추종 DAgger(가지 s 8회차, f 5회차) |
-| 저장공간 | C:(VHDX 볼륨) 여유 92G(df, 19:09). `final_k9map_runs` 16.6GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`, 실행 중), W020 외 모두 MANIFEST_OK, 합계 16.6GB |
+| 실행 중 작업 | 없음(W020 21:28 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 저장공간 | C:(VHDX 볼륨) 여유 91G(df, 21:30). `final_k9map_runs` 17.4GB, `final_k9map_inputs` 191MB(15GB 한도는 21:06 해제) |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`), 모두 MANIFEST_OK, 합계 17.4GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -49,7 +49,7 @@
 | W018 | 완료 17:34(보고 17:35, dev 시드, 판정 시드 안 씀, 오류 0). 교사 `T7`(계획 Ku 0.15) + R16에서 DAgger 5회차 → **`PICK_SAFE S_r4@L8.0@none`**(R17s) 느린 쪽 랩 **11.40초**, 여유 18.7cm, 충돌 코너 4.26–4.33m/s(R16 4.62–4.63), C1·C2도 모두 완주. `PICK_FAST S_r5@L8.0@none`(R17f, W017) 11.12초 18.0cm. 2대 dev2 R17s 17/36 **벽 1**, R17f 20/36, R16 9/36. 실차 확인 전 | `reports/W018.md`, `reports/W018_files/`(`models/final_out_R17s_S_r4.ts` `bf3f7ee6…`, `final_out_R17f_S_r5.ts` `4cc9f375…`) |
 | W019 | 완료 19:07(보고 19:09, dev 시드, 판정 시드 안 씀, 오류 0). 옆으로 비켜 달리는 앞차를 넣은 DAgger 4회차씩 → **`PICK_f R19f_S_r3`**(단독 11.20초 17.5cm, `off2` 28/28, 부모 R17f 13/28), **`PICK_s R19s_S_r4`**(11.42초 19.2cm, `off2` 28/28, 부모 R17s 17/28). 둘 다 앞차를 지나가지 않고 따라간다. 서 있는 차 0/16, 2/16. R19s는 C1·C2 상한 8에서 부모보다 나빠짐(C2 2/3). 실차 확인·등록 전 | `reports/W019.md`, `reports/W019_files/`(`models/final_out_R19f_S_r3.ts` `51c63fd1…`, `final_out_R19s_S_r4.ts` `dda54ffa…`) |
 | W019c | 완료 19:08(복사만). W019 후보 3개(R19f `S_r3`, R19s `S_r3`·`S_r4`) | `reports/W019c.md`, `reports/W019c_files/models/` |
-| W020 | **실행 중**(21:08:22 시작). 지름길 지도(벽 배치 3종)에서 R19s를 이어 학습, 앞차 추종 포함. 판정 시드 안 씀 | (진행 기록 `reports/W020_files/w020_progress.txt`) |
+| W020 | 완료 21:28(보고 21:30, dev 시드, 판정 시드 안 씀). 지름길 지도(벽 3종)에서 R19s 이어 학습 → **`PICK_s none`, `PICK_f none`(내보낸 모델 없음)**. 후보 `S_r7`·`S_r8`은 C1–C4 × 벽 3종 모두 완주했지만 통로 출구 s 9.2 여유가 0.8–2.4cm(저녁 벽 5.8–6.7cm)로 기준 5cm 미달. 빠른 교사 T3–T5는 충돌이 많아 가지 f 시작 안 함 | `reports/W020.md`, `reports/W020_files/` |
 
 ## W001 핵심 숫자
 
@@ -264,3 +264,11 @@
 - C1·C2(보고만) 상한 8: R19f 0/3·0/3(부모도 0/3), R19s `S_r4` 3/3 2.6cm·2/3(부모 3/3·3/3)
 - `w019.sh` 단독 규칙 비교식의 소수 오차로 가지 f `S_r4`(11.32초)가 2대 평가에서 빠졌다(노트북 18:54 기록)
 - 자원: GPU used 최대 1986MiB, RAM used 최대 3954MiB
+
+## W020 핵심 숫자(지름길 지도 `FinalIsland_20261216_sc`·`_d`·`_e`, 판정 시드 안 씀, 평가 가속 4·감속 7)
+
+- 교사(C3·C4 × 벽 3종, 12회): T1 12/12 10.37–10.57초 최소 여유 2.9cm(`RELAXED` 채택), T0 12/12 1.6cm, T2 12/12 0.7cm, T3 4/12, T4 8/12, T5 2/12
+- T1 2대 `sc2`: PF 22/22, TM 1/22(통로 출구 s 8.9–9.3 벽)
+- 후보 상한 8 C3·C4 랩 / 최소 여유: `S_r7` 10.70–11.16초 0.8cm, `S_r8` 10.67–11.12초 1.2cm. 낮 벽에서 `S_r8` C3 10.97·C4 10.67초(R19s 11.42·11.12초)
+- TM 빠른 점검은 8회차 내내 0/2. 후보 2대 평가는 하지 않음
+- 자원: GPU used 최대 1952MiB, RAM used 최대 3698MiB
