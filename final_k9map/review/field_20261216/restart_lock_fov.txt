@@ -1,0 +1,45 @@
+B_cson_limit2_a4_d7_cpu_20261216_1 standing scans 2699 (67 s)
+   fov60 engage: t 19.8 steer +0.00 box beams -35..-10 deg at 0.13..0.18 m
+   fov60 engage: t 151.2 steer +0.36 box beams 54..59 deg at 0.66..0.71 m
+   fov60 engage: t 172.1 steer +0.34 box beams 53..57 deg at 0.67..0.70 m
+   fov60 engage: t 180.2 steer +0.36 box beams 53..59 deg at 0.66..0.71 m
+   fov 60: engagements while standing 4 at t [19.8, 151.2, 172.1, 180.2], active while standing 36.1 s
+   fov 55: engagements while standing 4 at t [19.8, 151.5, 172.3, 180.4], active while standing 35.5 s
+   fov 50: engagements while standing 1 at t [19.8], active while standing 3.8 s
+   fov 45: engagements while standing 1 at t [19.8], active while standing 3.8 s
+B_cson_limit3_a4_d7_cpu_20261216_1 standing scans 2517 (63 s)
+   fov60 engage: t 16.8 steer +0.00 box beams -60..-44 deg at 0.10..0.13 m
+   fov60 engage: t 20.3 steer +0.00 box beams 2..5 deg at 0.71..0.72 m
+   fov60 engage: t 25.2 steer +0.00 box beams -37..-15 deg at 0.11..0.17 m
+   fov60 engage: t 159.3 steer +0.00 box beams -32..-14 deg at 0.22..0.29 m
+   fov 60: engagements while standing 4 at t [16.8, 20.3, 25.2, 159.3], active while standing 8.6 s
+   fov 55: engagements while standing 4 at t [16.8, 20.3, 25.2, 159.3], active while standing 8.5 s
+   fov 50: engagements while standing 4 at t [16.8, 20.3, 25.2, 159.3], active while standing 8.5 s
+   fov 45: engagements while standing 5 at t [16.9, 17.1, 20.3, 25.2, 159.3], active while standing 8.3 s
+B_cson_limit5_a4_d7_cpu_20261216_1 standing scans 2723 (68 s)
+   fov60 engage: t 24.3 steer +0.00 box beams -5..60 deg at 0.11..0.61 m
+   fov60 engage: t 49.2 steer +0.00 box beams 12..32 deg at 0.26..0.35 m
+   fov60 engage: t 74.3 steer +0.00 box beams -15..12 deg at 0.59..0.72 m
+   fov 60: engagements while standing 3 at t [24.3, 49.2, 74.3], active while standing 30.7 s
+   fov 55: engagements while standing 3 at t [24.3, 49.2, 74.3], active while standing 30.7 s
+   fov 50: engagements while standing 3 at t [24.3, 49.2, 74.3], active while standing 30.7 s
+   fov 45: engagements while standing 3 at t [24.3, 49.2, 74.3], active while standing 30.7 s
+R16_cson_limit3_a4_d7_cpu_20261216 standing scans 4924 (123 s)
+   fov60 engage: t 0.6 steer +0.00 box beams -34..-25 deg at 0.26..0.30 m
+   fov60 engage: t 6.1 steer +0.00 box beams -49..-46 deg at 0.19..0.20 m
+   fov60 engage: t 7.5 steer +0.00 box beams -50..-47 deg at 0.18..0.20 m
+   fov60 engage: t 12.2 steer +0.00 box beams -49..-46 deg at 0.19..0.20 m
+   fov 60: engagements while standing 4 at t [0.6, 6.1, 7.5, 12.2], active while standing 101.4 s
+   fov 55: engagements while standing 4 at t [0.6, 6.1, 7.5, 12.2], active while standing 101.4 s
+   fov 50: engagements while standing 4 at t [0.6, 6.1, 7.5, 12.2], active while standing 101.2 s
+   fov 45: engagements while standing 2 at t [0.6, 13.4], active while standing 99.3 s
+R16_cson_limit5_a4_d7_cpu_20261216 standing scans 204 (5 s)
+   fov 60: engagements while standing 0 at t [], active while standing 0.0 s
+   fov 55: engagements while standing 0 at t [], active while standing 0.0 s
+   fov 50: engagements while standing 0 at t [], active while standing 0.0 s
+   fov 45: engagements while standing 0 at t [], active while standing 0.0 s
+R16_cson_limit8_a4_d7_cpu_20261216 standing scans 247 (6 s)
+   fov 60: engagements while standing 0 at t [], active while standing 3.6 s
+   fov 55: engagements while standing 0 at t [], active while standing 3.6 s
+   fov 50: engagements while standing 0 at t [], active while standing 3.6 s
+   fov 45: engagements while standing 0 at t [], active while standing 3.6 s

@@ -51,11 +51,11 @@ def edit(t, var):
          "        straight = (p['start_straight_v'] > 0 and not self.rolled) or (p['start_straight_m'] > 0 and self.dist < p['start_straight_m'])\n"
          "        hit = self.hits(scan, 0. if straight else float(np.mean(self.sh))) >= p['min_beams']")
     ca = os.path.join(t, 'final_k9map/deploy/closestop_assist.py')
-    sub1(ca, "REAL_CAR = dict(bumper=0.22)\n",
-         "REAL_CAR = dict(bumper=0.22, %s)   # straight box at a standing start (field 12/16 restart lock, W015b restart test %s)\n" % (kv, var))
+    sub1(ca, "REAL_CAR = dict(bumper=0.22, fov_deg=50.)   # 60 -> 50 deg: hairpin side wall at 51-60 deg (review/field_20261216/FALSE_STOP.md)\n",      # 12/16 15:5x: anchors follow the fov 50 change (5df10f7)
+         "REAL_CAR = dict(bumper=0.22, fov_deg=50., %s)   # fov 60 -> 50 deg (FALSE_STOP.md); straight box at a standing start (field 12/16 restart lock, W015b restart test %s)\n" % (kv, var))
     ff = os.path.join(t, 'final_k9map/deploy/tools/freeze_final.py')
-    sub1(ff, "rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')",
-         "rel['closestop'] = dict(bumper=0.22, %s, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and the standing-start option overridden (deploy/closestop_assist.REAL_CAR)')" % kv)
+    sub1(ff, "rel['closestop'] = dict(bumper=0.22, fov_deg=50., rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)')",
+         "rel['closestop'] = dict(bumper=0.22, fov_deg=50., %s, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper, fov_deg and the standing-start option overridden (deploy/closestop_assist.REAL_CAR)')" % kv)
     pf = os.path.join(t, 'final_k9map/deploy/tools/preflight_final.py')
     if 'start_straight_m' in vv:      # distance variants: the box is straight for the first metres after (re)creation, so the old
         n_pre = int(math.ceil(vv['start_straight_m'] / 0.025)) + 1     # turning-wall test is run after that phase, and the phase is tested

@@ -2,6 +2,47 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성)
+
+실차로 확인된 설정만 적었다. 새 모델이 등록되면 이 절을 고친다. **상한 8은 쓰지 않는다.**
+
+1. 배터리를 완충한다(12/16 주행은 모두 14.6V에서 시작했다).
+2. 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다). 근접 정지 각도 50° 수정이 이때 적용된다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R16 --speed 5
+```
+
+3. 주행 준비(창1). `[READY] … 모델 R16 … 상한5`를 확인한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 5
+```
+
+4. `[READY]` 5초 뒤 녹화(창2):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
+```
+
+5. 다시 5초 뒤 키보드(창3). L 출발, S 정지:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
+```
+
+- **달리는 동안 새 창이나 `ros2` 명령을 열지 않는다.**
+- 후보 순서(위가 먼저, 접촉이 나면 아래로):
+
+| 설정 | 실차 랩 | 실차 근거(12/16) |
+|---|---|---|
+| `--model R16 --speed 5` | 12.0–12.4초 | 5랩 접촉 0, 한 번 |
+| `--model R16 --speed 3` | 16.3–16.5초 | 약 4랩 접촉 0 |
+| `--model B --speed 2` | 22.9–23.6초 | 5랩 접촉 0 |
+
+- `[STOP] 실제 데이터 수신 끊김: /drive`가 L 전에 나오면 창1의 `start`를 다시 실행한다(0절 참고).
+- S로 멈춘 뒤 L을 눌러도 안 가는 문제: 12/16 상한 2 녹화의 3번은 옆 벽(53–59°)을 본 근접 정지였고, 각도 50°에서는 녹화 재생으로 0번이다(실차 미확인). 그래도 안 가면 차를 차로 가운데로 옮기고 앞을 똑바로 놓은 뒤 L을 누른다.
+
 ## 00. R16 다음 시험 (15:0x 추가)
 
 - **15:3x 사용자 결정: R16 상한 5 추가 시험은 하지 않는다. 경기는 12/17 오전이다.** 아래 주행 명령은 필요할 때만 쓴다. 받기·검사 명령은 다음에 차를 켤 때 한 번 실행한다.

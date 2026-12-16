@@ -1,34 +1,34 @@
 diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
---- a/final_k9map/deploy/closestop_assist.py	2026-12-16 11:25:04.000000000 +0900
-+++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 11:26:45.035101454 +0900
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 15:55:58.000000000 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 15:59:21.203496454 +0900
 @@ -15,7 +15,7 @@
  
  ROOT = Path(__file__).resolve().parents[2]
  RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
--REAL_CAR = dict(bumper=0.22)
-+REAL_CAR = dict(bumper=0.22, start_straight_v=1.0)   # straight box at a standing start (field 12/16 restart lock, W015b restart test ssv10)
+-REAL_CAR = dict(bumper=0.22, fov_deg=50.)   # 60 -> 50 deg: hairpin side wall at 51-60 deg (review/field_20261216/FALSE_STOP.md)
++REAL_CAR = dict(bumper=0.22, fov_deg=50., start_straight_v=1.0)   # fov 60 -> 50 deg (FALSE_STOP.md); straight box at a standing start (field 12/16 restart lock, W015b restart test ssv10)
  
  
  def load_rule():
 diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
---- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 11:25:04.000000000 +0900
-+++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 11:26:45.035101454 +0900
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 15:55:58.000000000 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 15:59:21.203496454 +0900
 @@ -53,7 +53,7 @@
      if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
      rel['default_model'] = a.default
  if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
--rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
-+rel['closestop'] = dict(bumper=0.22, start_straight_v=1.0, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and the standing-start option overridden (deploy/closestop_assist.REAL_CAR)')
+-rel['closestop'] = dict(bumper=0.22, fov_deg=50., rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and fov_deg overridden (deploy/closestop_assist.REAL_CAR)')
++rel['closestop'] = dict(bumper=0.22, fov_deg=50., start_straight_v=1.0, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper, fov_deg and the standing-start option overridden (deploy/closestop_assist.REAL_CAR)')
  rel['files'] = {c: digest(ROOT / c) for c in CODE}
  RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
  (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
 diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
---- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 11:25:04.000000000 +0900
-+++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 11:26:45.035101454 +0900
-@@ -55,6 +55,13 @@
-     turn = [step(C, wall, .45, 1.0) for _ in range(4)]
-     out['wall_0.48m_steer_0.45'] = turn
-     if any(turn): raise ValueError('close-stop self-test: wall outside the steering arc stopped the car')
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 15:55:58.000000000 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 15:59:21.203496454 +0900
+@@ -59,6 +59,13 @@
+     hp = [step(D, side, .44, 1.0) for _ in range(6)]   # hairpin side wall 0.70 m away at 51-60 deg (R16 cap 5/8 false stops)
+     out['side_wall_51_60deg_steer_0.44'] = hp
+     if any(hp): raise ValueError('close-stop self-test: hairpin side wall stopped the car (fov %s)' % D.params['fov_deg'])
 +    side = np.full(1080, 8., np.float32); ms = (ang > .15) & (ang < 2.9); side[ms] = np.minimum(8., .57 / np.sin(ang[ms]))   # wall 0.57 m left
 +    D = CloseStopAssist(lambda: 0.0); stand = [step(D, side, .36, 0.0) for _ in range(5)]
 +    out['standing_start_wall_0.57m_left_steer_0.36'] = stand
@@ -40,8 +40,8 @@ diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/too
      return out
  
 diff -ruN a/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py b/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py
---- a/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 11:25:04.000000000 +0900
-+++ b/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 11:26:45.035101454 +0900
+--- a/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 15:55:58.000000000 +0900
++++ b/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 15:59:21.203496454 +0900
 @@ -10,6 +10,11 @@
             axle, xr m behind the LiDAR; straight when kappa_gain 0) is within BUMPER + GAP and whose distance from the arc <= HALF_W
    hit    = at least MIN_BEAMS beams in the box (range > 0.02 m)
