@@ -1,0 +1,48 @@
+cap 3: r16_3.npz
+   t    wheel: s11-12.5 s12-13 s13.5-14.5 min13-14.5 s15.5 | cmd s13.5 s15 | lat s12 s13.5 s15  min | steer>=.45 | clearance side at s
+  119.8        1.33     2.17    2.68       2.58     2.74 |   3.00  3.00 | -0.04 +0.41 -0.23 -0.23 |   0.00 s   |  21.3 cm   L   17.3
+  137.0        2.77     2.79    2.79       2.78     2.75 |   3.00  3.00 | +0.15 +0.48 -0.22 -0.37 |   0.00 s   |  24.1 cm   L   17.3
+  153.3        2.79     2.81    2.82       2.80     2.77 |   3.00  3.00 | +0.14 +0.50 -0.24 -0.38 |   0.00 s   |  26.0 cm   L   17.3
+  169.6        2.81     2.82    2.83       2.82     2.79 |   3.00  3.00 | +0.15 +0.48 -0.34 -0.36 |   0.00 s   |  23.7 cm   L   17.3
+cap 5: r16_5.npz
+   t    wheel: s11-12.5 s12-13 s13.5-14.5 min13-14.5 s15.5 | cmd s13.5 s15 | lat s12 s13.5 s15  min | steer>=.45 | clearance side at s
+    1.6        1.26     2.40    3.62       3.24     4.36 |   4.54  4.76 | -0.03 +0.43 -0.21 -0.35 |   0.10 s   |  16.5 cm   R   15.5
+   14.9        4.08     4.35    4.16       4.04     4.32 |   4.47  4.70 | -0.12 +0.26 -0.36 -0.39 |   0.15 s   |  14.1 cm   R   15.4
+   26.8        4.24     4.39    4.07       4.01     4.30 |   4.18  4.81 | -0.18 +0.29 -0.27 -0.36 |   0.00 s   |  16.6 cm   R   15.5
+   38.7        4.26     4.37    4.08       3.98     4.19 |   4.20  4.95 | -0.16 +0.28 -0.30 -0.39 |   0.20 s   |  14.0 cm   R   15.4
+   51.2        4.23     4.36    4.11       3.98     3.98 |   4.11  4.66 | -0.15 +0.30 -0.20 -0.32 |   0.05 s   |  20.3 cm   R   16.1
+   63.2        4.07     4.28    4.25       4.21     4.47 |   4.34  5.00 | -0.16 +0.21 -0.34 -0.53 |   0.15 s   |   6.0 cm   R   16.0
+cap 8: r16_8.npz
+   t    wheel: s11-12.5 s12-13 s13.5-14.5 min13-14.5 s15.5 | cmd s13.5 s15 | lat s12 s13.5 s15  min | steer>=.45 | clearance side at s
+    7.1        4.08     4.42    4.37       4.30     4.26 |   4.35  4.96 | -0.11 +0.17 -0.47 -0.53 |   0.25 s   |   1.5 cm   R   15.7
+   18.3        4.36     4.52    4.18       3.56     3.70 |   4.28  4.24 | -0.21 +0.15 -0.60 -0.60 |   0.20 s   |   4.7 cm   R   15.8
+   29.9        4.30     4.40    4.23       4.15     4.46 |   4.32  5.02 | -0.22 +0.30 -0.38 -0.49 |   0.25 s   |   4.5 cm   R   16.4
+   41.5        4.30     4.50    4.28       4.13     4.30 |   4.37  4.88 | -0.12 +0.14 -0.42 -0.42 |   0.05 s   |  10.7 cm   R   15.4
+   53.1        3.88     4.46    4.12       3.96     4.11 |   4.19  4.70 | -0.13 +0.27 -0.31 -0.39 |   0.00 s   |  12.7 cm   R   16.0
+   64.8        4.26     4.39    4.16       4.12     4.58 |   4.20  5.15 | -0.20 +0.27 -0.45 -0.45 |   0.15 s   |   9.6 cm   R   16.0
+   76.3        4.24     4.55    4.41       4.33     4.76 |   4.55  5.57 | -0.09 +0.27 -0.47 -0.47 |   0.15 s   |   6.9 cm   R   15.4
+rolling passes at caps above 4 (12; the standing start is left out): correlation with the clearance
+  wheel s11-12.5      r -0.06  slope   -2.3 cm per unit (n 12)
+  wheel s12-13        r -0.29  slope  -20.7 cm per unit (n 12)
+  wheel s13.5-14.5    r -0.72  slope  -37.2 cm per unit (n 12)
+  wheel min s13-14.5  r -0.25  slope   -6.9 cm per unit (n 12)
+  wheel s15.5         r -0.22  slope   -4.3 cm per unit (n 12)
+  cmd s13.5           r -0.50  slope  -21.5 cm per unit (n 12)
+  cmd s15             r -0.23  slope   -4.0 cm per unit (n 12)
+  lat s12             r +0.11  slope  +14.8 cm per unit (n 12)
+  lat s13.5           r +0.53  slope  +48.7 cm per unit (n 12)
+  lat s15             r +0.79  slope  +41.2 cm per unit (n 12)
+  lat min             r +0.92  slope  +63.5 cm per unit (n 12)
+  steer>=.45          r -0.72  slope  -45.5 cm per unit (n 12)
+fit on wheel s13.5-14.5 (range 4.07-4.41 m/s): -3.7 cm per 0.1 m/s, residual sd 4.1 cm
+  clearance at 3.9 / 4.0 / 4.1 / 4.2 / 4.3 / 4.4 m/s: 21.4 / 17.7 / 14.0 / 10.2 / 6.5 / 2.8 cm (below 4.07 is extrapolated)
+  cap 3: wheel s13.5-14.5 2.79-2.83 (mean 2.81), clearance [23.7, 24.1, 26.0] cm
+  cap 5: wheel s13.5-14.5 4.07-4.25 (mean 4.13), clearance [6.0, 14.0, 14.1, 16.6, 20.3] cm
+  cap 8: wheel s13.5-14.5 4.12-4.41 (mean 4.25), clearance [1.5, 4.5, 4.7, 6.9, 9.6, 10.7, 12.7] cm
+lap estimate from the cap-5 speed profile (measured lap 12.05 s; wheel/command at the cap 0.927):
+  share of the lap where the cap-5 command is above 4.0 / 4.25 / 4.5 / 4.95: 74% / 70% / 65% / 52%
+  cap 3.00: 16.53 s (wheel clipped at 2.78) to 16.58 s (command clipped)
+  cap 4.00: 13.56 s (wheel clipped at 3.71) to 13.55 s (command clipped)
+  cap 4.25: 13.06 s (wheel clipped at 3.94) to 13.06 s (command clipped)
+  cap 4.50: 12.64 s (wheel clipped at 4.17) to 12.65 s (command clipped)
+  check: cap 3 measured 16.27-16.45 s
