@@ -1,0 +1,2 @@
+Ta@L8.0          ok   slowest lap 11.07 | C3 3/3 10.37 clr 9.8 st0 C3r 3/3 10.80 clr 13.5 st0 C4 3/3 10.51 clr 12.2 st0 C4r 3/3 10.97 clr 13.8 st0 M1r 3/3 10.90 clr 6.8 st0 M2r 3/3 11.07 clr 13.7 st0
+Tb@L8.0          FAIL slowest lap 10.88 | C3 3/3 10.17 clr 5.9 st0 C3r 3/3 10.62 clr 12.6 st0 C4 3/3 10.32 clr 9.6 st0 C4r 3/3 10.77 clr 13.1 st0 M1r 0/3 - clr 2.5 st0 at 43 M2r 3/3 10.88 clr 9.8 st0

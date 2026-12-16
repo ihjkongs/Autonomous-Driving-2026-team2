@@ -1,0 +1,1 @@
+Ta=teacher:/home/jiwon/projects/final_k9map_laptop_runs/W021/out/w021/teach/Ta.json Tb=teacher:/home/jiwon/projects/final_k9map_laptop_runs/W021/out/w021/teach/Tb.json
