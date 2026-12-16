@@ -60,9 +60,9 @@ L → 바퀴 돎 → 범퍼 앞 30–40cm 정면에 상자 → 멈춤(`Close-ran
 ## 4a. 헤어핀 접촉 대응 (2026-12-16 10:4x 추가, 지금 이것부터)
 
 - 상한 3 녹화 분석: 실제 차가 시뮬보다 덜 돌아 왼쪽 끝 헤어핀을 바퀴 2.2–2.5m/s로 지나다 앞 모서리가 랩마다 2번 닿았다(`review/field_20261216/ANALYSIS.md`).
-- 상한 2로 5랩 → 깨끗하면 2.2로 5랩. 2.5는 헤어핀 속도를 거의 못 줄인다. 상한 4 이상은 조향 연동 감속 패치(승인 대기) 전에는 하지 않는다.
+- **순서(13:27 개정, W015b): 2.2 → 2.4, 둘 다 깨끗하면 2.6.** 단계마다 5랩 녹화. 2.6은 시뮬 여유가 6cm뿐이다. 상한 3 이상은 조향 연동 감속 패치(승인 대기) 전에는 하지 않는다.
 - **상한 2 결과(10:48 녹화, 11:1x 분석):** 접촉 0, 움직이는 동안 여유 1퍼센타일 17.8cm, 랩 약 22.9–23.6초. 지금까지 실차에서 깨끗하게 돈 B 설정은 이것뿐이다.
-- 2.2 다음 단계(2.4·2.6 또는 조향 연동 감속)는 연구실 W015b(실차 3결과로 맞춘 시뮬)의 결과를 본 뒤 정한다(`review/MORNING_BRIEF.md`).
+- W015b 보정 시뮬(C3·C4, 각 3회) B 예측: 2.2 → 21.8–22.8초·여유 13cm, 2.4 → 20.2–21.1초·10cm, 2.6 → 18.8–19.6초·6cm, 3.0 → 헤어핀 충돌. 2.6과 3.0 사이는 재지 않았다.
 
 ### s로 멈춘 뒤 l을 눌러도 출발하지 않을 때 (상한 2 마지막, 11:1x 분석)
 
@@ -78,6 +78,14 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.2
 ```
 
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.4
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.6
+```
+
 **노트북 터미널에서**(Jetson 아님) 가장 최근 녹화 가져오기. Jetson 비밀번호를 두 번 묻는다. `_settings` 폴더는 뺀다(11:4x 추가):
 
 ```bash
@@ -90,13 +98,13 @@ scp -r "team2@10.106.0.206:$(ssh team2@10.106.0.206 'ls -td ~/drive_final_* | gr
 cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py "$(ls -td ~/projects/drive_final_* | grep -v _settings | head -1)"
 ```
 
-- 출력의 `min … cm (sim minclr)`를 보정 시뮬 예측과 비교한다(W015b C3·C4, B): 상한 2 → 13.9–14.3cm(실차 13.8cm), 2.2 → 13.0–13.2cm, 2.5 → 8.3–8.5cm.
-- 잠정 기준(실차로 검증된 경계 아님): 접촉 0이고 최소 여유가 예측보다 3cm 넘게 작지 않으면 다음 상한으로 간다. 다음 상한 값은 `review/MORNING_BRIEF.md`에 적는다.
+- 출력의 `min … cm (sim minclr)`를 보정 시뮬 예측과 비교한다(W015b C3·C4, B): 상한 2 → 13.9–14.3cm(실차 13.8cm), 2.2 → 13.0–13.2cm, 2.4 → 10.0–10.2cm, 2.6 → 6.3–6.4cm.
+- 잠정 기준(실차로 검증된 경계 아님): 접촉 0이고 최소 여유가 예측보다 3cm 넘게 작지 않으면 다음 상한으로 간다. 아니면 바로 앞 상한을 쓴다.
 
 ## 4. 단독 주행 상한 올리기 (11:31 개정)
 
 - 예전 순서(상한 3 → 4 → 5 → 6 → 8)는 쓰지 않는다. 실차에서 상한 3은 헤어핀을 13번 스쳤고 상한 5는 박고 멈췄다.
-- 지금은 4a절의 상한 2 → 2.2만 한다. 그 위는 W015b 결과와 조향 연동 감속 패치 승인 뒤 이 절에 명령을 적는다.
+- 지금은 4a절의 2.2 → 2.4 → 2.6만 한다. 조향 연동 감속 패치(sc20n)가 승인·적용되면 상한 3 → 4 → 5를 여기에 적는다.
 
 볼 곳: 가장 좁은 굽이 (−2.5, 5.2), 바깥 벽 돌출 (−10.2, 4.3) 부근, 아래 직선 좌우 흔들림, 앞차 없이 `Close-range stop engaged`가 나오는지
 

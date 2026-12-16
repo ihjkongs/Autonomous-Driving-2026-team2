@@ -848,3 +848,12 @@
 - 검증: 문서의 bash 블록 `bash -n` 통과, 노트북에서 최근 녹화 선택이 상한 2 녹화를 고름.
 - 미변경: Jetson, 배포 고정 파일, 실행 중 W015b, 초안 W016.
 - 모르는 점: W015b B·C 결과.
+
+## 2026-12-16 13:27 KST — W015b 전체 검토, 실차 상한 2.2→2.4→2.6, sc20n 패치 준비(노트북 Claude)
+
+- 요청: "지금 작업상황이 어떻게 돼? 실차로 돌려볼만한 모델이 나왔나?" + 루프. 노트북은 11:37 뒤 절전이었다.
+- 새 보고 W015b(11:56, 오류 0): `CALIB_MATCH C3 C4`. NOCODE B@2.6 19.63초(여유 6.3cm), 2.5 20.33초, 2.4 21.10초(10.0cm). 3.0은 0/3. SC 1위 B@5+sc20n 15.31초(여유 13.4/7.4cm). 재출발 시험은 모든 변형 잠김 0(동점, 현장 잠김 재현 안 됨).
+- 변경: `deploy/JETSON_QUICK.md` 4a·4절, `deploy/FINAL_DAY.md`(상한 순서), `review/MORNING_BRIEF.md`. 새 파일 `review/steercap_deploy_sc20n.patch`, `review/steercap_sc20n_startstraight_ssv10.patch`(둘 다 미적용).
+- 검증: 두 패치 자체 시험과 HEAD `git apply --check` 통과. `checked_cap` 2.2·2.4·2.6 통과. 배포 코드는 03:37 커밋 뒤 바뀌지 않아 Jetson pull 불필요.
+- 미변경: Jetson, 배포 고정 파일·등록 파일, W016(초안). 연구실은 11:54부터 대기 중.
+- 모르는 점: 2.2 이상과 sc20n의 실차 여유, 앞차가 있을 때 sc20n 동작, 승인 여부.
