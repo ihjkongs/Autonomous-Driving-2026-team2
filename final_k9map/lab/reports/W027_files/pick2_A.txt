@@ -1,0 +1,8 @@
+TWO2 B4        alone lap 10.23 clearance  7.0 cm | with a car: not complete 15/60 (none 0/4 offset 2/24 online 0/12 standing 13/16 stopgo 0/4) | NO
+TWO2 B6        alone lap 10.27 clearance  6.7 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | OK
+TWO2 B8        alone lap 10.27 clearance  8.2 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | OK
+TWO2 A5        alone lap 10.29 clearance  5.5 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | OK
+TWO2 B5        alone lap 10.29 clearance  7.1 cm | with a car: not complete 16/60 (none 0/4 offset 3/24 online 0/12 standing 13/16 stopgo 0/4) | NO
+TWO2 refR21    alone lap 11.43 clearance 10.4 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | ref
+TWO2 refR19s   alone lap 11.80 clearance 16.7 cm | with a car: not complete 17/60 (none 0/4 offset 1/24 online 0/12 standing 16/16 stopgo 0/4) | ref
+TWOCHOICE B6
