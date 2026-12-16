@@ -1,0 +1,10 @@
+t 118 n_tr 13308 n_up 8000 R 50.131 v 5.037 lap 10.135 crash 0.63 alpha 0.0004 gpu_mb 87
+t 241 n_tr 25074 n_up 17000 R 38.457 v 4.963 lap 10.176 crash 0.714 alpha 0.0004 gpu_mb 87
+t 363 n_tr 36996 n_up 25800 R 38.822 v 4.934 lap 10.209 crash 0.712 alpha 0.0006 gpu_mb 87
+t 486 n_tr 48905 n_up 34800 R 43.276 v 4.936 lap 10.217 crash 0.665 alpha 0.0007 gpu_mb 87
+t 607 n_tr 60687 n_up 43600 R 42.395 v 4.923 lap 10.225 crash 0.67 alpha 0.0005 gpu_mb 87
+t 728 n_tr 72326 n_up 52400 R 47.508 v 4.881 lap 10.204 crash 0.62 alpha 0.0004 gpu_mb 87
+t 849 n_tr 83534 n_up 60800 R 53.157 v 4.924 lap 10.19 crash 0.575 alpha 0.0003 gpu_mb 87
+t 969 n_tr 95370 n_up 69600 R 60.043 v 4.969 lap 10.181 crash 0.495 alpha 0.0003 gpu_mb 87
+t 1090 n_tr 106683 n_up 78200 R 65.577 v 4.943 lap 10.195 crash 0.445 alpha 0.0003 gpu_mb 87
+t 1212 n_tr 118143 n_up 86800 R 68.144 v 4.939 lap 10.211 crash 0.405 alpha 0.0003 gpu_mb 87

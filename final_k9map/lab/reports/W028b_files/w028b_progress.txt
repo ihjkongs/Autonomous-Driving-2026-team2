@@ -4,3 +4,6 @@
 2026-12-17 06:14:01 SAC Q end rc 0
 2026-12-17 06:14:10 SAC Q exported 4 models (t 1209 n_tr 115766 n_up 85000 R 86.814 v 4.795 lap 10.206 crash 0.185 alpha 0.0002 gpu_mb 87)
 2026-12-17 06:14:12 SAC R start base B2 teacher Ta02 (6208 s left) W028_CFG base_vmax 10 cap 10 hours 0.34 checkpoint every 400 s workers 3 | residual steer +-0.12 speed +0.5/-1.5 | reward {"c_dd": 2.0, "c_dst": 0.5, 
+2026-12-17 06:35:13 SAC R end rc 0
+2026-12-17 06:35:22 SAC R exported 4 models (t 1212 n_tr 118143 n_up 86800 R 68.144 v 4.939 lap 10.211 crash 0.405 alpha 0.0003 gpu_mb 87)
+2026-12-17 06:35:24 SAC P start base S3 teacher Ta02 (4936 s left) W028_CFG base_vmax 10 cap 10 hours 0.34 checkpoint every 400 s workers 3 | residual steer +-0.12 speed +2/-1.5 | reward {"c_dd": 2.0, "c_dst": 0.5, "n
