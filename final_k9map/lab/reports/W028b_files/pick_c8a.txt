@@ -1,0 +1,13 @@
+S P20       pass score 10.06 | car lap 10.06 complete 24/24 clearance  8.8 cm (FCr 8/8 10.11 8.8cm FEr 8/8 9.98 12.3cm FNr 8/8 10.10 8.8cm)
+S Plast     pass score 10.08 | car lap 10.08 complete 24/24 clearance  9.7 cm (FCr 8/8 10.15 9.9cm FEr 8/8 10.00 11.3cm FNr 8/8 10.10 9.7cm)
+S Qlast     pass score 10.14 | car lap 10.14 complete 24/24 clearance  8.1 cm (FCr 8/8 10.17 8.1cm FEr 8/8 10.10 10.6cm FNr 8/8 10.15 8.1cm)
+S Q20       pass score 10.15 | car lap 10.15 complete 24/24 clearance  7.9 cm (FCr 8/8 10.20 8.1cm FEr 8/8 10.10 10.8cm FNr 8/8 10.15 7.9cm)
+S refA8     pass score 10.29 | car lap 10.29 complete 24/24 clearance  6.9 cm (FCr 8/8 10.30 8.4cm FEr 8/8 10.30 7.2cm FNr 8/8 10.27 6.9cm)
+S refK19    pass score 10.29 | car lap 10.29 complete 24/24 clearance  9.1 cm (FCr 8/8 10.35 9.5cm FEr 8/8 10.20 9.6cm FNr 8/8 10.32 9.1cm)
+S refR21    pass score 11.15 | car lap 11.15 complete 24/24 clearance 10.6 cm (FCr 8/8 11.14 10.6cm FEr 8/8 11.12 11.3cm FNr 8/8 11.17 10.6cm)
+S Rlast     fail score 10.03 | car lap 10.03 complete 21/24 clearance  0.0 cm (FCr 8/8 10.05 2.0cm FEr 6/8 9.84 0.0cm FNr 7/8 10.21 0.0cm)
+S R13       fail score 10.10 | car lap 10.10 complete 24/24 clearance  2.2 cm (FCr 8/8 10.17 10.5cm FEr 8/8 9.91 2.2cm FNr 8/8 10.22 6.3cm)
+S refB2     fail score 10.10 | car lap 10.10 complete 24/24 clearance  0.0 cm (FCr 8/8 10.12 2.3cm FEr 8/8 9.97 0.0cm FNr 8/8 10.22 2.6cm)
+S refS3     fail score 10.22 | car lap 10.22 complete 23/24 clearance  0.0 cm (FCr 8/8 10.25 1.5cm FEr 8/8 10.17 2.3cm FNr 7/8 10.25 0.0cm)
+SBEST_car P20 10.06
+SCHOICE P20
