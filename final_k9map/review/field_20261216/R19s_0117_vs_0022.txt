@@ -1,0 +1,108 @@
+## laps (s = 20 gate)
+r19s_0022
+  segment 1 (l 8.0 - s 26.5) gate s=20.0: crossings [13.49] | laps []
+  segment 1 (l 8.0 - s 26.5) gate s= 0.0: crossings [8.29] | laps []
+  segment 2 (l 41.1 - s 57.0) gate s=20.0: crossings [44.47] | laps []
+  segment 2 (l 41.1 - s 57.0) gate s= 0.0: crossings [53.35] | laps [] | start lap (l key to s=0 a full lap later) 12.23
+r19s_0117
+  segment 1 (l 10.2 - s 84.1) gate s=20.0: crossings [13.78, 26.35, 38.9, 51.2, 63.35, 83.44] | laps [12.57, 12.56, 12.29, 12.16, 20.09]
+  segment 1 (l 10.2 - s 84.1) gate s= 0.0: crossings [72.08] | laps [] | start lap (l key to s=0 a full lap later) 61.84
+  segment 2 (l 91.1 - s 136.7) gate s=20.0: crossings [94.49, 116.19, 128.58] | laps [21.69, 12.4]
+  segment 2 (l 91.1 - s 136.7) gate s= 0.0: crossings [] | laps []
+## first bend, stretch times
+r19s_0022
+  t   10.8 wheel at s 2 4 5 6 7 8: 2.85 4.80 5.47 5.33 4.67 4.62 | smallest clearance   8.8 cm R at t 11.43, wheel there 4.06 | steering at the limit (> 0.45) 0.40 s
+  t   23.6 wheel at s 2 4 5 6 7 8: 5.93 3.81 3.81 3.80 3.79 3.78 | smallest clearance   0.0 cm R at t 24.60, wheel there 1.01 | steering at the limit (> 0.45) 1.00 s
+  t   54.2 wheel at s 2 4 5 6 7 8: 5.57 5.94 6.08 5.91 4.92 4.06 | smallest clearance   0.0 cm R at t 54.75, wheel there 4.35 | steering at the limit (> 0.45) 0.65 s
+  passes with a known place 3, at speed (wheel > 5 at s 2) 2: median wheel 5.75 4.88 4.95 4.85 4.35 3.92, clearance median 0.0 min 0.0 cm, under 3 cm 2
+  full laps 1, median seconds per stretch s 0-5-13-19-29-41-50.9: 1.80 1.72 1.37 1.77 4.38 2.49 | sum 13.53
+r19s_0117
+  t   23.6 wheel at s 2 4 5 6 7 8: 6.12 6.09 6.07 6.06 5.33 4.03 | smallest clearance  11.6 cm R at t 24.35, wheel there 4.23 | steering at the limit (> 0.45) 0.40 s
+  t   36.3 wheel at s 2 4 5 6 7 8: 5.86 6.08 5.99 5.85 4.72 4.55 | smallest clearance   0.0 cm R at t 36.82, wheel there 5.13 | steering at the limit (> 0.45) 0.45 s
+  t   48.5 wheel at s 2 4 5 6 7 8: 5.89 6.15 6.24 6.08 5.04 3.91 | smallest clearance   0.0 cm R at t 48.94, wheel there 4.06 | steering at the limit (> 0.45) 0.66 s
+  t   60.8 wheel at s 2 4 5 6 7 8: 5.91 5.89 5.88 5.87 5.79 4.03 | smallest clearance  19.4 cm R at t 61.40, wheel there 4.15 | steering at the limit (> 0.45) 0.30 s
+  t   73.1 wheel at s 2 4 5 6 7 8: 5.92 6.22 6.26 6.02 4.80 4.83 | smallest clearance   0.0 cm R at t 73.22, wheel there 4.84 | steering at the limit (> 0.45) 0.65 s
+  t  104.7 wheel at s 2 4 5 6 7 8: 5.82 6.15 6.19 5.92 4.58 3.68 | smallest clearance   0.0 cm R at t 104.77, wheel there 3.68 | steering at the limit (> 0.45) 0.39 s
+  t  125.9 wheel at s 2 4 5 6 7 8: 5.69 6.16 6.28 6.17 5.39 4.10 | smallest clearance   0.0 cm R at t 126.45, wheel there 4.54 | steering at the limit (> 0.45) 0.62 s
+  passes with a known place 7, at speed (wheel > 5 at s 2) 7: median wheel 5.89 6.15 6.19 6.02 5.04 4.03, clearance median 0.0 min 0.0 cm, under 3 cm 5
+  full laps 4, median seconds per stretch s 0-5-13-19-29-41-50.9: 0.76 1.70 1.36 1.77 4.26 2.61 | sum 12.77
+## walls, new minus old
+r19s_0022: frames used 45, returns on side R of s 0-14: 11515
+r19s_0117: frames used 13, returns on side R of s 0-14: 3540
+wall on side R, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 14:
+  r19s_0022   -0.78  -0.81  -0.87  -0.86  -0.92  -0.98  -0.95  -0.92  -0.97  -1.00  -0.91    nan    nan    nan
+  r19s_0117     nan    nan    nan    nan    nan  -0.97  -0.91  -0.86  -0.87  -0.89  -0.84    nan    nan    nan
+  r19s_0117 minus r19s_0022 (negative = wall further out, track wider):   +nan   +nan   +nan   +nan   +nan  +0.00  +0.04  +0.06  +0.10  +0.11  +0.07   +nan   +nan   +nan
+r19s_0022: frames used 45, returns on side L of s 0-14: 9921
+r19s_0117: frames used 13, returns on side L of s 0-14: 2033
+wall on side L, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 14:
+  r19s_0022    0.94   0.91   0.91   0.96   0.93   1.04   0.90   0.96   0.95   0.90    nan    nan    nan    nan
+  r19s_0117     nan    nan    nan    nan    nan   1.08   0.91   0.98   0.97   0.92    nan    nan    nan    nan
+  r19s_0117 minus r19s_0022 (positive = wall further out, track wider):   +nan   +nan   +nan   +nan   +nan  +0.04  +0.02  +0.02  +0.02  +0.02   +nan   +nan   +nan   +nan
+## wheel response
+final_R19s_cson_limit8_a4_d7_cpu_20261217_002233         V 14.4 | tau 0.200 (p10 0.200 p90 0.300) gain 0.92 rms 0.431 n 723 | wheel accel per A 0.089 m/s2, at 20 A and 3.5 m/s 1.28
+final_R19s_cson_limit8_a4_d7_cpu_20261217_011732         V 14.3 | tau 0.250 (p10 0.223 p90 0.275) gain 0.92 rms 0.279 n 2318 | wheel accel per A 0.113 m/s2, at 20 A and 3.5 m/s 1.68
+## own body in the scan
+r19s_0022: 1183 moving scans, 1081 rays, -135.0 to 135.0 deg
+r19s_0117: 4013 moving scans, 1081 rays, -135.0 to 135.0 deg
+r19s_0022: rays with a fixed range while driving: 0 
+r19s_0117: rays with a fixed range while driving: 0 
+## turning response r19s_0022
+windows 103 of 0.5 s, forward speed = 1.05 x wheel speed
+  refit at delay 0.05: k 1.202 b -0.0134 Ku 0.121 | median |error| 5.6 deg
+  refit at delay 0.10: k 1.201 b -0.0132 Ku 0.120 | median |error| 4.5 deg
+  refit at delay 0.15: k 1.230 b -0.0133 Ku 0.131 | median |error| 4.2 deg
+  refit at delay 0.20: k 1.265 b -0.0044 Ku 0.150 | median |error| 4.9 deg
+C1     k 1.180 b -0.0110 Ku 0.148 delay 0.15 | median |heading error| over 0.5 s: 4.7 deg (turning windows 5.2 deg)
+C3     k 1.180 b -0.0110 Ku 0.120 delay 0.15 | median |heading error| over 0.5 s: 4.1 deg (turning windows 4.1 deg)
+C5     k 1.180 b -0.0110 Ku 0.100 delay 0.15 | median |heading error| over 0.5 s: 5.2 deg (turning windows 5.6 deg)
+C8     k 1.250 b -0.0110 Ku 0.148 delay 0.15 | median |heading error| over 0.5 s: 4.1 deg (turning windows 4.3 deg)
+refit  k 1.230 b -0.0133 Ku 0.131 delay 0.15 | median |heading error| over 0.5 s: 4.2 deg (turning windows 4.3 deg)
+measured / predicted heading change (median over windows that turn > 8 deg): C1  C3  C5  C8  refit | n, mean speed
+  c15 r19s_0022  1.13   0.97   0.85   1.06   0.99 |   7  4.3 m/s
+  h1  r19s_0022  1.10   1.01   0.98   1.03   1.00 |  13  1.7 m/s
+  h2  r19s_0022  1.05   0.97   0.92   0.97   0.95 |  10  2.0 m/s
+  h3  r19s_0022  1.21   1.11   1.04   1.13   1.10 |  12  2.1 m/s
+by mean forward speed (turning windows):
+  v 1.2-1.8   1.16   1.09   1.05   1.09   1.08 |  10
+  v 1.8-2.3   1.08   1.00   0.94   1.01   0.98 |  18
+  v 2.3-2.8   1.18   1.08   1.01   1.10   1.07 |  17
+  v 5.2-6.5   1.32   1.12   0.97   1.24   1.15 |  14
+lateral acceleration (mean speed x heading change / T), m/s^2: measured median and p90 against what C3 predicts for the same commands
+  C3 predicts  2- 4: measured p50 3.0 p90 4.1 | measured/predicted 1.04 | n 26, speed p50 2.1, by bag r19s_0022:26
+  C3 predicts  4- 6: measured p50 4.6 p90 5.4 | measured/predicted 1.01 | n 22, speed p50 2.2, by bag r19s_0022:22
+  C3 predicts  6- 8: measured p50 6.4 p90 7.6 | measured/predicted 0.95 | n 10, speed p50 4.4, by bag r19s_0022:10
+  highest measured: p99 8.6, max 8.6 m/s^2 (g = 9.8)
+## turning response r19s_0117
+windows 376 of 0.5 s, forward speed = 1.05 x wheel speed
+  refit at delay 0.05: k 1.154 b -0.0064 Ku 0.115 | median |error| 5.2 deg
+  refit at delay 0.10: k 1.184 b -0.0084 Ku 0.120 | median |error| 4.2 deg
+  refit at delay 0.15: k 1.208 b -0.0087 Ku 0.129 | median |error| 4.1 deg
+  refit at delay 0.20: k 1.261 b -0.0022 Ku 0.154 | median |error| 5.0 deg
+C1     k 1.180 b -0.0110 Ku 0.148 delay 0.15 | median |heading error| over 0.5 s: 5.1 deg (turning windows 5.4 deg)
+C3     k 1.180 b -0.0110 Ku 0.120 delay 0.15 | median |heading error| over 0.5 s: 4.3 deg (turning windows 3.8 deg)
+C5     k 1.180 b -0.0110 Ku 0.100 delay 0.15 | median |heading error| over 0.5 s: 5.1 deg (turning windows 4.2 deg)
+C8     k 1.250 b -0.0110 Ku 0.148 delay 0.15 | median |heading error| over 0.5 s: 4.2 deg (turning windows 3.9 deg)
+refit  k 1.208 b -0.0087 Ku 0.129 delay 0.15 | median |heading error| over 0.5 s: 4.1 deg (turning windows 3.8 deg)
+measured / predicted heading change (median over windows that turn > 8 deg): C1  C3  C5  C8  refit | n, mean speed
+  c10 r19s_0117  0.99   0.85   0.76   0.92   0.87 |  16  3.8 m/s
+  c15 r19s_0117  1.16   1.01   0.89   1.09   1.03 |  27  4.2 m/s
+  h1  r19s_0117  1.10   1.03   0.98   1.03   1.02 |  66  1.8 m/s
+  h2  r19s_0117  1.04   0.96   0.90   0.97   0.97 |  36  2.2 m/s
+  h3  r19s_0117  1.16   1.07   0.99   1.09   1.06 |  46  2.2 m/s
+by mean forward speed (turning windows):
+  v 1.2-1.8   1.10   1.06   1.02   1.03   1.04 |  31
+  v 1.8-2.3   1.09   1.01   0.96   1.02   1.01 |  76
+  v 2.3-2.8   1.17   1.07   0.99   1.09   1.07 |  62
+  v 2.8-3.4   1.16   1.04   0.96   1.09   1.04 |  31
+  v 3.4-4.0   1.08   0.94   0.84   1.01   0.95 |  26
+  v 4.0-4.6   1.17   1.01   0.89   1.09   1.02 |  20
+  v 4.6-5.2   1.20   1.03   0.91   1.12   1.04 |  26
+  v 5.2-6.5   1.21   1.02   0.89   1.13   1.05 |  38
+lateral acceleration (mean speed x heading change / T), m/s^2: measured median and p90 against what C3 predicts for the same commands
+  C3 predicts  2- 4: measured p50 3.1 p90 4.3 | measured/predicted 1.06 | n 124, speed p50 2.5, by bag r19s_0117:124
+  C3 predicts  4- 6: measured p50 4.7 p90 6.3 | measured/predicted 1.00 | n 93, speed p50 2.3, by bag r19s_0117:93
+  C3 predicts  6- 8: measured p50 6.7 p90 8.1 | measured/predicted 1.00 | n 30, speed p50 4.4, by bag r19s_0117:30
+  C3 predicts  8-10: measured p50 8.7 p90 9.0 | measured/predicted 0.92 | n 6, speed p50 5.8, by bag r19s_0117:6
+  highest measured: p99 9.0, max 11.3 m/s^2 (g = 9.8)
+BOX_COMPARE_DONE

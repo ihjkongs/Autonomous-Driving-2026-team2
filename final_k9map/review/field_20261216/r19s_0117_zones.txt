@@ -1,0 +1,60 @@
+places corrected by the driven distance (> 2 m): 371 of 2530 frames
+straight (s 2.0-5.0)
+  t   35.3  clr  39.2 cm R x -0.04 at s   3.3 wheel 6.04 cmd 6.37 steer -0.02 | wheel in 5.88 min 5.88 out 6.03 | 0.40 s | fit 4 cm
+  t   47.5  clr  47.2 cm R x -0.06 at s   3.5 wheel 6.11 cmd 6.50 steer +0.02 | wheel in 5.89 min 5.89 out 6.24 | 0.40 s | fit 4 cm
+  t   71.9  clr  41.4 cm R x +0.01 at s   3.4 wheel 6.17 cmd 6.55 steer +0.01 | wheel in 5.92 min 5.92 out 6.25 | 0.40 s | fit 3 cm
+  t  103.5  clr  45.0 cm R x +0.10 at s   3.2 wheel 6.04 cmd 6.55 steer -0.06 | wheel in 5.87 min 5.87 out 6.19 | 0.40 s | fit 4 cm
+  t  124.9  clr  47.7 cm R x -0.03 at s   3.7 wheel 6.10 cmd 6.89 steer +0.06 | wheel in 5.71 min 5.71 out 6.26 | 0.40 s | fit 3 cm
+  passes 5 | clearance min 39.2 median 45.0 cm | under 3 cm: 0
+bend (s 8.5-12.0)
+  t   10.5  clr  41.0 cm R x -0.40 at s  11.0 wheel 1.13 cmd 2.22 steer +0.09 | wheel in 0.31 min 0.31 out 1.43 | 1.15 s | fit 1 cm
+  t   23.8  clr  11.6 cm R x -0.26 at s  11.0 wheel 4.23 cmd 4.53 steer +0.19 | wheel in 3.76 min 3.47 out 3.47 | 0.75 s | fit 3 cm
+  t   36.4  clr   0.0 cm R x -0.14 at s  10.7 wheel 5.13 cmd 4.99 steer +0.25 | wheel in 4.61 min 3.56 out 3.56 | 0.70 s | fit 3 cm
+  t   48.6  clr   0.0 cm R x +0.14 at s   9.9 wheel 4.06 cmd 4.62 steer +0.46 | wheel in 3.77 min 3.77 out 3.78 | 0.75 s | fit 4 cm
+  t   60.9  clr  19.4 cm R x -0.34 at s  10.8 wheel 4.15 cmd 4.63 steer +0.40 | wheel in 4.16 min 4.11 out 4.19 | 0.75 s | fit 5 cm
+  t   73.3  clr   0.0 cm R x -0.14 at s   8.7 wheel 4.98 cmd 5.57 steer +0.47 | wheel in 4.98 min 0.16 out 0.16 | 0.80 s | fit 1 cm
+  t  104.8  clr   0.0 cm R x -0.05 at s   8.6 wheel 3.69 cmd 4.10 steer +0.48 | wheel in 3.69 min 0.17 out 0.17 | 0.60 s | fit 3 cm
+  t  112.6  clr   6.6 cm R x -0.22 at s   9.7 wheel 0.16 cmd 0.60 steer +0.21 | wheel in 0.16 min 0.16 out 2.05 | 1.55 s | fit 2 cm
+  t  126.0  clr   0.0 cm R x -0.02 at s  10.4 wheel 4.54 cmd 5.07 steer +0.48 | wheel in 4.04 min 3.72 out 3.72 | 0.76 s | fit 3 cm
+  passes 9 | clearance min 0.0 median 0.0 cm | under 3 cm: 5
+c15 (s 13.0-17.5)
+  t   12.2  clr  32.4 cm L x -0.17 at s  13.6 wheel 2.70 cmd 3.69 steer +0.35 | wheel in 2.30 min 2.30 out 4.67 | 1.15 s | fit 2 cm
+  t   24.9  clr  39.2 cm R x -0.41 at s  16.0 wheel 4.52 cmd 5.69 steer +0.11 | wheel in 3.38 min 3.38 out 4.89 | 0.95 s | fit 2 cm
+  t   37.4  clr  33.6 cm R x -0.47 at s  16.2 wheel 4.71 cmd 5.51 steer +0.14 | wheel in 3.50 min 3.50 out 4.60 | 1.00 s | fit 2 cm
+  t   49.7  clr  24.8 cm R x -0.35 at s  15.6 wheel 4.09 cmd 5.38 steer +0.40 | wheel in 3.63 min 3.57 out 4.91 | 1.05 s | fit 2 cm
+  t   61.9  clr  37.7 cm L x +0.11 at s  13.6 wheel 3.79 cmd 3.64 steer +0.28 | wheel in 3.95 min 3.60 out 4.64 | 0.95 s | fit 2 cm
+  t   92.9  clr  27.2 cm L x -0.17 at s  13.8 wheel 2.85 cmd 3.54 steer +0.34 | wheel in 2.58 min 2.58 out 4.62 | 1.10 s | fit 2 cm
+  t  114.6  clr  24.1 cm L x -0.12 at s  13.6 wheel 2.87 cmd 3.45 steer +0.28 | wheel in 2.58 min 2.58 out 4.57 | 1.05 s | fit 2 cm
+  t  127.1  clr  30.1 cm R x -0.39 at s  16.1 wheel 4.51 cmd 5.59 steer +0.17 | wheel in 3.55 min 3.55 out 4.85 | 1.00 s | fit 2 cm
+  passes 8 | clearance min 24.1 median 31.2 cm | under 3 cm: 0
+S (s 19.0-28.0)
+  t   13.6  clr  28.4 cm L x -0.42 at s  25.4 wheel 5.62 cmd 6.20 steer -0.05 | wheel in 4.81 min 4.75 out 5.38 | 1.51 s | fit 2 cm
+  t   26.2  clr  29.0 cm L x -0.35 at s  25.2 wheel 5.76 cmd 6.04 steer +0.00 | wheel in 4.95 min 4.92 out 5.04 | 1.55 s | fit 2 cm
+  t   38.8  clr  25.2 cm L x -0.36 at s  25.5 wheel 5.56 cmd 5.79 steer -0.03 | wheel in 4.82 min 4.82 out 5.12 | 1.50 s | fit 3 cm
+  t   51.1  clr  23.6 cm L x -0.35 at s  25.4 wheel 5.35 cmd 5.86 steer -0.16 | wheel in 4.96 min 4.96 out 5.09 | 1.50 s | fit 2 cm
+  t   63.2  clr  24.3 cm R x +0.29 at s  20.0 wheel 4.66 cmd 4.24 steer -0.05 | wheel in 5.03 min 4.32 out 5.69 | 1.55 s | fit 2 cm
+  t   91.3  clr  21.2 cm R x -0.08 at s  26.9 wheel 0.60 cmd 1.44 steer +0.22 | wheel in 0.22 min 0.22 out 1.61 | 1.06 s | fit 4 cm
+  t   94.3  clr  29.9 cm R x +0.28 at s  20.0 wheel 4.76 cmd 4.57 steer -0.08 | wheel in 4.91 min 4.43 out 5.70 | 1.50 s | fit 2 cm
+  t  116.0  clr  30.2 cm R x +0.30 at s  20.0 wheel 4.84 cmd 4.69 steer -0.16 | wheel in 4.98 min 4.59 out 5.44 | 1.55 s | fit 2 cm
+  t  128.4  clr  35.2 cm L x -0.25 at s  25.5 wheel 5.59 cmd 6.13 steer +0.00 | wheel in 4.94 min 4.79 out 5.34 | 1.50 s | fit 2 cm
+  passes 9 | clearance min 21.2 median 28.4 cm | under 3 cm: 0
+hairpins (s 31.0-41.0)
+  t   15.9  clr  17.1 cm L x -0.29 at s  34.2 wheel 1.74 cmd 3.01 steer +0.48 | wheel in 2.83 min 1.30 out 1.72 | 3.75 s | fit 2 cm
+  t   28.5  clr  19.7 cm L x -0.22 at s  34.0 wheel 1.73 cmd 2.97 steer +0.48 | wheel in 2.82 min 1.30 out 1.74 | 3.80 s | fit 2 cm
+  t   41.0  clr  16.5 cm L x -0.28 at s  34.2 wheel 1.84 cmd 3.12 steer +0.43 | wheel in 3.17 min 1.36 out 1.93 | 3.66 s | fit 2 cm
+  t   53.3  clr  17.9 cm L x -0.25 at s  34.0 wheel 1.77 cmd 2.94 steer +0.48 | wheel in 3.07 min 1.43 out 1.94 | 3.71 s | fit 2 cm
+  t   65.4  clr  20.5 cm L x -0.27 at s  34.3 wheel 1.90 cmd 3.09 steer +0.28 | wheel in 3.12 min 1.53 out 2.01 | 3.56 s | fit 2 cm
+  t   96.6  clr  19.4 cm L x -0.22 at s  34.2 wheel 1.73 cmd 3.07 steer +0.28 | wheel in 2.87 min 1.38 out 1.71 | 3.71 s | fit 2 cm
+  t  118.3  clr  17.1 cm L x -0.24 at s  34.1 wheel 1.78 cmd 3.12 steer +0.39 | wheel in 2.86 min 1.33 out 1.87 | 3.76 s | fit 2 cm
+  t  130.7  clr  19.8 cm L x -0.29 at s  34.3 wheel 1.88 cmd 3.23 steer +0.38 | wheel in 3.01 min 1.37 out 1.89 | 3.81 s | fit 2 cm
+  passes 8 | clearance min 16.5 median 18.6 cm | under 3 cm: 0
+hairpin_exit (s 41.0-45.0)
+  t   19.7  clr  25.1 cm R x -0.28 at s  43.7 wheel 3.57 cmd 4.81 steer -0.02 | wheel in 1.71 min 1.71 out 4.41 | 2.56 s | fit 3 cm
+  t   32.3  clr  25.4 cm R x +0.26 at s  42.8 wheel 2.77 cmd 3.82 steer +0.09 | wheel in 1.74 min 1.74 out 3.74 | 1.20 s | fit 3 cm
+  t   44.7  clr  22.9 cm R x +0.25 at s  42.8 wheel 2.77 cmd 3.84 steer +0.18 | wheel in 1.89 min 1.89 out 3.80 | 1.15 s | fit 3 cm
+  t   57.1  clr  22.7 cm R x +0.26 at s  42.6 wheel 2.85 cmd 3.85 steer +0.11 | wheel in 1.96 min 1.96 out 4.41 | 2.35 s | fit 3 cm
+  t   69.0  clr  23.0 cm R x +0.23 at s  42.8 wheel 2.87 cmd 3.95 steer +0.05 | wheel in 1.95 min 1.91 out 3.73 | 1.20 s | fit 3 cm
+  t  100.4  clr  23.4 cm R x +0.29 at s  42.7 wheel 2.72 cmd 3.76 steer +0.14 | wheel in 1.69 min 1.69 out 3.69 | 1.30 s | fit 3 cm
+  t  122.1  clr  22.6 cm R x +0.28 at s  42.8 wheel 2.76 cmd 3.87 steer +0.17 | wheel in 1.85 min 1.85 out 3.67 | 1.10 s | fit 3 cm
+  t  134.6  clr  21.0 cm R x +0.26 at s  42.5 wheel 2.85 cmd 3.89 steer +0.11 | wheel in 1.94 min 1.94 out 3.67 | 1.05 s | fit 3 cm
+  passes 8 | clearance min 21.0 median 22.9 cm | under 3 cm: 0
