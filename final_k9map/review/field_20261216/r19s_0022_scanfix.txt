@@ -1,0 +1,8 @@
+R19s_cson_limit8_a4_d7_cpu_20261217_002233: scans 2498 (62 s) | with rays below range_min: 574 (rays per scan 1-74) -> within the repair limit 60: 564, over it: 10
+   node log: "Scan repaired" lines 5, node count of repaired scans 125 | scan rejected lines 1 | enabled by l 2, stopped 1
+   rejected  t   56.99  Scan rejected: LaserScan contains a return below range_min; drive disarmed, press l again after resolving the 
+   repaired  t   24.16  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 1)
+   repaired  t   25.18  Scan repaired: 12 rays below range_min replaced by neighbours (repaired scans so far 33)
+   repaired  t   26.21  Scan repaired: 9 rays below range_min replaced by neighbours (repaired scans so far 74)
+   repaired  t   55.09  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 84)
+   repaired  t   56.11  Scan repaired: 40 rays below range_min replaced by neighbours (repaired scans so far 125)

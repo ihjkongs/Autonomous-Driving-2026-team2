@@ -1,0 +1,20 @@
+R16_cson_limit3_a4_d7_cpu_20261216_143251                  fast straight scans    0: too few
+R16_cson_limit5_a4_d7_cpu_20261216_143930                  fast straight scans  579 | flat line 6-10.5 m ahead   4% (median 6.8 m) | no return in front  16%
+R16_cson_limit8_a4_d7_cpu_20261216_144113                  fast straight scans  609 | flat line 6-10.5 m ahead   4% (median 6.4 m) | no return in front  22%
+R17f_cson_limit8_a4_d7_cpu_20261216_172202                 unreadable
+R17f_csoff_limit8_a4_d7_cpu_20261216_173107                unreadable
+R17f_csoff_limit8_a4_d7_cpu_20261216_173228                fast straight scans  663 | flat line 6-10.5 m ahead   8% (median 6.8 m) | no return in front  16%
+R17f_cson_limit8_a4_d7_cpu_20261216_173525                 fast straight scans   31: too few
+R17f_cson_limit4_a4_d7_cpu_20261216_175109                 fast straight scans    0: too few
+R17f_cson_limit8_a4_d7_cpu_20261216_193451                 fast straight scans 1195 | flat line 6-10.5 m ahead   8% (median 6.9 m) | no return in front  16%
+R17s_cson_limit8_a4_d7_cpu_20261216_194345                 fast straight scans  432 | flat line 6-10.5 m ahead   8% (median 7.0 m) | no return in front  21%
+R19f_cson_limit8_a4_d7_cpu_20261216_195300                 fast straight scans  224 | flat line 6-10.5 m ahead   9% (median 6.9 m) | no return in front  18%
+R19s_cson_limit8_a4_d7_cpu_20261216_195634                 fast straight scans  418 | flat line 6-10.5 m ahead  10% (median 7.1 m) | no return in front  21%
+R19s_cson_limit8_a4_d7_cpu_20261216_195846                 fast straight scans  332 | flat line 6-10.5 m ahead   5% (median 7.2 m) | no return in front  11%
+R20s_cson_limit6_a4_d7_cpu_20261216_220728                 fast straight scans  285 | flat line 6-10.5 m ahead   0% (median nan m) | no return in front  37%
+R20s_cson_limit8_a4_d7_cpu_20261216_220948                 fast straight scans    0: too few
+R20s_cson_limit8_a4_d7_cpu_20261216_221129                 fast straight scans   54 | flat line 6-10.5 m ahead   0% (median nan m) | no return in front  29%
+R21_cson_limit6_a4_d7_cpu_20261216_233120                  fast straight scans  477 | flat line 6-10.5 m ahead  11% (median 7.2 m) | no return in front  23%
+R21_cson_limit8_a4_d7_cpu_20261216_233351                  fast straight scans  473 | flat line 6-10.5 m ahead  14% (median 7.2 m) | no return in front  24%
+R21_csoff_limit8_a4_d7_cpu_20261216_233636                 fast straight scans  382 | flat line 6-10.5 m ahead  15% (median 7.4 m) | no return in front  23%
+R19s_cson_limit8_a4_d7_cpu_20261217_002233                 fast straight scans  149 | flat line 6-10.5 m ahead  17% (median 7.1 m) | no return in front   4%

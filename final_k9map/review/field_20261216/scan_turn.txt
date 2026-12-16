@@ -1,0 +1,18 @@
+R16L5_1439    hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.942, 90% interval 0.880-0.974, n 33
+R16L5_1439    turn measured / C3 by ground speed: 1.2-2.2 0.87 (0.80-0.93) n 13 | 2.2-3.2 0.98 (0.92-1.02) n 40 | 3.2-4.2 0.89 (0.82-0.92) n 13 | 4.2-5.2 1.04 (0.92-1.12) n 44 | 5.2-7.0 0.82 (0.66-0.91) n  9 | full steer (> 0.40): 0.88 n 15, speed 2.31 | ground / wheel: straight 1.135, turning 1.120
+R17f_1934     hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.931, 90% interval 0.871-0.961, n 32
+R17f_1934     turn measured / C3 by ground speed: 1.2-2.2 0.85 (0.83-0.89) n 15 | 2.2-3.2 0.97 (0.87-1.06) n 35 | 3.2-4.2 0.83 (0.63-1.02) n 25 | 4.2-5.2 0.92 (0.80-1.01) n 14 | 5.2-7.0 1.08 (0.86-1.26) n 24 | full steer (> 0.40): 0.84 n 24, speed 2.34 | ground / wheel: straight 1.136, turning 1.099
+R17s_1943     hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.939, 90% interval 0.910-0.975, n 34
+R17s_1943     turn measured / C3 by ground speed: 1.2-2.2 0.93 (0.87-0.97) n 24 | 2.2-3.2 1.09 (0.97-1.13) n 24 | 3.2-4.2 0.98 (0.78-1.04) n 23 | 4.2-5.2 0.97 (0.87-1.05) n 13 | 5.2-7.0 1.13 (0.96-1.18) n 23 | full steer (> 0.40): 0.88 n 18, speed 2.12 | ground / wheel: straight 1.134, turning 1.083
+R19s_1956     hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.969, 90% interval 0.940-1.005, n 34
+R19s_1956     turn measured / C3 by ground speed: 1.2-2.2 0.93 (0.87-0.95) n 20 | 2.2-3.2 1.05 (0.98-1.13) n 30 | 3.2-4.2 0.94 (0.78-1.03) n 24 | 4.2-5.2 0.85 (0.73-1.01) n 14 | 5.2-7.0 1.12 (0.97-1.30) n 24 | full steer (> 0.40): 0.93 n 14, speed 2.11 | ground / wheel: straight 1.138, turning 1.107
+R20s_2207     hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.959, 90% interval 0.922-0.982, n 53
+R20s_2207     turn measured / C3 by ground speed: 1.2-2.2 0.92 (0.88-0.98) n 41 | 2.2-3.2 1.01 (0.86-1.08) n 51 | 3.2-4.2 1.03 (0.80-1.15) n 21 | 4.2-5.2 1.07 (0.91-1.18) n 21 | 5.2-7.0    -            n  1 | full steer (> 0.40): 0.86 n 2, speed 2.44 | ground / wheel: straight 1.124, turning 1.125
+R21L6_2331    hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.909, 90% interval 0.893-0.983, n 13
+R21L6_2331    turn measured / C3 by ground speed: 1.2-2.2 0.91 (0.89-0.93) n  4 | 2.2-3.2 0.92 (0.89-1.04) n  9 | 3.2-4.2 0.97 (0.93-1.03) n  8 | 4.2-5.2 1.04 (0.90-1.07) n 11 | 5.2-7.0 1.16 (0.98-1.47) n  8 | full steer (> 0.40): 0.87 n 6, speed 2.29 | ground / wheel: straight 1.121, turning 1.080
+R21L8_2333    hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.888, 90% interval 0.857-0.911, n 33
+R21L8_2333    turn measured / C3 by ground speed: 1.2-2.2 0.86 (0.84-0.90) n 11 | 2.2-3.2 0.94 (0.86-1.06) n 29 | 3.2-4.2 0.91 (0.77-1.05) n 14 | 4.2-5.2 1.03 (0.91-1.11) n 14 | 5.2-7.0 1.16 (0.98-1.43) n 11 | full steer (> 0.40): 0.86 n 23, speed 2.42 | ground / wheel: straight 1.120, turning 1.093
+R21off_2336   hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.909, 90% interval 0.850-1.017, n 8
+R21off_2336   turn measured / C3 by ground speed: 1.2-2.2 0.89 (0.87-0.92) n  4 | 2.2-3.2 1.00 (0.87-1.16) n  7 | 3.2-4.2 0.95 (0.85-1.03) n  8 | 4.2-5.2 0.96 (0.93-0.99) n  7 | 5.2-7.0 1.14 (1.07-1.43) n  4 | full steer (> 0.40): 0.85 n 4, speed 2.38 | ground / wheel: straight 1.118, turning 1.075
+R19s_0022     hairpin speeds (1.2-3.2 m/s, steer > 0.30): 0.918, 90% interval 0.834-0.963, n 15
+R19s_0022     turn measured / C3 by ground speed: 1.2-2.2 0.89 (0.83-0.93) n 10 | 2.2-3.2 0.96 (0.85-1.10) n 15 | 3.2-4.2 0.90 (0.66-1.00) n  6 | 4.2-5.2 0.96 (0.89-1.09) n  9 | 5.2-7.0 0.97 (0.92-1.25) n  6 | full steer (> 0.40): 0.87 n 7, speed 2.33 | ground / wheel: straight 1.138, turning 1.090

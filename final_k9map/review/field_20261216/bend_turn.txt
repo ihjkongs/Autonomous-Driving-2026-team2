@@ -1,0 +1,51 @@
+R17f_1934
+  t  41.11  no scan match here
+  t  52.69  no scan match here
+  t  64.48  no scan match here
+  t  76.21  no scan match here
+  t  87.83  no scan match here
+  t  99.40  no scan match here
+  t 118.69  no scan match here
+  t 130.43  no scan match here
+  t 152.30 col2 -0.05 heading  -8.7 | wheel 5.49 5.61 5.38 5.11 4.54 4.20 | steer area -0.01 +0.04 +0.12 +0.18 +0.25 | turned   -6    3   28   48   54 | C3   -3    9   30   47   66
+  t 164.34 col2 -0.24 heading -17.0 | wheel 5.98 5.21 4.86 4.40 4.42 4.57 | steer area +0.06 +0.09 +0.15 +0.23 +0.31 | turned   17   32   48   67   89 | C3   12   21   37   60   81
+  t 176.08 col2 -0.18 heading -15.1 | wheel 5.91 5.53 4.80 4.83 4.78 4.47 | steer area +0.04 +0.08 +0.16 +0.24 +0.32 | turned   15   21   45   66   78 | C3    8   19   42   63   86
+  t 188.01 col2 -0.15 heading -13.9 | wheel 5.71 5.38 4.98 4.64 4.75 4.58 | steer area +0.04 +0.09 +0.17 +0.24 +0.31 | turned   12   24   49   67   78 | C3    9   20   42   63   83
+  t 199.70 col2 -0.18 heading -12.9 | wheel 6.10 5.11 4.89 4.78 4.41 4.25 | steer area +0.04 +0.09 +0.18 +0.26 +0.35 | turned   14   26   47   70   84 | C3    9   20   44   69   95
+  median of 5 fast passes: col2 -0.18 heading -13.9 | wheel 5.91 5.38 4.89 4.78 4.54 4.47 | steer area +0.04 +0.09 +0.16 +0.24 +0.31 | turned   14   24   47   67   78 | C3    9   20   42   63   83 | turned / C3 at 1 s 0.95
+R17s_1943
+  t 391.80 col2 -0.04 heading -13.9 | wheel 5.44 5.36 4.88 4.38 4.13 4.09 | steer area +0.05 +0.09 +0.15 +0.22 +0.27 | turned   11   24   41   59   71 | C3   12   21   39   57   73
+  t 403.73 col2 -0.20 heading  -4.7 | wheel 5.85 5.05 4.85 4.67 4.32 4.46 | steer area +0.04 +0.08 +0.15 +0.22 +0.30 | turned   12   25   41   59   81 | C3    9   20   38   57   82
+  t 415.55 col2 -0.21 heading -11.8 | wheel 5.75 5.28 4.78 4.35 4.45 4.63 | steer area +0.04 +0.09 +0.16 +0.21 +0.28 | turned   12   24   50   64   76 | C3    9   22   41   52   73
+  t 427.46 col2 -0.27 heading  -8.4 | wheel 5.43 5.06 4.74 4.53 4.52 4.57 | steer area +0.04 +0.09 +0.17 +0.22 +0.30 | turned   13   27   50   62   77 | C3    9   22   44   57   80
+  t 439.15 col2 -0.06 heading -15.5 | wheel 6.09 5.63 4.75 4.20 3.85 3.81 | steer area +0.04 +0.08 +0.12 +0.21 +0.29 | turned   15   28   32   54   82 | C3    8   17   29   56   78
+  median of 5 fast passes: col2 -0.20 heading -11.8 | wheel 5.75 5.28 4.78 4.38 4.32 4.46 | steer area +0.04 +0.09 +0.15 +0.22 +0.29 | turned   12   25   41   59   77 | C3    9   21   39   57   78 | turned / C3 at 1 s 0.98
+R19s_1956
+  t   7.94 col2 -0.10 heading -14.1 | wheel 5.61 5.43 4.52 4.24 4.25 4.41 | steer area +0.06 +0.09 +0.13 +0.21 +0.29 | turned   14   24   34   52   78 | C3   13   20   32   55   79
+  t  19.83 col2 +0.01 heading -13.3 | wheel 6.49 5.48 4.27 3.91 3.81 3.94 | steer area +0.03 +0.11 +0.14 +0.22 +0.31 | turned    6   34   48   53   77 | C3    5   28   35   56   84
+  t  31.56 col2 -0.16 heading -11.9 | wheel 6.58 5.30 4.21 3.70 3.81 4.03 | steer area +0.03 +0.11 +0.12 +0.21 +0.30 | turned    9   35   44   53   79 | C3    7   28   31   54   82
+  t  43.45 col2 -0.22 heading  -9.1 | wheel 6.63 5.61 3.84 4.29 4.53 4.33 | steer area +0.04 +0.13 +0.17 +0.25 +0.34 | turned    6   37   50   59   79 | C3    9   31   42   62   90
+  t  55.11 col2 -0.04 heading -11.7 | wheel 6.44 5.57 4.47 4.06 4.12 4.33 | steer area +0.02 +0.10 +0.16 +0.23 +0.32 | turned    4   25   46   58   77 | C3    3   24   39   58   86
+  median of 5 fast passes: col2 -0.10 heading -11.9 | wheel 6.49 5.48 4.27 4.06 4.12 4.33 | steer area +0.03 +0.11 +0.14 +0.22 +0.31 | turned    6   34   46   53   78 | C3    7   28   35   56   84 | turned / C3 at 1 s 0.93
+R21L6_2331
+  t  46.61 col2 -0.27 heading -15.8 | wheel 5.14 4.72 4.07 3.91 3.80 4.24 | steer area +0.02 +0.07 +0.11 +0.18 +0.25 | turned    6   19   35   55   75 | C3    5   17   30   48   69
+  t  58.44 col2 -0.30 heading -13.6 | wheel 5.70 4.98 4.09 3.99 3.96 4.12 | steer area +0.03 +0.08 +0.12 +0.18 +0.27 | turned   11   30   44   58   82 | C3    6   18   30   48   74
+  t  70.28  no scan match here
+  t  82.12  no scan match here
+  t  93.75  no scan match here
+  median of 1 fast passes: col2 -0.30 heading -13.6 | wheel 5.70 4.98 4.09 3.99 3.96 4.12 | steer area +0.03 +0.08 +0.12 +0.18 +0.27 | turned   11   30   44   58   82 | C3    6   18   30   48   74 | turned / C3 at 1 s 1.11
+R21L8_2333
+  t  12.21 col2 -0.20 heading -17.9 | wheel 5.83 5.41 4.15 4.19 4.22 4.05 | steer area +0.02 +0.09 +0.16 +0.24 +0.32 | turned    9   28   52   67   84 | C3    5   21   41   65   88
+  t  35.42  no scan match here
+  t  47.17 col2 -0.04 heading -17.3 | wheel 6.27 5.02 3.91 4.51 4.42 5.34 | steer area +0.03 +0.11 +0.19 +0.28 +0.36 | turned   13   39   59   80   92 | C3    7   27   50   76   95
+  t  59.05  no scan match here
+  median of 2 fast passes: col2 -0.12 heading -17.6 | wheel 6.05 5.22 4.03 4.35 4.32 4.70 | steer area +0.03 +0.10 +0.18 +0.26 +0.34 | turned   11   34   55   74   88 | C3    6   24   45   71   91 | turned / C3 at 1 s 0.96
+R21off_2336
+  t  14.92 col2 -0.26 heading -17.8 | wheel 4.33 4.78 4.53 4.07 3.90 3.80 | steer area +0.01 +0.05 +0.13 +0.19 +0.26 | turned    3   13   39   56   74 | C3    2   12   35   52   73
+  t  38.68  no scan match here
+  t  63.05  no scan match here
+  median of 0 fast passes: col2 +nan heading +nan | wheel nan nan nan nan nan nan | steer area +nan +nan +nan +nan +nan | turned  nan  nan  nan  nan  nan | C3  nan  nan  nan  nan  nan | turned / C3 at 1 s nan
+R19s_0022
+  t  10.24 col2 -0.20 heading -18.3 | wheel 5.47 5.30 4.59 4.62 4.52 4.50 | steer area +0.04 +0.07 +0.15 +0.23 +0.31 | turned   12   23   37   63   82 | C3    8   15   40   61   85
+  t  53.71 col2 -0.22 heading -11.6 | wheel 6.08 5.82 4.38 3.91 3.97 4.19 | steer area +0.03 +0.08 +0.11 +0.19 +0.28 | turned   10   29   35   43   70 | C3    7   19   27   48   76
+  median of 2 fast passes: col2 -0.21 heading -15.0 | wheel 5.78 5.56 4.48 4.26 4.25 4.34 | steer area +0.03 +0.08 +0.13 +0.21 +0.30 | turned   11   26   36   53   76 | C3    7   17   33   55   81 | turned / C3 at 1 s 0.94

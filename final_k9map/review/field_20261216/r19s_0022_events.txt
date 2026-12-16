@@ -1,0 +1,12 @@
+R19s_cson_limit8_a4_d7_cpu_20261217_002233: 62.4 s, scans 2498 (40.0 Hz), odom 23 Hz
+  segment 1:    7.99 -   26.46 s (18.5 s), ended by: Autonomous drive stopped by s
+  segment 2:   41.12 -   56.99 s (15.9 s), ended by: Scan rejected: LaserScan contains a return below range_min; 
+    24.16  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 1)
+    24.59  Close-range stop engaged: v_prev=1.88 m/s steer=0.427 rad beams=314
+    25.18  Scan repaired: 12 rays below range_min replaced by neighbours (repaired scans so far 33)
+    26.21  Scan repaired: 9 rays below range_min replaced by neighbours (repaired scans so far 74)
+    55.09  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 84)
+    55.36  Close-range stop engaged: v_prev=1.94 m/s steer=0.228 rad beams=400
+    56.11  Scan repaired: 40 rays below range_min replaced by neighbours (repaired scans so far 125)
+    56.99  Scan rejected: LaserScan contains a return below range_min; drive disarmed, press l again after resolving the error
+LAST 41.12 56.99

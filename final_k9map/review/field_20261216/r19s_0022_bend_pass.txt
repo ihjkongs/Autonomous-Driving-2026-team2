@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/jiwon/projects/Autonomous-Driving-final-k9map/final_k9map/review/field_20261216/scripts/bend_pass.py", line 19, in <module>
+    P = np.array(P); print('%s: passes %d | smallest clearance per pass cm: %s' % (name, len(P), ' '.join('%.1f' % x for x in P[:, 4])))
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
