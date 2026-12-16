@@ -312,3 +312,11 @@
 - **5단계(08:54:35):** `MANIFEST_OK`. 사본 명령이 W014와 같은 `KeyError` → `res_all.json`만 빼고 다시 실행(보고에 적음). 사본 380KB
 - 판정 시드 안 씀. 보고: `reports/W014b.md`. 다음 W013(선행 조건 확인)
 
+## 2026-12-16 09:06– — W011e 실행 중(커밋 `3339450`, 사다리 도구 `ladder_level_e.sh` `b5cc529`, 실행 폴더 `~/projects/final_k9map_runs/W011e`)
+
+- 08:56 감시 시작, 09:06 pull에서 W011e 지시서(승인, `ccf74b9`)를 받았다. W013은 W011e 보고를 기다린다(`a939ad6`).
+- **0단계(09:06:23):** 조건 모두 충족(`COMMIT_OK`, `TOOLS_SAME`, `ladder_level_e.sh` `5e387f70…8d65`·`ladder_level.sh` `8373b0ec…22a8`·`S_r3.ts` `51700f79…8e2` 일치, `W011d.md`·`W014b.md` 있음, W011–W011d `NOT_RUNNING`, 입력 18폴더 있음, 09:06 < 10:00, GPU 계산 프로세스 0)
+- **1–2단계(09:06:33–09:06:40):** stage `[OK]`, overlay 21. `env_check.txt`는 W011d와 경로만 다름. `W011E_LADDER` 4단계, `REF B PREV B None 10.35 … history 3`, `EXTRA0 18 dirs … 1080`, `OPP_SPEC_CHECK … pp 0.417 pp_v>=4.5 0.141 … wait 0.307`, `OUTF` = `W011e_files`
+- **3단계:** 사다리 09:06:45 시작(PID 474243). 첫 줄 `… stop_after 1000 … seed0 301800000 tm_share 0.7 tm_w 1.0 opp_spec {"p_wait": 0.3, "v": [2.5, 5.5]} init0 …/W011d/…/S_r3.ts extra0 [18개]`
+- STATE 저장공간 합계 정정: 10.5GB → 10.7GB(`du -s` 10717MB, 08:56)
+
