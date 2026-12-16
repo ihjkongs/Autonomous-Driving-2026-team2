@@ -333,9 +333,12 @@
 - **학습·판정(09:57:24–11:11:48):** SAC rc 0. 후보 4개 내보냄(`S_r59`와 `S_r60`은 같은 가중치). dev2 벽 0 → `SPICK S_r60`. 판정 시드로 R1 판정: 단독 `JUDGE_PASS` 9.95초, 2대 15/40 벽 2 → `STAGE_FAIL`, `R1_END DEPLOY B keep`. 단계 결과 push 11:12(`830b75f`)
 - **4단계(11:12:29):** `MANIFEST_OK`, 658MB, 사본 184KB. 중단 기준 해당 없음. 보고: `reports/W013.md`(11:13)
 
-## 2026-12-16 10:57– — W015 실행 중(커밋 `2162a5d`, 실행 폴더 `~/projects/final_k9map_runs/W015`)
+## 2026-12-16 10:57–11:14 — W015(커밋 `2162a5d`, 실행 폴더 `~/projects/final_k9map_runs/W015`)
 
 - **0단계(10:57:48):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, 호스트 `[OK]`). `W013_RUNNING` → `WK=2`. pull에서 바뀐 도구는 새 파일 2개뿐이고 `w013_sac.sh`·`ladder.py`는 그대로다
 - **1–2단계(10:57:5x–10:58:32):** stage `[OK]`, overlay 24. 모델 SHA256 3개, `env_check.txt`, `jobs.txt` 모두 기대와 같음. 작동 확인 `done 2 runs 20.3 s errors 0`
 - **3단계:** 10:58:44 시작(PID 499701, 워커 2, `c1` → `c2` → `c4` → `c3`)
 - **`c1`(10:58:44–11:00:07):** 36회, 오류 0. B는 R16a·R16b에서 상한 2.0–5.0 모두 완주 0/3 → `REAL_PICK_NOCODE none`, `PLANT_CHECK` 4줄 `consistent`. `W015_files/early_c1/` 11:00 push(`dd7a282`)
+- **`c2`·`c4`·`c3`(11:00:07–11:14:16):** 오류 0, 합계 198회. 워커 2를 끝까지 씀
+- **4단계(11:14:25):** `REAL_PICK_NOCODE X9@L2.0@none(25.00; 24.78/25.00)`, `REAL_PICK_SC none`, `QUALIFIED 1 of 31`. `MANIFEST_OK`, 540MB, 사본 356KB. 전체 결과 push 11:15(`1007580`)
+- 중단 기준 해당 없음. 판정 시드 안 씀. 보고: `reports/W015.md`(11:15)
