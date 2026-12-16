@@ -28,7 +28,7 @@ def load(bagdir):
     return out
 
 if __name__ == '__main__':
-    for name, b in (('c3', '/home/jiwon/projects/ㅍ'), ('c5', '/home/jiwon/projects/drive_final_B_cson_limit5_a4_d7_cpu_20261216_101442')):
+    for name, b in (('c3', '/home/jiwon/projects/drive_final_B_cson_limit3_a4_d7_cpu_20261216_101101'), ('c5', '/home/jiwon/projects/drive_final_B_cson_limit5_a4_d7_cpu_20261216_101442')):
         d = load(b)
         pickle.dump(d, open('/tmp/claude-1000/s/723778740543/scratchpad/field/%s.pkl' % name, 'wb'))
         print(name, {k: (v.shape if hasattr(v, 'shape') else len(v) if isinstance(v, list) else v) for k, v in d.items()})

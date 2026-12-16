@@ -1,0 +1,83 @@
+diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 11:00:17.000000000 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 11:05:36.786073619 +0900
+@@ -15,7 +15,7 @@
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
+-REAL_CAR = dict(bumper=0.22)
++REAL_CAR = dict(bumper=0.22, start_straight_v=1.0)   # start_straight_v: straight box at a standing start (field 12/16 restart lock)
+ 
+ 
+ def load_rule():
+diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 11:00:17.000000000 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 11:05:36.786073619 +0900
+@@ -53,7 +53,7 @@
+     if a.default not in rel['models']: raise SystemExit('[STOP] default not registered: ' + a.default)
+     rel['default_model'] = a.default
+ if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
+-rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
++rel['closestop'] = dict(bumper=0.22, start_straight_v=1.0, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and start_straight_v overridden (deploy/closestop_assist.REAL_CAR)')
+ rel['files'] = {c: digest(ROOT / c) for c in CODE}
+ RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
+ (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
+diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 11:00:17.000000000 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 11:05:36.786073619 +0900
+@@ -55,6 +55,13 @@
+     turn = [step(C, wall, .45, 1.0) for _ in range(4)]
+     out['wall_0.48m_steer_0.45'] = turn
+     if any(turn): raise ValueError('close-stop self-test: wall outside the steering arc stopped the car')
++    side = np.full(1080, 8., np.float32); ms = (ang > .15) & (ang < 2.9); side[ms] = np.minimum(8., .57 / np.sin(ang[ms]))   # wall 0.57 m left
++    D = CloseStopAssist(lambda: 0.0); stand = [step(D, side, .36, 0.0) for _ in range(5)]
++    out['standing_start_wall_0.57m_left_steer_0.36'] = stand
++    if any(stand): raise ValueError('close-stop self-test: standing start blocked by a side wall (start_straight_v)')
++    E = CloseStopAssist(lambda: 0.0); stand_car = [step(E, car, .36, 0.0) for _ in range(4)]
++    out['standing_start_car_0.40m_ahead_steer_0.36'] = stand_car
++    if stand_car != [False, False, True, True]: raise ValueError('close-stop self-test: standing start did not stop for a car ahead: %s' % stand_car)
+     out['params'] = A.params
+     return out
+ 
+diff -ruN a/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py b/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py
+--- a/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 11:00:17.000000000 +0900
++++ b/final_k9map/overlay/files/src/f1tenth/mzK_closestop.py	2026-12-16 11:05:36.786073619 +0900
+@@ -10,6 +10,10 @@
+            axle, xr m behind the LiDAR; straight when kappa_gain 0) is within BUMPER + GAP and whose distance from the arc <= HALF_W
+   hit    = at least MIN_BEAMS beams in the box (range > 0.02 m)
+   engage = hit on FRAMES consecutive frames AND speed <= VMAX
++  standing start (START_STRAIGHT_V > 0, 2026-12-16 field fix): until the speed command first reaches START_STRAIGHT_V after the
++           rule is (re)created (the node recreates it on every l / s), the box is straight ahead (steering ignored). At a standstill
++           the policy can output a hard turn (B: 0.36 rad on a straight, field 12/16 cap 2) and the bent box then held a side wall
++           0.57 m away for ever (no motion -> no release). Default 0 = off (sim unchanged).
+   while engaged: output stop (command 0); release after RELEASE consecutive frames without a hit.
+ Defaults (2026-12-16 00:05 KST, laptop bag replay tools/closestop_bag_replay.py, review/closestop_replay_20261216.md; no driving sim):
+   straight box 0.8 m / 0.20 / 5 beams (PLAN draft) and straight 0.5 m / 0.15 / 8 beams both stopped the K9 car in Q-track corners
+@@ -25,7 +29,7 @@
+ import numpy as np
+ 
+ DEFAULT = dict(gap=0.5, half_w=0.15, bumper=0.13, min_beams=8, frames=3, release=8, vmax=2.0, fov_deg=60., kappa_gain=1., xr=0.32,
+-               wheelbase=0.33, steer_avg=4)
++               wheelbase=0.33, steer_avg=4, start_straight_v=0.)
+ ANG = np.linspace(-2.35, 2.35, 1080)
+ _COS = np.cos(ANG); _SIN = np.sin(ANG)
+ 
+@@ -33,7 +37,7 @@
+ class CloseStop:
+     def __init__(self, **over):
+         self.p = dict(DEFAULT, **over); self.run = 0; self.clear = 0; self.active = False; self.n_engage = 0; self.n_frames = 0
+-        self.fov = np.abs(ANG) <= math.radians(self.p['fov_deg']); self.sh = []
++        self.fov = np.abs(ANG) <= math.radians(self.p['fov_deg']); self.sh = []; self.rolled = False
+ 
+     def box(self, scan, steer=0.):
+         """beams inside the stop box. kappa_gain 0: straight box ahead. kappa_gain > 0: the box bends along the arc of the (averaged)
+@@ -53,7 +57,8 @@
+ 
+     def update(self, scan, v_prev, steer=0.):
+         p = self.p; self.sh.append(float(steer)); del self.sh[:-int(p['steer_avg'])]
+-        hit = self.hits(scan, float(np.mean(self.sh))) >= p['min_beams']
++        if v_prev >= p['start_straight_v']: self.rolled = True
++        hit = self.hits(scan, float(np.mean(self.sh)) if self.rolled else 0.) >= p['min_beams']
+         self.run = self.run + 1 if hit else 0
+         if self.active:
+             self.clear = 0 if hit else self.clear + 1

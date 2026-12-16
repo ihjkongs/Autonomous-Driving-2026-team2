@@ -107,8 +107,68 @@ def response(d):
     return out
 
 
+def parse_core(b):
+    """vesc_msgs/VescStateStamped: 13 float64 (temp_fet, temp_motor, current_motor, current_input, avg_id, avg_iq, duty, speed ERPM,
+    voltage_input, charge/energy x4) then int32 displacement, distance_traveled, fault_code."""
+    o = 4 + 8; n = struct.unpack_from('<I', b, o)[0]; o += 4 + n; o = 4 + ((o - 4 + 7) & ~7)
+    v = struct.unpack_from('<13d', b, o); fault = struct.unpack_from('<3i', b, o + 13 * 8)[2]
+    return v[2], v[6], v[7], v[8], fault
+
+
+def restart(d, path, window=8.0):
+    """Each 'Autonomous drive enabled by l': what happened in the next `window` s (or until the next stop): control messages,
+    close-stop / assist, model and limited speed commands, motor ERPM command, wheel speed, VESC voltage / fault, and the close-stop
+    box (mzK_closestop.CloseStop, bumper 0.22, node defaults) on the newest scans with the model steering."""
+    import importlib.util
+    db = d['db']; c = GB.connect(db); T = lambda rr: np.array([r[0] for r in rr], float) * 1e-9
+    ctl = [(r[0] * 1e-9, FB.cdr_string(bytes(r[1]), 4)[0]) for r in GB.rows(c, '/agent/control')]
+    M = GB.rows(c, '/commands/motor/speed'); mt = T(M); mv = np.array([struct.unpack_from('<d', bytes(x), 4)[0] for _, x in M]) if M else np.zeros(0)
+    C = GB.rows(c, '/sensors/core'); ct = T(C); core = np.array([parse_core(bytes(x)) for _, x in C]) if C else np.zeros((0, 5))
+    P = GB.rows(c, '/agent/prediction'); pt = T(P); pv = np.array([FB.parse_drive(bytes(x)) for _, x in P]).reshape(-1, 2)
+    rule = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'overlay/files/src/f1tenth/mzK_closestop.py')
+    spec = importlib.util.spec_from_file_location('mzK_closestop_fcc', rule); CS = importlib.util.module_from_spec(spec); spec.loader.exec_module(CS)
+    t0 = d['scan_t'][0]; logs = d['log']
+    starts = [t for t, lv, n, m in logs if 'enabled by l' in m]; stops = [t for t, lv, n, m in logs if 'stopped by s' in m or 'heartbeat lost' in m]
+    out = []
+    for ts in starts:
+        te = min([s for s in stops if s > ts] + [ts + window, d['scan_t'][-1]])
+        w = lambda t: (t >= ts) & (t <= te)
+        dw = w(d['drive_t']); ow = w(d['odom_t']); cw = w(ct) if len(ct) else np.zeros(0, bool); mw = w(mt) if len(mt) else np.zeros(0, bool)
+        moved = np.flatnonzero(dw & (d['drive'][:, 1] > 0.3))
+        sw = np.flatnonzero(w(d['scan_t'])); box = []
+        if len(sw):
+            g = CS.CloseStop(bumper=0.22)
+            for i in sw:
+                obs = GB.to_obs(d['amin'], d['inc'], d['scan'][i].astype(np.float64))
+                st = float(np.interp(d['scan_t'][i], d['drive_t'], d['drive'][:, 0])) if len(d['drive_t']) else 0.
+                box.append(g.hits(obs, st))
+            obs0 = GB.to_obs(d['amin'], d['inc'], d['scan'][sw[0]].astype(np.float64)); ang = np.linspace(-2.35, 2.35, 1080)
+            front = obs0[np.abs(ang) <= np.radians(30)]
+            front_gap = float(np.min(front * np.cos(ang[np.abs(ang) <= np.radians(30)])) - 0.22)
+        else:
+            front_gap = None
+        pw = w(pt)
+        r = dict(t=round(ts - t0, 2), until=round(te - t0, 2),
+                 control={k: sum(1 for t, m in ctl if ts - 1 <= t <= te and m == k) for k in ('start', 'stop', 'heartbeat')},
+                 logs=[('%.2f' % (t - t0), m[:150]) for t, lv, n, m in logs if ts - 0.5 <= t <= te and 'scan=' not in m],
+                 assist=[('%.2f' % (t - t0), m) for t, m in d['assist'] if ts - 0.5 <= t <= te],
+                 model_speed_max=round(float(pv[pw, 1].max()), 2) if pw.any() else None,
+                 drive_speed_max=round(float(d['drive'][dw, 1].max()), 2) if dw.any() else None,
+                 first_drive_gt_0p3_s=round(float(d['drive_t'][moved[0]] - ts), 2) if len(moved) else None,
+                 motor_erpm_max=round(float(mv[mw].max()), 0) if mw.any() else None,
+                 wheel_v_max=round(float(np.abs(d['odom_v'][ow]).max()), 2) if ow.any() else None,
+                 vesc_voltage_min=round(float(core[cw, 3].min()), 2) if cw.any() else None,
+                 vesc_current_max=round(float(np.abs(core[cw, 0]).max()), 2) if cw.any() else None,
+                 vesc_faults=sorted({int(x) for x in core[cw, 4]}) if cw.any() else None,
+                 closestop_box_hits_first5=box[:5], closestop_frames_ge8=int(sum(h >= 8 for h in box)), scans=len(box),
+                 front_gap_m_at_start=round(front_gap, 2) if front_gap is not None else None)
+        out.append(r)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('bag'); ap.add_argument('--json'); ap.add_argument('--no-icp', action='store_true')
+    ap.add_argument('--restart', action='store_true', help='also analyse every l-start (close-stop, commands, motor, VESC)')
     a = ap.parse_args()
     d = load(a.bag); t0 = d['scan_t'][0]
     ev, cs = contacts(d)
@@ -128,6 +188,16 @@ def main():
             print('  %s %s' % (k, v))
     for t, m in res['log']: print('  log %s %s' % (t, m))
     for t, m in res['assist'][:20]: print('  assist %s %s' % (t, m))
+    if a.restart:
+        res['restart'] = restart(d, a.bag)
+        print('l-starts: %d' % len(res['restart']))
+        for r in res['restart']:
+            print('  start t %.2f (to %.2f) control %s | model v max %s, drive v max %s, first drive>0.3 after %s s, motor ERPM max %s, wheel max %s'
+                  % (r['t'], r['until'], r['control'], r['model_speed_max'], r['drive_speed_max'], r['first_drive_gt_0p3_s'], r['motor_erpm_max'], r['wheel_v_max']))
+            print('    VESC V min %s, |I| max %s, faults %s | close-stop box hits first5 %s, frames>=8 %d/%d, front gap at start %s m'
+                  % (r['vesc_voltage_min'], r['vesc_current_max'], r['vesc_faults'], r['closestop_box_hits_first5'], r['closestop_frames_ge8'], r['scans'], r['front_gap_m_at_start']))
+            for t, m in r['logs']: print('    log %s %s' % (t, m))
+            for t, m in r['assist']: print('    assist %s %s' % (t, m))
     if a.json:
         json.dump(res, open(a.json, 'w'), indent=1, ensure_ascii=False); print('[OK]', a.json)
 

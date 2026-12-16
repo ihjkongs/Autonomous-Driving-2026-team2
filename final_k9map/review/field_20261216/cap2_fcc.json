@@ -1,0 +1,948 @@
+{
+ "bag": "/home/jiwon/projects/drive_final_B_cson_limit2_a4_d7_cpu_20261216_104805/drive_final_B_cson_limit2_a4_d7_cpu_20261216_104805_0.db3",
+ "seconds": 186.6,
+ "wheel_v_max": 1.96,
+ "cmd_v_max": 2.0,
+ "contacts": [],
+ "clearance": {
+  "p1_cm": 17.8,
+  "frames_lt3cm": 0
+ },
+ "log": [
+  [
+   "30.71",
+   "Autonomous drive enabled by l"
+  ],
+  [
+   "30.74",
+   "scan=1 rays=1081 frame=laser steer=0.107 rad speed=3.678 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.107 assist=idle"
+  ],
+  [
+   "31.76",
+   "scan=42 rays=1081 frame=laser steer=0.126 rad speed=3.929 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.126 assist=idle"
+  ],
+  [
+   "32.77",
+   "scan=82 rays=1081 frame=laser steer=0.269 rad speed=3.067 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.269 assist=idle"
+  ],
+  [
+   "33.77",
+   "scan=122 rays=1081 frame=laser steer=0.246 rad speed=6.046 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.246 assist=idle"
+  ],
+  [
+   "34.79",
+   "scan=163 rays=1081 frame=laser steer=0.020 rad speed=6.110 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.020 assist=idle"
+  ],
+  [
+   "35.80",
+   "scan=203 rays=1081 frame=laser steer=-0.033 rad speed=3.966 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.033 assist=idle"
+  ],
+  [
+   "36.80",
+   "scan=243 rays=1081 frame=laser steer=-0.063 rad speed=5.602 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.063 assist=idle"
+  ],
+  [
+   "37.82",
+   "scan=284 rays=1081 frame=laser steer=0.016 rad speed=5.733 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.016 assist=idle"
+  ],
+  [
+   "38.83",
+   "scan=324 rays=1081 frame=laser steer=0.063 rad speed=6.146 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.063 assist=idle"
+  ],
+  [
+   "39.83",
+   "scan=364 rays=1081 frame=laser steer=0.087 rad speed=5.690 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.087 assist=idle"
+  ],
+  [
+   "40.85",
+   "scan=405 rays=1081 frame=laser steer=0.064 rad speed=2.571 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.064 assist=idle"
+  ],
+  [
+   "41.86",
+   "scan=445 rays=1081 frame=laser steer=0.390 rad speed=1.281 m/s target_speed=1.281 command_speed=1.281 m/s dry_run=False command_steer=0.390 assist=idle"
+  ],
+  [
+   "42.86",
+   "scan=485 rays=1081 frame=laser steer=0.159 rad speed=3.671 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.159 assist=idle"
+  ],
+  [
+   "43.88",
+   "scan=526 rays=1081 frame=laser steer=-0.465 rad speed=2.125 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.465 assist=idle"
+  ],
+  [
+   "44.89",
+   "scan=566 rays=1081 frame=laser steer=0.235 rad speed=2.530 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.235 assist=idle"
+  ],
+  [
+   "45.89",
+   "scan=606 rays=1081 frame=laser steer=0.352 rad speed=3.438 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.352 assist=idle"
+  ],
+  [
+   "46.92",
+   "scan=646 rays=1081 frame=laser steer=0.012 rad speed=5.751 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.012 assist=idle"
+  ],
+  [
+   "47.94",
+   "scan=687 rays=1081 frame=laser steer=0.052 rad speed=6.004 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.052 assist=idle"
+  ],
+  [
+   "48.97",
+   "scan=728 rays=1081 frame=laser steer=0.042 rad speed=6.120 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.042 assist=idle"
+  ],
+  [
+   "50.00",
+   "scan=769 rays=1081 frame=laser steer=0.056 rad speed=6.055 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.056 assist=idle"
+  ],
+  [
+   "51.01",
+   "scan=810 rays=1081 frame=laser steer=0.102 rad speed=6.008 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.102 assist=idle"
+  ],
+  [
+   "52.02",
+   "scan=850 rays=1081 frame=laser steer=0.011 rad speed=5.771 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.011 assist=idle"
+  ],
+  [
+   "53.02",
+   "scan=890 rays=1081 frame=laser steer=0.042 rad speed=4.279 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.042 assist=idle"
+  ],
+  [
+   "54.03",
+   "scan=930 rays=1081 frame=laser steer=0.114 rad speed=6.202 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.114 assist=idle"
+  ],
+  [
+   "55.03",
+   "scan=970 rays=1081 frame=laser steer=0.210 rad speed=4.530 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.210 assist=idle"
+  ],
+  [
+   "56.06",
+   "scan=1011 rays=1081 frame=laser steer=0.053 rad speed=3.125 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.053 assist=idle"
+  ],
+  [
+   "57.05",
+   "scan=1051 rays=1081 frame=laser steer=0.236 rad speed=4.006 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.236 assist=idle"
+  ],
+  [
+   "58.08",
+   "scan=1092 rays=1081 frame=laser steer=0.083 rad speed=5.795 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.083 assist=idle"
+  ],
+  [
+   "59.11",
+   "scan=1133 rays=1081 frame=laser steer=-0.014 rad speed=5.102 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.014 assist=idle"
+  ],
+  [
+   "60.11",
+   "scan=1173 rays=1081 frame=laser steer=-0.056 rad speed=6.404 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.056 assist=idle"
+  ],
+  [
+   "61.11",
+   "scan=1213 rays=1081 frame=laser steer=0.098 rad speed=6.505 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.098 assist=idle"
+  ],
+  [
+   "62.14",
+   "scan=1254 rays=1081 frame=laser steer=0.029 rad speed=5.632 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.029 assist=idle"
+  ],
+  [
+   "63.16",
+   "scan=1295 rays=1081 frame=laser steer=0.204 rad speed=6.088 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.204 assist=idle"
+  ],
+  [
+   "64.17",
+   "scan=1335 rays=1081 frame=laser steer=0.086 rad speed=2.930 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.086 assist=idle"
+  ],
+  [
+   "65.19",
+   "scan=1376 rays=1081 frame=laser steer=0.217 rad speed=1.920 m/s target_speed=1.920 command_speed=1.920 m/s dry_run=False command_steer=0.217 assist=idle"
+  ],
+  [
+   "66.19",
+   "scan=1416 rays=1081 frame=laser steer=0.352 rad speed=3.142 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.352 assist=idle"
+  ],
+  [
+   "67.20",
+   "scan=1456 rays=1081 frame=laser steer=-0.461 rad speed=2.172 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.461 assist=idle"
+  ],
+  [
+   "68.22",
+   "scan=1497 rays=1081 frame=laser steer=0.190 rad speed=2.446 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.190 assist=idle"
+  ],
+  [
+   "69.22",
+   "scan=1537 rays=1081 frame=laser steer=0.385 rad speed=2.833 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.385 assist=idle"
+  ],
+  [
+   "70.23",
+   "scan=1577 rays=1081 frame=laser steer=0.032 rad speed=5.713 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.032 assist=idle"
+  ],
+  [
+   "71.25",
+   "scan=1618 rays=1081 frame=laser steer=0.025 rad speed=5.919 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.025 assist=idle"
+  ],
+  [
+   "72.25",
+   "scan=1658 rays=1081 frame=laser steer=0.070 rad speed=5.914 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.070 assist=idle"
+  ],
+  [
+   "73.29",
+   "scan=1699 rays=1081 frame=laser steer=0.054 rad speed=6.008 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.054 assist=idle"
+  ],
+  [
+   "74.28",
+   "scan=1739 rays=1081 frame=laser steer=0.086 rad speed=6.143 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.086 assist=idle"
+  ],
+  [
+   "75.31",
+   "scan=1780 rays=1081 frame=laser steer=0.008 rad speed=5.748 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.008 assist=idle"
+  ],
+  [
+   "76.31",
+   "scan=1820 rays=1081 frame=laser steer=0.102 rad speed=6.052 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.102 assist=idle"
+  ],
+  [
+   "77.31",
+   "scan=1860 rays=1081 frame=laser steer=0.105 rad speed=5.299 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.105 assist=idle"
+  ],
+  [
+   "78.34",
+   "scan=1901 rays=1081 frame=laser steer=0.167 rad speed=4.228 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.167 assist=idle"
+  ],
+  [
+   "79.36",
+   "scan=1942 rays=1081 frame=laser steer=0.043 rad speed=3.168 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.043 assist=idle"
+  ],
+  [
+   "80.37",
+   "scan=1982 rays=1081 frame=laser steer=0.219 rad speed=4.229 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.219 assist=idle"
+  ],
+  [
+   "81.39",
+   "scan=2023 rays=1081 frame=laser steer=0.064 rad speed=6.188 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.064 assist=idle"
+  ],
+  [
+   "82.39",
+   "scan=2063 rays=1081 frame=laser steer=0.033 rad speed=5.737 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.033 assist=idle"
+  ],
+  [
+   "83.40",
+   "scan=2103 rays=1081 frame=laser steer=0.008 rad speed=6.109 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.008 assist=idle"
+  ],
+  [
+   "84.40",
+   "scan=2143 rays=1081 frame=laser steer=0.006 rad speed=6.336 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.006 assist=idle"
+  ],
+  [
+   "85.42",
+   "scan=2184 rays=1081 frame=laser steer=0.026 rad speed=5.534 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.026 assist=idle"
+  ],
+  [
+   "86.43",
+   "scan=2224 rays=1081 frame=laser steer=0.051 rad speed=5.930 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.051 assist=idle"
+  ],
+  [
+   "87.45",
+   "scan=2265 rays=1081 frame=laser steer=0.067 rad speed=2.824 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.067 assist=idle"
+  ],
+  [
+   "88.45",
+   "scan=2305 rays=1081 frame=laser steer=0.223 rad speed=2.007 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.223 assist=idle"
+  ],
+  [
+   "89.46",
+   "scan=2345 rays=1081 frame=laser steer=0.382 rad speed=3.206 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.382 assist=idle"
+  ],
+  [
+   "90.48",
+   "scan=2386 rays=1081 frame=laser steer=-0.474 rad speed=2.382 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.474 assist=idle"
+  ],
+  [
+   "91.51",
+   "scan=2427 rays=1081 frame=laser steer=0.129 rad speed=2.372 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.129 assist=idle"
+  ],
+  [
+   "92.54",
+   "scan=2468 rays=1081 frame=laser steer=0.308 rad speed=2.733 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.308 assist=idle"
+  ],
+  [
+   "93.56",
+   "scan=2509 rays=1081 frame=laser steer=0.027 rad speed=5.771 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.027 assist=idle"
+  ],
+  [
+   "94.57",
+   "scan=2549 rays=1081 frame=laser steer=0.031 rad speed=5.957 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.031 assist=idle"
+  ],
+  [
+   "95.59",
+   "scan=2590 rays=1081 frame=laser steer=0.034 rad speed=6.083 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.034 assist=idle"
+  ],
+  [
+   "96.62",
+   "scan=2631 rays=1081 frame=laser steer=0.057 rad speed=6.091 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.057 assist=idle"
+  ],
+  [
+   "97.62",
+   "scan=2671 rays=1081 frame=laser steer=0.105 rad speed=6.093 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.105 assist=idle"
+  ],
+  [
+   "98.65",
+   "scan=2712 rays=1081 frame=laser steer=0.041 rad speed=5.698 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.041 assist=idle"
+  ],
+  [
+   "99.65",
+   "scan=2752 rays=1081 frame=laser steer=0.042 rad speed=4.169 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.042 assist=idle"
+  ],
+  [
+   "100.68",
+   "scan=2793 rays=1081 frame=laser steer=0.221 rad speed=6.079 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.221 assist=idle"
+  ],
+  [
+   "101.69",
+   "scan=2833 rays=1081 frame=laser steer=0.217 rad speed=4.778 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.217 assist=idle"
+  ],
+  [
+   "102.68",
+   "scan=2873 rays=1081 frame=laser steer=0.090 rad speed=3.411 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.090 assist=idle"
+  ],
+  [
+   "103.71",
+   "scan=2914 rays=1081 frame=laser steer=0.232 rad speed=4.138 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.232 assist=idle"
+  ],
+  [
+   "104.71",
+   "scan=2954 rays=1081 frame=laser steer=0.058 rad speed=6.096 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.058 assist=idle"
+  ],
+  [
+   "105.74",
+   "scan=2995 rays=1081 frame=laser steer=-0.010 rad speed=4.717 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.010 assist=idle"
+  ],
+  [
+   "106.74",
+   "scan=3035 rays=1081 frame=laser steer=-0.043 rad speed=6.111 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.043 assist=idle"
+  ],
+  [
+   "107.74",
+   "scan=3075 rays=1081 frame=laser steer=0.016 rad speed=5.897 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.016 assist=idle"
+  ],
+  [
+   "108.74",
+   "scan=3115 rays=1081 frame=laser steer=0.048 rad speed=5.903 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.048 assist=idle"
+  ],
+  [
+   "109.77",
+   "scan=3156 rays=1081 frame=laser steer=0.014 rad speed=5.745 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.014 assist=idle"
+  ],
+  [
+   "110.77",
+   "scan=3196 rays=1081 frame=laser steer=0.099 rad speed=2.713 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.099 assist=idle"
+  ],
+  [
+   "111.80",
+   "scan=3237 rays=1081 frame=laser steer=0.425 rad speed=1.330 m/s target_speed=1.330 command_speed=1.330 m/s dry_run=False command_steer=0.425 assist=idle"
+  ],
+  [
+   "112.82",
+   "scan=3278 rays=1081 frame=laser steer=0.167 rad speed=3.799 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.167 assist=idle"
+  ],
+  [
+   "113.82",
+   "scan=3318 rays=1081 frame=laser steer=-0.461 rad speed=2.839 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.461 assist=idle"
+  ],
+  [
+   "114.83",
+   "scan=3358 rays=1081 frame=laser steer=0.308 rad speed=2.149 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.308 assist=idle"
+  ],
+  [
+   "115.83",
+   "scan=3398 rays=1081 frame=laser steer=0.193 rad speed=3.811 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.193 assist=idle"
+  ],
+  [
+   "116.85",
+   "scan=3439 rays=1081 frame=laser steer=0.010 rad speed=5.840 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.010 assist=idle"
+  ],
+  [
+   "117.86",
+   "scan=3479 rays=1081 frame=laser steer=0.061 rad speed=6.006 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.061 assist=idle"
+  ],
+  [
+   "118.88",
+   "scan=3520 rays=1081 frame=laser steer=-0.002 rad speed=6.189 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.002 assist=idle"
+  ],
+  [
+   "119.91",
+   "scan=3561 rays=1081 frame=laser steer=0.065 rad speed=6.084 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.065 assist=idle"
+  ],
+  [
+   "120.93",
+   "scan=3602 rays=1081 frame=laser steer=0.031 rad speed=5.842 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.031 assist=idle"
+  ],
+  [
+   "121.94",
+   "scan=3642 rays=1081 frame=laser steer=0.084 rad speed=5.386 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.084 assist=idle"
+  ],
+  [
+   "122.94",
+   "scan=3682 rays=1081 frame=laser steer=0.036 rad speed=5.741 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.036 assist=idle"
+  ],
+  [
+   "123.94",
+   "scan=3722 rays=1081 frame=laser steer=0.199 rad speed=4.521 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.199 assist=idle"
+  ],
+  [
+   "124.97",
+   "scan=3763 rays=1081 frame=laser steer=0.113 rad speed=4.249 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.113 assist=idle"
+  ],
+  [
+   "125.99",
+   "scan=3804 rays=1081 frame=laser steer=0.281 rad speed=3.125 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.281 assist=idle"
+  ],
+  [
+   "126.99",
+   "scan=3844 rays=1081 frame=laser steer=0.270 rad speed=6.523 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.270 assist=idle"
+  ],
+  [
+   "128.00",
+   "scan=3884 rays=1081 frame=laser steer=0.018 rad speed=5.147 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.018 assist=idle"
+  ],
+  [
+   "129.02",
+   "scan=3925 rays=1081 frame=laser steer=-0.048 rad speed=4.970 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.048 assist=idle"
+  ],
+  [
+   "130.03",
+   "scan=3965 rays=1081 frame=laser steer=-0.098 rad speed=5.718 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.098 assist=idle"
+  ],
+  [
+   "131.05",
+   "scan=4006 rays=1081 frame=laser steer=0.065 rad speed=5.842 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.065 assist=idle"
+  ],
+  [
+   "132.08",
+   "scan=4047 rays=1081 frame=laser steer=0.061 rad speed=6.166 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.061 assist=idle"
+  ],
+  [
+   "133.10",
+   "scan=4088 rays=1081 frame=laser steer=0.070 rad speed=4.269 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.070 assist=idle"
+  ],
+  [
+   "134.10",
+   "scan=4128 rays=1081 frame=laser steer=0.152 rad speed=2.481 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.152 assist=idle"
+  ],
+  [
+   "135.11",
+   "scan=4168 rays=1081 frame=laser steer=0.479 rad speed=2.837 m/s target_speed=2.000 command_speed=1.953 m/s dry_run=False command_steer=0.479 assist=idle"
+  ],
+  [
+   "136.13",
+   "scan=4209 rays=1081 frame=laser steer=-0.281 rad speed=2.133 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=-0.281 assist=idle"
+  ],
+  [
+   "137.14",
+   "scan=4249 rays=1081 frame=laser steer=0.139 rad speed=2.964 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.139 assist=idle"
+  ],
+  [
+   "138.16",
+   "scan=4290 rays=1081 frame=laser steer=0.457 rad speed=2.878 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.457 assist=idle"
+  ],
+  [
+   "139.19",
+   "scan=4331 rays=1081 frame=laser steer=0.011 rad speed=5.651 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.011 assist=idle"
+  ],
+  [
+   "140.19",
+   "scan=4371 rays=1081 frame=laser steer=0.049 rad speed=5.857 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.049 assist=idle"
+  ],
+  [
+   "141.22",
+   "scan=4412 rays=1081 frame=laser steer=0.065 rad speed=5.915 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.065 assist=idle"
+  ],
+  [
+   "142.22",
+   "scan=4452 rays=1081 frame=laser steer=0.061 rad speed=6.001 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.061 assist=idle"
+  ],
+  [
+   "143.25",
+   "scan=4493 rays=1081 frame=laser steer=0.086 rad speed=6.114 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.086 assist=idle"
+  ],
+  [
+   "144.27",
+   "scan=4534 rays=1081 frame=laser steer=0.070 rad speed=5.684 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.070 assist=idle"
+  ],
+  [
+   "145.28",
+   "scan=4574 rays=1081 frame=laser steer=0.208 rad speed=5.408 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.208 assist=idle"
+  ],
+  [
+   "146.30",
+   "scan=4615 rays=1081 frame=laser steer=0.116 rad speed=6.134 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.116 assist=idle"
+  ],
+  [
+   "147.30",
+   "scan=4655 rays=1081 frame=laser steer=0.221 rad speed=4.794 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.221 assist=idle"
+  ],
+  [
+   "148.33",
+   "scan=4696 rays=1081 frame=laser steer=0.072 rad speed=3.305 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.072 assist=idle"
+  ],
+  [
+   "149.35",
+   "scan=4737 rays=1081 frame=laser steer=0.215 rad speed=4.008 m/s target_speed=2.000 command_speed=2.000 m/s dry_run=False command_steer=0.215 assist=idle"
+  ],
+  [
+   "149.70",
+   "Autonomous drive stopped by s"
+  ],
+  [
+   "151.11",
+   "Autonomous drive enabled by l"
+  ],
+  [
+   "151.13",
+   "scan=4752 rays=1081 frame=laser steer=0.374 rad speed=6.722 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.374 assist=idle"
+  ],
+  [
+   "151.18",
+   "Close-range stop engaged: v_prev=0.12 m/s steer=0.376 rad beams=25"
+  ],
+  [
+   "151.18",
+   "Left-turn assist: blocked_close"
+  ],
+  [
+   "152.14",
+   "scan=4792 rays=1081 frame=laser steer=0.357 rad speed=6.702 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.357 assist=blocked_clos"
+  ],
+  [
+   "153.16",
+   "scan=4833 rays=1081 frame=laser steer=0.352 rad speed=6.680 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.352 assist=blocked_clos"
+  ],
+  [
+   "154.18",
+   "scan=4874 rays=1081 frame=laser steer=0.350 rad speed=6.664 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.350 assist=blocked_clos"
+  ],
+  [
+   "155.18",
+   "scan=4914 rays=1081 frame=laser steer=0.346 rad speed=6.653 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.346 assist=blocked_clos"
+  ],
+  [
+   "156.21",
+   "scan=4955 rays=1081 frame=laser steer=0.349 rad speed=6.674 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.349 assist=blocked_clos"
+  ],
+  [
+   "157.21",
+   "scan=4995 rays=1081 frame=laser steer=0.345 rad speed=6.655 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.345 assist=blocked_clos"
+  ],
+  [
+   "158.23",
+   "scan=5036 rays=1081 frame=laser steer=0.348 rad speed=6.676 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.348 assist=blocked_clos"
+  ],
+  [
+   "159.24",
+   "scan=5076 rays=1081 frame=laser steer=0.354 rad speed=6.689 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.354 assist=blocked_clos"
+  ],
+  [
+   "160.26",
+   "scan=5117 rays=1081 frame=laser steer=0.351 rad speed=6.686 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "161.29",
+   "scan=5158 rays=1081 frame=laser steer=0.345 rad speed=6.682 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.345 assist=blocked_clos"
+  ],
+  [
+   "162.29",
+   "scan=5198 rays=1081 frame=laser steer=0.352 rad speed=6.683 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.352 assist=blocked_clos"
+  ],
+  [
+   "163.32",
+   "scan=5239 rays=1081 frame=laser steer=0.350 rad speed=6.684 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.350 assist=blocked_clos"
+  ],
+  [
+   "164.32",
+   "scan=5279 rays=1081 frame=laser steer=0.353 rad speed=6.688 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.353 assist=blocked_clos"
+  ],
+  [
+   "165.34",
+   "scan=5320 rays=1081 frame=laser steer=0.359 rad speed=6.710 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.359 assist=blocked_clos"
+  ],
+  [
+   "166.35",
+   "scan=5360 rays=1081 frame=laser steer=0.351 rad speed=6.711 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "167.35",
+   "scan=5400 rays=1081 frame=laser steer=0.351 rad speed=6.685 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "168.37",
+   "scan=5441 rays=1081 frame=laser steer=0.331 rad speed=6.602 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.331 assist=blocked_clos"
+  ],
+  [
+   "169.37",
+   "scan=5481 rays=1081 frame=laser steer=0.344 rad speed=6.684 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.344 assist=blocked_clos"
+  ],
+  [
+   "170.38",
+   "scan=5521 rays=1081 frame=laser steer=0.351 rad speed=6.680 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "171.40",
+   "scan=5562 rays=1081 frame=laser steer=0.349 rad speed=6.677 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.349 assist=blocked_clos"
+  ],
+  [
+   "171.41",
+   "Left-turn assist: idle"
+  ],
+  [
+   "171.42",
+   "Autonomous drive stopped by s"
+  ],
+  [
+   "172.01",
+   "Autonomous drive enabled by l"
+  ],
+  [
+   "172.08",
+   "Close-range stop engaged: v_prev=0.08 m/s steer=0.373 rad beams=26"
+  ],
+  [
+   "172.08",
+   "Left-turn assist: blocked_close"
+  ],
+  [
+   "172.43",
+   "scan=5579 rays=1081 frame=laser steer=0.352 rad speed=6.653 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.352 assist=blocked_clos"
+  ],
+  [
+   "173.43",
+   "scan=5619 rays=1081 frame=laser steer=0.351 rad speed=6.674 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "174.43",
+   "scan=5659 rays=1081 frame=laser steer=0.350 rad speed=6.672 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.350 assist=blocked_clos"
+  ],
+  [
+   "175.46",
+   "scan=5700 rays=1081 frame=laser steer=0.352 rad speed=6.678 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.352 assist=blocked_clos"
+  ],
+  [
+   "176.48",
+   "scan=5741 rays=1081 frame=laser steer=0.352 rad speed=6.678 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.352 assist=blocked_clos"
+  ],
+  [
+   "177.48",
+   "scan=5781 rays=1081 frame=laser steer=0.351 rad speed=6.677 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "178.49",
+   "scan=5821 rays=1081 frame=laser steer=0.348 rad speed=6.671 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.348 assist=blocked_clos"
+  ],
+  [
+   "179.49",
+   "scan=5861 rays=1081 frame=laser steer=0.351 rad speed=6.680 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.351 assist=blocked_clos"
+  ],
+  [
+   "179.50",
+   "Left-turn assist: idle"
+  ],
+  [
+   "179.50",
+   "Autonomous drive stopped by s"
+  ],
+  [
+   "180.11",
+   "Autonomous drive enabled by l"
+  ],
+  [
+   "180.19",
+   "Close-range stop engaged: v_prev=0.08 m/s steer=0.373 rad beams=26"
+  ],
+  [
+   "180.19",
+   "Left-turn assist: blocked_close"
+  ],
+  [
+   "180.51",
+   "scan=5877 rays=1081 frame=laser steer=0.299 rad speed=6.544 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.299 assist=blocked_clos"
+  ],
+  [
+   "181.51",
+   "scan=5917 rays=1081 frame=laser steer=0.345 rad speed=6.683 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.345 assist=blocked_clos"
+  ],
+  [
+   "182.51",
+   "scan=5957 rays=1081 frame=laser steer=0.353 rad speed=6.678 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.353 assist=blocked_clos"
+  ],
+  [
+   "183.55",
+   "scan=5998 rays=1081 frame=laser steer=0.353 rad speed=6.674 m/s target_speed=2.000 command_speed=0.000 m/s dry_run=False command_steer=0.353 assist=blocked_clos"
+  ],
+  [
+   "184.50",
+   "Left-turn assist: idle"
+  ],
+  [
+   "184.51",
+   "Autonomous drive stopped by s"
+  ]
+ ],
+ "assist": [
+  [
+   "151.18",
+   "blocked_close"
+  ],
+  [
+   "171.41",
+   "idle"
+  ],
+  [
+   "172.08",
+   "blocked_close"
+  ],
+  [
+   "179.49",
+   "idle"
+  ],
+  [
+   "180.19",
+   "blocked_close"
+  ],
+  [
+   "184.50",
+   "idle"
+  ]
+ ],
+ "response": {
+  "0.5-1.5": {
+   "n": 115,
+   "ratio": 0.94,
+   "ground_over_wheel": 1.04
+  },
+  "1.5-2.5": {
+   "n": 1315,
+   "ratio": 0.85,
+   "ground_over_wheel": 1.12
+  },
+  "2.5-3.5": {
+   "n": 0,
+   "ratio": null,
+   "ground_over_wheel": null
+  },
+  "3.5-5.0": {
+   "n": 0,
+   "ratio": null,
+   "ground_over_wheel": null
+  },
+  "5.0-8.0": {
+   "n": 0,
+   "ratio": null,
+   "ground_over_wheel": null
+  },
+  "frac_steer_gt_0.45": 0.039
+ },
+ "restart": [
+  {
+   "t": 30.71,
+   "until": 38.71,
+   "control": {
+    "start": 1,
+    "stop": 10,
+    "heartbeat": 80
+   },
+   "logs": [
+    [
+     "30.71",
+     "Autonomous drive enabled by l"
+    ]
+   ],
+   "assist": [],
+   "model_speed_max": 6.56,
+   "drive_speed_max": 2.0,
+   "first_drive_gt_0p3_s": 0.13,
+   "motor_erpm_max": 6700.0,
+   "wheel_v_max": 1.85,
+   "vesc_voltage_min": 16.0,
+   "vesc_current_max": 23.32,
+   "vesc_faults": [
+    0
+   ],
+   "closestop_box_hits_first5": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "closestop_frames_ge8": 0,
+   "scans": 319,
+   "front_gap_m_at_start": 1.11
+  },
+  {
+   "t": 151.11,
+   "until": 159.11,
+   "control": {
+    "start": 3,
+    "stop": 10,
+    "heartbeat": 80
+   },
+   "logs": [
+    [
+     "151.11",
+     "Autonomous drive enabled by l"
+    ],
+    [
+     "151.18",
+     "Close-range stop engaged: v_prev=0.12 m/s steer=0.376 rad beams=25"
+    ],
+    [
+     "151.18",
+     "Left-turn assist: blocked_close"
+    ]
+   ],
+   "assist": [
+    [
+     "151.18",
+     "blocked_close"
+    ]
+   ],
+   "model_speed_max": 6.76,
+   "drive_speed_max": 0.12,
+   "first_drive_gt_0p3_s": null,
+   "motor_erpm_max": 396.0,
+   "wheel_v_max": 0.07,
+   "vesc_voltage_min": 16.0,
+   "vesc_current_max": 0.27,
+   "vesc_faults": [
+    0
+   ],
+   "closestop_box_hits_first5": [
+    0,
+    25,
+    25,
+    23,
+    24
+   ],
+   "closestop_frames_ge8": 314,
+   "scans": 320,
+   "front_gap_m_at_start": 1.37
+  },
+  {
+   "t": 172.01,
+   "until": 179.5,
+   "control": {
+    "start": 3,
+    "stop": 8,
+    "heartbeat": 79
+   },
+   "logs": [
+    [
+     "172.01",
+     "Autonomous drive enabled by l"
+    ],
+    [
+     "172.08",
+     "Close-range stop engaged: v_prev=0.08 m/s steer=0.373 rad beams=26"
+    ],
+    [
+     "172.08",
+     "Left-turn assist: blocked_close"
+    ],
+    [
+     "179.50",
+     "Left-turn assist: idle"
+    ],
+    [
+     "179.50",
+     "Autonomous drive stopped by s"
+    ]
+   ],
+   "assist": [
+    [
+     "172.08",
+     "blocked_close"
+    ],
+    [
+     "179.49",
+     "idle"
+    ]
+   ],
+   "model_speed_max": 6.73,
+   "drive_speed_max": 0.08,
+   "first_drive_gt_0p3_s": null,
+   "motor_erpm_max": 260.0,
+   "wheel_v_max": 0.07,
+   "vesc_voltage_min": 15.8,
+   "vesc_current_max": 0.24,
+   "vesc_faults": [
+    0
+   ],
+   "closestop_box_hits_first5": [
+    0,
+    26,
+    26,
+    26,
+    16
+   ],
+   "closestop_frames_ge8": 293,
+   "scans": 300,
+   "front_gap_m_at_start": 1.37
+  },
+  {
+   "t": 180.11,
+   "until": 184.51,
+   "control": {
+    "start": 3,
+    "stop": 8,
+    "heartbeat": 48
+   },
+   "logs": [
+    [
+     "180.11",
+     "Autonomous drive enabled by l"
+    ],
+    [
+     "180.19",
+     "Close-range stop engaged: v_prev=0.08 m/s steer=0.373 rad beams=26"
+    ],
+    [
+     "180.19",
+     "Left-turn assist: blocked_close"
+    ],
+    [
+     "184.50",
+     "Left-turn assist: idle"
+    ],
+    [
+     "184.51",
+     "Autonomous drive stopped by s"
+    ]
+   ],
+   "assist": [
+    [
+     "180.19",
+     "blocked_close"
+    ],
+    [
+     "184.50",
+     "idle"
+    ]
+   ],
+   "model_speed_max": 6.72,
+   "drive_speed_max": 0.08,
+   "first_drive_gt_0p3_s": null,
+   "motor_erpm_max": 266.0,
+   "wheel_v_max": 0.07,
+   "vesc_voltage_min": 16.0,
+   "vesc_current_max": 0.27,
+   "vesc_faults": [
+    0
+   ],
+   "closestop_box_hits_first5": [
+    0,
+    27,
+    26,
+    26,
+    24
+   ],
+   "closestop_frames_ge8": 169,
+   "scans": 176,
+   "front_gap_m_at_start": 1.38
+  }
+ ]
+}
