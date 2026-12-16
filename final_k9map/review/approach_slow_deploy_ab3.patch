@@ -1,0 +1,235 @@
+diff -ruN a/final_k9map/deploy/agent_closestop.py b/final_k9map/deploy/agent_closestop.py
+--- a/final_k9map/deploy/agent_closestop.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/deploy/agent_closestop.py	2026-12-16 09:34:42.970892126 +0900
+@@ -3,12 +3,14 @@
+ The launch then runs  agent_closestop.sh <installed agent_node console script> --ros-args ...  ; this file drops the console-script
+ path, imports the unchanged f1tenth_stack.agent_node (src/ is not modified), installs CloseStopAssist in the node's left-assist slot
+ after the node is constructed (left_turn_assist must stay false) and runs the unchanged main().
++The assist also runs the approach slow-down (closestop_assist docstring) with the node's speed limiter.
+ """
+ import json
+ import sys
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
++APPROACH_OFF = Path(__file__).resolve().parent / 'APPROACH_OFF'   # field switch: touch + restart = approach slow-down off
+ from closestop_assist import CloseStopAssist  # noqa: E402
+ import f1tenth_stack.agent_node as AN       # noqa: E402
+ 
+@@ -19,9 +21,15 @@
+     _init(self)
+     if self.left_assist is not None:
+         raise RuntimeError('left_turn_assist must be false when the close-range stop is used')
+-    self.left_assist = CloseStopAssist(lambda: self.speed_limiter.speed)
++    off = APPROACH_OFF.exists()
++    self.left_assist = CloseStopAssist(lambda: self.speed_limiter.speed, limiter=self.speed_limiter, approach=not off)
+     self.get_logger().info('Close-range stop enabled (final_k9map L-D): %s rule=%s' % (
+         json.dumps(self.left_assist.params, sort_keys=True), self.left_assist.CS.__file__))
++    if off:
++        self.get_logger().warn('Approach slow-down DISABLED: %s exists (close-range stop only; delete it and restart to enable)' % APPROACH_OFF)
++    else:
++        self.get_logger().info('Approach slow-down enabled (final_k9map W014b): %s rule=%s' % (
++            json.dumps(self.left_assist.approach_params, sort_keys=True), self.left_assist.AP.__file__))
+ 
+ 
+ _report = AN.AgentNode.report_assist_state
+@@ -32,6 +40,10 @@
+     if a is not None and a.state != self.last_assist_state and a.blocked and a.last_event:
+         self.get_logger().warn('Close-range stop engaged: v_prev=%.2f m/s steer=%.3f rad beams=%d' % (
+             a.last_event['v_prev'], a.last_event['steer'], a.last_event['hits']))
++    if a is not None and a.state != self.last_assist_state and a.state == 'slow_car' and a.last_slow:
++        e = a.last_slow; info = (e.get('last') or (None, {}))[1]
++        self.get_logger().warn('Approach slow-down engaged: v_prev=%.2f m/s d=%.2f m cap=%.2f m/s width=%.2f m beams=%s' % (
++            e['v_prev'], e['d'] if e['d'] is not None else -1., e['cap'], info.get('w', -1.), info.get('n')))
+     _report(self)
+ 
+ 
+diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 09:34:42.970892126 +0900
+@@ -9,6 +9,11 @@
+ While .blocked the node resets the speed limiter and commands 0 m/s; on release the limiter ramps up again (max_acceleration).
+ Inputs: obs = the node's 1080-beam scan_to_observation of the newest scan, steer = the model steering, speed for the engage gate =
+ the speed limiter's last command (the node has no odometry), as in the bag replay.
++
++Approach slow-down (applied only after user approval, W014): final_k9map/overlay/files/src/f1tenth/mzK_approach.ApproachSlow, the same
++file the 2-car sim used (mzK_slow.SlowWrap). A car-shaped cluster on the steering arc caps the target speed at
++sqrt(v_floor^2 + 2 a_dec max(0, d - d_stop)) and lowers the speed limiter's state to the cap, as SlowWrap lowers the sim limiter; the
++close-range stop still does the final stop. State 'slow_car' while the cap is below the model speed; 'blocked_close' wins.
+ """
+ import importlib.util
+ from pathlib import Path
+@@ -16,41 +21,69 @@
+ ROOT = Path(__file__).resolve().parents[2]
+ RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
+ REAL_CAR = dict(bumper=0.22)
++APPROACH_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_approach.py'
++APPROACH_REAL_CAR = dict(bumper=0.22, arcs_extra=(0.0,), corr_k=0.06, reach=6.0, wmax=0.6, v_floor=1.0)   # W014b variant ab3 (tools/make_approach_patch.py); DEFAULT v_floor 1.5, a_dec 3.0, d_stop 1.0
+ 
+ 
+-def load_rule():
+-    spec = importlib.util.spec_from_file_location('mzK_closestop_deploy', str(RULE_FILE))
++def _load(path, name):
++    spec = importlib.util.spec_from_file_location(name, str(path))
+     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+     return mod
+ 
+ 
++def load_rule():
++    return _load(RULE_FILE, 'mzK_closestop_deploy')
++
++
++def load_approach():
++    return _load(APPROACH_FILE, 'mzK_approach_deploy')
++
++
+ class CloseStopAssist:
+     steer = 0.
+     speed = 0.
+ 
+-    def __init__(self, speed_source, **over):
++    def __init__(self, speed_source, limiter=None, approach=True, **over):
+         self.CS = load_rule(); self.over = dict(REAL_CAR, **over); self.speed_source = speed_source
+         self.cs = self.CS.CloseStop(**self.over); self.state = 'idle'; self.n_engage = 0; self.last_event = None
++        self.limiter = limiter; self.AP = load_approach() if approach else None; self.ap_over = dict(APPROACH_REAL_CAR)
++        self.ap = self.AP.ApproachSlow(**self.ap_over) if self.AP else None; self.n_slow = 0; self.cap = float('inf'); self.last_slow = None
+ 
+     @property
+     def params(self):
+         return dict(self.cs.p)
+ 
+     @property
++    def approach_params(self):
++        return dict(self.ap.p) if self.ap else None
++
++    @property
+     def blocked(self):
+         return self.state == 'blocked_close'
+ 
+     def reset(self):
+         self.n_engage += self.cs.n_engage
+         self.cs = self.CS.CloseStop(**self.over); self.state = 'idle'
++        if self.ap: self.n_slow += self.ap.n_engage; self.ap = self.AP.ApproachSlow(**self.ap_over); self.cap = float('inf')
+ 
+     def update(self, observation, steer, speed, now):
+         v_prev = float(self.speed_source())
+         was = self.cs.active
+         active = self.cs.update(observation, v_prev, float(steer))
+         if active and not was: self.last_event = dict(t=now, v_prev=v_prev, steer=float(steer), hits=self.cs.hits(observation, float(steer)))
+-        self.state = 'blocked_close' if active else 'idle'
++        slow = False
++        if self.ap:
++            was_ap = self.ap.active
++            self.cap = self.ap.update(observation, v_prev, float(steer), now)
++            if self.ap.active and not was_ap: self.last_slow = dict(t=now, v_prev=v_prev, cap=self.cap, d=self.ap.dlast, last=self.ap.last)
++            if self.cap < speed:
++                slow = True; speed = self.cap
++                if self.limiter is not None and self.limiter.speed > self.cap: self.limiter.speed = self.cap
++        self.state = 'blocked_close' if active else ('slow_car' if slow else 'idle')
+         return steer, speed
+ 
+     def engagements(self):
+         return self.n_engage + self.cs.n_engage
++
++    def slow_engagements(self):
++        return self.n_slow + (self.ap.n_engage if self.ap else 0)
+diff -ruN a/final_k9map/deploy/tools/final_profile.py b/final_k9map/deploy/tools/final_profile.py
+--- a/final_k9map/deploy/tools/final_profile.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/deploy/tools/final_profile.py	2026-12-16 09:34:42.970892126 +0900
+@@ -15,7 +15,7 @@
+                    steering_angle_to_servo_gain=1., steering_angle_to_servo_offset=.512)
+ K9_CONFIGS = ['k9_trial/configs/agent.yaml', 'k9_trial/configs/vesc.yaml', 'k9_trial/configs/sensors.yaml', 'k9_trial/configs/mux.yaml']
+ CODE = ['final_k9map/deploy/closestop_assist.py', 'final_k9map/deploy/agent_closestop.py', 'final_k9map/deploy/agent_closestop.sh',
+-        'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py', 'final_k9map/deploy/final.sh',
++        'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py', 'final_k9map/overlay/files/src/f1tenth/mzK_approach.py', 'final_k9map/deploy/final.sh',
+         'final_k9map/deploy/tools/final_profile.py', 'final_k9map/deploy/tools/race_final.py', 'final_k9map/deploy/tools/preflight_final.py']
+ 
+ 
+diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 09:34:42.970892126 +0900
+@@ -54,6 +54,7 @@
+     rel['default_model'] = a.default
+ if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
+ rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
++rel['approach'] = dict(bumper=0.22, arcs_extra=(0.0,), corr_k=0.06, reach=6.0, wmax=0.6, v_floor=1.0, variant='ab3', rule='final_k9map/overlay/files/src/f1tenth/mzK_approach.py DEFAULT overridden by deploy/closestop_assist.APPROACH_REAL_CAR (W014b ab3); runs inside the close-stop assist')
+ rel['files'] = {c: digest(ROOT / c) for c in CODE}
+ RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
+ (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
+diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 09:34:42.970892126 +0900
+@@ -59,6 +59,35 @@
+     return out
+ 
+ 
++def approach_selftest():
++    """approach slow-down on synthetic scans, real-car bumper 0.22 m, with the parameters the node uses (APPROACH_REAL_CAR): a car-shaped
++    rear 3.0 m ahead of the bumper at 5 m/s is capped after 3 frames to sqrt(v_floor^2 + 2 a_dec max(0, 3.0 - d_stop)) and the limiter
++    state follows; an empty track, a wall across the lane at the same distance and the same car beside the corridor (corridor + corr_k * 3
++    + 0.27 m with corr_k, else 0.45 m) are not capped."""
++    class Lim:
++        speed = 5.0
++
++    def run(scan, n=4, v=5.0):
++        L = Lim(); X = CloseStopAssist(lambda: L.speed, limiter=L); sp = []
++        for _ in range(n): sp.append(round(X.update(scan, 0., v, 0.)[1], 2))
++        return sp, round(L.speed, 2), X.state
++    ang = CloseStopAssist(lambda: 1.0).CS.ANG; out = {}; prm = CloseStopAssist(lambda: 1.0).approach_params
++    exp = round(float(np.sqrt(prm['v_floor'] ** 2 + 2. * prm['a_dec'] * max(0., 3.0 - prm['d_stop']))), 2)
++    side = 0.45 if not prm.get('corr_k') else round(max(0.45, prm['corridor'] + prm['corr_k'] * 3.0 + 0.27), 2)
++
++    def car_at(x, yc):
++        sc = np.full(1080, 8., np.float32); y = np.tan(ang) * x; m = (np.abs(ang) < 1.2) & (np.abs(y - yc) <= .12); sc[m] = x / np.cos(ang[m]); return sc
++    sp, lim, st = run(car_at(3.22, 0.)); out['car_3.0m_v5'] = dict(speed=sp, limiter=lim, state=st, expected=exp)
++    if sp[:2] != [5.0, 5.0] or not (abs(sp[2] - exp) <= .08 and abs(sp[3] - exp) <= .08) or lim > exp + .08 or st != 'slow_car':
++        raise ValueError('approach self-test: car 3.0 m ahead not capped to ~%.2f m/s after 3 frames: %s' % (exp, out['car_3.0m_v5']))
++    wall = np.full(1080, 8., np.float32); mm = np.abs(ang) < 1.0; wall[mm] = 3.22 / np.cos(ang[mm])
++    for k, sc in (('empty', np.full(1080, 8., np.float32)), ('wall_3.0m', wall), ('car_3.0m_side_%.2fm' % side, car_at(3.22, side))):
++        sp, lim, st = run(sc); out[k] = dict(speed=sp, state=st)
++        if sp != [5.0] * 4 or st != 'idle': raise ValueError('approach self-test: %s capped: %s' % (k, out[k]))
++    out['params'] = prm
++    return out
++
++
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--model', default=None)
+@@ -79,7 +108,7 @@
+                   cap_mps=a.cap, requested_device='cpu', selected_device='cpu', host=host(),
+                   created_at=datetime.now(timezone.utc).isoformat(), created_unix=time.time(), runtime_digest=runtime_digest(label),
+                   physical_vehicle_validated=False,
+-                  scope='Runtime identity, model metadata/limits on K9 recorded inputs, close-stop self-test and 40Hz timing; no motor commands.')
++                  scope='Runtime identity, model metadata/limits on K9 recorded inputs, close-stop and approach slow-down self-tests and 40Hz timing; no motor commands.')
+     try:
+         ex = {'metadata.json': ''}; torch.jit.load(str(policy), map_location='cpu', _extra_files=ex); meta = json.loads(ex['metadata.json'])
+         report['metadata'] = dict(max_speed=meta.get('max_speed'), min_speed=meta.get('min_speed'), max_steer=meta.get('max_steer'))
+@@ -97,6 +126,8 @@
+                 or report['outputs']['speed_max'] > reg['max_speed'] + 1e-6):
+             raise ValueError('model output outside its metadata limits (steer %.2f, speed [%.2f, %.2f])' % (reg['max_steer'], reg['min_speed'], reg['max_speed']))
+         report['closestop_selftest'] = closestop_selftest() if a.closestop == 'on' else 'off'
++        report['approach_selftest'] = approach_selftest() if a.closestop == 'on' else 'off'
++        report['approach_node'] = 'off (final_k9map/deploy/APPROACH_OFF exists)' if (Path(__file__).resolve().parents[1] / 'APPROACH_OFF').exists() else 'on'
+         A = CloseStopAssist(lambda: 1.0)
+         elapsed = []
+         for i in range(160):
+@@ -111,7 +142,7 @@
+         report['timing'] = dict(samples=len(values), discarded=8, period_ms=25., budget_ms=25.,
+                                 median_ms=float(np.median(values)), p95_ms=float(np.percentile(values, 95)),
+                                 maximum_ms=float(values.max()), over_budget_fraction=float((values > 25).mean()),
+-                                includes='LaserScan resampling + four-frame model forward + close-range stop; excludes ROS scheduling')
++                                includes='LaserScan resampling + four-frame model forward + close-range stop + approach slow-down; excludes ROS scheduling')
+         if report['timing']['p95_ms'] > 25.:
+             raise ValueError('timing p95 %.2fms exceeds 25ms' % report['timing']['p95_ms'])
+         report['passed'] = True
+diff -ruN a/final_k9map/tools/final_bag_check.py b/final_k9map/tools/final_bag_check.py
+--- a/final_k9map/tools/final_bag_check.py	2026-12-16 09:34:06.000000000 +0900
++++ b/final_k9map/tools/final_bag_check.py	2026-12-16 09:34:42.970892126 +0900
+@@ -234,6 +234,7 @@
+     out['closestop_wrapper'] = wrapper
+     out['closestop_status'] = status
+     out['closestop_engaged'] = sum(1 for _, s in status if s == 'blocked_close')
++    out['approach_slow_engaged'] = sum(1 for _, s in status if s == 'slow_car')   # W014 approach slow-down (only with the approved node)
+     out['closestop_logs'] = stops
+     out["wobble"] = wobble(t - t0, steer, speed)
+     sc = rows(c, '/scan')

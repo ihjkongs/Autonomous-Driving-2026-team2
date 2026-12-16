@@ -166,3 +166,11 @@
   - 끄기: `touch final_k9map/deploy/APPROACH_OFF` 뒤 `start`를 다시 한다. 켜기: 파일을 지우고 다시 `start`
   - 등록 파일 검사(`verify_files`)는 등록된 파일만 보므로 이 파일이 있어도 `check`가 깨지지 않는다.
   - 노트북 확인: 가짜 `f1tenth_stack.agent_node`로 노드 시작 모의. 파일 없음 → 사전 감속 켬, 있음 → 끔 + `DISABLED` 경고. ab3 자체시험(3m 앞 차 5m/s → 3.61m/s, 빈 트랙·가로 벽·0.70m 옆 차 그대로) 통과. 근접 정지 1.0m 패치 뒤 판(`--gap10`)도 같음
+
+## 11. 승인되면 쓸 패치 파일(09:34, 적용 안 함)
+
+- `review/approach_slow_deploy_ab3.patch`(SHA256 `3abb29b6…90b5`): 지금 저장소용. ab3 값 + `APPROACH_OFF` 스위치. `git apply --check` 통과
+- `review/approach_slow_deploy_ab3_after_gap10.patch`(SHA256 `dcb7e716…177e`): 근접 정지 1.0m 패치(`closestop_gap10.patch`) 뒤에 적용
+- 둘 다 `tools/make_approach_patch.py`로 만들었고 자체시험(3m 앞 차 5m/s → 3.61m/s, 빈 트랙·가로 벽·0.70m 옆 차 그대로)과 노드 시작 모의(스위치 파일 없음 켬 / 있음 끔)를 통과했다.
+- 기존 `approach_slow_deploy.patch`·`approach_slow_deploy_after_gap10.patch`(W014 기본값)는 쓰지 않는다(W014에서 효과 없음).
+- 승인 뒤 순서: (근접 정지 1.0m도 승인이면 `closestop_gap10.patch` 먼저) → 위 패치 적용 → `freeze_final.py --refresh`(모델·기본 모델 그대로) → 노트북 `preflight` → push → 사용자는 Jetson에서 `FINAL_DAY.md` 2절(`git pull` → `final.sh check`)
