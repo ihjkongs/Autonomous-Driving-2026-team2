@@ -98,21 +98,21 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 상한 5로 먼저 볼 때는 두 명령의 `--speed 8`을 `--speed 5`로 바꾼다.
 
-## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성)
+## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성, 19:37 개정: R17f 반영)
 
-실차로 확인된 설정만 적었다. 새 모델이 등록되면 이 절을 고친다. **상한 8은 쓰지 않는다.**
+실차로 달려 본 설정만 후보 표에 적었다. **R16 상한 8은 쓰지 않는다**(충돌). R17s·R19f·R19s는 12/16 저녁 시험 결과가 나오면 표에 넣는다. 그 전에는 경기에 쓰지 않는다.
 
-1. 배터리를 완충한다(12/16 주행은 모두 14.6V에서 시작했다).
-2. 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다). 근접 정지 각도 50° 수정이 이때 적용된다:
+1. 배터리를 완충한다(12/16 주행은 모두 14.6V에서 시작했다). Jetson을 한 번 다시 켠다(R17f 셋째 주행에서 `/odom`이 두 곳에서 나왔다).
+2. 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다). 스캔 보정과 근접 정지 각도 50° 수정이 이때 적용된다. `--model`과 `--speed`는 아래 후보 표에서 고른 값으로 쓴다(`check`와 `start`에 같은 값):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R16 --speed 5
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R17f --speed 8
 ```
 
-3. 주행 준비(창1). `[READY] … 모델 R16 … 상한5`를 확인한다:
+3. 주행 준비(창1). `[READY] … 모델 R17f … 상한8`을 확인한다:
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 5
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R17f --speed 8
 ```
 
 4. `[READY]` 5초 뒤 녹화(창2):
@@ -132,10 +132,12 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 
 | 설정 | 실차 랩 | 실차 근거(12/16) |
 |---|---|---|
+| `--model R17f --speed 8` | 11.44–11.91초 | 약 21랩에 벽 접촉 1번(s 10.4). 헤어핀 오작동 0번. 정면 장애물 앞 27–39cm에서 섰다 |
 | `--model R16 --speed 5` | 12.0–12.4초 | 5랩 접촉 0, 한 번 |
 | `--model R16 --speed 3` | 16.3–16.5초 | 약 4랩 접촉 0 |
 | `--model B --speed 2` | 22.9–23.6초 | 5랩 접촉 0 |
 
+- **다른 차가 같이 달릴 때:** R17f는 정면의 차에는 줄이지만, 옆으로 비킨 차는 지나가려다 상한 4에서 1–2번 닿았다. 앞차가 가까우면 S로 세울 준비를 한다. 창1에 `Scan rejected … press l again`이 나오고 차가 서면 L을 다시 누른다(스캔 보정 뒤에는 드물 것으로 본다. 실차 미확인).
 - **달려 보지 않은 중간 상한(16:1x 추가, 선택):** `--speed` 값만 바꾼다. 모델과 코드는 같다. 런처가 4.25와 4.5를 받는 것은 노트북에서 확인했다(허용 범위 1.1–8). `check`와 `start`의 `--speed`를 같은 값으로 쓴다.
 
 | 설정 | 랩 추정 | 근거 |
