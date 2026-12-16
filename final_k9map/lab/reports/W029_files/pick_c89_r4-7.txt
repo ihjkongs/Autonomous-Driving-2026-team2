@@ -1,0 +1,15 @@
+S B8        pass score 10.19 | car lap 10.19 complete 12/12 clearance 11.3 cm (FCr 4/4 10.21 11.3cm FEr 4/4 10.17 12.3cm FNr 4/4 10.18 11.5cm)
+S B4        pass score 10.20 | car lap 10.20 complete 12/12 clearance 11.3 cm (FCr 4/4 10.22 11.3cm FEr 4/4 10.21 12.4cm FNr 4/4 10.15 11.3cm)
+S A8        pass score 10.23 | car lap 10.23 complete 12/12 clearance 10.9 cm (FCr 4/4 10.25 10.9cm FEr 4/4 10.23 12.1cm FNr 4/4 10.20 11.1cm)
+S B6        pass score 10.24 | car lap 10.24 complete 12/12 clearance 11.2 cm (FCr 4/4 10.27 11.2cm FEr 4/4 10.22 12.0cm FNr 4/4 10.22 11.2cm)
+S B5        pass score 10.27 | car lap 10.27 complete 12/12 clearance  7.8 cm (FCr 4/4 10.29 11.3cm FEr 4/4 10.25 11.8cm FNr 4/4 10.26 7.8cm)
+S A5        pass score 10.27 | car lap 10.27 complete 12/12 clearance 10.2 cm (FCr 4/4 10.30 10.4cm FEr 4/4 10.27 11.4cm FNr 4/4 10.25 10.2cm)
+S refK19    pass score 10.33 | car lap 10.33 complete 12/12 clearance 10.9 cm (FCr 4/4 10.32 10.9cm FEr 4/4 10.23 11.2cm FNr 4/4 10.45 11.4cm)
+S U5        pass score 10.34 | car lap 10.34 complete 12/12 clearance 10.0 cm (FCr 4/4 10.34 10.0cm FEr 4/4 10.35 11.3cm FNr 4/4 10.32 10.0cm)
+S U2        pass score 10.35 | car lap 10.35 complete 12/12 clearance  8.0 cm (FCr 4/4 10.35 10.0cm FEr 4/4 10.34 8.0cm FNr 4/4 10.35 8.2cm)
+S U4        pass score 10.37 | car lap 10.37 complete 12/12 clearance  9.4 cm (FCr 4/4 10.38 9.4cm FEr 4/4 10.34 10.8cm FNr 4/4 10.38 9.4cm)
+S U6        pass score 10.37 | car lap 10.37 complete 12/12 clearance 10.1 cm (FCr 4/4 10.37 10.1cm FEr 4/4 10.35 11.2cm FNr 4/4 10.40 10.1cm)
+S U3        pass score 10.38 | car lap 10.38 complete 12/12 clearance  9.9 cm (FCr 4/4 10.40 9.9cm FEr 4/4 10.36 11.1cm FNr 4/4 10.38 10.0cm)
+S refR21    pass score 11.67 | car lap 11.67 complete 12/12 clearance 11.6 cm (FCr 4/4 11.68 12.2cm FEr 4/4 11.68 13.4cm FNr 4/4 11.66 11.6cm)
+SBEST_car B8 10.19
+SCHOICE B8

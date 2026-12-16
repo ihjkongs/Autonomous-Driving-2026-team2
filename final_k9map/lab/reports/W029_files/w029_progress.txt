@@ -4,3 +4,7 @@
 2026-12-17 05:38:21 DRIVERS 11: B4(W025) B6(W025) B8(W025) A5(W025) B5(W025) A8(W024L) U2(W026) U3(W026) U4(W026) U5(W026) U6(W026) 
 2026-12-17 05:42:59 ALONE limit 8 ramp 12/9: SCHOICE U3  | PEAK c8_r12-9 runs 312 peak ground speed min 6.82 median 7.59 max 7.63 share above 7.70 0.00
 2026-12-17 05:47:18 ALONE limit 8.9 ramp 12/9: SCHOICE A8  | PEAK c89_r12-9 runs 312 peak ground speed min 6.82 median 8.16 max 8.25 share above 7.70 0.92
+2026-12-17 05:49:37 ALONE limit 8 ramp 4/7: SCHOICE B8  | PEAK c8_r4-7 runs 156 peak ground speed min 6.42 median 7.58 max 7.62 share above 7.70 0.00
+2026-12-17 05:51:55 ALONE limit 8.9 ramp 4/7: SCHOICE B8  | PEAK c89_r4-7 runs 156 peak ground speed min 6.42 median 8.14 max 8.22 share above 7.70 0.90
+2026-12-17 05:51:55 GAIN UNLOCKCHOICE ramp 12/9 A8 lap 10.16 | fastest passing at limit 8: U3 lap 10.26;UNLOCKCHOICE ramp 4/7 B8 lap 10.19 | fastest passing at limit 8: B4 lap 10.40;
+2026-12-17 05:51:55 W029_END UNLOCKCHOICE ramp 12/9 A8 lap 10.16 | fastest passing at limit 8: U3 lap 10.26;UNLOCKCHOICE ramp 4/7 B8 lap 10.19 | fastest passing at limit 8: B4 lap 10.40; elapsed 817 s

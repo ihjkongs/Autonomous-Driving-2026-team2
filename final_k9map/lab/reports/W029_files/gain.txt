@@ -1,0 +1,28 @@
+GAIN ramp 12/9 A8        | limit 8: pass lap 10.30 complete 24/24 clearance  6.5 cm | limit 8.9: pass lap 10.16 complete 24/24 clearance  7.6 cm | gain +0.14 s
+GAIN ramp 12/9 refK19    | limit 8: pass lap 10.28 complete 24/24 clearance  9.1 cm | limit 8.9: pass lap 10.19 complete 24/24 clearance  9.1 cm | gain +0.09 s
+GAIN ramp 12/9 refR21    | limit 8: pass lap 11.14 complete 24/24 clearance 10.6 cm | limit 8.9: pass lap 11.14 complete 24/24 clearance 10.6 cm | gain +0.00 s
+GAIN ramp 12/9 B8        | limit 8: pass lap 10.27 complete 24/24 clearance  5.5 cm | limit 8.9: fail lap 10.04 complete 20/24 clearance  1.6 cm | gain +0.23 s
+GAIN ramp 12/9 B6        | limit 8: pass lap 10.27 complete 24/24 clearance  5.5 cm | limit 8.9: fail lap 10.10 complete 24/24 clearance  1.6 cm | gain +0.17 s
+GAIN ramp 12/9 U2        | limit 8: fail lap 10.26 complete 24/24 clearance  2.5 cm | limit 8.9: fail lap 10.12 complete 22/24 clearance  0.3 cm | gain +0.14 s
+GAIN ramp 12/9 U3        | limit 8: pass lap 10.26 complete 24/24 clearance  6.7 cm | limit 8.9: fail lap 10.13 complete 24/24 clearance  3.9 cm | gain +0.13 s
+GAIN ramp 12/9 U6        | limit 8: pass lap 10.30 complete 24/24 clearance  6.5 cm | limit 8.9: fail lap 10.14 complete 24/24 clearance  4.0 cm | gain +0.16 s
+GAIN ramp 12/9 B5        | limit 8: fail lap 10.29 complete 24/24 clearance  0.0 cm | limit 8.9: fail lap 10.15 complete 22/24 clearance  0.0 cm | gain +0.14 s
+GAIN ramp 12/9 A5        | limit 8: pass lap 10.30 complete 24/24 clearance  5.9 cm | limit 8.9: fail lap 10.16 complete 23/24 clearance  3.7 cm | gain +0.14 s
+GAIN ramp 12/9 B4        | limit 8: fail lap 10.23 complete 23/24 clearance  0.0 cm | limit 8.9: fail lap 10.16 complete 22/24 clearance  2.6 cm | gain +0.07 s
+GAIN ramp 12/9 U5        | limit 8: pass lap 10.28 complete 24/24 clearance  5.6 cm | limit 8.9: fail lap 10.16 complete 24/24 clearance  3.3 cm | gain +0.12 s
+GAIN ramp 12/9 U4        | limit 8: fail lap 10.29 complete 24/24 clearance  3.9 cm | limit 8.9: fail lap 10.19 complete 24/24 clearance  4.0 cm | gain +0.10 s
+UNLOCKCHOICE ramp 12/9 A8 lap 10.16 | fastest passing at limit 8: U3 lap 10.26
+GAIN ramp 4/7 B8        | limit 8: pass lap 10.40 complete 12/12 clearance  6.5 cm | limit 8.9: pass lap 10.19 complete 12/12 clearance 11.3 cm | gain +0.21 s
+GAIN ramp 4/7 B4        | limit 8: pass lap 10.40 complete 12/12 clearance  7.4 cm | limit 8.9: pass lap 10.20 complete 12/12 clearance 11.3 cm | gain +0.20 s
+GAIN ramp 4/7 A8        | limit 8: pass lap 10.42 complete 12/12 clearance 10.9 cm | limit 8.9: pass lap 10.23 complete 12/12 clearance 10.9 cm | gain +0.19 s
+GAIN ramp 4/7 B6        | limit 8: pass lap 10.41 complete 12/12 clearance  6.5 cm | limit 8.9: pass lap 10.24 complete 12/12 clearance 11.2 cm | gain +0.17 s
+GAIN ramp 4/7 B5        | limit 8: pass lap 10.43 complete 12/12 clearance  5.4 cm | limit 8.9: pass lap 10.27 complete 12/12 clearance  7.8 cm | gain +0.16 s
+GAIN ramp 4/7 A5        | limit 8: pass lap 10.45 complete 12/12 clearance 10.2 cm | limit 8.9: pass lap 10.27 complete 12/12 clearance 10.2 cm | gain +0.18 s
+GAIN ramp 4/7 refK19    | limit 8: pass lap 10.37 complete 12/12 clearance 11.0 cm | limit 8.9: pass lap 10.33 complete 12/12 clearance 10.9 cm | gain +0.04 s
+GAIN ramp 4/7 U5        | limit 8: pass lap 10.48 complete 12/12 clearance  9.2 cm | limit 8.9: pass lap 10.34 complete 12/12 clearance 10.0 cm | gain +0.14 s
+GAIN ramp 4/7 U2        | limit 8: pass lap 10.50 complete 12/12 clearance  7.5 cm | limit 8.9: pass lap 10.35 complete 12/12 clearance  8.0 cm | gain +0.15 s
+GAIN ramp 4/7 U4        | limit 8: pass lap 10.46 complete 12/12 clearance  8.4 cm | limit 8.9: pass lap 10.37 complete 12/12 clearance  9.4 cm | gain +0.09 s
+GAIN ramp 4/7 U6        | limit 8: pass lap 10.49 complete 12/12 clearance  9.9 cm | limit 8.9: pass lap 10.37 complete 12/12 clearance 10.1 cm | gain +0.12 s
+GAIN ramp 4/7 U3        | limit 8: pass lap 10.49 complete 12/12 clearance  9.5 cm | limit 8.9: pass lap 10.38 complete 12/12 clearance  9.9 cm | gain +0.11 s
+GAIN ramp 4/7 refR21    | limit 8: pass lap 11.67 complete 12/12 clearance 11.6 cm | limit 8.9: pass lap 11.67 complete 12/12 clearance 11.6 cm | gain +0.00 s
+UNLOCKCHOICE ramp 4/7 B8 lap 10.19 | fastest passing at limit 8: B4 lap 10.40
