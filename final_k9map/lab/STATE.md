@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 11:13 KST, 연구실 WSL Claude
+갱신: 2026-12-16 11:15 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | **W015 실행 중**(실제 차 조향 모델 평가, 10:58:44 시작, PID 499701, 워커 2, 45분 상한 11:43. `c1`·`c2`·`c4` 끝, `c3` 남음). W013은 11:11:48 끝, 보고 완료 |
-| 저장공간 | C:(VHDX 볼륨) 여유 96G(df, 11:13). `final_k9map_runs` 12.6GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), 모두 MANIFEST_OK, 합계 12.6GB(실행 중인 `W015` 포함) |
+| 실행 중 작업 | 없음(W013 11:11, W015 11:14 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 저장공간 | C:(VHDX 볼륨) 여유 96G(df, 11:15). `final_k9map_runs` 12.6GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), 모두 MANIFEST_OK, 합계 12.6GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -40,6 +40,7 @@
 | W014b | 완료 08:54(dev 시드, 판정 시드 안 씀). 사전 감속 V1·V3 등 6변형: 서 있는 차 접촉 36 → 35(`ab3g10`), v > 2.0 접촉 28 → 17–19. 거짓 감속·정지 0, `none` 랩 10.47 같음 → `SLOW_BEST B B@ab3g10 standing 35 contact 36`, `REPRO_W014 same` | `reports/W014b.md`, `reports/W014b_files/` |
 | W011e | 완료 09:44(보고 09:56). 6.5 단계 네 번째(W011d S_r3 시작, 데이터 18폴더, 앞차 2.5–5.5m/s·서 있는 앞차 0.3). dev2 S_r3·S_r6 18/36 벽 0 → D65 = S_r3(새 모델 `af8f59ab…`). **판정 시드 1회 사용**: 단독 `JUDGE_PASS`(D1 5/5 10.10초, D2 23/24), 2대 18/40·접촉 20·**벽 2**(TM `opp5` s 16.84·16.34) → `STAGE_FAIL judge2 wall 2`, **`DEPLOY B keep`** | `reports/W011e.md`, `reports/W011e_files/` |
 | W013 | 완료 11:11(보고 11:13). R1 = B 위 잔차 SAC 60분, `S_r60`(`84c63986…`). **판정 시드 1회 사용**: 단독 `JUDGE_PASS`(D1 5/5 **9.95초**, D2 24/24, TM6 6/6), 2대 **15/40**·접촉 23·**벽 2**(TM `opp5` s 16.74·16.54) → `STAGE_FAIL judge2 done 15 < REF 18, wall 2`, **`DEPLOY B keep`** | `reports/W013.md`, `reports/W013_files/` |
+| W015 | 완료 11:14(보고 11:15, dev 시드, 판정 시드 안 씀). 실제 차 조향 모델 R16a·R16b, 198회 오류 0. `PLANT_CHECK` 4줄 `consistent`. **B는 상한 2.0–5.0 모두 0/3**, A2 모두 0/3 → **`REAL_PICK_NOCODE X9@L2.0@none`**(24.78 / 25.00초, 여유 14.5 / 13.8cm), `REAL_PICK_SC none`(`sc16`은 R16a만 모두 3/3, R16b는 0/3) | `reports/W015.md`, `reports/W015_files/`(`early_c1/`) |
 
 ## W001 핵심 숫자
 
@@ -201,3 +202,11 @@
 - dev2: S_r60 18/36·접촉 18·벽 0, REF 16/36·접촉 20·벽 0 → `SPICK S_r60`
 - R1 판정: 단독 D1 5/5 9.95초 여유 11.88cm, D2 24/24, TM6 6/6. 2대 15/40·접촉 23·벽 2. B(18/40)보다 줄어든 완주 3회 = TM `opp5` 2, PF `slow2` 1
 - 자원: GPU used 최대 1953MiB, RAM used 최대 4014MiB
+
+## W015 핵심 숫자(판정 시드 안 씀)
+
+- 단독 5랩 × 시드 3, 근접 정지·사전 감속 없음. 벽에 한 번 닿으면 그 회차 끝
+- 변형 없음(R16a / R16b 완주): X9 상한 2.0 3/3·3/3, 2.5 2/3·3/3(여유 3.9cm), 3.0·4.0 0/3·0/3. A2 2.0–4.0 모두 0/3. B 2.0–5.0 모두 0/3
+- B가 닿은 s: 상한 2.0·2.2 38.9–42.0, 2.5 35.3–41.7, 3.0 35.3, 4.0 15.1·35.3, 5.0 9.6–10.0
+- B + `sc16` R16a 상한 3·4·5·8: 18.63 / 16.95 / 15.87 / 15.20초(3/3), R16b 모두 0/3(s 42.0). `sc18` R16a 상한 5·8만 1/3, `sc18n`·`sc20n` 모두 0/3
+- B PF: 상한 8 10.36초 → `sc18n` 13.47초, `sc20n` 13.22초
