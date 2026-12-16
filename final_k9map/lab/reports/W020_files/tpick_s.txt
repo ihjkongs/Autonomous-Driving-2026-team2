@@ -1,0 +1,4 @@
+T0@L8.0 fail | C3/C4 12/12 clr 1.6 stops 0
+T1@L8.0 fail | C3/C4 12/12 clr 2.9 stops 0
+T2@L8.0 fail | C3/C4 12/12 clr 0.7 stops 0
+TCHOICE T1 RELAXED

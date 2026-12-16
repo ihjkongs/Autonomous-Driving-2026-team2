@@ -1,0 +1,26 @@
+{
+ "name": "T1 shortcut, plan acc 4.0 dec 3.2 Ku 0.15 (W020)",
+ "combo": "K9",
+ "tp": {
+  "gamma": 1.0,
+  "tpv": 0.05,
+  "Lp": 1.0,
+  "ff_acc": 1.0,
+  "lag_adapt": "tpv",
+  "steer_margin": 1.0,
+  "Th": 0.25,
+  "ff_win": 0.15,
+  "ffw_v": 0.2,
+  "smooth_v": 0.0,
+  "smooth_v0": 4.0,
+  "vmax": 7.0,
+  "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+  "facc": 2.0,
+  "fdec": 1.0666666666666667,
+  "plan_plant": {
+   "k": 1.18,
+   "b": -0.011,
+   "Ku": 0.15
+  }
+ }
+}

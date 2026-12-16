@@ -1,0 +1,72 @@
+T0@L8.0        C1 d done 0/2 lap - clr   0.0 cm stops 0 at [17.1, 17.8] ends [('colli', 17.3), ('colli', 2.88)] | hp 1.93m/s 2.93s
+T0@L8.0        C1 e done 0/2 lap - clr   0.7 cm stops 0 at [34.2] ends [('colli', 34.26), ('colli', 34.3)] | hp 1.94m/s 2.92s
+T0@L8.0        C1 n done 0/2 lap - clr   0.0 cm stops 0 at [17.1, 17.8] ends [('colli', 17.3), ('colli', 34.26)] | hp 1.93m/s 2.93s
+T0@L8.0        C2 d done 2/2 lap 10.70 clr   0.4 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.62s chan 2.44m/s 0.57s exit 1.89m/s 0.85s hp 1.84m/s 2.94s
+T0@L8.0        C2 e done 2/2 lap 10.70 clr   6.6 cm stops 0 at [34.2] ends [] | mouth 3.00m/s 0.62s chan 2.44m/s 0.57s exit 1.89m/s 0.85s hp 1.84m/s 2.94s
+T0@L8.0        C2 n done 2/2 lap 10.70 clr   0.4 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.62s chan 2.44m/s 0.57s exit 1.89m/s 0.85s hp 1.84m/s 2.94s
+T0@L8.0        C3 d done 2/2 lap 10.35 clr   1.6 cm stops 0 at [3.3] ends [] | mouth 3.14m/s 0.57s chan 2.58m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.78s
+T0@L8.0        C3 e done 2/2 lap 10.35 clr   6.0 cm stops 0 at [8.5] ends [] | mouth 3.14m/s 0.57s chan 2.58m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.78s
+T0@L8.0        C3 n done 2/2 lap 10.35 clr   1.6 cm stops 0 at [3.3] ends [] | mouth 3.14m/s 0.57s chan 2.58m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.78s
+T0@L8.0        C4 d done 2/2 lap 10.52 clr   2.9 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.58s exit 1.90m/s 0.82s hp 1.87m/s 2.82s
+T0@L8.0        C4 e done 2/2 lap 10.52 clr   5.8 cm stops 0 at [8.4] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.58s exit 1.90m/s 0.82s hp 1.87m/s 2.82s
+T0@L8.0        C4 n done 2/2 lap 10.52 clr   2.9 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.58s exit 1.90m/s 0.82s hp 1.87m/s 2.82s
+T1@L8.0        C1 d done 2/2 lap 10.55 clr   1.1 cm stops 0 at [3.3] ends [] | mouth 3.11m/s 0.60s chan 2.57m/s 0.55s exit 1.99m/s 0.88s hp 1.94m/s 2.92s
+T1@L8.0        C1 e done 0/2 lap - clr   6.7 cm stops 0 at [8.5, 34.2] ends [('colli', 34.25), ('colli', 34.24)] | hp 1.94m/s 2.92s
+T1@L8.0        C1 n done 0/2 lap - clr   6.7 cm stops 0 at [8.5, 34.2] ends [('colli', 34.25), ('colli', 34.24)] | hp 1.94m/s 2.92s
+T1@L8.0        C2 d done 2/2 lap 10.72 clr   1.0 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.62s chan 2.50m/s 0.55s exit 1.89m/s 0.88s hp 1.85m/s 2.95s
+T1@L8.0        C2 e done 2/2 lap 10.72 clr   6.8 cm stops 0 at [8.5] ends [] | mouth 3.00m/s 0.62s chan 2.50m/s 0.55s exit 1.89m/s 0.88s hp 1.85m/s 2.95s
+T1@L8.0        C2 n done 2/2 lap 10.72 clr   1.0 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.62s chan 2.50m/s 0.55s exit 1.89m/s 0.88s hp 1.85m/s 2.95s
+T1@L8.0        C3 d done 2/2 lap 10.37 clr   2.9 cm stops 0 at [3.3] ends [] | mouth 3.13m/s 0.60s chan 2.57m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.80s
+T1@L8.0        C3 e done 2/2 lap 10.37 clr   6.0 cm stops 0 at [8.5] ends [] | mouth 3.13m/s 0.60s chan 2.57m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.80s
+T1@L8.0        C3 n done 2/2 lap 10.37 clr   2.9 cm stops 0 at [3.3] ends [] | mouth 3.13m/s 0.60s chan 2.57m/s 0.55s exit 1.99m/s 0.82s hp 1.96m/s 2.80s
+T1@L8.0        C4 d done 2/2 lap 10.57 clr   3.6 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.57s exit 1.90m/s 0.83s hp 1.87m/s 2.85s
+T1@L8.0        C4 e done 2/2 lap 10.57 clr   5.9 cm stops 0 at [8.4] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.57s exit 1.90m/s 0.83s hp 1.87m/s 2.85s
+T1@L8.0        C4 n done 2/2 lap 10.57 clr   3.6 cm stops 0 at [3.3] ends [] | mouth 3.00m/s 0.60s chan 2.46m/s 0.57s exit 1.90m/s 0.83s hp 1.87m/s 2.85s
+T2@L8.0        C1 d done 0/2 lap - clr   1.8 cm stops 0 at [33.9] ends [('colli', 34.03), ('colli', 34.07)] | hp 1.94m/s 2.95s
+T2@L8.0        C1 e done 0/2 lap - clr   1.8 cm stops 0 at [33.9] ends [('colli', 34.07), ('colli', 34.03)] | hp 1.94m/s 2.95s
+T2@L8.0        C1 n done 0/2 lap - clr   1.8 cm stops 0 at [33.9] ends [('colli', 34.07), ('colli', 34.03)] | hp 1.94m/s 2.95s
+T2@L8.0        C2 d done 0/2 lap - clr   3.8 cm stops 0 at [2.8] ends [('colli', 2.96), ('colli', 2.96)] | hp 1.86m/s 2.98s
+T2@L8.0        C2 e done 2/2 lap 10.57 clr   5.4 cm stops 0 at [3.5] ends [] | mouth 3.02m/s 0.61s chan 2.50m/s 0.57s exit 1.90m/s 0.88s hp 1.86m/s 2.95s
+T2@L8.0        C2 n done 0/2 lap - clr   3.8 cm stops 0 at [2.8] ends [('colli', 2.96), ('colli', 2.96)] | hp 1.86m/s 2.98s
+T2@L8.0        C3 d done 2/2 lap 10.20 clr   0.7 cm stops 0 at [3.3] ends [] | mouth 3.17m/s 0.57s chan 2.61m/s 0.55s exit 2.02m/s 0.82s hp 1.97m/s 2.80s
+T2@L8.0        C3 e done 2/2 lap 10.20 clr   5.3 cm stops 0 at [8.4] ends [] | mouth 3.17m/s 0.57s chan 2.61m/s 0.55s exit 2.02m/s 0.82s hp 1.97m/s 2.80s
+T2@L8.0        C3 n done 2/2 lap 10.20 clr   0.7 cm stops 0 at [3.3] ends [] | mouth 3.17m/s 0.57s chan 2.61m/s 0.55s exit 2.02m/s 0.82s hp 1.97m/s 2.80s
+T2@L8.0        C4 d done 2/2 lap 10.37 clr   1.2 cm stops 0 at [3.3] ends [] | mouth 3.05m/s 0.60s chan 2.48m/s 0.57s exit 1.93m/s 0.82s hp 1.87m/s 2.82s
+T2@L8.0        C4 e done 2/2 lap 10.37 clr   5.5 cm stops 0 at [8.5] ends [] | mouth 3.05m/s 0.60s chan 2.48m/s 0.57s exit 1.93m/s 0.82s hp 1.87m/s 2.82s
+T2@L8.0        C4 n done 2/2 lap 10.37 clr   1.2 cm stops 0 at [3.3] ends [] | mouth 3.05m/s 0.60s chan 2.48m/s 0.57s exit 1.93m/s 0.82s hp 1.87m/s 2.82s
+T3@L8.0        C1 d done 0/2 lap - clr   3.4 cm stops 0 at [11.3] ends [('colli', 11.4), ('colli', 11.43)] | 
+T3@L8.0        C1 e done 0/2 lap - clr   0.0 cm stops 0 at [16.0, 16.1] ends [('colli', 16.26), ('colli', 16.15)] | 
+T3@L8.0        C1 n done 0/2 lap - clr   3.4 cm stops 0 at [11.3] ends [('colli', 11.4), ('colli', 11.43)] | 
+T3@L8.0        C2 d done 0/2 lap - clr   1.1 cm stops 0 at [11.4, 11.5] ends [('colli', 11.55), ('colli', 11.57)] | 
+T3@L8.0        C2 e done 0/2 lap - clr   0.0 cm stops 0 at [16.3, 16.4] ends [('colli', 16.5), ('colli', 16.53)] | 
+T3@L8.0        C2 n done 0/2 lap - clr   1.1 cm stops 0 at [11.4, 11.5] ends [('colli', 11.55), ('colli', 11.57)] | 
+T3@L8.0        C3 d done 0/2 lap - clr   0.0 cm stops 0 at [17.1, 17.2] ends [('colli', 17.37), ('colli', 17.29)] | 
+T3@L8.0        C3 e done 2/2 lap 9.95 clr   3.6 cm stops 0 at [3.4] ends [] | mouth 3.44m/s 0.55s chan 2.79m/s 0.52s exit 2.21m/s 0.80s hp 2.19m/s 2.67s
+T3@L8.0        C3 n done 0/2 lap - clr   0.0 cm stops 0 at [17.1, 17.2] ends [('colli', 17.37), ('colli', 17.29)] | 
+T3@L8.0        C4 d done 0/2 lap - clr   5.0 cm stops 0 at [2.8, 2.9] ends [('colli', 2.99), ('colli', 2.93)] | hp 2.08m/s 2.70s
+T3@L8.0        C4 e done 2/2 lap 10.10 clr   3.9 cm stops 0 at [3.4, 3.5] ends [] | mouth 3.33m/s 0.56s chan 2.69m/s 0.54s exit 2.12m/s 0.80s hp 2.10m/s 2.70s
+T3@L8.0        C4 n done 0/2 lap - clr   5.0 cm stops 0 at [2.8, 2.9] ends [('colli', 2.93), ('colli', 2.99)] | hp 2.08m/s 2.70s
+T4@L8.0        C1 d done 0/2 lap - clr   2.8 cm stops 0 at [11.3, 11.4] ends [('colli', 11.48), ('colli', 11.42)] | 
+T4@L8.0        C1 e done 0/2 lap - clr   0.0 cm stops 0 at [16.0] ends [('colli', 16.13), ('colli', 16.19)] | 
+T4@L8.0        C1 n done 0/2 lap - clr   2.8 cm stops 0 at [11.3, 11.4] ends [('colli', 11.48), ('colli', 11.42)] | 
+T4@L8.0        C2 d done 0/2 lap - clr   2.7 cm stops 0 at [11.4] ends [('colli', 11.52), ('colli', 11.52)] | 
+T4@L8.0        C2 e done 0/2 lap - clr   0.8 cm stops 0 at [16.2] ends [('colli', 16.37), ('colli', 16.37)] | 
+T4@L8.0        C2 n done 0/2 lap - clr   2.7 cm stops 0 at [11.4] ends [('colli', 11.52), ('colli', 11.52)] | 
+T4@L8.0        C3 d done 0/2 lap - clr   0.0 cm stops 0 at [17.1] ends [('colli', 17.27), ('colli', 17.31)] | 
+T4@L8.0        C3 e done 2/2 lap 9.90 clr   3.1 cm stops 0 at [17.1, 17.6] ends [] | mouth 3.44m/s 0.55s chan 2.78m/s 0.52s exit 2.21m/s 0.80s hp 2.19m/s 2.70s
+T4@L8.0        C3 n done 0/2 lap - clr   0.0 cm stops 0 at [17.1] ends [('colli', 17.27), ('colli', 17.31)] | 
+T4@L8.0        C4 d done 2/2 lap 10.02 clr   0.0 cm stops 0 at [3.4] ends [] | mouth 3.30m/s 0.56s chan 2.73m/s 0.52s exit 2.11m/s 0.82s hp 2.08m/s 2.70s
+T4@L8.0        C4 e done 2/2 lap 10.02 clr   5.4 cm stops 0 at [3.5] ends [] | mouth 3.30m/s 0.56s chan 2.73m/s 0.52s exit 2.11m/s 0.82s hp 2.08m/s 2.70s
+T4@L8.0        C4 n done 2/2 lap 10.02 clr   0.0 cm stops 0 at [3.4] ends [] | mouth 3.30m/s 0.56s chan 2.73m/s 0.52s exit 2.11m/s 0.82s hp 2.08m/s 2.70s
+T5@L8.0        C1 d done 0/2 lap - clr   0.5 cm stops 0 at [11.3] ends [('colli', 11.43), ('colli', 11.42)] | 
+T5@L8.0        C1 e done 0/2 lap - clr   0.0 cm stops 0 at [15.9, 16.1] ends [('colli', 16.22), ('colli', 16.05)] | 
+T5@L8.0        C1 n done 0/2 lap - clr   0.5 cm stops 0 at [11.3] ends [('colli', 11.43), ('colli', 11.42)] | 
+T5@L8.0        C2 d done 0/2 lap - clr   5.2 cm stops 0 at [11.3, 11.4] ends [('colli', 11.47), ('colli', 11.44)] | 
+T5@L8.0        C2 e done 0/2 lap - clr   0.0 cm stops 0 at [16.3] ends [('colli', 16.48), ('colli', 16.45)] | 
+T5@L8.0        C2 n done 0/2 lap - clr   5.2 cm stops 0 at [11.3, 11.4] ends [('colli', 11.47), ('colli', 11.44)] | 
+T5@L8.0        C3 d done 0/2 lap - clr   0.0 cm stops 0 at [16.8, 16.9] ends [('colli', 17.08), ('colli', 16.95)] | 
+T5@L8.0        C3 e done 0/2 lap - clr   0.7 cm stops 0 at [17.1, 17.6] ends [('colli', 34.27), ('colli', 34.26)] | hp 2.18m/s 2.70s
+T5@L8.0        C3 n done 0/2 lap - clr   0.0 cm stops 0 at [16.7, 17.1] ends [('colli', 16.89), ('colli', 17.3)] | 
+T5@L8.0        C4 d done 0/2 lap - clr   6.1 cm stops 0 at [8.4] ends [('colli', 2.93), ('colli', 2.93)] | hp 2.10m/s 2.71s
+T5@L8.0        C4 e done 2/2 lap 9.87 clr   5.1 cm stops 0 at [8.3, 8.4] ends [] | mouth 3.38m/s 0.55s chan 2.76m/s 0.53s exit 2.13m/s 0.82s hp 2.10m/s 2.73s
+T5@L8.0        C4 n done 0/2 lap - clr   6.0 cm stops 0 at [34.8] ends [('colli', 2.93), ('colli', 2.93)] | hp 2.10m/s 2.71s

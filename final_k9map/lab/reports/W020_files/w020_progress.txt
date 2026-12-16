@@ -1,0 +1,2 @@
+2026-12-16 21:08:24 W020 start branches [s f] wk 4 gpu_frac 0.279 map FinalIsland_20261216_sc
+2026-12-16 21:09:51 TEACHER done 144 runs 85.0 s errors 0 -> s TCHOICE T1 RELAXED f TCHOICE none | T0@L8.0 fail | C3/C4 12/12 clr 1.6 stops 0;T1@L8.0 fail | C3/C4 12/12 clr 2.9 stops 0;T2@L8.0 fail | C3/C4 12/12 clr 0.7 stops 0;T3@L8.0 fail | C3/C4 4/12 clr 0.0 stops 0;T4@L8.0 fail | C3/C4 8/12 clr 0.0 stops 0;T5@L8.0 fail | C3/C4 2/12 clr 0.0 stops 0;

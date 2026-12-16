@@ -1,0 +1,4 @@
+T3@L8.0 fail | C3/C4 4/12 clr 0.0 stops 0
+T4@L8.0 fail | C3/C4 8/12 clr 0.0 stops 0
+T5@L8.0 fail | C3/C4 2/12 clr 0.0 stops 0
+TCHOICE none
