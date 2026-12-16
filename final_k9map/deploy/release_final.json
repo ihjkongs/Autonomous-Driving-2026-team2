@@ -90,6 +90,16 @@
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). R17s에서 이어 학습한 W019 S_r4: 옆으로 비킨 앞차도 따라간다(추월하지 않음). 실차 미주행(12/16 19:2x 등록)",
    "cap_max": 8.0
+  },
+  "R20s": {
+   "file": "final_k9map/deploy/models/final_out_R20s_final_sc_R20s_S_r8_field_test.ts",
+   "sha256": "2f862b142992881e4856cf566218dbd825f9f15c67e3565d86c8f50ad56b41ff",
+   "source": "final_k9map/lab/reports/W020_files/models/final_sc_R20s_S_r8_field_test.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). 벽 여유 기준(5cm)을 넘지 못한 시험용이다: 시뮬 최소 여유가 지름길 통로 출구(s 9.2)에서 1.2cm(낮 벽 1.5cm, 저녁 벽 6.0cm). R19s에서 이어 학습한 W020 S_r8로 매 랩 지름길을 지난다. 앞차 추종은 평가하지 않았다. 실차 미주행(12/16 21:4x 등록)",
+   "cap_max": 8.0
   }
  },
  "default_model": "B",

@@ -2,6 +2,31 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 0000000. 지름길 모델 R20s 시험, 상한 6 (12/16 21:4x 추가)
+
+**벽 여유 기준을 못 넘은 시험용이다(기본 아님).** 시뮬에서는 완주했지만 지름길 통로 출구의 벽 여유가 가장 작은 곳에서 1.2cm였다(통과 기준 5cm, 저녁 벽 배치에서는 6cm). 다른 차가 있는 상황은 평가하지 않았으니 **혼자** 달린다.
+
+- 시험 전에 통로 호스를 경기 배치대로 고정한다. 가장 좁은 곳이 0.70m보다 좁으면 달리지 않는다.
+- 첫 바퀴는 통로 출구에서 차를 보고, 벽에 닿으면 S로 멈춘다.
+
+받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R20s --speed 6
+```
+
+주행 준비(창1). `[READY] … 모델 R20s … 상한6`을 확인한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R20s --speed 6
+```
+
+녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 끝나면 노트북 터미널에서 가져온다:
+
+```bash
+ssh team2@10.106.0.206 'cd ~ && tar cf - drive_final_R20s_*' | tar xvf - -C ~/projects/
+```
+
 ## 000000. 다음 시험: R19s 혼자 상한 5, 6 (12/16 20:30 개정)
 
 12/16 저녁 결과: **R19f는 쓰지 않는다**(빠르게 지난 3번 중 2번 벽에 닿음). **R19s는 다른 차 뒤를 8바퀴 따라가며 접촉 0번**이었지만, 혼자 상한 8로 달리면 첫 직선 끝 굽이(s 10.4) 여유가 1.4–12.4cm로 작다. 상한을 낮추면 이 여유가 느는지 본다.
