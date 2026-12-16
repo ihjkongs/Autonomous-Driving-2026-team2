@@ -1,0 +1,7 @@
+2026-12-16 18:36:54 W019 start rounds 4 branches [f s] wk 4 gpu_frac 0.279 map FinalIsland_20261216_out
+2026-12-16 18:39:31 PARENT2 dev2: wall 86 off2: wall 59
+2026-12-16 18:39:31 PARENT2 dev2 "driver": "R17f", "n": 36, "done": 20, "contact": 16, "wall": 0, "stalled": 0
+2026-12-16 18:39:31 PARENT2 dev2 "driver": "R17s", "n": 36, "done": 17, "contact": 18, "wall": 1, "stalled": 0
+2026-12-16 18:39:31 PARENT2 off2 "driver": "R17f", "n": 28, "done": 13, "contact": 14, "wall": 1, "stalled": 0
+2026-12-16 18:39:31 PARENT2 off2 "driver": "R17s", "n": 28, "done": 17, "contact": 11, "wall": 0, "stalled": 0
+2026-12-16 18:39:31 DAGGER f start parent R17f teacher T2 sub dTf seed0 301850000

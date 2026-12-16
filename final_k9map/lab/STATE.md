@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 17:35 KST, 연구실 WSL Claude
+갱신: 2026-12-16 18:40 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W018 17:34 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 실행 중 작업 | **W019**(18:36:52 시작, PID 598980, 시간 상한 60분 → 19:37). 부모 2대 평가 끝, 가지 f DAgger 중. 끝나면 W019c(복사만) |
 | 저장공간 | C:(VHDX 볼륨) 여유 93G(df, 17:35). `final_k9map_runs` 15.8GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), 모두 MANIFEST_OK, 합계 15.8GB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`, 실행 중), W019 외 모두 MANIFEST_OK, 합계 15.8GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -47,6 +47,7 @@
 | W017 | 완료 15:39(보고 15:41, dev 시드, 판정 시드 안 씀, 오류 0). 고친 지도 `FinalIsland_20261216_out`. 실차 재현은 일부만: R16 상한 8의 s 15.7 충돌 **0/12**, R16 상한 3은 12회 모두 헤어핀 충돌(실차 접촉 0) → `PLANTS C4`. 교사 `T2` 10.72초, DAgger 5회차. 후보 3개는 C3·C4 54/54, C1·C2 0/54 → **`PICK none`**(새 실차 후보 없음) | `reports/W017.md`, `reports/W017_files/` |
 | W017c | 완료 17:16(복사만). W017 학생 `S_r5`를 실차 시험용으로 내보냄, SHA256 `4cc9f375…` | `reports/W017c.md`, `reports/W017c_files/models/final_out_R17f_S_r5.ts` |
 | W018 | 완료 17:34(보고 17:35, dev 시드, 판정 시드 안 씀, 오류 0). 교사 `T7`(계획 Ku 0.15) + R16에서 DAgger 5회차 → **`PICK_SAFE S_r4@L8.0@none`**(R17s) 느린 쪽 랩 **11.40초**, 여유 18.7cm, 충돌 코너 4.26–4.33m/s(R16 4.62–4.63), C1·C2도 모두 완주. `PICK_FAST S_r5@L8.0@none`(R17f, W017) 11.12초 18.0cm. 2대 dev2 R17s 17/36 **벽 1**, R17f 20/36, R16 9/36. 실차 확인 전 | `reports/W018.md`, `reports/W018_files/`(`models/final_out_R17s_S_r4.ts` `bf3f7ee6…`, `final_out_R17f_S_r5.ts` `4cc9f375…`) |
+| W019 | **실행 중**(18:36:52 시작). 옆으로 비켜 달리는 앞차(`lat_run` 0.35)를 넣어 R17f·R17s를 DAgger 4회차씩 → 단독·2대 평가 → 선택. 판정 시드 안 씀 | (진행 기록 `reports/W019_files/w019_progress.txt`) |
 
 ## W001 핵심 숫자
 
