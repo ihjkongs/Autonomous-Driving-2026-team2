@@ -1,0 +1,19 @@
+2026-12-17 04:48 [mzK/dU] W024 rounds 1-6 cap 10 ramp 12/9 p_car 1 workers 4 CFG {"combo": "K9", "upd": 5000, "lr": 0.0001, "bs": 256, "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W026/out/w026/teach/Ta01.json", "tm_share": 0.0, "limits": [10.0], "laps": 3, "n_ep": 80, "recent_w": 2.0, "p_rand": 0.5, "beta": {"1": 1.0, "2": 0.3, "default": 0.0}, "init": "X9", "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W024/out/dagger/dW/students/S_r3.pt", "rounds_used": null, "p_sd": 0.3, "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W024/out/dagger/dW/ts/S_r3.ts", "sub": "dU", "lon_wide_p": 0.0, "seed_base": 301990000, "gpu_frac": 0.279, "w_tc": 0.0, "devq_seeds": "301801", "min_free_gb": 20, "p_opp": 0.5, "opp_stop": "priv", "follow": {"lat_max": 1.2}, "opp_spec": {"lat_run": 0.35}, "extra_dirs": [], "maps": {"FinalIsland_20261216_out_n": 0.25, "FinalIsland_20261216_out_x": 0.35, "FinalIsland_20261216_out_e": 0.25, "FinalIsland_20261216_out": 0.15}, "plant_dr": {"Ku": [0.085, 0.14], "b": [-0.03, 0.02], "k": [1.07, 1.28], "loss": [0.96, 1.0], "p_delay": 0.6, "p_loss": 0.3, "s": [0.935, 0.985], "steer_tau": [0.03, 0.07]}}
+2026-12-17 04:49 [mzK/dU] [r1] collected 80 eps (driver S_r3.ts, beta 1.0) rows 107403 outcomes {'R:complete': 29, 'R+opp:timeout': 4, 'R:collision': 20, 'R+opp:complete': 22, 'R+opp:collision': 5} (74s)
+2026-12-17 04:50 [mzK/dU] [r1] trained loss 0.0083 rows 107403 sha 2d9aaf45d846 (107s)
+2026-12-17 04:50 [mzK/dU] [r1] devq(301801, 3 laps): 
+2026-12-17 04:51 [mzK/dU] [r2] collected 80 eps (driver S_r1.ts, beta 0.3) rows 101133 outcomes {'R+opp:timeout': 3, 'R+opp:complete': 27, 'R:collision': 31, 'R:complete': 13, 'R+opp:collision': 5, 'R+opp:collision_car': 1} (90s)
+2026-12-17 04:52 [mzK/dU] [r2] trained loss 0.0102 rows 208536 sha 41c7fe90b26d (126s)
+2026-12-17 04:52 [mzK/dU] [r2] devq(301801, 3 laps): 
+2026-12-17 04:53 [mzK/dU] [r3] collected 80 eps (driver S_r2.ts, beta 0.0) rows 98127 outcomes {'R+opp:complete': 23, 'R:complete': 22, 'R:collision': 25, 'R+opp:timeout': 2, 'R+opp:collision': 6, 'R+opp:collision_car': 2} (90s)
+2026-12-17 04:54 [mzK/dU] [r3] trained loss 0.0110 rows 306663 sha cc4cfada8baf (127s)
+2026-12-17 04:54 [mzK/dU] [r3] devq(301801, 3 laps): 
+2026-12-17 04:56 [mzK/dU] [r4] collected 80 eps (driver S_r3.ts, beta 0.0) rows 121865 outcomes {'R:complete': 27, 'R+opp:complete': 31, 'R:collision': 14, 'R+opp:collision_car': 1, 'R+opp:collision': 3, 'R+opp:timeout': 4} (110s)
+2026-12-17 04:56 [mzK/dU] [r4] trained loss 0.0115 rows 428528 sha d6338c507b1c (149s)
+2026-12-17 04:56 [mzK/dU] [r4] devq(301801, 3 laps): 
+2026-12-17 04:58 [mzK/dU] [r5] collected 80 eps (driver S_r4.ts, beta 0.0) rows 111574 outcomes {'R:collision': 13, 'R:complete': 27, 'R+opp:complete': 30, 'R+opp:timeout': 1, 'R+opp:collision': 7, 'R+opp:collision_car': 2} (99s)
+2026-12-17 04:59 [mzK/dU] [r5] trained loss 0.0115 rows 540102 sha 55bb5c501299 (137s)
+2026-12-17 04:59 [mzK/dU] [r5] devq(301801, 3 laps): 
+2026-12-17 05:00 [mzK/dU] [r6] collected 80 eps (driver S_r5.ts, beta 0.0) rows 119527 outcomes {'R:complete': 26, 'R:collision': 12, 'R+opp:complete': 29, 'R+opp:timeout': 4, 'R+opp:collision_car': 5, 'R+opp:collision': 4} (106s)
+2026-12-17 05:01 [mzK/dU] [r6] trained loss 0.0119 rows 659629 sha 9e141e53309f (145s)
+2026-12-17 05:01 [mzK/dU] [r6] devq(301801, 3 laps): 

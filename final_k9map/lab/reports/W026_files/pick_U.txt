@@ -1,0 +1,9 @@
+S refInit   pass score 10.09 | car lap 10.09 complete 12/12 clearance  5.8 cm (FCr 4/4 10.12 5.8cm FEr 4/4 10.01 10.2cm FNr 4/4 10.13 7.4cm)
+S U2        pass score 10.14 | car lap 10.14 complete 12/12 clearance  7.2 cm (FCr 4/4 10.16 8.2cm FEr 4/4 10.12 7.2cm FNr 4/4 10.13 8.8cm)
+S U3        pass score 10.16 | car lap 10.16 complete 12/12 clearance  8.5 cm (FCr 4/4 10.18 8.5cm FEr 4/4 10.13 10.6cm FNr 4/4 10.16 9.3cm)
+S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm FEr 4/4 11.43 11.8cm FNr 4/4 11.45 11.1cm)
+S U6        fail score 10.13 | car lap 10.13 complete 12/12 clearance  4.2 cm (FCr 4/4 10.18 4.2cm FEr 4/4 10.07 10.2cm FNr 4/4 10.15 7.1cm)
+S U5        fail score 10.15 | car lap 10.15 complete 11/12 clearance  3.2 cm (FCr 3/4 10.15 3.2cm FEr 4/4 10.16 10.0cm FNr 4/4 10.15 6.9cm)
+S U4        fail score 10.18 | car lap 10.18 complete 12/12 clearance  3.9 cm (FCr 4/4 10.20 3.9cm FEr 4/4 10.16 9.7cm FNr 4/4 10.18 9.0cm)
+SBEST_car U2 10.14
+SCHOICE U2

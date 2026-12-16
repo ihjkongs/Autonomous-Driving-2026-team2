@@ -5,3 +5,5 @@
 2026-12-17 04:44:47 DRIVERS 20: S3 S4 S5 S6 S7 S8 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 A8 B8 
 2026-12-17 04:48:16 STUDENT existing, v_max 12: SCHOICE S3 pass | S S3        pass score 10.09 | car lap 10.09 complete 12/12 clearance  5.8 cm (FCr 4/4 10.12 5.8cm F;S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm ; | PEAK S12 v_max 12 runs 252 peak speed min 6.83 median 8.30 max 8.61 share above 8.05 0.86
 2026-12-17 04:48:16 DAGGER dU start: from S3, teacher Ta01, v_max 12 (5102 s left)
+2026-12-17 05:01:30 DAGGER dU end rc 0 students 6
+2026-12-17 05:02:48 STUDENT new, v_max 12: SCHOICE U2 pass | S refInit   pass score 10.09 | car lap 10.09 complete 12/12 clearance  5.8 cm (FCr 4/4 10.12 5.8cm F;S U2        pass score 10.14 | car lap 10.14 complete 12/12 clearance  7.2 cm (FCr 4/4 10.16 8.2cm F;S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm ;
