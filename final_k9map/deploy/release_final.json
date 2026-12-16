@@ -50,6 +50,16 @@
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). B를 실제 차에 맞춘 차량 모델로 재학습(W016 S_r6). 시뮬 C1–C4 5랩x3회 모두 완주: 상한 3 17.7초 여유 14cm, 5 12.8초 12.8cm, 8 12.2초 12.6cm(느린 쪽). 실차 미확인: 3부터 올린다. 서 있는 앞차 접촉은 B와 같음",
    "cap_max": 8.0
+  },
+  "R17f": {
+   "file": "final_k9map/deploy/models/final_out_R17f_S_r5.ts",
+   "sha256": "4cc9f3752b9aab5dbe22b3a81ff6e3ebc0941c98472278e2d2e7ed68d21bf0ca",
+   "source": "final_k9map/lab/reports/W017c_files/models/final_out_R17f_S_r5.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). 고친 지도(12/16)로 다시 학습한 W017 S_r5. 시뮬 C3·C4 5랩x3회 모두 완주: 상한 8 11.1초 여유 18cm, 5 12.3초 18cm. C1·C2는 0/3. 실차 미확인. 상한 8 충돌 코너(s 13-17) 속도는 R16과 거의 같음. 서 있는 앞차 접촉은 B와 같음",
+   "cap_max": 8.0
   }
  },
  "default_model": "B",
