@@ -1,0 +1,2 @@
+PEAK c8_r12-9 runs 312 peak ground speed min 6.82 median 7.59 max 7.63 share above 7.70 0.00
+PEAK c89_r12-9 runs 312 peak ground speed min 6.82 median 8.16 max 8.25 share above 7.70 0.92

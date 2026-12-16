@@ -2,3 +2,5 @@
 2026-12-17 04:49:23 W029 waiting for the END lines of W024L W025 W026 W027 W030 (skip: none; at most 21600 s)
 2026-12-17 05:38:18 W029 start wk 4 top 5 budget 2700 s
 2026-12-17 05:38:21 DRIVERS 11: B4(W025) B6(W025) B8(W025) A5(W025) B5(W025) A8(W024L) U2(W026) U3(W026) U4(W026) U5(W026) U6(W026) 
+2026-12-17 05:42:59 ALONE limit 8 ramp 12/9: SCHOICE U3  | PEAK c8_r12-9 runs 312 peak ground speed min 6.82 median 7.59 max 7.63 share above 7.70 0.00
+2026-12-17 05:47:18 ALONE limit 8.9 ramp 12/9: SCHOICE A8  | PEAK c89_r12-9 runs 312 peak ground speed min 6.82 median 8.16 max 8.25 share above 7.70 0.92

@@ -1,0 +1,15 @@
+S A8        pass score 10.16 | car lap 10.16 complete 24/24 clearance  7.6 cm (FCr 8/8 10.20 8.2cm FEr 8/8 10.15 9.8cm FNr 8/8 10.12 7.6cm)
+S refK19    pass score 10.19 | car lap 10.19 complete 24/24 clearance  9.1 cm (FCr 8/8 10.30 9.2cm FEr 8/8 10.06 10.1cm FNr 8/8 10.22 9.1cm)
+S refR21    pass score 11.14 | car lap 11.14 complete 24/24 clearance 10.6 cm (FCr 8/8 11.13 10.6cm FEr 8/8 11.12 11.4cm FNr 8/8 11.16 10.6cm)
+S B8        fail score 10.04 | car lap 10.04 complete 20/24 clearance  1.6 cm (FCr 6/8 10.05 1.9cm FEr 8/8 10.02 1.6cm FNr 6/8 10.05 2.8cm)
+S B6        fail score 10.10 | car lap 10.10 complete 24/24 clearance  1.6 cm (FCr 8/8 10.13 1.6cm FEr 8/8 10.06 2.3cm FNr 8/8 10.10 2.4cm)
+S U2        fail score 10.12 | car lap 10.12 complete 22/24 clearance  0.3 cm (FCr 8/8 10.16 1.8cm FEr 8/8 10.07 0.3cm FNr 6/8 10.13 0.7cm)
+S U3        fail score 10.13 | car lap 10.13 complete 24/24 clearance  3.9 cm (FCr 8/8 10.15 8.1cm FEr 8/8 10.12 7.1cm FNr 8/8 10.12 3.9cm)
+S U6        fail score 10.14 | car lap 10.14 complete 24/24 clearance  4.0 cm (FCr 8/8 10.17 4.0cm FEr 8/8 10.10 8.1cm FNr 8/8 10.15 5.5cm)
+S B5        fail score 10.15 | car lap 10.15 complete 22/24 clearance  0.0 cm (FCr 7/8 10.16 0.0cm FEr 7/8 10.12 0.0cm FNr 8/8 10.16 0.0cm)
+S A5        fail score 10.16 | car lap 10.16 complete 23/24 clearance  3.7 cm (FCr 8/8 10.20 4.6cm FEr 8/8 10.15 9.2cm FNr 7/8 10.12 3.7cm)
+S B4        fail score 10.16 | car lap 10.16 complete 22/24 clearance  2.6 cm (FCr 7/8 10.18 3.1cm FEr 8/8 10.12 6.2cm FNr 7/8 10.17 2.6cm)
+S U5        fail score 10.16 | car lap 10.16 complete 24/24 clearance  3.3 cm (FCr 8/8 10.18 3.3cm FEr 8/8 10.12 9.7cm FNr 8/8 10.18 6.1cm)
+S U4        fail score 10.19 | car lap 10.19 complete 24/24 clearance  4.0 cm (FCr 8/8 10.20 4.0cm FEr 8/8 10.18 7.7cm FNr 8/8 10.20 6.7cm)
+SBEST_car A8 10.16
+SCHOICE A8
