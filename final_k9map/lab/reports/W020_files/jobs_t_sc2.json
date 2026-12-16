@@ -1,0 +1,1391 @@
+[
+ {
+  "label": "PF|T1|none",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": null,
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|pp2",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.0,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|pp3",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 3.0,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|pp45",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 4.5,
+   "alat": 5.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|oL28",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.3,
+   "lat": 0.3,
+   "lat_run": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|oR28",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.3,
+   "lat": -0.3,
+   "lat_run": -0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|m28",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.15,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|m35",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 3.5,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|m45",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 4.5,
+   "alat": 5.0,
+   "frac": 0.2,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|m50",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 5.0,
+   "alat": 5.0,
+   "frac": 0.45,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "PF|T1|sg3a",
+  "plant": {
+   "k": 1.3,
+   "b": -0.025,
+   "Ku": 0.09,
+   "steer_delay": 0,
+   "steer_tau": 0.04,
+   "s": 1.07
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "lon": {
+    "acceleration": 4.0,
+    "deceleration": 4.0,
+    "time_constant": 0.18,
+    "delay": 0.075,
+    "command_acceleration": 4.0,
+    "command_deceleration": 4.0
+   },
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "stopgo",
+   "stop_s": 3.0,
+   "v": 3.0,
+   "alat": 4.0,
+   "frac": 0.25,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|none",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": null,
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|pp2",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.0,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|pp3",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 3.0,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|pp45",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 4.5,
+   "alat": 5.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|oL28",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.3,
+   "lat": 0.3,
+   "lat_run": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|oR28",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.3,
+   "lat": -0.3,
+   "lat_run": -0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|m28",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 2.8,
+   "alat": 4.0,
+   "frac": 0.15,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|m35",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 3.5,
+   "alat": 4.0,
+   "frac": 0.3,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|m45",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 4.5,
+   "alat": 5.0,
+   "frac": 0.2,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|m50",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "pp",
+   "route": "out",
+   "polite": true,
+   "v": 5.0,
+   "alat": 5.0,
+   "frac": 0.45,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ },
+ {
+  "label": "TM|T1|sg3a",
+  "plant": {
+   "Ku": 0.025,
+   "k": 1.12,
+   "steer_delay": 1,
+   "b": -0.02,
+   "s": 1.06
+  },
+  "pol": {
+   "limit": 8.0,
+   "comp": null,
+   "drop": {
+    "rmax": 9.5
+   },
+   "acc": 4.0,
+   "dec": 4.0,
+   "tm_lon_scale": [
+    2.0,
+    1.3333333333333333,
+    4.0,
+    4.0
+   ],
+   "driver": "teacher",
+   "tp": {
+    "gamma": 1.0,
+    "tpv": 0.05,
+    "Lp": 1.0,
+    "ff_acc": 1.0,
+    "lag_adapt": "tpv",
+    "steer_margin": 1.0,
+    "Th": 0.25,
+    "ff_win": 0.15,
+    "ffw_v": 0.2,
+    "smooth_v": 0.0,
+    "smooth_v0": 4.0,
+    "vmax": 7.0,
+    "path": "/home/jiwonmoon/projects/final_k9map_runs/W020/pkg/k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261216_sc/FinalIsland_20261216_sc_line.npz",
+    "facc": 2.0,
+    "fdec": 1.0666666666666667,
+    "plan_plant": {
+     "k": 1.18,
+     "b": -0.011,
+     "Ku": 0.15
+    }
+   },
+   "follow": {
+    "lat_max": 1.2
+   }
+  },
+  "opp": {
+   "kind": "stopgo",
+   "stop_s": 3.0,
+   "v": 3.0,
+   "alat": 4.0,
+   "frac": 0.25,
+   "shape": "ta"
+  },
+  "stop": {
+   "fov_deg": 50.0
+  }
+ }
+]

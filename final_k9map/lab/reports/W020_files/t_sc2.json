@@ -1,0 +1,4184 @@
+{
+ "summary": [
+  {
+   "label": "PF|T1|none",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 10.3,
+   "minclr": 1.5,
+   "mingap": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|pp2",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 21.7,
+   "minclr": 1.5,
+   "mingap": 1.444,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.926,
+    0.928
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|pp3",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 17.47,
+   "minclr": 1.5,
+   "mingap": 1.445,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.86,
+    0.852
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|pp45",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 14.04,
+   "minclr": 1.5,
+   "mingap": 1.462,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.734,
+    0.73
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|oL28",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 17.41,
+   "minclr": 1.5,
+   "mingap": 1.35,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.836,
+    0.835
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|oR28",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 18.81,
+   "minclr": 1.5,
+   "mingap": 1.51,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.89,
+    0.885
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|m28",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 10.34,
+   "minclr": 1.3,
+   "mingap": 3.484,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.015,
+    0.02
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|m35",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 10.48,
+   "minclr": 1.5,
+   "mingap": 1.438,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.352,
+    0.355
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|m45",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 10.48,
+   "minclr": 1.5,
+   "mingap": 1.234,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.103,
+    0.097
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|m50",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 10.3,
+   "minclr": 1.2,
+   "mingap": 2.031,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.078,
+    0.073
+   ],
+   "ends": []
+  },
+  {
+   "label": "PF|T1|sg3a",
+   "done": "2/2",
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap": 17.48,
+   "minclr": 0.1,
+   "mingap": 1.447,
+   "n_stop": 1,
+   "t_stop": 0.4,
+   "follow": [
+    0.94,
+    0.939
+   ],
+   "ends": []
+  },
+  {
+   "label": "TM|T1|none",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": Infinity
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.97,
+      "x": -2.74,
+      "y": 3.98,
+      "v": 0.0,
+      "gap": Infinity
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|pp2",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 3.028,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 8.12
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 7.79
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|pp3",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 3.028,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 9.63
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 9.3
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|pp45",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 3.028,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 10.99
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 10.57
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|oL28",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 2.733,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 9.05
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 9.37
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|oR28",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 3.325,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 9.49
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 9.2
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|m28",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 3.37,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 3.37
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 3.59
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|m35",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 2.542,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.022,
+    0.03
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 4.21
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 3.88
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|m45",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 1.699,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 1.74
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 1.7
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|m50",
+   "done": "0/2",
+   "contact": 0,
+   "wall": 2,
+   "stalled": 0,
+   "lap": null,
+   "minclr": 0.0,
+   "mingap": 2.898,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow": [
+    0.0,
+    0.0
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 8.96,
+      "x": -2.75,
+      "y": 3.97,
+      "v": 0.0,
+      "gap": 13.73
+     }
+    ],
+    [
+     "collision",
+     {
+      "s": 8.94,
+      "x": -2.74,
+      "y": 3.96,
+      "v": 0.0,
+      "gap": 13.57
+     }
+    ]
+   ]
+  },
+  {
+   "label": "TM|T1|sg3a",
+   "done": "1/2",
+   "contact": 0,
+   "wall": 1,
+   "stalled": 0,
+   "lap": 17.5,
+   "minclr": 0.0,
+   "mingap": 1.403,
+   "n_stop": 4,
+   "t_stop": 1.7,
+   "follow": [
+    0.487,
+    0.884
+   ],
+   "ends": [
+    [
+     "collision",
+     {
+      "s": 9.26,
+      "x": -2.93,
+      "y": 4.13,
+      "v": 0.0,
+      "gap": 1.77
+     }
+    ]
+   ]
+  }
+ ],
+ "results": [
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.23,
+    10.3,
+    10.3
+   ],
+   "min_clearance_m": 0.014934394036270098,
+   "min_clearance_at": [
+    -2.86,
+    4.13,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.81,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1274,
+   "t": 31.82,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow_lim_frac": 0.0,
+   "label": "PF|T1|none",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.808,
+   "v_max": 6.9,
+   "sat": 0.004
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.18,
+    10.3,
+    10.3
+   ],
+   "min_clearance_m": 0.014772127079806532,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.82,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1272,
+   "t": 31.77,
+   "cloc": null,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow_lim_frac": 0.0,
+   "label": "PF|T1|none",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.813,
+   "v_max": 6.9,
+   "sat": 0.004
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    14.2,
+    17.47,
+    17.5
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 5.17,
+   "mean_speed": 2.48,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1968,
+   "t": 49.17,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.0,
+   "opp_dead": false,
+   "mingap": 1.445,
+   "near_s": 17.1,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.86,
+   "label": "PF|T1|pp3",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.475,
+   "v_max": 5.17,
+   "sat": 0.001,
+   "st_head": 0.0152,
+   "st_nst": 0.0199,
+   "st_fst": 0.0199,
+   "st_yaw": 0.3425,
+   "st_v": 2.96,
+   "st_psp": 2.75,
+   "st_early_psp": 2.76
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    14.18,
+    17.47,
+    17.47
+   ],
+   "min_clearance_m": 0.017499028062924506,
+   "min_clearance_at": [
+    -2.87,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 5.12,
+   "mean_speed": 2.48,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1966,
+   "t": 49.12,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.0,
+   "opp_dead": false,
+   "mingap": 1.45,
+   "near_s": 17.1,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.852,
+   "label": "PF|T1|pp3",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.478,
+   "v_max": 5.12,
+   "sat": 0.001,
+   "st_head": 0.0149,
+   "st_nst": 0.0201,
+   "st_fst": 0.0201,
+   "st_yaw": 0.3439,
+   "st_v": 2.96,
+   "st_psp": 2.74,
+   "st_early_psp": 2.77
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    17.43,
+    21.7,
+    21.67
+   ],
+   "min_clearance_m": 0.017499028062924506,
+   "min_clearance_at": [
+    -2.87,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 4.52,
+   "mean_speed": 2.0,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2433,
+   "t": 60.8,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 117.5,
+   "opp_dead": false,
+   "mingap": 1.447,
+   "near_s": 33.4,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.926,
+   "label": "PF|T1|pp2",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 1.999,
+   "v_max": 4.52,
+   "sat": 0.0,
+   "st_head": 0.0038,
+   "st_nst": 0.0067,
+   "st_fst": 0.0067,
+   "st_yaw": 0.2155,
+   "st_v": 1.99,
+   "st_psp": 1.87,
+   "st_early_psp": 1.85
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    17.45,
+    21.7,
+    21.7
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 4.47,
+   "mean_speed": 2.0,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2435,
+   "t": 60.85,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 117.5,
+   "opp_dead": false,
+   "mingap": 1.444,
+   "near_s": 34.4,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.928,
+   "label": "PF|T1|pp2",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 1.997,
+   "v_max": 4.47,
+   "sat": 0.0,
+   "st_head": 0.0039,
+   "st_nst": 0.0067,
+   "st_fst": 0.0067,
+   "st_yaw": 0.2138,
+   "st_v": 2.0,
+   "st_psp": 1.87,
+   "st_early_psp": 1.86
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.88,
+    13.97,
+    14.1
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.04,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1599,
+   "t": 39.95,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.7,
+   "opp_dead": false,
+   "mingap": 1.462,
+   "near_s": 11.9,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.734,
+   "label": "PF|T1|pp45",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.042,
+   "v_max": 6.65,
+   "sat": 0.001,
+   "st_head": 0.0421,
+   "st_nst": 0.0449,
+   "st_fst": 0.0449,
+   "st_yaw": 0.6699,
+   "st_v": 4.46,
+   "st_psp": 4.07,
+   "st_early_psp": 4.19
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.9,
+    13.92,
+    14.1
+   ],
+   "min_clearance_m": 0.017499028062924506,
+   "min_clearance_at": [
+    -2.87,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 6.65,
+   "mean_speed": 3.05,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1598,
+   "t": 39.92,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.7,
+   "opp_dead": false,
+   "mingap": 1.466,
+   "near_s": 11.9,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.73,
+   "label": "PF|T1|pp45",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.043,
+   "v_max": 6.65,
+   "sat": 0.001,
+   "st_head": 0.0433,
+   "st_nst": 0.0469,
+   "st_fst": 0.0469,
+   "st_yaw": 0.6816,
+   "st_v": 4.45,
+   "st_psp": 4.05,
+   "st_early_psp": 4.19
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    14.18,
+    17.4,
+    17.42
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 4.97,
+   "mean_speed": 2.48,
+   "progress_m": 127.6,
+   "track_m": 42.5,
+   "steps": 1961,
+   "t": 49.0,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": 0.3,
+    "lat_run": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.0,
+   "opp_dead": false,
+   "mingap": 1.35,
+   "near_s": 14.4,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.836,
+   "label": "PF|T1|oL28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.483,
+   "v_max": 4.97,
+   "sat": 0.001,
+   "st_head": 0.0134,
+   "st_nst": 0.0187,
+   "st_fst": 0.0187,
+   "st_yaw": 0.3334,
+   "st_v": 2.84,
+   "st_psp": 2.64,
+   "st_early_psp": 2.65
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    14.15,
+    17.4,
+    17.42
+   ],
+   "min_clearance_m": 0.017499028062924506,
+   "min_clearance_at": [
+    -2.87,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 4.96,
+   "mean_speed": 2.49,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1960,
+   "t": 48.97,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": 0.3,
+    "lat_run": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 118.0,
+   "opp_dead": false,
+   "mingap": 1.356,
+   "near_s": 14.5,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.835,
+   "label": "PF|T1|oL28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.486,
+   "v_max": 4.96,
+   "sat": 0.001,
+   "st_head": 0.0136,
+   "st_nst": 0.0188,
+   "st_fst": 0.0188,
+   "st_yaw": 0.3331,
+   "st_v": 2.85,
+   "st_psp": 2.64,
+   "st_early_psp": 2.65
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.2,
+    18.8,
+    18.8
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 5.02,
+   "mean_speed": 2.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2113,
+   "t": 52.8,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": -0.3,
+    "lat_run": -0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 117.9,
+   "opp_dead": false,
+   "mingap": 1.51,
+   "near_s": 22.9,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.89,
+   "label": "PF|T1|oR28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.303,
+   "v_max": 5.02,
+   "sat": 0.0,
+   "st_head": 0.0111,
+   "st_nst": 0.0165,
+   "st_fst": 0.0165,
+   "st_yaw": 0.3137,
+   "st_v": 2.73,
+   "st_psp": 2.54,
+   "st_early_psp": 2.55
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.18,
+    10.35,
+    10.3
+   ],
+   "min_clearance_m": 0.014014122079966102,
+   "min_clearance_at": [
+    -2.86,
+    4.12,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.81,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1274,
+   "t": 31.82,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.15,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 7.64,
+   "t_trig": null,
+   "opp_prog": 75.8,
+   "opp_dead": false,
+   "mingap": 3.484,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.015,
+   "label": "PF|T1|m28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.806,
+   "v_max": 6.9,
+   "sat": 0.003
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.23,
+    10.32,
+    10.35
+   ],
+   "min_clearance_m": 0.013022153968998454,
+   "min_clearance_at": [
+    -2.9,
+    4.15,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.8,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1277,
+   "t": 31.9,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.15,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 7.64,
+   "t_trig": null,
+   "opp_prog": 76.0,
+   "opp_dead": false,
+   "mingap": 3.485,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.02,
+   "label": "PF|T1|m28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.799,
+   "v_max": 6.9,
+   "sat": 0.003
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.15,
+    18.82,
+    18.82
+   ],
+   "min_clearance_m": 0.017499028062924506,
+   "min_clearance_at": [
+    -2.87,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 5.0,
+   "mean_speed": 2.31,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2113,
+   "t": 52.8,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": -0.3,
+    "lat_run": -0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 117.9,
+   "opp_dead": false,
+   "mingap": 1.515,
+   "near_s": 23.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.885,
+   "label": "PF|T1|oR28",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.304,
+   "v_max": 5.0,
+   "sat": 0.0,
+   "st_head": 0.0114,
+   "st_nst": 0.0166,
+   "st_fst": 0.0166,
+   "st_yaw": 0.3115,
+   "st_v": 2.73,
+   "st_psp": 2.54,
+   "st_early_psp": 2.55
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.18,
+    10.3,
+    10.72
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.77,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1289,
+   "t": 32.2,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.2,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.18,
+   "t_trig": null,
+   "opp_prog": 96.6,
+   "opp_dead": false,
+   "mingap": 1.384,
+   "near_s": 2.5,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.103,
+   "label": "PF|T1|m45",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.764,
+   "v_max": 6.9,
+   "sat": 0.004
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.6,
+    10.72,
+    10.3
+   ],
+   "min_clearance_m": 0.015117120334286884,
+   "min_clearance_at": [
+    -2.86,
+    4.13,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.32,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1466,
+   "t": 36.62,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 3.5,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 15.27,
+   "t_trig": null,
+   "opp_prog": 96.4,
+   "opp_dead": false,
+   "mingap": 1.444,
+   "near_s": 5.6,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.352,
+   "label": "PF|T1|m35",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.313,
+   "v_max": 6.9,
+   "sat": 0.003,
+   "st_head": 0.0255,
+   "st_nst": 0.0283,
+   "st_fst": 0.0283,
+   "st_yaw": 0.4586,
+   "st_v": 3.44,
+   "st_psp": 3.22,
+   "st_early_psp": 3.2
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.23,
+    10.3,
+    10.67
+   ],
+   "min_clearance_m": 0.014934373252522632,
+   "min_clearance_at": [
+    -2.86,
+    4.13,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.77,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1289,
+   "t": 32.2,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.2,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.18,
+   "t_trig": null,
+   "opp_prog": 96.8,
+   "opp_dead": false,
+   "mingap": 1.234,
+   "near_s": 2.6,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.097,
+   "label": "PF|T1|m45",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.766,
+   "v_max": 6.9,
+   "sat": 0.004
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    15.6,
+    10.65,
+    10.3
+   ],
+   "min_clearance_m": 0.015108142633961305,
+   "min_clearance_at": [
+    -2.86,
+    4.13,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.32,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1463,
+   "t": 36.55,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 3.5,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 15.27,
+   "t_trig": null,
+   "opp_prog": 96.2,
+   "opp_dead": false,
+   "mingap": 1.438,
+   "near_s": 5.5,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.355,
+   "label": "PF|T1|m35",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.318,
+   "v_max": 6.9,
+   "sat": 0.003,
+   "st_head": 0.0256,
+   "st_nst": 0.0288,
+   "st_fst": 0.0288,
+   "st_yaw": 0.4635,
+   "st_v": 3.43,
+   "st_psp": 3.21,
+   "st_early_psp": 3.19
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.38,
+    10.3,
+    10.3
+   ],
+   "min_clearance_m": 0.014635969582814502,
+   "min_clearance_at": [
+    -2.88,
+    4.14,
+    9.2
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.79,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1280,
+   "t": 31.97,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 5.0,
+    "alat": 5.0,
+    "frac": 0.45,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 22.91,
+   "t_trig": null,
+   "opp_prog": 99.8,
+   "opp_dead": false,
+   "mingap": 2.031,
+   "near_s": 0.5,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.078,
+   "label": "PF|T1|m50",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.789,
+   "v_max": 6.9,
+   "sat": 0.004,
+   "st_head": 0.0626,
+   "st_nst": 0.0596,
+   "st_fst": 0.0596,
+   "st_yaw": 0.8644,
+   "st_v": 5.45,
+   "st_psp": 5.0,
+   "st_early_psp": 5.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    11.38,
+    10.32,
+    10.3
+   ],
+   "min_clearance_m": 0.012146821364806841,
+   "min_clearance_at": [
+    -2.86,
+    4.12,
+    9.1
+   ],
+   "peak_speed": 6.9,
+   "mean_speed": 3.79,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 1281,
+   "t": 32.0,
+   "cloc": null,
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 5.0,
+    "alat": 5.0,
+    "frac": 0.45,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 22.91,
+   "t_trig": null,
+   "opp_prog": 100.2,
+   "opp_dead": false,
+   "mingap": 2.083,
+   "near_s": 0.5,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.073,
+   "label": "PF|T1|m50",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.787,
+   "v_max": 6.9,
+   "sat": 0.003
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.63,
+    3.8,
+    8.6
+   ],
+   "peak_speed": 4.27,
+   "mean_speed": 2.59,
+   "progress_m": 9.0,
+   "track_m": 42.5,
+   "steps": 136,
+   "t": 3.37,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": Infinity
+   },
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|none",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.589,
+   "v_max": 4.27,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 1,
+   "lap_times_s": [
+    12.43
+   ],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.73,
+    3.97,
+    8.9
+   ],
+   "peak_speed": 6.43,
+   "mean_speed": 3.25,
+   "progress_m": 51.0,
+   "track_m": 42.5,
+   "steps": 593,
+   "t": 14.8,
+   "cloc": {
+    "s": 8.97,
+    "x": -2.74,
+    "y": 3.98,
+    "v": 0.0,
+    "gap": Infinity
+   },
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|none",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 3.253,
+   "v_max": 6.43,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 8.12
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 5.0,
+   "opp_dead": false,
+   "mingap": 3.028,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp2",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 7.79
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 5.1,
+   "opp_dead": false,
+   "mingap": 3.096,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp2",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 9.63
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.6,
+   "opp_dead": false,
+   "mingap": 3.028,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp3",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    18.05,
+    17.47,
+    17.47
+   ],
+   "min_clearance_m": 0.001143210860672552,
+   "min_clearance_at": [
+    -2.93,
+    4.17,
+    9.3
+   ],
+   "peak_speed": 4.13,
+   "mean_speed": 2.3,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2121,
+   "t": 53.0,
+   "cloc": null,
+   "opp": {
+    "kind": "stopgo",
+    "stop_s": 3.0,
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.25,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.64,
+   "t_trig": null,
+   "opp_prog": 120.1,
+   "opp_dead": false,
+   "mingap": 1.447,
+   "near_s": 22.3,
+   "n_stop": 1,
+   "t_stop": 0.4,
+   "contact": false,
+   "follow_lim_frac": 0.94,
+   "label": "PF|T1|sg3a",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.295,
+   "v_max": 4.13,
+   "sat": 0.0,
+   "st_head": 0.0147,
+   "st_nst": 0.0205,
+   "st_fst": 0.0205,
+   "st_yaw": 0.35,
+   "st_v": 2.96,
+   "st_psp": 2.74,
+   "st_early_psp": 2.76
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 9.3
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.7,
+   "opp_dead": false,
+   "mingap": 3.096,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp3",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    18.1,
+    17.5,
+    17.5
+   ],
+   "min_clearance_m": 0.015475268307115394,
+   "min_clearance_at": [
+    -2.91,
+    4.18,
+    9.3
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.29,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2125,
+   "t": 53.1,
+   "cloc": null,
+   "opp": {
+    "kind": "stopgo",
+    "stop_s": 3.0,
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.25,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.64,
+   "t_trig": null,
+   "opp_prog": 120.2,
+   "opp_dead": false,
+   "mingap": 1.449,
+   "near_s": 22.7,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.939,
+   "label": "PF|T1|sg3a",
+   "plant": {
+    "k": 1.3,
+    "b": -0.025,
+    "Ku": 0.09,
+    "steer_delay": 0,
+    "steer_tau": 0.04,
+    "s": 1.07
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "lon": {
+     "acceleration": 4.0,
+     "deceleration": 4.0,
+     "time_constant": 0.18,
+     "delay": 0.075,
+     "command_acceleration": 4.0,
+     "command_deceleration": 4.0
+    },
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.292,
+   "v_max": 4.15,
+   "sat": 0.0,
+   "st_head": 0.0145,
+   "st_nst": 0.0203,
+   "st_fst": 0.0203,
+   "st_yaw": 0.3465,
+   "st_v": 2.95,
+   "st_psp": 2.74,
+   "st_early_psp": 2.76
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 10.99
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 7.9,
+   "opp_dead": false,
+   "mingap": 3.028,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp45",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 10.57
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 8.0,
+   "opp_dead": false,
+   "mingap": 3.096,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|pp45",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 9.05
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": 0.3,
+    "lat_run": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.4,
+   "opp_dead": false,
+   "mingap": 2.803,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|oL28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 9.37
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": 0.3,
+    "lat_run": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.2,
+   "opp_dead": false,
+   "mingap": 2.733,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|oL28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 9.49
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": -0.3,
+    "lat_run": -0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.5,
+   "opp_dead": false,
+   "mingap": 3.325,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|oR28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 9.2
+   },
+   "opp": {
+    "kind": "pp",
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.3,
+    "lat": -0.3,
+    "lat_run": -0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 12.76,
+   "t_trig": null,
+   "opp_prog": 6.7,
+   "opp_dead": false,
+   "mingap": 3.389,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|oR28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 3.37
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.15,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 7.64,
+   "t_trig": null,
+   "opp_prog": 5.7,
+   "opp_dead": false,
+   "mingap": 3.37,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 3.59
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 2.8,
+    "alat": 4.0,
+    "frac": 0.15,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 7.64,
+   "t_trig": null,
+   "opp_prog": 5.8,
+   "opp_dead": false,
+   "mingap": 3.59,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m28",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 4.21
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 3.5,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 15.27,
+   "t_trig": null,
+   "opp_prog": 6.2,
+   "opp_dead": false,
+   "mingap": 2.689,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.022,
+   "label": "TM|T1|m35",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 3.88
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 3.5,
+    "alat": 4.0,
+    "frac": 0.3,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 15.27,
+   "t_trig": null,
+   "opp_prog": 6.4,
+   "opp_dead": false,
+   "mingap": 2.542,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.03,
+   "label": "TM|T1|m35",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 1.74
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.2,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.18,
+   "t_trig": null,
+   "opp_prog": 6.2,
+   "opp_dead": false,
+   "mingap": 1.742,
+   "near_s": 0.3,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m45",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 1.7
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 4.5,
+    "alat": 5.0,
+    "frac": 0.2,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.18,
+   "t_trig": null,
+   "opp_prog": 5.8,
+   "opp_dead": false,
+   "mingap": 1.699,
+   "near_s": 0.3,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m45",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.65,
+    3.85,
+    8.7
+   ],
+   "peak_speed": 4.15,
+   "mean_speed": 2.48,
+   "progress_m": 8.5,
+   "track_m": 42.5,
+   "steps": 134,
+   "t": 3.32,
+   "cloc": {
+    "s": 8.96,
+    "x": -2.75,
+    "y": 3.97,
+    "v": 0.0,
+    "gap": 13.73
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 5.0,
+    "alat": 5.0,
+    "frac": 0.45,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 22.91,
+   "t_trig": null,
+   "opp_prog": 8.7,
+   "opp_dead": false,
+   "mingap": 3.134,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m50",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.479,
+   "v_max": 4.15,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.25,
+   "mean_speed": 2.6,
+   "progress_m": 8.9,
+   "track_m": 42.5,
+   "steps": 135,
+   "t": 3.35,
+   "cloc": {
+    "s": 8.94,
+    "x": -2.74,
+    "y": 3.96,
+    "v": 0.0,
+    "gap": 13.57
+   },
+   "opp": {
+    "kind": "pp",
+    "route": "out",
+    "polite": true,
+    "v": 5.0,
+    "alat": 5.0,
+    "frac": 0.45,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 22.91,
+   "t_trig": null,
+   "opp_prog": 9.0,
+   "opp_dead": false,
+   "mingap": 2.898,
+   "near_s": 0.0,
+   "n_stop": 0,
+   "t_stop": 0.0,
+   "contact": false,
+   "follow_lim_frac": 0.0,
+   "label": "TM|T1|m50",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.603,
+   "v_max": 4.25,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301941,
+   "outcome": "collision",
+   "laps_done": 0,
+   "lap_times_s": [],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.73,
+    3.97,
+    8.9
+   ],
+   "peak_speed": 4.11,
+   "mean_speed": 2.2,
+   "progress_m": 8.8,
+   "track_m": 42.5,
+   "steps": 156,
+   "t": 3.87,
+   "cloc": {
+    "s": 9.26,
+    "x": -2.93,
+    "y": 4.13,
+    "v": 0.0,
+    "gap": 1.77
+   },
+   "opp": {
+    "kind": "stopgo",
+    "stop_s": 3.0,
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.25,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.64,
+   "t_trig": null,
+   "opp_prog": 0.3,
+   "opp_dead": false,
+   "mingap": 1.712,
+   "near_s": 1.2,
+   "n_stop": 1,
+   "t_stop": 0.4,
+   "contact": false,
+   "follow_lim_frac": 0.487,
+   "label": "TM|T1|sg3a",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.2,
+   "v_max": 4.11,
+   "sat": 0.0
+  },
+  {
+   "map": "FinalIsland_20261216_sc",
+   "seed": 301942,
+   "outcome": "complete",
+   "laps_done": 3,
+   "lap_times_s": [
+    18.1,
+    17.5,
+    17.5
+   ],
+   "min_clearance_m": 0.0,
+   "min_clearance_at": [
+    -2.67,
+    3.88,
+    8.8
+   ],
+   "peak_speed": 4.09,
+   "mean_speed": 2.28,
+   "progress_m": 127.7,
+   "track_m": 42.5,
+   "steps": 2125,
+   "t": 53.1,
+   "cloc": null,
+   "opp": {
+    "kind": "stopgo",
+    "stop_s": 3.0,
+    "v": 3.0,
+    "alat": 4.0,
+    "frac": 0.25,
+    "shape": "ta",
+    "shape_used": {
+     "L": 0.44,
+     "W": 0.19,
+     "dx": 0.0,
+     "Wf": 0.28
+    }
+   },
+   "gap0": 10.64,
+   "t_trig": null,
+   "opp_prog": 120.2,
+   "opp_dead": false,
+   "mingap": 1.403,
+   "near_s": 21.7,
+   "n_stop": 3,
+   "t_stop": 1.3,
+   "contact": false,
+   "follow_lim_frac": 0.884,
+   "label": "TM|T1|sg3a",
+   "plant": {
+    "Ku": 0.025,
+    "k": 1.12,
+    "steer_delay": 1,
+    "b": -0.02,
+    "s": 1.06
+   },
+   "pol": {
+    "limit": 8.0,
+    "comp": null,
+    "drop": {
+     "rmax": 9.5
+    },
+    "acc": 4.0,
+    "dec": 4.0,
+    "tm_lon_scale": [
+     2.0,
+     1.3333333333333333,
+     4.0,
+     4.0
+    ],
+    "driver": "teacher",
+    "follow": {
+     "lat_max": 1.2
+    }
+   },
+   "v_mean": 2.275,
+   "v_max": 4.09,
+   "sat": 0.0,
+   "st_head": 0.0134,
+   "st_nst": 0.0183,
+   "st_fst": 0.0183,
+   "st_yaw": 0.3411,
+   "st_v": 2.98,
+   "st_psp": 2.78,
+   "st_early_psp": 2.81
+  }
+ ],
+ "wall": 38.35231924057007
+}
