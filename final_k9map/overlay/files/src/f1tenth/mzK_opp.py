@@ -11,6 +11,10 @@ Lead car = agent 1 (nominal gym actuator, env-default LON), one of
   'polite': True (any moving kind) -> the lead car's speed is capped at the ego speed while the ego is 0-3 m ahead of it within 0.4 m
         laterally (used for a fast car starting behind the ego, frac < 0; information only in W008)
   a lead car that hits a wall stops for good (as fd2: opp_dead).
+  'lat_run': 0.3 (W019, 2026-12-16; any kind that moves) -> the lead car starts on and its pure pursuit follows the centreline shifted up to
+        lat_run m to the left (+) / right (-), less where a wall is near (_offset_line; speed plan still from the centreline curvature;
+        'lat' is then not used). Absent or 0 = the centreline as before.
+        Why: the real opponent of the two-car drive 12/16 17:51 ran about 0.4 m beside the ego line and was not followed.
 LiDAR shape of the cars: hj_tacar (TA car 0.44 x 0.19 m, 0.28 m wide beyond 2 m); opp['shape'] = 'ta' (measured default), a dict of
 L/W/dx/Wf, or 'dr' (default; sampled per episode from hj_tacar.TA_DR). The collision box stays the gym's 0.57 x 0.29 m.
 Ego observation: the ego's own 1080 beams only, 4-frame chronological history as F1Wrapper.getObs (oldest first); with LiDAR delay the
@@ -32,7 +36,7 @@ CLI (cwd src/f1tenth, env MZK_MAP set):
   python mzK_opp.py run OUT.json WORKERS LAPS SEEDS JOBS.json       jobs: {label, plant, pol, opp, stop}  (pol as hj_tsim99da jobs;
         pol['follow'] = {} or a dict of FOLLOW overrides makes the teacher follow; driver 'teacher' or a TS model)
   python mzK_opp.py jobs OUT.json SET COMBO PLANTS 'NAME=TS|teacher:T.json' ... [STOP=priv|lidar|none|lidar,none]
-        SET: check (teacher check / quick 2-car dev, 7 scenarios), judge2 (W008, 11 scenarios), dev2 (W010 2-car dev, 9 scenarios); several STOP modes -> labels NAME@MODE
+        SET: check (teacher check / quick 2-car dev, 7 scenarios), judge2 (W008, 11 scenarios), dev2 (W010 2-car dev, 9 scenarios), off2 (W019, 7); several STOP modes -> labels NAME@MODE
         labels PLANT|NAME|SCENARIO; drivers named like the mzK_dev labels (S_r7=...) so the gate can follow the D1 ranking
   python mzK_opp.py gate OUT.json RESULTS.json [RANK_D1.json]   2-car gate per driver (see gate())
   python mzK_opp.py gate2 OUT.json RESULTS.json                  W008 2-car judge per NAME@MODE (see gate2())
@@ -107,8 +111,9 @@ class P98F(T98.P98):
 
 class PP:
     """lead-car pure pursuit on the centreline: copy of .local/hj/disposable/261204/final2/fd2.PP (12/4)."""
-    def __init__(self, cl, arc, v, lat=0., alat=3., ld=.8):
-        self.cl = cl; self.arc = arc; self.L = arc[-1]; self.v = v; self.ld = ld
+    def __init__(self, cl, arc, v, lat=0., alat=3., ld=.8, line=None):
+        # line (W019): polyline to track instead of the centreline, same point count so `arc` still indexes it (see _offset_line)
+        self.cl = cl if line is None else line; self.arc = arc; self.L = arc[-1]; self.v = v; self.ld = ld
         p = cl[:-1]; d1 = np.roll(p, -2, 0) - p; d0 = p - np.roll(p, 2, 0)
         h = np.arctan2(d1[:, 1], d1[:, 0]) - np.arctan2(d0[:, 1], d0[:, 0]); h = (h + np.pi) % (2 * np.pi) - np.pi
         ds = np.linalg.norm(d1, axis=1); k = np.abs(h) / np.maximum(ds, 1e-3)
@@ -119,6 +124,24 @@ class PP:
         q = self.cl[i] + fr * (self.cl[i + 1] - self.cl[i]); dx, dy = q[0] - x, q[1] - y; al = math.atan2(dy, dx) - th
         j = min(np.searchsorted(self.arc, s % self.L), len(self.vp) - 1)
         return math.atan(2 * .33 * math.sin(al) / max(math.hypot(dx, dy), .3)), float(self.vp[j])
+
+
+def _offset_line(closed, lat, bitmap, origin, res, margin=.30):
+    """W019: the centreline shifted up to |lat| m to the left (+) / right (-). At each point the shift stops where the shifted point would be
+    closer than `margin` m to a wall (0.145 m half width + 0.155 m; the track is narrower than 2 x 0.45 m in places), then the shift is
+    min-filtered and averaged over about 1.2 m so that the line has no steps. bitmap / origin / res as RasterBodyClearance (row 0 at origin y)."""
+    from scipy.ndimage import distance_transform_edt, uniform_filter1d, minimum_filter1d
+    free = np.asarray(bitmap) > 128; E = distance_transform_edt(free) * float(res); H, W = free.shape
+    q = closed[:-1]; d = np.roll(q, -1, 0) - np.roll(q, 1, 0)
+    nrm = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6); sh = np.zeros(len(q)); live = np.ones(len(q), bool)
+    for a in np.linspace(0., abs(lat), 13)[1:]:
+        P = q + math.copysign(a, lat) * nrm
+        c = np.clip(((P[:, 0] - origin[0]) / res).astype(int), 0, W - 1); r = np.clip(((P[:, 1] - origin[1]) / res).astype(int), 0, H - 1)
+        live &= E[r, c] >= margin; sh = np.where(live, a, sh)
+    k = max(1, int(round(.6 / max(float(np.median(np.linalg.norm(np.diff(closed, axis=0), axis=1))), 1e-3))))
+    sh = uniform_filter1d(minimum_filter1d(sh, size=2 * k + 1, mode='wrap'), size=2 * k + 1, mode='wrap')      # <= sh everywhere, no steps
+    q = q + math.copysign(1., lat) * sh[:, None] * nrm
+    return np.vstack([q, q[:1]])
 
 
 def _place(closed, arc, s, lat):
@@ -161,11 +184,13 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if opp:        # 2-agent grid reset puts the ego next to the wall: ego back on the centreline as the 1-agent reset (fd2)
             poses[0, :3] = _place(closed, arc, pos_xy(poses[0, 0], poses[0, 1]), 0.)
         if start_pose is not None: poses[0, :3] = start_pose(np.array(poses[0, :3], float).copy())
-        gap0 = None
+        gap0 = None; OL = None
         if opp:
             s0 = pos_xy(poses[0, 0], poses[0, 1]); fixed = 'at' in opp or 'at_rel' in opp
             so = float(opp['at']) if 'at' in opp else (s0 + float(opp['at_rel'])) if 'at_rel' in opp else s0 + float(opp.get('frac', .3)) * L
-            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))); gap0 = round((so - s0) % L if fixed else ((so - s0 + L / 2) % L) - L / 2, 2)
+            if float(opp.get('lat_run', 0.)):      # W019: the lead car starts on and keeps to a shifted line
+                OL = _offset_line(closed, float(opp['lat_run']), core.track.occupancy_map, core.track.spec.origin, core.track.spec.resolution)
+            poses[1, :3] = _place(closed, arc, so, float(opp.get('lat', 0.))) if OL is None else _place(OL, arc, so, 0.); gap0 = round((so - s0) % L if fixed else ((so - s0 + L / 2) % L) - L / 2, 2)
         if start_pose is not None or opp: obs, info = env.reset(seed=seed, options={'map': name, 'poses': poses})
         sensor = ScanObservation(config) if delay else None
         raw0 = sensor.observe(info['obs_dict'], 0) if sensor else info['obs_dict']
@@ -174,7 +199,7 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
         if hasattr(policy, 'bind'): policy.bind(core, ctx)
         track = core.track
         guard = RasterBodyClearance(track.occupancy_map, track.spec.origin, track.spec.resolution)
-        O = PP(closed, arc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.))) if opp and opp['kind'] in ('pp', 'stopgo', 'wait') else None
+        O = PP(closed, arc, float(opp.get('v', 3.)), alat=float(opp.get('alat', 4.)), line=OL) if opp and opp['kind'] in ('pp', 'stopgo', 'wait') else None
         t_trig = None; gd = float(np.hypot(poses[0, 0] - poses[1, 0], poses[0, 1] - poses[1, 1])) if opp else np.inf
         raw = info['obs_dict']; prev = pos_xy(raw['poses_x'][0], raw['poses_y'][0]); prog = 0.; t0 = float(core.current_time)
         oprev = pos_xy(raw['poses_x'][1], raw['poses_y'][1]) if opp else 0.; oprog = 0.
@@ -269,8 +294,10 @@ def drive_opp(seed, policy, opp=None, stop='priv', cap=6., k=1., b=0., delay=0, 
 
 def sample_opp(rng, spec=None):
     """lead-car scenario for a DAgger episode (PLAN 1.1): pp 1.5-4.5 m/s (alat 3/4/5) 60 %, stop-and-go (1-5 s, lateral -0.3..0.3 m) 40 %,
-    0.15-0.5 lap ahead (PLAN 0.1; 0.15 L = 7.6 m so a random start at speed can still stop); car shape from hj_tacar.TA_DR."""
-    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3, p_wait=0., at_rel=(7., 40.), trig=(3., 5.)), **(spec or {}))
+    0.15-0.5 lap ahead (PLAN 0.1; 0.15 L = 7.6 m so a random start at speed can still stop); car shape from hj_tacar.TA_DR.
+    spec lat_run > 0 (W019): the lead car keeps a lateral offset while it moves (pp: U(-lat_run, lat_run), one extra draw; stop-and-go / wait:
+    the offset it stands at). With lat_run 0 (default) nothing is drawn and the samples are the same as before."""
+    sp = dict(dict(p_stopgo=.4, v=(1.5, 4.5), frac=(.15, .5), stop_s=(1., 5.), lat_stop=.3, p_wait=0., at_rel=(7., 40.), trig=(3., 5.), lat_run=0.), **(spec or {}))
     o = dict(kind='pp', v=round(float(rng.uniform(*sp['v'])), 2), alat=float(rng.choice([3., 4., 5.])), frac=round(float(rng.uniform(*sp['frac'])), 3),
              lat=0., shape='dr')
     if rng.rand() < sp['p_stopgo']:
@@ -279,6 +306,9 @@ def sample_opp(rng, spec=None):
         o = dict(kind='wait', at_rel=round(float(rng.uniform(*sp['at_rel'])), 2), trig=round(float(rng.uniform(*sp['trig'])), 2),
                  stop_s=round(float(rng.uniform(*sp['stop_s'])), 2), v=o['v'], alat=o['alat'],
                  lat=round(float(rng.uniform(-sp['lat_stop'], sp['lat_stop'])), 3), shape='dr')
+    if float(sp['lat_run']) > 0.:      # W019 (no draw when lat_run is 0)
+        if o['kind'] == 'pp': o['lat'] = round(float(rng.uniform(-sp['lat_run'], sp['lat_run'])), 3)
+        o['lat_run'] = o['lat']
     return o
 
 
@@ -305,6 +335,12 @@ SETS = {
              ('pp45', dict(kind='pp', v=4.5, alat=5., frac=.3)), ('sg3a', dict(kind='stopgo', stop_s=3., v=3., alat=4., frac=.25)),
              ('w3c15', dict(kind='wait', at=15.2, trig=4., stop_s=3., v=3., alat=4.)), ('w5c21', dict(kind='wait', at=21.6, trig=4., stop_s=5., v=3., alat=4.)),
              ('w2s27', dict(kind='wait', at=27.5, trig=4., stop_s=2., v=3., alat=4.)), ('w5c39', dict(kind='wait', at=39.0, trig=4., stop_s=5., v=3., alat=4.))],
+    # W019 2-car dev (fixed 2026-12-16 18:3x KST before any W019 result): slower lead cars that keep 0.3 m to the left (L) / right (R) of the
+    # centreline at 2.0 / 2.8 / 3.5 m/s (the real opponent drove with limit 3-4 about 0.4 m beside the ego line; review/field_20261216/R17F_2CAR.md)
+    'off2': [('none', None),
+             ('oL20', dict(kind='pp', v=2.0, alat=4., frac=.3, lat=.3, lat_run=.3)), ('oR20', dict(kind='pp', v=2.0, alat=4., frac=.3, lat=-.3, lat_run=-.3)),
+             ('oL28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=.3, lat_run=.3)), ('oR28', dict(kind='pp', v=2.8, alat=4., frac=.3, lat=-.3, lat_run=-.3)),
+             ('oL35', dict(kind='pp', v=3.5, alat=5., frac=.3, lat=.3, lat_run=.3)), ('oR35', dict(kind='pp', v=3.5, alat=5., frac=.3, lat=-.3, lat_run=-.3))],
 }
 
 
