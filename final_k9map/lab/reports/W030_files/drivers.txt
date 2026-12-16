@@ -1,0 +1,4 @@
+S6 3621a0b04d4241ac308e9f3d4724cf93e9782061aa4e4f03fa1c3add02973a97 /home/jiwonmoon/projects/final_k9map_runs/W024/out/dagger/dW/ts/S_r6.ts W025_choice
+B2 ee1cd36215af903359b54ca8a3c393b6532ba92693d2d0f75e61741936f1b146 /home/jiwonmoon/projects/final_k9map_runs/W024L/out/dagger/dB/ts/S_r2.ts W025_clearance_10cm
+A8 c20313727372f25384b56bfb3069ec1243aef15e947ebfe1fb7e33902be7e7fd /home/jiwonmoon/projects/final_k9map_runs/W024L/out/dagger/dA/ts/S_r8.ts W025_clearance_10cm
+A5 3a8929aacbc55ed3f7cbdd3233ca49ac11c998bb302e832b35df6bb3b7764b39 /home/jiwonmoon/projects/final_k9map_runs/W024L/out/dagger/dA/ts/S_r5.ts W025_clearance_10cm

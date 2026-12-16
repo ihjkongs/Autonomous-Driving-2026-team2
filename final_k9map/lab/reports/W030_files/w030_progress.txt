@@ -1,3 +1,4 @@
 2026-12-17 04:49:12 W030 waiting for the END lines of W024L W025 W026 W027 (skip: none; at most 21600 s)
 2026-12-17 05:26:45 W030 start wk 4 candidates 3 with at least 10 cm budget 2400 s
 2026-12-17 05:26:48 CANDIDATES 4: S6(W025_choice) B2(W025_clearance_10cm) A8(W025_clearance_10cm) A5(W025_clearance_10cm) 
+2026-12-17 05:28:50 ALONE limit 8 ramp 4/7: S S6        pass score 10.34 | car lap 10.34 complete 24/24 clearance  6.3 cm ;S B2        pass score 10.39 | car lap 10.39 complete 24/24 clearance  6.5 cm ;S A8        pass score 10.42 | car lap 10.42 complete 24/24 clearance  6.9 cm ;S A5        pass score 10.45 | car lap 10.45 complete 24/24 clearance  8.7 cm ;S refR21    pass score 11.37 | car lap 11.37 complete 24/24 clearance 11.7 cm ;
