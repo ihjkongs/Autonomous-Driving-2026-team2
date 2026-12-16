@@ -1,0 +1,21 @@
+T Tb02      pass score  9.92 | amp lap  9.81 complete 6/6 clearance  6.0 cm (FCr 2/2 9.84 9.2cm FEr 2/2 9.80 7.9cm FNr 2/2 9.79 6.0cm) | car lap 10.03 complete 6/6 clearance  5.7 cm (FCr 2/2 10.05 8.2cm FEr 2/2 10.02 5.7cm FNr 2/2 10.02 6.7cm)
+T Tb01      pass score  9.99 | amp lap  9.87 complete 6/6 clearance 10.5 cm (FCr 2/2 9.91 10.5cm FEr 2/2 9.87 12.0cm FNr 2/2 9.84 10.7cm) | car lap 10.11 complete 6/6 clearance  9.6 cm (FCr 2/2 10.13 12.3cm FEr 2/2 10.12 10.5cm FNr 2/2 10.09 9.6cm)
+T Ta02      pass score 10.02 | amp lap 10.02 complete 6/6 clearance  6.7 cm (FCr 2/2 10.05 10.0cm FEr 2/2 10.01 8.1cm FNr 2/2 10.00 6.7cm) | car lap 10.02 complete 6/6 clearance  6.7 cm (FCr 2/2 10.05 9.5cm FEr 2/2 10.02 8.5cm FNr 2/2 10.00 6.7cm)
+T Ta01      pass score 10.10 | amp lap 10.10 complete 6/6 clearance 11.2 cm (FCr 2/2 10.12 11.3cm FEr 2/2 10.12 12.5cm FNr 2/2 10.07 11.2cm) | car lap 10.10 complete 6/6 clearance 11.1 cm (FCr 2/2 10.13 11.4cm FEr 2/2 10.12 12.5cm FNr 2/2 10.06 11.1cm)
+T Tb00      pass score 10.20 | amp lap 10.08 complete 6/6 clearance 11.7 cm (FCr 2/2 10.10 12.5cm FEr 2/2 10.10 11.7cm FNr 2/2 10.05 12.1cm) | car lap 10.32 complete 6/6 clearance 11.7 cm (FCr 2/2 10.35 12.9cm FEr 2/2 10.32 11.7cm FNr 2/2 10.29 12.5cm)
+T Ta00      pass score 10.33 | amp lap 10.32 complete 6/6 clearance 12.1 cm (FCr 2/2 10.34 12.4cm FEr 2/2 10.34 12.1cm FNr 2/2 10.30 12.1cm) | car lap 10.33 complete 6/6 clearance 12.0 cm (FCr 2/2 10.35 12.4cm FEr 2/2 10.34 12.0cm FNr 2/2 10.30 12.2cm)
+T Tb10      fail score 10.02 | amp lap  9.91 complete 5/6 clearance  0.0 cm (FCr 1/2 10.01 0.0cm FEr 2/2 9.86 11.2cm FNr 2/2 9.86 7.6cm) | car lap 10.13 complete 5/6 clearance  3.1 cm (FCr 1/2 10.21 3.1cm FEr 2/2 10.10 12.0cm FNr 2/2 10.07 9.4cm)
+T Ta10      fail score 10.12 | amp lap 10.12 complete 6/6 clearance  4.0 cm (FCr 2/2 10.15 4.0cm FEr 2/2 10.12 11.9cm FNr 2/2 10.09 11.0cm) | car lap 10.11 complete 6/6 clearance  5.9 cm (FCr 2/2 10.15 5.9cm FEr 2/2 10.12 12.0cm FNr 2/2 10.07 10.7cm)
+T Ta11      fail score 99.00 | amp lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.88 6.6cm FNr 1/2 9.95 2.3cm) | car lap 99.00 complete 3/6 clearance  1.4 cm (FCr 0/2 - 1.4cm FEr 2/2 9.88 10.9cm FNr 1/2 9.95 4.3cm)
+T Ta12      fail score 99.00 | amp lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.77 5.0cm FNr 1/2 9.85 3.1cm) | car lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.79 4.3cm FNr 1/2 9.85 3.1cm)
+T Ta20      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 4.4cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm)
+T Ta21      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.3cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm)
+T Ta22      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.3cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm)
+T Tb11      fail score 99.00 | amp lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.67 7.4cm FNr 1/2 9.75 2.1cm) | car lap 99.00 complete 3/6 clearance  3.2 cm (FCr 0/2 - 5.0cm FEr 2/2 9.91 7.6cm FNr 1/2 9.97 3.2cm)
+T Tb12      fail score 99.00 | amp lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.57 5.1cm FNr 1/2 9.66 2.3cm) | car lap 99.00 complete 3/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 2/2 9.81 7.5cm FNr 1/2 9.88 2.5cm)
+T Tb20      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.5cm FNr 0/2 - 1.5cm)
+T Tb21      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 2.3cm FEr 0/2 - 1.7cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 0.0cm FNr 0/2 - 0.0cm)
+T Tb22      fail score 99.00 | amp lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 1.2cm FEr 0/2 - 0.2cm FNr 0/2 - 0.0cm) | car lap 99.00 complete 0/6 clearance  0.0 cm (FCr 0/2 - 0.0cm FEr 0/2 - 1.6cm FNr 0/2 - 0.0cm)
+TBEST_amp Tb02 9.81
+TBEST_car Ta02 10.02
+TCHOICE Tb02
