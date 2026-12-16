@@ -2,6 +2,24 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 0000. R17f(W017 학생) 실차 시험 (12/16 17:2x 추가)
+
+사용자 요청(17:1x)으로 등록한 실차 시험용 모델이다(기본 아님). 고친 지도로 다시 학습한 W017 `S_r5`다. **실차에서 달린 적이 없다.** R16은 상한 8에서 s≈15.7(첫 직선 뒤 왼쪽 굽이 출구) 오른쪽 벽에 박았다. 그 코너를 먼저 본다.
+
+받기와 검사(창1, 한 번):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R17f --speed 8
+```
+
+주행 준비(창1). `[READY] … 모델 R17f … 상한8`을 확인한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R17f --speed 8
+```
+
+녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 상한 5로 먼저 볼 때는 두 명령의 `--speed 8`을 `--speed 5`로 바꾼다.
+
 ## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성)
 
 실차로 확인된 설정만 적었다. 새 모델이 등록되면 이 절을 고친다. **상한 8은 쓰지 않는다.**

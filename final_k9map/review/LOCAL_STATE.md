@@ -1058,3 +1058,17 @@
 - 사용자에게 알린 주의: W017 학생은 충돌 코너(s 13–17)를 R16과 거의 같은 속도로 돈다(시뮬 최저 4.53–4.61 대 4.62–4.63m/s). R16은 상한 8에서 그 코너에 박았다. 실차에서 더 안전하다는 근거가 없다.
 - 미변경: 등록된 배포 코드, `release_final.json`(아직), Jetson.
 - 모르는 점: 연구실이 두 지시서를 집는 시각(10분 간격), W017 학생의 실차 주행.
+
+## 2026-12-16 17:18 KST — R17f 등록(W017 학생 S_r5), 실차 시험 명령 제공
+
+- 요청(사용자, 17:1x): "… w17 시험할 수 있다고 이해했으니까 이거 상한 8로 달려보자 바로."
+- 연구실: W017c가 17:16:56에 모델 파일을 push했다(커밋 d5bb3b1). SHA256 4cc9f3752b9aab5dbe22b3a81ff6e3ebc0941c98472278e2d2e7ed68d21bf0ca로 지시서 값과 같다. W018은 그 뒤에 시작한다.
+- 등록: `freeze_final.py --add R17f=… --status … --cap-max R17f=8`. `release_final.json`에 R17f 항목만 늘었다(+10줄). 기본 모델은 B 그대로다. 배포 코드 해시는 변하지 않았다.
+- 검사(노트북): `preflight_final.py --model R17f --cap 8 --closestop on` → `passed True`, 처리 시간 중앙 6.0ms·최대 8.5ms(한도 25ms).
+- 열린 고리 비교(`review/field_20261216/scripts/two_model_real_scan.py`, 출력 `r17f_vs_r16_real_scan.txt`): R16 상한 8 녹화의 실제 스캔 s 8–19에 두 모델을 넣었다.
+  - R17f 속도 명령 − R16: s 11 −0.71, s 12 −0.24, s 13 −0.43, s 14 −0.05, s 15 −0.50m/s. s 8–9는 +0.21 ~ +0.32.
+  - R17f 조향이 s 10–18에서 0.05–0.08 더 크다(안쪽으로 더 꺾는다).
+  - 한계: R16이 지나간 위치의 스캔이다. R17f가 직접 달릴 때의 선과 속도는 다르다.
+- 변경 파일: `deploy/models/final_out_R17f_S_r5.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/release_final.json`, `deploy/JETSON_QUICK.md`(0000절), `review/MORNING_BRIEF.md`, 새 스크립트와 출력, 이 기록.
+- 미변경: 등록된 배포 코드, Jetson(사용자가 `git pull`로 받는다).
+- 모르는 점: R17f의 실차 주행(지금 시험 예정), W018 결과.
