@@ -1,0 +1,21 @@
+REF R16@L5.0@none on C3/C4: lap 12.01
+SAFE CAND S_r3@L5.0@none     qualified lap 12.52 minclr 18.5 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r3@L6.0@none     qualified lap 11.80 minclr 18.6 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r3@L8.0@none     qualified lap 11.52 minclr 18.1 | C1 0/3 C2 0/3 (report only)
+SAFE CAND S_r4@L5.0@none     qualified lap 12.50 minclr 18.6 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r4@L6.0@none     qualified lap 11.77 minclr 18.7 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r4@L8.0@none     qualified lap 11.40 minclr 18.7 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r5@L5.0@none     qualified lap 12.50 minclr 19.3 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r5@L6.0@none     qualified lap 11.82 minclr 19.2 | C1 3/3 C2 3/3 (report only)
+SAFE CAND S_r5@L8.0@none     qualified lap 11.42 minclr 19.0 | C1 3/3 C2 3/3 (report only)
+PICK_SAFE S_r4@L8.0@none 11.40
+FAST CAND S_r3@L5.0@none     qualified lap 12.32 minclr 16.8 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r3@L6.0@none     qualified lap 11.47 minclr 16.7 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r3@L8.0@none     qualified lap 11.20 minclr 16.3 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r4@L5.0@none     qualified lap 12.27 minclr 18.6 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r4@L6.0@none     qualified lap 11.55 minclr 18.7 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r4@L8.0@none     qualified lap 11.23 minclr 18.4 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r5@L5.0@none     qualified lap 12.25 minclr 18.3 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r5@L6.0@none     qualified lap 11.45 minclr 18.3 | C1 0/3 C2 0/3 (report only)
+FAST CAND S_r5@L8.0@none     qualified lap 11.12 minclr 18.0 | C1 0/3 C2 0/3 (report only)
+PICK_FAST S_r5@L8.0@none 11.12
