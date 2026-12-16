@@ -59,7 +59,9 @@ def contacts(d):
                            steer_1s=[round(float(st[w].min()), 2), round(float(st[w].max()), 2)] if w.any() else None,
                            hard_steer_s=round(float(te - dt_[hi[0]]), 2) if len(hi) else None))
     mv = vw > 0.5
-    return ev, dict(p1_cm=round(100 * float(np.percentile(c[mv], 1)), 1) if mv.any() else None, frames_lt3cm=int(((c < 0.03) & mv).sum()))
+    # min_cm (12/16 11:4x): same statistic as the sim's minclr (W015b C3/C4 cap 2: 13.9/14.3 cm vs field cap 2 13.8 cm)
+    return ev, dict(p1_cm=round(100 * float(np.percentile(c[mv], 1)), 1) if mv.any() else None, frames_lt3cm=int(((c < 0.03) & mv).sum()),
+                    min_cm=round(100 * float(c[mv & np.isfinite(c)].min()), 1) if (mv & np.isfinite(c)).any() else None)
 
 
 def icp_rates(d, K=2):
@@ -177,7 +179,7 @@ def main():
                log=[('%.2f' % (t - t0), m[:160]) for t, lv, n, m in d['log'] if any(k in m for k in ('Close-range', 'Steer-linked', 'assist', 'stopped', 'enabled', 'speed_limit='))],
                assist=[('%.2f' % (t - t0), m) for t, m in d['assist']])
     print('== %s  %.1f s, cmd max %.2f, wheel max %.2f m/s (wheel = ERPM/3350, not ground)' % (res['bag'], res['seconds'], res['cmd_v_max'], res['wheel_v_max']))
-    print('contact events (body box, < 3 cm): %d   moving clearance p1 %s cm, frames < 3 cm %d' % (len(ev), cs['p1_cm'], cs['frames_lt3cm']))
+    print('contact events (body box, < 3 cm): %d   moving clearance p1 %s cm, min %s cm (sim minclr), frames < 3 cm %d' % (len(ev), cs['p1_cm'], cs['min_cm'], cs['frames_lt3cm']))
     for e in ev:
         print('  t %7.2f dur %.2f clr %4.1f cm side %s x %+.2f | wheel %.2f m/s steer(1s) %s | |steer|>0.40 for %s s' % (
             e['t'], e['dur'], e['clear_cm'], e['side'], e['x'], e['wheel_v'], e['steer_1s'], e['hard_steer_s']))
