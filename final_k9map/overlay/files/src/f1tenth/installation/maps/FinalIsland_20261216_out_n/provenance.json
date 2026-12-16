@@ -1,0 +1,6 @@
+{
+ "name": "FinalIsland_20261216_out_n",
+ "tool": "final_k9map/laptop/mzK_w021.py maps",
+ "walls": "free in day AND evening",
+ "day": "FinalIsland_20261216_out"
+}
