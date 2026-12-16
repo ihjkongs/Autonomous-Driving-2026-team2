@@ -4,3 +4,9 @@
 2026-12-17 03:56:14 DAGGER dA end rc 0 students 8
 2026-12-17 03:57:48 STUDENT dA SBEST_car A8 10.20;SCHOICE A8; | S A8        pass score 10.20 | car lap 10.20 complete 12/12 clearance  7.4 cm (FCr 4/4 10.25 7.4cm FEr 4/4 10.18 10.0cm FNr 4/4 10.17 8.1cm);S A7        pass score 10.22 | car lap 10.22 complete 12/12 clearance  7.2 cm (FCr 4/4 10.25 8.2cm FEr 4/4 10.22 9.8cm FNr 4/4 10.18 7.2cm);
 2026-12-17 03:57:48 DAGGER dB teacher Ta02 start
+2026-12-17 04:16:33 DAGGER dB end rc 0 students 8
+2026-12-17 04:18:05 STUDENT dB SBEST_car none;SCHOICE B5 RELAXED; | S B2        fail score  9.93 | car lap  9.93 complete 12/12 clearance  3.2 cm (FCr 4/4 9.88 3.2cm FEr 4/4 9.85 3.2cm FNr 4/4 10.05 3.3cm);S B4        fail score 10.06 | car lap 10.06 complete 10/12 clearance  3.7 cm (FCr 3/4 10.11 4.9cm FEr 4/4 10.06 8.1cm FNr 3/4 10.00 3.7cm);
+2026-12-17 04:18:07 PICK SCHOICE A8
+2026-12-17 04:19:10 CONFIRM S A8        pass score 10.18 | car lap 10.18 complete 24/24 clearance  6.7 cm (FCr 8/8 10.22 8.1cm FEr 8/8 10.17 9.3cm FNr 8/8 10.16 6.7cm);S refS3     fail score 10.13 | car lap 10.13 complete 15/24 clearance  0.0 cm (FCr 5/8 10.17 0.1cm FEr 4/8 10.07 0.0cm FNr 6/8 10.15 1.8cm);
+2026-12-17 04:22:25 TWO A8 runs 60 incomplete 12 contact 12;TWO refR21 runs 60 incomplete 12 contact 12;
+2026-12-17 04:22:25 W024L_END SCHOICE A8 | elapsed 2715 s
