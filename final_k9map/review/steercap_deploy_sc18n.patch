@@ -1,0 +1,157 @@
+diff -ruN a/final_k9map/deploy/agent_closestop.py b/final_k9map/deploy/agent_closestop.py
+--- a/final_k9map/deploy/agent_closestop.py	2026-12-16 10:39:07.000000000 +0900
++++ b/final_k9map/deploy/agent_closestop.py	2026-12-16 10:41:36.168033565 +0900
+@@ -9,7 +9,7 @@
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from closestop_assist import CloseStopAssist  # noqa: E402
++from closestop_assist import CloseStopAssist, STEERCAP_OFF  # noqa: E402
+ import f1tenth_stack.agent_node as AN       # noqa: E402
+ 
+ _init = AN.AgentNode.__init__
+@@ -22,6 +22,11 @@
+     self.left_assist = CloseStopAssist(lambda: self.speed_limiter.speed)
+     self.get_logger().info('Close-range stop enabled (final_k9map L-D): %s rule=%s' % (
+         json.dumps(self.left_assist.params, sort_keys=True), self.left_assist.CS.__file__))
++    if self.left_assist.sc is None:
++        self.get_logger().warn('Steer-linked speed cap DISABLED: %s exists (delete it and restart to enable)' % STEERCAP_OFF)
++    else:
++        self.get_logger().info('Steer-linked speed cap enabled (final_k9map W015 sc18n): %s rule=%s' % (
++            json.dumps(self.left_assist.steercap_params, sort_keys=True), self.left_assist.SC.__file__))
+ 
+ 
+ _report = AN.AgentNode.report_assist_state
+diff -ruN a/final_k9map/deploy/closestop_assist.py b/final_k9map/deploy/closestop_assist.py
+--- a/final_k9map/deploy/closestop_assist.py	2026-12-16 10:39:07.000000000 +0900
++++ b/final_k9map/deploy/closestop_assist.py	2026-12-16 10:41:36.168033565 +0900
+@@ -9,6 +9,11 @@
+ While .blocked the node resets the speed limiter and commands 0 m/s; on release the limiter ramps up again (max_acceleration).
+ Inputs: obs = the node's 1080-beam scan_to_observation of the newest scan, steer = the model steering, speed for the engage gate =
+ the speed limiter's last command (the node has no odometry), as in the bag replay.
++
++Steering-linked speed cap (final_k9map W015, tools/make_steercap_patch.py): the real car turns less than every sim gate plant,
++so the target speed is also capped by overlay mzK_steercap.SteerCap (the W015 sim rule) from the model steering:
++min(target, cap(|steer|, now)); the state is 'steer_cap' while it lowers the speed (blocked_close keeps priority). Off when the
++file deploy/STEERCAP_OFF exists at node start.
+ """
+ import importlib.util
+ from pathlib import Path
+@@ -16,10 +21,13 @@
+ ROOT = Path(__file__).resolve().parents[2]
+ RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py'
+ REAL_CAR = dict(bumper=0.22)
++SC_RULE_FILE = ROOT / 'final_k9map/overlay/files/src/f1tenth/mzK_steercap.py'
++STEERCAP_REAL_CAR = dict(u0=0.36, u1=0.45, vtop=3.0, vmin=1.8, hold=0.6)   # W015 variant sc18n (tools/make_steercap_patch.py)
++STEERCAP_OFF = Path(__file__).resolve().parent / 'STEERCAP_OFF'   # field switch: touch + restart = steer-linked cap off
+ 
+ 
+-def load_rule():
+-    spec = importlib.util.spec_from_file_location('mzK_closestop_deploy', str(RULE_FILE))
++def load_rule(path=RULE_FILE, name='mzK_closestop_deploy'):
++    spec = importlib.util.spec_from_file_location(name, str(path))
+     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+     return mod
+ 
+@@ -31,26 +39,40 @@
+     def __init__(self, speed_source, **over):
+         self.CS = load_rule(); self.over = dict(REAL_CAR, **over); self.speed_source = speed_source
+         self.cs = self.CS.CloseStop(**self.over); self.state = 'idle'; self.n_engage = 0; self.last_event = None
++        self.SC = load_rule(SC_RULE_FILE, 'mzK_steercap_deploy')
++        self.sc = None if STEERCAP_OFF.exists() else self.SC.SteerCap(**STEERCAP_REAL_CAR)
+ 
+     @property
+     def params(self):
+         return dict(self.cs.p)
+ 
+     @property
++    def steercap_params(self):
++        return dict(STEERCAP_REAL_CAR) if self.sc is not None else None
++
++    @property
+     def blocked(self):
+         return self.state == 'blocked_close'
+ 
+     def reset(self):
+         self.n_engage += self.cs.n_engage
+         self.cs = self.CS.CloseStop(**self.over); self.state = 'idle'
++        if self.sc is not None: self.sc.reset()
+ 
+     def update(self, observation, steer, speed, now):
+         v_prev = float(self.speed_source())
+         was = self.cs.active
+         active = self.cs.update(observation, v_prev, float(steer))
+         if active and not was: self.last_event = dict(t=now, v_prev=v_prev, steer=float(steer), hits=self.cs.hits(observation, float(steer)))
+-        self.state = 'blocked_close' if active else 'idle'
++        capped = False
++        if self.sc is not None:
++            cap = self.sc.update(float(steer), float(now))
++            if cap < speed: speed = cap; capped = True
++        self.state = 'blocked_close' if active else ('steer_cap' if capped else 'idle')
+         return steer, speed
+ 
+     def engagements(self):
+         return self.n_engage + self.cs.n_engage
++
++    def steercap_engagements(self):
++        return self.sc.n_engage if self.sc is not None else 0
+diff -ruN a/final_k9map/deploy/tools/final_profile.py b/final_k9map/deploy/tools/final_profile.py
+--- a/final_k9map/deploy/tools/final_profile.py	2026-12-16 10:39:07.000000000 +0900
++++ b/final_k9map/deploy/tools/final_profile.py	2026-12-16 10:41:36.168033565 +0900
+@@ -15,7 +15,7 @@
+                    steering_angle_to_servo_gain=1., steering_angle_to_servo_offset=.512)
+ K9_CONFIGS = ['k9_trial/configs/agent.yaml', 'k9_trial/configs/vesc.yaml', 'k9_trial/configs/sensors.yaml', 'k9_trial/configs/mux.yaml']
+ CODE = ['final_k9map/deploy/closestop_assist.py', 'final_k9map/deploy/agent_closestop.py', 'final_k9map/deploy/agent_closestop.sh',
+-        'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py', 'final_k9map/deploy/final.sh',
++        'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py', 'final_k9map/overlay/files/src/f1tenth/mzK_steercap.py', 'final_k9map/deploy/final.sh',
+         'final_k9map/deploy/tools/final_profile.py', 'final_k9map/deploy/tools/race_final.py', 'final_k9map/deploy/tools/preflight_final.py']
+ 
+ 
+diff -ruN a/final_k9map/deploy/tools/freeze_final.py b/final_k9map/deploy/tools/freeze_final.py
+--- a/final_k9map/deploy/tools/freeze_final.py	2026-12-16 10:39:07.000000000 +0900
++++ b/final_k9map/deploy/tools/freeze_final.py	2026-12-16 10:41:36.168033565 +0900
+@@ -54,6 +54,7 @@
+     rel['default_model'] = a.default
+ if a.note: rel.setdefault('notes', []).append(dict(t=time.strftime('%Y-%m-%d %H:%M:%S %Z'), note=a.note))
+ rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')
++rel['steercap'] = dict(u0=0.36, u1=0.45, vtop=3.0, vmin=1.8, hold=0.6, variant='sc18n', rule='final_k9map/overlay/files/src/f1tenth/mzK_steercap.py SteerCap, parameters deploy/closestop_assist.STEERCAP_REAL_CAR (W015 sc18n); runs inside the close-stop assist; off when deploy/STEERCAP_OFF exists')
+ rel['files'] = {c: digest(ROOT / c) for c in CODE}
+ RELEASE.write_text(json.dumps(rel, ensure_ascii=False, indent=1) + '\n')
+ (DEPLOY / 'models' / 'SHA256SUMS').write_text(''.join('%s  %s\n' % (m['sha256'], Path(m['file']).name) for m in rel['models'].values()))
+diff -ruN a/final_k9map/deploy/tools/preflight_final.py b/final_k9map/deploy/tools/preflight_final.py
+--- a/final_k9map/deploy/tools/preflight_final.py	2026-12-16 10:39:07.000000000 +0900
++++ b/final_k9map/deploy/tools/preflight_final.py	2026-12-16 10:41:36.168033565 +0900
+@@ -59,6 +59,24 @@
+     return out
+ 
+ 
++def steercap_selftest():
++    """steering-linked speed cap on an empty synthetic scan with the node's parameters (STEERCAP_REAL_CAR): steer 0 at 3 m/s is not
++    capped; steer u1 caps to vmin (state steer_cap); steer 0 again stays at vmin within `hold` s and is released after it."""
++    X = CloseStopAssist(lambda: 1.0); prm = X.steercap_params
++    if prm is None: return 'off (STEERCAP_OFF)'
++    empty = np.full(1080, 8., np.float32); out = {}; h = float(prm['hold'])
++    seq = [(0., 0.), (prm['u1'], .1), (-prm['u1'], .2), (0., .2 + max(.5 * h, .01)), (0., .25 + h)]
++    got = []
++    for st, t in seq:
++        _, sp = X.update(empty, st, 3.0, t); got.append((round(sp, 2), X.state))
++    out['speed_state'] = got
++    vm = round(float(prm['vmin']), 2); exp_held = vm if h > 0 else 3.0
++    exp = [(3.0, 'idle'), (vm, 'steer_cap'), (vm, 'steer_cap'), (exp_held, 'steer_cap' if h > 0 else 'idle'), (3.0, 'idle')]
++    if got != exp: raise ValueError('steer-cap self-test: expected %s, got %s' % (exp, got))
++    out['params'] = prm
++    return out
++
++
+ def main():
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--model', default=None)
+@@ -97,6 +115,8 @@
+                 or report['outputs']['speed_max'] > reg['max_speed'] + 1e-6):
+             raise ValueError('model output outside its metadata limits (steer %.2f, speed [%.2f, %.2f])' % (reg['max_steer'], reg['min_speed'], reg['max_speed']))
+         report['closestop_selftest'] = closestop_selftest() if a.closestop == 'on' else 'off'
++        report['steercap_selftest'] = steercap_selftest() if a.closestop == 'on' else 'off'
++        report['steercap_node'] = 'off (final_k9map/deploy/STEERCAP_OFF exists)' if (Path(__file__).resolve().parents[1] / 'STEERCAP_OFF').exists() else 'on'
+         A = CloseStopAssist(lambda: 1.0)
+         elapsed = []
+         for i in range(160):
