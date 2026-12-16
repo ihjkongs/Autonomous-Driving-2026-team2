@@ -57,6 +57,25 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 L → 바퀴 돎 → 범퍼 앞 30–40cm 정면에 상자 → 멈춤(`Close-range stop engaged`) → 치우면 다시 돎 → 70cm 이상이나 옆 25cm 이상이면 안 멈춤 → S → Ctrl+C
 
+## 4a. 헤어핀 접촉 대응 (2026-12-16 10:4x 추가, 지금 이것부터)
+
+- 상한 3 녹화 분석: 실제 차가 시뮬보다 덜 돌아 왼쪽 끝 헤어핀을 바퀴 2.2–2.5m/s로 지나다 앞 모서리가 랩마다 2번 닿았다(`review/field_20261216/ANALYSIS.md`).
+- 상한 2로 5랩 → 깨끗하면 2.2로 5랩. 2.5는 헤어핀 속도를 거의 못 줄인다. 상한 4 이상은 조향 연동 감속 패치(승인 대기) 전에는 하지 않는다.
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.2
+```
+
+노트북에서 접촉·조향 반응 분석(녹화를 가져온 뒤, 약 45초):
+
+```bash
+cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py ~/projects/<녹화 폴더 이름>
+```
+
 ## 4. 단독 주행 (B, 상한 3 → 4 → 5 → 6 → 8, 단계마다 5랩 녹화)
 
 ```bash
