@@ -875,3 +875,11 @@
 - 변경: 위 문서, `scripts/` 4개(localize, cap_cost, contact_place, sc20n_lead), `W015B_A_REVIEW.md` 정정, `deploy/JETSON_QUICK.md` 4절 한 줄, `review/MORNING_BRIEF.md`.
 - 미변경: Jetson, 배포 고정 파일, 실행 중 W016.
 - 모르는 점: W016 학생 성능, Ku 0.148에서의 성능(W016 평가에 없음).
+
+## 2026-12-16 13:52 KST — 루프 확인: W016 학습 중, W016b 추가 평가 초안(노트북 Claude)
+
+- 새 보고 없음. W016은 13:39부터 DAgger 단계다(실행 중, 바꾸지 않음).
+- 새 파일: `orders/W016b_out_pessimistic_eval.md`(**초안, 사용자 승인 대기**. 13:4x에 사용자에게 물었고 아직 답이 없다), `tools/w016b_pick.py`(판정 규칙 FULL/HAIRPIN/RISK).
+- 검증(노트북, 시뮬 아님): 가짜 결과 4종과 W015b 결과로 규칙 확인(B 상한 2 HAIRPIN, 3·5 RISK). 작업 생성 24개. 지시서 bash 블록 `bash -n` 통과.
+- 미변경: Jetson, 배포 고정 파일, 실행 중 W016.
+- 모르는 점: W016 학생 성능, W016b 승인 여부.
