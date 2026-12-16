@@ -1,0 +1,11 @@
+S A8        pass score 10.20 | car lap 10.20 complete 12/12 clearance  7.4 cm (FCr 4/4 10.25 7.4cm FEr 4/4 10.18 10.0cm FNr 4/4 10.17 8.1cm)
+S A7        pass score 10.22 | car lap 10.22 complete 12/12 clearance  7.2 cm (FCr 4/4 10.25 8.2cm FEr 4/4 10.22 9.8cm FNr 4/4 10.18 7.2cm)
+S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm FEr 4/4 11.43 11.8cm FNr 4/4 11.45 11.1cm)
+S refS3     fail score 10.16 | car lap 10.16 complete 12/12 clearance  4.5 cm (FCr 4/4 10.17 4.5cm FEr 4/4 10.09 8.8cm FNr 4/4 10.21 5.1cm)
+S A4        fail score 10.17 | car lap 10.17 complete 8/12 clearance  3.1 cm (FCr 2/4 10.22 3.1cm FEr 4/4 10.18 10.6cm FNr 2/4 10.12 3.7cm)
+S A5        fail score 10.17 | car lap 10.17 complete 11/12 clearance  3.8 cm (FCr 4/4 10.22 3.8cm FEr 4/4 10.12 10.1cm FNr 3/4 10.17 5.4cm)
+S A2        fail score 10.21 | car lap 10.21 complete 10/12 clearance  3.9 cm (FCr 2/4 10.20 4.0cm FEr 4/4 10.20 9.8cm FNr 4/4 10.22 3.9cm)
+S A6        fail score 10.23 | car lap 10.23 complete 12/12 clearance  3.9 cm (FCr 4/4 10.29 7.6cm FEr 4/4 10.22 10.5cm FNr 4/4 10.17 3.9cm)
+S A3        fail score 10.25 | car lap 10.25 complete 12/12 clearance  3.4 cm (FCr 4/4 10.31 3.4cm FEr 4/4 10.21 10.6cm FNr 4/4 10.22 3.4cm)
+SBEST_car A8 10.20
+SCHOICE A8

@@ -1,0 +1,25 @@
+2026-12-17 03:37 [mzK/dA] W024 rounds 1-8 cap 10 ramp 12/9 p_car 1 workers 4 CFG {"combo": "K9", "upd": 5000, "lr": 0.0001, "bs": 256, "teacher_file": "/home/jiwonmoon/projects/final_k9map_runs/W024L/out/w024l/teach/Ta01.json", "tm_share": 0.0, "limits": [10.0], "laps": 3, "n_ep": 80, "recent_w": 2.0, "p_rand": 0.5, "beta": {"1": 1.0, "2": 0.3, "default": 0.0}, "init": "X9", "init_path": "/home/jiwonmoon/projects/final_k9map_runs/W024/out/dagger/dW/students/S_r3.pt", "rounds_used": null, "p_sd": 0.3, "init_ts": "/home/jiwonmoon/projects/final_k9map_runs/W024/out/dagger/dW/ts/S_r3.ts", "sub": "dA", "lon_wide_p": 0.0, "seed_base": 301970000, "gpu_frac": 0.279, "w_tc": 0.0, "devq_seeds": "301801", "min_free_gb": 20, "p_opp": 0.5, "opp_stop": "priv", "follow": {"lat_max": 1.2}, "opp_spec": {"lat_run": 0.35}, "extra_dirs": [], "maps": {"FinalIsland_20261216_out_n": 0.25, "FinalIsland_20261216_out_x": 0.35, "FinalIsland_20261216_out_e": 0.25, "FinalIsland_20261216_out": 0.15}, "plant_dr": {"Ku": [0.085, 0.14], "b": [-0.03, 0.02], "k": [1.07, 1.28], "loss": [0.96, 1.0], "p_delay": 0.6, "p_loss": 0.3, "s": [0.935, 0.985], "steer_tau": [0.03, 0.07]}}
+2026-12-17 03:39 [mzK/dA] [r1] collected 80 eps (driver S_r3.ts, beta 1.0) rows 131687 outcomes {'R+opp:timeout': 3, 'R+opp:complete': 40, 'R:complete': 17, 'R:collision': 19, 'R+opp:collision': 1} (104s)
+2026-12-17 03:39 [mzK/dA] [r1] trained loss 0.0074 rows 131687 sha e664e4c43d4f (136s)
+2026-12-17 03:39 [mzK/dA] [r1] devq(301801, 3 laps): 
+2026-12-17 03:41 [mzK/dA] [r2] collected 80 eps (driver S_r1.ts, beta 0.3) rows 118132 outcomes {'R+opp:complete': 34, 'R:complete': 21, 'R:collision': 14, 'R+opp:collision': 6, 'R+opp:timeout': 3, 'R+opp:collision_car': 2} (99s)
+2026-12-17 03:41 [mzK/dA] [r2] trained loss 0.0093 rows 249819 sha 270ee4b7dae7 (132s)
+2026-12-17 03:41 [mzK/dA] [r2] devq(301801, 3 laps): 
+2026-12-17 03:43 [mzK/dA] [r3] collected 80 eps (driver S_r2.ts, beta 0.0) rows 121510 outcomes {'R+opp:complete': 32, 'R:collision': 17, 'R:complete': 25, 'R+opp:timeout': 3, 'R+opp:collision': 2, 'R+opp:collision_car': 1} (105s)
+2026-12-17 03:44 [mzK/dA] [r3] trained loss 0.0101 rows 371329 sha 78092c3f03c9 (139s)
+2026-12-17 03:44 [mzK/dA] [r3] devq(301801, 3 laps): 
+2026-12-17 03:46 [mzK/dA] [r4] collected 80 eps (driver S_r3.ts, beta 0.0) rows 133201 outcomes {'R+opp:complete': 35, 'R:collision': 11, 'R+opp:timeout': 4, 'R:complete': 25, 'R+opp:collision': 4, 'R+opp:collision_car': 1} (117s)
+2026-12-17 03:46 [mzK/dA] [r4] trained loss 0.0108 rows 504530 sha 787aa3b2a82b (155s)
+2026-12-17 03:46 [mzK/dA] [r4] devq(301801, 3 laps): 
+2026-12-17 03:48 [mzK/dA] [r5] collected 80 eps (driver S_r4.ts, beta 0.0) rows 100688 outcomes {'R+opp:complete': 23, 'R:collision': 20, 'R:complete': 27, 'R+opp:collision': 9, 'R+opp:timeout': 1} (91s)
+2026-12-17 03:48 [mzK/dA] [r5] trained loss 0.0116 rows 605218 sha 3a8929aacbc5 (127s)
+2026-12-17 03:48 [mzK/dA] [r5] devq(301801, 3 laps): 
+2026-12-17 03:50 [mzK/dA] [r6] collected 80 eps (driver S_r5.ts, beta 0.0) rows 114069 outcomes {'R:complete': 26, 'R+opp:complete': 30, 'R+opp:timeout': 1, 'R:collision': 14, 'R+opp:collision': 6, 'R+opp:collision_car': 3} (101s)
+2026-12-17 03:51 [mzK/dA] [r6] trained loss 0.0113 rows 719287 sha 34f14e3ef157 (142s)
+2026-12-17 03:51 [mzK/dA] [r6] devq(301801, 3 laps): 
+2026-12-17 03:52 [mzK/dA] [r7] collected 80 eps (driver S_r6.ts, beta 0.0) rows 119216 outcomes {'R+opp:complete': 32, 'R+opp:collision': 3, 'R:collision': 15, 'R:complete': 27, 'R+opp:timeout': 1, 'R+opp:collision_car': 2} (106s)
+2026-12-17 03:53 [mzK/dA] [r7] trained loss 0.0112 rows 838503 sha 0d547c1ebf49 (146s)
+2026-12-17 03:53 [mzK/dA] [r7] devq(301801, 3 laps): 
+2026-12-17 03:55 [mzK/dA] [r8] collected 80 eps (driver S_r7.ts, beta 0.0) rows 130054 outcomes {'R:complete': 31, 'R+opp:complete': 32, 'R+opp:timeout': 5, 'R:collision': 6, 'R+opp:collision': 5, 'R+opp:collision_car': 1} (117s)
+2026-12-17 03:56 [mzK/dA] [r8] trained loss 0.0112 rows 968557 sha c20313727372 (158s)
+2026-12-17 03:56 [mzK/dA] [r8] devq(301801, 3 laps): 
