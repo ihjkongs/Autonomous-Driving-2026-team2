@@ -1,0 +1,6 @@
+VARIANT off    poses 153 err 0 collision 18 locked 0 (protective 0, false 0) engaged 0  false_at []
+VARIANT cs0    poses 153 err 0 collision 18 locked 0 (protective 0, false 0) engaged 3  false_at []
+VARIANT ssv10  poses 153 err 0 collision 18 locked 0 (protective 0, false 0) engaged 3  false_at []
+VARIANT ssm05  poses 153 err 0 collision 18 locked 0 (protective 0, false 0) engaged 2  false_at []
+VARIANT ssm10  poses 153 err 0 collision 18 locked 0 (protective 0, false 0) engaged 2  false_at []
+RESTART_BEST cs0

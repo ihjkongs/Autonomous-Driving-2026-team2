@@ -1,0 +1,4 @@
+PLANTS C3 C4
+FIELD_PICK_NOCODE B@L2.6@none(19.63 s; minclr 6.4/6.3 cm) B@L2.5@none(20.33 s; minclr 8.3/8.5 cm) B@L2.4@none(21.10 s; minclr 10.0/10.2 cm)
+FIELD_PICK_SC B@L5.0@sc20n(15.31 s; minclr 13.4/7.4 cm) B@L5.0@sc18n(15.40 s; minclr 12.6/6.4 cm) B@L5.0@sc20(15.56 s; minclr 9.6/9.6 cm)
+QUALIFIED 20 of 22

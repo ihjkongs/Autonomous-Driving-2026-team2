@@ -1,0 +1,4 @@
+35 jobs ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7'] [2.0, 2.2, 2.5, 3.0, 5.0] ['B'] acc/dec 4.0 7.0
+765 jobs ['off', 'cs0', 'ssv10', 'ssm05', 'ssm10'] poses 153 track 50.9
+38 jobs ['C3', 'C4'] none [2.0, 2.2, 2.4, 2.6] sc ['sc16', 'sc18', 'sc20', 'sc18n', 'sc20n'] [3.0, 4.0, 5.0]
+jobs_field exit 0

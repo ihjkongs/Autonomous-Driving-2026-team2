@@ -1,0 +1,24 @@
+2026-12-16 11:25:47 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 10:5x KST 계획 승인 "실차 결과 반영 계획" 4a: "맞지 않으면 상한 2·3 녹화를 합쳐 차량 모델을 다시 맞추고, 시작 전 지시서만 고친다" + 11:0x "알아서 잘좀 해보자"). 시뮬 평가만 한다. 배포 코드·Jetson·실차 설정은 바꾸지 않는다 |
+COMMIT_OK
+SIM_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W015.md
+W015_DONE
+W013_NOT_RUNNING
+ 11:25:48 up 1 day, 22:59,  1 user,  load average: 0.06, 0.47, 1.87
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.9Gi        28Gi       303Mi       1.1Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   28G  929G   3% /
+C:\             465G  370G   96G  80% /mnt/c
+    PID %CPU     ELAPSED COMMAND
+ 498246  3.2       30:36 MainThread
+ 498609  0.5       30:27 claude
+ 185936  0.1  1-01:10:46 MainThread
+ 186111  0.0  1-01:10:43 MainThread
+    646  0.0  1-22:48:46 code
+ 498329  0.0       30:32 codex
+ 498253  0.0       30:36 MainThread

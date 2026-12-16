@@ -1,0 +1,2 @@
+{"job": "W015b", "commit": "0be05e0d1245", "overlay_added": 25, "dest": "/home/jiwonmoon/projects/final_k9map_runs/W015b"}
+[OK] /home/jiwonmoon/projects/final_k9map_runs/W015b 준비 완료. 실행은 지시서 명령대로, src/는 수정하지 않는다.
