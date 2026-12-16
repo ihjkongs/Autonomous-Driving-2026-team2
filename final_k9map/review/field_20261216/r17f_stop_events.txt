@@ -1,0 +1,23 @@
+R17f_cson_limit8_a4_d7_cpu_20261216_173525 | odom 629 Hz, share of standing samples 0.96
+  stop 0.7s t  29.00 | s  5.0 lat -0.03 fit 0.040 | wheel 1.23 | front +-10deg real 0.62 map 3.58 m | not on map:  94 beams, nearest 0.62 m at +2 deg, span -11..+71 deg | nearest to body 39.2 cm at +9 deg (not on map)
+  stop 15.8s t  44.12 | s  2.0 lat -0.03 fit 0.059 | wheel 1.25 | front +-10deg real 0.57 map 3.09 m | not on map:  82 beams, nearest 0.57 m at -6 deg, span -9..+25 deg | nearest to body 34.3 cm at -6 deg (not on map)
+  stop 0.2s t  86.48 | s  7.1 lat -0.05 fit 0.048 | wheel 1.88 | front +-10deg real 2.66 map 2.52 m | not on map: 155 beams, nearest 0.20 m at -28 deg, span -62..+35 deg | nearest to body 0.0 cm at -31 deg (not on map)
+  stop 7.5s t 100.05 | s  6.1 lat -0.17 fit 0.035 | wheel 1.30 | front +-10deg real 0.53 map 3.28 m | not on map: 100 beams, nearest 0.53 m at -2 deg, span -3..+97 deg | nearest to body 31.1 cm at -2 deg (not on map)
+  stop 0.4s t 132.52 | s  4.0 lat +0.14 fit 0.049 | wheel 3.05 | front +-10deg real 0.49 map 4.88 m | not on map:  89 beams, nearest 0.49 m at -7 deg, span -21..+1 deg | nearest to body 26.7 cm at -7 deg (not on map)
+  stop 0.4s t 161.56 | s 17.0 lat +0.17 fit 0.042 | wheel 1.54 | front +-10deg real 2.13 map 2.18 m | not on map:  82 beams, nearest 0.57 m at +23 deg, span +22..+58 deg | nearest to body 31.8 cm at +23 deg (not on map)
+  stop 0.8s t 162.06 | s 17.6 lat +0.06 fit 0.036 | wheel 0.00 | front +-10deg real 1.85 map 1.78 m | not on map:  58 beams, nearest 0.43 m at +39 deg, span +33..+76 deg | nearest to body 16.8 cm at +39 deg (not on map)
+  near-body t  30.67 | s  5.5 lat +0.07 fit 0.070 | wheel 0.84 | front +-10deg real 1.65 map 1.71 m | not on map: 199 beams, nearest 0.18 m at -44 deg, span -89..+56 deg | nearest to body 0.0 cm at -48 deg (not on map)
+  near-body t  74.01 | s  7.3 lat +0.06 fit 0.049 | wheel 2.55 | front +-10deg real 2.68 map 2.60 m | not on map: 149 beams, nearest 0.21 m at -44 deg, span -69..+32 deg | nearest to body 0.0 cm at -44 deg (not on map)
+  near-body t  86.97 | s  7.7 lat +0.16 fit 0.054 | wheel 0.64 | front +-10deg real 2.07 map 2.17 m | not on map:   5 beams, nearest 0.29 m at -100 deg, span -100..-99 deg | nearest to body 0.0 cm at -135 deg (not on map)
+  near-body t 132.59 | s 11.3 lat +0.15 fit 0.064 | wheel 2.11 | front +-10deg real 0.26 map 2.96 m | not on map: 166 beams, nearest 0.24 m at -15 deg, span -31..+28 deg | nearest to body 1.1 cm at -15 deg (not on map)
+  log 29.00 Close-range stop engaged: v_prev=1.10 m/s steer=-0.045 rad beams=55
+  log 44.12 Close-range stop engaged: v_prev=1.10 m/s steer=0.044 rad beams=70
+  log 86.48 Close-range stop engaged: v_prev=1.10 m/s steer=0.134 rad beams=4
+  log 100.05 Close-range stop engaged: v_prev=1.10 m/s steer=0.003 rad beams=65
+  log 132.52 Close-range stop engaged: v_prev=1.76 m/s steer=0.028 rad beams=49
+  log 161.56 Close-range stop engaged: v_prev=1.48 m/s steer=0.100 rad beams=9
+  log 162.06 Close-range stop engaged: v_prev=0.20 m/s steer=0.173 rad beams=5
+R17f_csoff_limit8_a4_d7_cpu_20261216_173228 | odom 37 Hz, share of standing samples 0.08
+  near-body t  79.98 | s 10.4 lat -0.67 fit 0.033 | wheel 5.13 | front +-10deg real 0.57 map 0.35 m | not on map:  10 beams, nearest 2.60 m at +49 deg, span +47..+49 deg | nearest to body 0.4 cm at -35 deg (map wall, map says 0.15 m)
+  near-body t  80.20 | s 11.5 lat -0.67 fit 0.020 | wheel 4.52 | front +-10deg real 0.34 map 0.69 m | not on map:  49 beams, nearest 0.33 m at -10 deg, span -10..+2 deg | nearest to body 0.0 cm at -135 deg (map wall, map says 0.19 m)
+  near-body t  80.45 | s 12.4 lat -0.54 fit 0.021 | wheel 4.09 | front +-10deg real 1.84 map 1.93 m | not on map:  52 beams, nearest 0.50 m at -33 deg, span -33..+57 deg | nearest to body 0.0 cm at -135 deg (map wall, map says 0.30 m)

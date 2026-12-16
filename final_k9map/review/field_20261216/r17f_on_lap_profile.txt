@@ -1,0 +1,53 @@
+drive_final_R17f_cson_limit8_a4_d7_cpu_20261216_173525
+  frames 4292, global searches 75, fit p50/p99 0.025/0.064 m
+  dropped 693 frames with a bad map fit (> 4.5 cm)
+  start s 50.5, driven 13.52 laps
+  lap times (s=0 to s=0): [13.82, 10.66, 15.58, 30.44, 12.47, 12.42, 22.18, 11.11, 13.54, 11.91, 22.58, 15.23, 11.11] crossings [3.1, 16.9, 27.6, 43.2, 73.6, 86.1, 98.5, 120.7, 131.8, 145.3, 157.2, 179.8, 195.1, 206.2]
+  lap 1 min: s 43.3 t  14.05 clr 19.7 cm side R wheel 1.74 cmd 3.83 steer +0.32 lat -0.33 | peak wheel 4.99
+  lap 2 min: s 11.2 t  17.70 clr 14.2 cm side R wheel 1.13 cmd 4.95 steer +0.39 lat -0.46 | peak wheel 4.17
+  lap 3 min: s 42.7 t  41.09 clr 18.6 cm side R wheel 1.00 cmd 3.68 steer +0.21 lat -0.40 | peak wheel 4.61
+  lap 4 min: s 43.3 t  71.23 clr 20.2 cm side R wheel 2.37 cmd 3.84 steer +0.25 lat -0.41 | peak wheel 4.87
+  lap 5 min: s  7.6 t  74.13 clr  0.6 cm side R wheel 1.26 cmd 1.47 steer -0.44 lat +0.17 | peak wheel 5.65
+  lap 6 min: s  7.9 t  87.15 clr  1.8 cm side R wheel 0.64 cmd 1.68 steer +0.21 lat +0.20 | peak wheel 4.39
+  lap 7 min: s 43.6 t 118.39 clr 19.8 cm side R wheel 1.34 cmd 4.03 steer +0.13 lat -0.42 | peak wheel 4.80
+  lap 8 min: s 16.0 t 123.05 clr 12.7 cm side R wheel 4.01 cmd 5.90 steer +0.40 lat -0.33 | peak wheel 4.79
+  lap 9 min: s 15.7 t 136.37 clr 19.5 cm side R wheel 3.64 cmd 5.88 steer +0.38 lat -0.28 | peak wheel 4.18
+  lap 10 min: s 11.6 t 147.43 clr 12.3 cm side R wheel 2.98 cmd 4.27 steer +0.23 lat -0.56 | peak wheel 4.55
+  lap 11 min: s 39.1 t 175.27 clr 16.5 cm side R wheel 1.00 cmd 1.54 steer +0.02 lat -0.08 | peak wheel 4.80
+  lap 12 min: s 32.0 t 188.44 clr 17.9 cm side R wheel 0.62 cmd 1.92 steer +0.10 lat -0.44 | peak wheel 4.79
+  lap 13 min: s 10.0 t 195.91 clr  5.8 cm side R wheel 2.83 cmd 4.46 steer +0.46 lat -0.50 | peak wheel 4.69
+  lap 14 min: s 11.2 t 207.92 clr 11.8 cm side R wheel 1.13 cmd 4.93 steer +0.32 lat -0.61 | peak wheel 4.65
+  close-stop at s  5.0 t  29.02 clr 39.2 cm side L wheel -0.06 cmd 0.00 steer -0.02 lat -0.03
+  close-stop at s  5.0 t  44.14 clr 32.0 cm side R wheel -0.06 cmd 0.00 steer +0.05 lat -0.05
+  close-stop at s  7.0 t  86.40 clr 13.8 cm side R wheel 0.04 cmd 1.10 steer +0.09 lat -0.10
+  close-stop at s  6.2 t 100.07 clr 29.3 cm side R wheel -0.06 cmd 0.00 steer +0.04 lat -0.15
+  close-stop at s  3.5 t 132.41 clr 50.0 cm side R wheel -0.06 cmd 2.38 steer +0.00 lat +0.04
+  close-stop at s 17.0 t 161.55 clr 31.8 cm side L wheel 0.78 cmd 1.00 steer +0.07 lat +0.17
+  close-stop at s 17.6 t 162.06 clr 16.8 cm side L wheel -0.06 cmd 0.02 steer +0.18 lat +0.06
+  s bin: min clr cm (p50 of per-lap minima) side | wheel p50 min-max | cmd p50 | steer p50
+      0   28.0 ( 49.4) R | 2.05  0.53-4.56 | 4.62 | +0.03
+      2   36.5 ( 47.2) R | 1.07  0.50-4.80 | 5.23 | +0.03
+      4   26.2 ( 52.1) R | 1.92  0.53-3.58 | 3.33 | +0.10
+      6    0.6 ( 45.7) R | 1.20  0.51-4.24 | 3.22 | +0.21
+      8    5.8 ( 37.4) R | 1.73  0.51-3.71 | 4.61 | +0.25
+     10    6.1 ( 26.3) R | 1.53  0.51-4.14 | 4.93 | +0.32
+     12   19.1 ( 37.5) R | 1.89  0.50-4.18 | 4.00 | +0.24
+     14   12.7 ( 30.7) R | 1.94  0.52-4.28 | 4.57 | +0.39
+     16   17.3 ( 38.1) R | 1.76  0.63-3.83 | 5.74 | +0.14
+     18   38.2 ( 55.2) R | 2.15  0.56-4.82 | 5.74 | -0.09
+     20   31.7 ( 43.5) R | 1.30  0.72-4.69 | 4.80 | -0.28
+     22   34.1 ( 63.5) R | 1.59  0.55-4.96 | 5.93 | -0.33
+     24   28.5 ( 46.1) L | 2.28  0.66-4.80 | 5.92 | +0.07
+     26   43.6 ( 50.7) R | 1.50  0.54-4.79 | 5.34 | +0.08
+     28   34.2 ( 63.4) R | 1.36  0.59-3.63 | 4.41 | +0.11
+     30   16.7 ( 22.9) R | 1.94  0.52-3.64 | 2.95 | +0.19
+     32   17.4 ( 23.9) R | 1.07  0.50-2.27 | 1.78 | +0.33
+     34   19.5 ( 21.5) L | 1.49  0.55-2.43 | 2.81 | +0.23
+     36   22.2 ( 27.3) R | 1.22  0.50-2.11 | 1.97 | -0.46
+     38   16.5 ( 23.4) R | 1.34  0.50-2.27 | 2.83 | -0.00
+     40   39.9 ( 48.3) R | 1.17  0.50-1.86 | 2.31 | +0.45
+     42   18.5 ( 20.2) R | 1.67  0.52-4.99 | 3.83 | +0.14
+     44   25.4 ( 36.5) R | 1.72  0.55-5.65 | 5.20 | +0.03
+     46   48.3 ( 50.4) R | 2.34  0.83-4.87 | 5.87 | +0.00
+     48   33.0 ( 48.4) R | 2.93  0.75-4.61 | 6.03 | +0.02
+     50   54.4 ( 55.3) R | 1.14  1.04-2.82 | 6.36 | +0.13
