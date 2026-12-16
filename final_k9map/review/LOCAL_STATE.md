@@ -719,3 +719,12 @@
 - 사용자 09:35: "학교 옴. 작업 이어서 진행하자. 젯슨에서 바로 돌려볼 수 있는 모델이 있나?" → 노트북 확인: `release_final.json` 기본 B, 코드 8개·모델 4개 해시가 HEAD와 같음. 답: B를 `FINAL_DAY.md` 1·2절 → 4.1 → 4.2 순서로
 - 미변경: Jetson, `deploy/`, 패치 미적용, 지시서
 - 모르는 것: Jetson에 worktree·빌드가 이미 있는지(1절을 했는지), W011e 결과, 사전 감속·근접 정지 1.0m 승인 여부
+
+## 2026-12-16 09:37–09:51 KST — 루프 확인 38(새 보고 없음, 현장 Jetson 명령·네트워크)
+
+- 새 연구실 보고: 없음(09:47·09:51 확인). W011e 실행 중(09:06 시작, 6.5 결과 아직 없음)
+- 사용자 요청 09:3x "명령어를 좀 정리해줘 젯슨용": `deploy/JETSON_QUICK.md` 새로 씀(커밋 751220c, FINAL_DAY.md 명령 그대로, 등록 대상 아님 확인). 녹화 위치 `~/drive_final_*`(race_final.py 492–493행) 확인
+- 사용자 09:4x "SSH 연결이 안돼서 젯슨을 모니터랑 연결해봤는데, 와이파이가 안잡히네": 과거 기록(2026-12-11 `ip -br -4 addr`)으로 wlan0 10.106.0.206, eth0 192.168.0.15(LiDAR 192.168.0.10 쪽) 확인 → 09:37 답의 "192.168.0.15도 써 봐"는 잘못이라 바로잡음. 홈의 `wifi_switch.sh`·`wifi_switch.log`(2026-11-10 기록) 언급. 확인 명령(nmcli, rfkill, dmesg) 안내
+- USB 대비: `~/projects/exports/jetson_bundle_20261216/final_k9map_full.bundle`(179MB, `git bundle verify` 완전 기록, 751220c), `final_k9map.bundle`(16MB, 7f5ce87 필요). 저장소에는 넣지 않음. `deploy/JETSON_QUICK.md` 7절에 네트워크·USB 절차 추가
+- 미변경: Jetson, 등록 파일(`release_final.json`·동결 파일), 패치 미적용, 지시서
+- 모르는 것: Jetson Wi-Fi가 안 되는 원인, Jetson에 worktree가 이미 있는지, W011e 결과, 사전 감속·근접 정지 1.0m 승인 여부

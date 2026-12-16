@@ -101,3 +101,38 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh list
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8 --no-closestop
 ```
+
+## 7. 네트워크가 안 될 때 (2026-12-16 09:5x 추가)
+
+- SSH는 Jetson **Wi-Fi(wlan0)** 주소로 한다. 마지막 기록은 `10.106.0.206`이다(바뀔 수 있음). `192.168.0.15`는 LiDAR 유선(eth0)이라 SSH에 쓰지 않는다.
+- 주행에는 네트워크가 필요 없다. Jetson에 모니터·키보드를 연결하고 터미널 3개에서 2절 창1–3을 그대로 실행하면 된다. 네트워크가 필요한 것은 `git pull`뿐이다.
+
+Wi-Fi 상태 보기(설정 안 바꿈):
+
+```bash
+nmcli radio wifi
+rfkill list
+nmcli device status
+nmcli device wifi rescan
+nmcli device wifi list
+```
+
+- `disabled`이면 `nmcli radio wifi on`, `Soft blocked: yes`이면 `sudo rfkill unblock wifi`
+- 목록에 보이는데 안 붙으면 `nmcli device wifi connect "SSID" password "비밀번호"`. 학교 로그인 방식 Wi-Fi가 안 되면 휴대폰 핫스팟
+- wlan0이 없거나 `unavailable`이면 `ip -br link`, `sudo dmesg | grep -iE "iwlwifi|wlan" | tail -20` 출력을 노트북에 보낸다(안테나 선도 확인)
+- 홈 폴더의 `wifi_switch.sh`가 자동으로 도는지: `crontab -l`, `tail -20 ~/wifi_switch.log`
+- 붙은 뒤 주소: `hostname -I`
+
+USB로 코드 받기(인터넷이 끝내 안 될 때). 노트북 파일 `~/projects/exports/jetson_bundle_20261216/final_k9map_full.bundle`(179MB, 브랜치 전체 기록, 노트북 09:47 생성)을 USB에 복사해 꽂는다. `/media/team2/USB이름`은 실제 경로로 바꾼다.
+
+```bash
+cd ~/Autonomous-Driving-2026-team2
+git fetch /media/team2/USB이름/final_k9map_full.bundle research/final-k9map-20261215:research/final-k9map-20261215
+git worktree add ~/Autonomous-Driving-final-k9map research/final-k9map-20261215
+cd ~/Autonomous-Driving-final-k9map
+bash k9_trial/run.sh build
+bash final_k9map/deploy/final.sh check --model B
+```
+
+- `~/Autonomous-Driving-final-k9map`이 이미 있으면 `git worktree add` 대신 그 폴더에서 같은 `git fetch` 뒤 `git merge --ff-only research/final-k9map-20261215`
+- 묶음은 09:47 기준이다. 그 뒤 노트북이 모델·규칙을 다시 등록하면 새 묶음이 필요하다.
