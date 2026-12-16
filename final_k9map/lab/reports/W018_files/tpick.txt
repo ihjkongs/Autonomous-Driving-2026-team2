@@ -1,0 +1,6 @@
+T1 pass lap 11.67 clr 20.4
+T3 pass lap 11.40 clr 20.2
+T5 pass lap 11.35 clr 19.0
+T7 pass lap 10.97 clr 19.1
+T2 fail
+TCHOICE T7

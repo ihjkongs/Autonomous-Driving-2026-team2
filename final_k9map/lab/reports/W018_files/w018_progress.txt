@@ -1,0 +1,3 @@
+2026-12-16 17:17:17 W018 start rounds 5 seed0 301840000 wk 4 gpu_frac 0.279 map FinalIsland_20261216_out
+2026-12-16 17:18:02 TEACHER done 30 runs 43.1 s errors 0 -> TCHOICE T7
+2026-12-16 17:18:03 DAGGER start teacher T7 plant_dr {"Ku": [0.08, 0.15], "b": [-0.03, 0.02], "k": [1.11, 1.25], "loss": [0.94, 1.0], "p_delay": 0.3, "p_loss": 0.7, "s": [1.0, 1.07], "steer_tau": [0.03, 0.07]}
