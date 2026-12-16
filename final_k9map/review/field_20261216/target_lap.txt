@@ -1,0 +1,3 @@
+R19s       4 laps: driven 11.79 s/lap | wheels = limited command 11.11 | wheels = model target (no limiter, no lag) 11.03 | 0.94 x target 11.73 | mean target 4.25 mean wheel 3.82, target max 7.71
+R21        4 laps: driven 11.75 s/lap | wheels = limited command 11.01 | wheels = model target (no limiter, no lag) 10.95 | 0.94 x target 11.65 | mean target 4.39 mean wheel 3.87, target max 7.92
+R17s       4 laps: driven 11.83 s/lap | wheels = limited command 11.12 | wheels = model target (no limiter, no lag) 11.16 | 0.94 x target 11.88 | mean target 4.21 mean wheel 3.83, target max 7.36
