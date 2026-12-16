@@ -1,0 +1,15 @@
+{
+ "name": "FinalIsland_20261216_out",
+ "base": "FinalIsland_20261215_out",
+ "base_map_sha256": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+ "map_sha256": "25d7091ab02d677c91c4bde9e645daa4a9b9fcd614289083293045f592ac2034",
+ "bags": {
+  "drive_final_B_cson_limit2_a4_d7_cpu_20261216_104805": 1074,
+  "drive_final_B_cson_limit3_a4_d7_cpu_20261216_101101": 950,
+  "drive_final_R16_cson_limit3_a4_d7_cpu_20261216_143251": 992
+ },
+ "wall_to_free": 3426,
+ "free_to_wall": 3897,
+ "tool": "final_k9map/tools/rebuild_map_from_bags.py",
+ "note": "walls from 2026-12-16 field LiDAR; centreline (widths) and route mask copied from the base map"
+}

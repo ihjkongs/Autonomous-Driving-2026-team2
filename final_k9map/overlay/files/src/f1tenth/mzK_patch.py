@@ -26,6 +26,7 @@ MAP = os.environ.get('MZK_MAP') or 'Qualifying_20261201'
 WIN = {
     'Qualifying_20261201': ((2., 13.),),
     'FinalIsland_20261215_out': ((43.3, 1e9), (-1e9, 5.2)),
+    'FinalIsland_20261216_out': ((43.3, 1e9), (-1e9, 5.2)),      # W017: same centreline, walls corrected from the 12/16 field LiDAR
     'FinalIsland_20261215_sc': (),          # not used for training; no oscillation window
 }
 
