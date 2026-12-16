@@ -100,6 +100,16 @@
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). 벽 여유 기준(5cm)을 넘지 못한 시험용이다: 시뮬 최소 여유가 지름길 통로 출구(s 9.2)에서 1.2cm(낮 벽 1.5cm, 저녁 벽 6.0cm). R19s에서 이어 학습한 W020 S_r8로 매 랩 지름길을 지난다. 앞차 추종은 평가하지 않았다. 실차 미주행(12/16 21:4x 등록)",
    "cap_max": 8.0
+  },
+  "R21": {
+   "file": "final_k9map/deploy/models/final_out_R21_Oc5_S_r5.ts",
+   "sha256": "583d4ffe8e3b062036d08262a52adb20e6d3b01e998a05e960482ef1697f6344",
+   "source": "final_k9map/review/w021/models/final_out_R21_Oc5_S_r5.ts",
+   "max_speed": 8.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). R19s에서 이어 학습한 W021 Oc5: 외곽 최단 랩. 시뮬 랩 10.79초(R19s 11.31초), 벽 최소 여유 8.9cm, 움직이는 앞차 36회 접촉 0(추월하지 않음). 첫 직선 끝 굽이 시뮬 여유 20cm로 R19s(29cm)보다 작다: 혼자 상한 6부터 올린다. 실차 미주행(12/16 22:5x 등록)",
+   "cap_max": 8.0
   }
  },
  "default_model": "B",

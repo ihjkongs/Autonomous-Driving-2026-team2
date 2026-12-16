@@ -2,6 +2,49 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 00000000. 다음 시험: 외곽 새 모델 R21, 혼자 상한 6부터 (12/16 22:55 추가)
+
+시뮬 랩 10.79초(R19s 11.31초), 움직이는 앞차 36회 접촉 0. **실차로 달린 적이 없다.** 첫 직선 끝 굽이(s 8.5–12)의 시뮬 여유가 20cm로 R19s(29cm)보다 작다. 실차 R19s가 1.4–12.4cm로 지난 곳이니 여기를 본다.
+
+- 달리기 전에 **VESC USB 케이블이 단단히 꽂혔는지**, 오른쪽 앞 바퀴와 범퍼가 괜찮은지 본다(22:11 충돌). 첫 직선 끝 왼쪽 벽 호스를 경기 배치대로 맞춘다.
+- 상한 6으로 5바퀴. 그 굽이에서 닿지 않으면 상한 7로 5바퀴. 시뮬에서 7은 8과 0.1초 차이뿐이다. 닿으면 S로 멈추고 더 올리지 않는다.
+
+받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R21 --speed 6
+```
+
+주행 준비(창1). `[READY] … 모델 R21 … 상한6`을 확인한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R21 --speed 6
+```
+
+`[READY]` 5초 뒤 녹화(창2):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
+```
+
+다시 5초 뒤 키보드(창3). L 출발, S 정지:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
+```
+
+상한 7(상한 6이 괜찮을 때만. 창1을 Ctrl+C로 끝낸 뒤 녹화와 키보드도 다시 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R21 --speed 7
+```
+
+가져오기(노트북 터미널):
+
+```bash
+scp -r "team2@10.106.0.206:drive_final_R21_*" ~/projects/
+```
+
 ## 0000000. 지름길 모델 R20s 시험, 상한 6 (12/16 21:4x 추가, 22:4x 결과)
 
 **실차 결과(12/16 22:07–22:11): 쓰지 않는 것을 권한다.** 상한 6 랩 12.0–12.7초로 R19s(11.7–11.9초)보다 느리고, 통로 안에서 한 번 닿았고 출구에서 2번 3cm 이하였다. 상한 8은 통로 입구 앞에서 모터 제어기 신호가 끊기며 박았다. 분석: `review/field_20261216/R20S_FIELD.md`. 다시 달리기 전에 **차의 VESC USB 케이블과 오른쪽 앞**을 확인한다. 아래는 시험 때 쓴 명령이다.
