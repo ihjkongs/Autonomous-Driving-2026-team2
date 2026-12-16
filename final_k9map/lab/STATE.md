@@ -1,6 +1,6 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-17 02:20 KST, 연구실 WSL Claude
+갱신: 2026-12-17 02:48 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
@@ -13,6 +13,11 @@
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
+
+## 사용자 결정(연구실 세션에서 받음)
+
+- **12/17 02:47–02:48 KST: "전류 상한은 풀지마."** VESC 모터 전류 상한은 30A 그대로 둔다. W024의 `amp`(6.5m/s²) 결과는 쓸 수 없는 조건이고 `car`(3.3m/s²) 결과만 유효하다
+  - 도는 중인 W024는 바꾸지 않고 끝낸다(시뮬만, 실차 설정 변경 없음). 단 이 작업의 교사 선택·`CHOICE` 점수는 두 모터 평균이고, DAgger·SAC 학습 에피소드의 절반은 `amp` 모터다(`lon_draw` `p_car` 0.5). 다음 지시서는 `car`만으로 잡아야 한다
 
 ## 작업 상태
 
