@@ -1,0 +1,5 @@
+S B4        pass score 10.19 | car lap 10.19 complete 12/12 clearance  5.3 cm (FCr 4/4 10.22 7.4cm FEr 4/4 10.18 5.3cm FNr 4/4 10.18 5.9cm)
+S refR21    pass score 11.47 | car lap 11.47 complete 12/12 clearance 10.3 cm (FCr 4/4 11.46 10.3cm FEr 4/4 11.46 11.9cm FNr 4/4 11.48 10.9cm)
+S S6        fail score 10.11 | car lap 10.11 complete 11/12 clearance  0.0 cm (FCr 4/4 10.12 2.3cm FEr 4/4 10.12 0.2cm FNr 3/4 10.09 0.0cm)
+SBEST_car B4 10.19
+SCHOICE B4

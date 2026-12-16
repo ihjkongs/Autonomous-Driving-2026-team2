@@ -1,0 +1,4 @@
+S refR21    pass score 11.14 | car lap 11.14 complete 24/24 clearance 10.5 cm (FCr 8/8 11.16 10.5cm FEr 8/8 11.11 11.3cm FNr 8/8 11.16 10.5cm)
+S B4        fail score 10.24 | car lap 10.24 complete 24/24 clearance  0.0 cm (FCr 8/8 10.29 0.8cm FEr 8/8 10.22 0.0cm FNr 8/8 10.21 0.3cm)
+SBEST_car none
+SCHOICE B4 RELAXED

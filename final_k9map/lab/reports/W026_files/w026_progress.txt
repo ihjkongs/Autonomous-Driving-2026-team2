@@ -1,1 +1,3 @@
 2026-12-17 03:39:15 W026 waiting for W024_END, W024L_END and W025_END (at most 14400 s)
+2026-12-17 04:43:19 W026 start wk 4 rounds 6 episodes 80 budget 5400 s gpu_frac 0.279
+2026-12-17 04:43:24 CHECK W026_CHECK v_max 12 (package 8) | allowed acceleration at 8.5 m/s for a request of 3: 3.00 (package 0.00) | cap 10 || W026_CHECK v_max 8 (package 8) | allowed acceleration at 8.5
