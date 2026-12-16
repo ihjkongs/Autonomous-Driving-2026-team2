@@ -7,3 +7,6 @@
 2026-12-17 04:48:16 DAGGER dU start: from S3, teacher Ta01, v_max 12 (5102 s left)
 2026-12-17 05:01:30 DAGGER dU end rc 0 students 6
 2026-12-17 05:02:48 STUDENT new, v_max 12: SCHOICE U2 pass | S refInit   pass score 10.09 | car lap 10.09 complete 12/12 clearance  5.8 cm (FCr 4/4 10.12 5.8cm F;S U2        pass score 10.14 | car lap 10.14 complete 12/12 clearance  7.2 cm (FCr 4/4 10.16 8.2cm F;S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.3 cm (FCr 4/4 11.41 10.3cm ;
+2026-12-17 05:03:50 CONFIRM v_max 12: S refR21    pass score 11.15 | car lap 11.15 complete 24/24 clearance 10.2 cm (FCr 8/8 11.16 10.2cm ;S refInit   fail score 10.08 | car lap 10.08 complete 16/24 clearance  0.0 cm (FCr 6/8 10.10 0.0cm F;S U2        fail score 10.10 | car lap 10.10 complete 20/24 clearance  0.0 cm (FCr 8/8 10.10 1.3cm F;
+2026-12-17 05:04:17 NODE LIMIT 8 (ramp 12/9, seeds of W025): S U2        pass score 10.29 | car lap 10.29 complete 12/12 clearance  8.9 cm (FCr 4/4 10.29 9.0cm F;S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.4 cm (FCr 4/4 11.43 10.4cm ;
+2026-12-17 05:04:17 W026_END U U2 pass | S S3 pass | teacher Ta01 | elapsed 1259 s

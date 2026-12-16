@@ -1,0 +1,4 @@
+S U2        pass score 10.29 | car lap 10.29 complete 12/12 clearance  8.9 cm (FCr 4/4 10.29 9.0cm FEr 4/4 10.27 8.9cm FNr 4/4 10.32 9.0cm)
+S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.4 cm (FCr 4/4 11.43 10.4cm FEr 4/4 11.42 12.0cm FNr 4/4 11.45 11.0cm)
+SBEST_car U2 10.29
+SCHOICE U2

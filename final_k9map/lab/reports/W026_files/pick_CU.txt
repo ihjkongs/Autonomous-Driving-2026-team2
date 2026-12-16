@@ -1,0 +1,5 @@
+S refR21    pass score 11.15 | car lap 11.15 complete 24/24 clearance 10.2 cm (FCr 8/8 11.16 10.2cm FEr 8/8 11.13 11.4cm FNr 8/8 11.16 10.6cm)
+S refInit   fail score 10.08 | car lap 10.08 complete 16/24 clearance  0.0 cm (FCr 6/8 10.10 0.0cm FEr 4/8 10.04 0.0cm FNr 6/8 10.11 1.6cm)
+S U2        fail score 10.10 | car lap 10.10 complete 20/24 clearance  0.0 cm (FCr 8/8 10.10 1.3cm FEr 6/8 10.09 0.0cm FNr 6/8 10.11 0.3cm)
+SBEST_car none
+SCHOICE none
