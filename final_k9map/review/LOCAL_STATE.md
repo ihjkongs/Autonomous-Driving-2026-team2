@@ -787,3 +787,20 @@
   - `tools/field_contact_check.py`(새 파일): 녹화 하나로 접촉 사건(차체 상자 3cm), 조향 반응(ICP), 근접 정지·보조 로그를 낸다. 상한 3 녹화로 접촉 13회, 비율 0.74/0.60을 재현했다(44초).
   - `deploy/JETSON_QUICK.md` 4a절: 헤어핀 대응(B 상한 2 → 2.2), 노트북 분석 명령
 - 미변경: Jetson, 등록 파일, deploy 고정 파일, 실행 중 지시서(W013)·시작 전 지시서(W015)
+
+## 2026-12-16 11:17 KST — 상한 2 녹화·재출발 원인·W013/W015 검토·W015b push(노트북 Claude)
+
+- 요청(10:5x, 계획 승인): `ㅍ` 폴더 정리, 상한 2 녹화 분석, s 뒤 l 재출발 실패 원인 파악, 실차 결과로 보정. 11:0x 사용자 "장시간 자리를 비울거야(4시간 이상), 알아서 잘좀 해보자".
+- `ㅍ` 정리: 상한 3 녹화 2파일을 `/home/jiwon/projects/drive_final_B_cson_limit3_a4_d7_cpu_20261216_101101/`로 옮김(SHA256 전후 같음), 빈 `ㅍ/` 삭제.
+- 상한 2(`drive_final_B_cson_limit2_a4_d7_cpu_20261216_104805`): 접촉 0, 여유 p1 17.8cm, 랩 22.86–23.61초(녹화에서 4랩 검출), 실제/명령 곡률 0.85(1.5–2.5m/s).
+- 재출발 실패: l 입력은 도착. 매번 0.07초 만에 근접 정지 작동(v_prev 0.08–0.12, steer 0.37, 빔 25–26). 서 있는 B의 왼쪽 조향으로 휜 상자가 옆 0.57m 벽에 닿음, 속도 0이라 계속 유지. VESC 16V·고장 0.
+  - 노드 수정 후보 `final_k9map/review/closestop_startstraight.patch`(미적용). 녹화 재생으로 상한 2의 정지 3회가 0회가 되고, 다른 녹화 9개는 같음. 출발 뒤 다시 걸리는지는 시뮬 W015b C로 확인.
+- 연구실 보고 검토: W013(11:13) `STAGE_FAIL R1 judge2 15/40 wall 2` → `DEPLOY B keep`. W015(11:15) R16에서 B 모든 상한 충돌(상한 2.0 포함), `REAL_PICK_NOCODE X9@L2.0`, `REAL_PICK_SC none`. R16은 실차 상한 2 결과보다 비관적.
+- 노트북 확인: 녹화 6개 재맞춤 k 1.178·b −0.011·Ku 0.148(상한 2 강한 조향 실측/예측 1.04). 실차 지면/명령은 |u| ≥ 0.38에서 1.00–1.02(직선 1.03–1.06), 시뮬은 늘 1.07 → 헤어핀을 5–7% 빨리 돎.
+- 변경·push:
+  - 커밋 0be05e0: `tools/field_contact_check.py --restart`, `review/field_20261216/CAP2_RESTART.md`·`cap2_fcc.json`·`restart_replay.txt`·`scripts/`(fit2, speedloss, replay_start), `review/closestop_startstraight.patch`, `tools/make_startstraight_patch.py`, 시뮬 전용 `overlay/.../mzK_calib.py`
+  - 커밋 b899fc4: `orders/W015b_out_plant_calib.md`(승인: 계획 4a + "알아서"). 보정 후보 C1–C7, 실차 3결과 일치 규칙, 보정 모델에서 상한·조향 연동 감속 선택, 재출발 시험 5변형. W015 뒤 시작, 60분 상한, A 결과 먼저 push
+  - 11:17: `deploy/JETSON_QUICK.md` 4a절(상한 2 결과, 재출발 대처), `review/MORNING_BRIEF.md` 새로 씀
+- 검증(노트북, 주행 시뮬 아님): mzK_calib 단위 시험. CloseStopS 기본값이 녹화 3개 모든 프레임에서 원래 규칙과 같고, `start_straight_v` 1.0은 패치 모듈과 같다. 작업 생성(기본 지도) 35/38/765(지도에 따라)개.
+- 미변경: Jetson, 등록 파일, deploy 고정 파일(근접 정지 포함), `k9_trial/`, `src/`, 학습 worktree.
+- 모르는 점: W015b 보정 결과, 2.2 이상 실차 여유, 재출발 패치 후 재정지 여부, 경기 시각.
