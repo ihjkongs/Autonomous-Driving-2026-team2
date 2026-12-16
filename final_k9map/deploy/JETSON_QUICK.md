@@ -1,6 +1,6 @@
 # Jetson 빠른 명령 (본선 외곽, 모델 B)
 
-노트북 Claude, 2026-12-16 09:4x KST. 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
+노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
 ## 1. 준비 (창1에서 한 번)
 
@@ -31,10 +31,10 @@ bash final_k9map/deploy/final.sh check --model B
 
 ## 2. 창 3개
 
-창1 주행(아래 3·4에서 상한만 바꿔 다시 실행, 끝낼 때 Ctrl+C):
+창1 주행(아래 4a에서 상한만 바꿔 다시 실행, 끝낼 때 Ctrl+C):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2
 ```
 
 창2 녹화(시험할 때만, 끝낼 때 Ctrl+C):
@@ -84,27 +84,10 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py ~/projects/<녹화 폴더 이름>
 ```
 
-## 4. 단독 주행 (B, 상한 3 → 4 → 5 → 6 → 8, 단계마다 5랩 녹화)
+## 4. 단독 주행 상한 올리기 (11:31 개정)
 
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
-```
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 4
-```
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 5
-```
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 6
-```
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8
-```
+- 예전 순서(상한 3 → 4 → 5 → 6 → 8)는 쓰지 않는다. 실차에서 상한 3은 헤어핀을 13번 스쳤고 상한 5는 박고 멈췄다.
+- 지금은 4a절의 상한 2 → 2.2만 한다. 그 위는 W015b 결과와 조향 연동 감속 패치 승인 뒤 이 절에 명령을 적는다.
 
 볼 곳: 가장 좁은 굽이 (−2.5, 5.2), 바깥 벽 돌출 (−10.2, 4.3) 부근, 아래 직선 좌우 흔들림, 앞차 없이 `Close-range stop engaged`가 나오는지
 
@@ -126,7 +109,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh list
 - 근접 정지 없이 비교 주행(근접 정지가 앞차 없이 작동했을 때만):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8 --no-closestop
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2 --no-closestop
 ```
 
 ## 7. 네트워크가 안 될 때 (2026-12-16 09:5x 추가)

@@ -24,11 +24,23 @@
 
 개정: 04:06 KST. 처음부터 다시 읽고 고쳤다: 시험 순서 안내(2절 → 1절·4.1), 1절 기존 폴더 브랜치, 4.4 X9 조건, 6절 설명. 출력 문구(`[READY]`, `[RECORD]`, 녹화 이름)는 코드와 대조했다.
 
-- **아직 실차·ROS에서 실행해 보지 않았다.** 노트북에서 확인한 것은 다음뿐이다:
-  - 모델 검사(`preflight_final.py`): K9·X9·A2·B 파일로 통과했고, 노트북 계산시간은 p95 10ms 이하였다.
-  - 모델 선택·상한 거부(`final_profile`): `--model` 없으면 B, 등록 상한을 넘는 `--speed`는 거부
-  - 가짜 노드로 근접 정지 끼우기 동작
-- 그래서 1절(받기·검사) → 4.1(바퀴 띄움) → 4.2 순서로 차례로 확인한다.
+개정: 11:31 KST. **12/16 실차 결과를 반영했다.** 3절 창1 명령을 상한 2로 바꾸고, 4.2의 상한 사다리(3 → 8)와 4.3의 "상한 5가 가장 안전" 문구를 실차 결과로 대체했다. 4.2에 재출발 대처, 4.4에 W015 결과를 넣었다. 코드·등록 파일은 바꾸지 않았다.
+
+### 실차 결과 (2026-12-16 오전, 모델 B, 근접 정지 켬, 가속4/감속7, 앞차 없음)
+
+**이 절이 아래의 시뮬 기반 상한 안내보다 우선한다.**
+
+| 상한 | 결과 | 랩 | 분석 |
+|---|---|---|---|
+| 2 | **5바퀴, 접촉 0.** 움직이는 동안 최소 여유 1퍼센타일 17.8cm | 22.86–23.61초(녹화에서 4랩) | `review/field_20261216/CAP2_RESTART.md` |
+| 3 | 5바퀴 완주, 왼쪽 끝 헤어핀 출구에서 앞 모서리가 13번 스침 | 16.17–16.65초 | `review/field_20261216/ANALYSIS.md` |
+| 5 | 벽에 박고 멈춤 | – | 같은 파일 |
+
+- 원인: 실제 차가 시뮬 차량 모델보다 덜 돈다. 헤어핀(반지름 약 0.8–0.9m)은 지면 약 1.8–2.0m/s 이하에서만 돈다.
+- **지금 실차에서 깨끗하게 확인된 설정은 `--model B --speed 2` 하나다.** 다음 단계는 2.2다.
+- 상한 3 이상은 조향 연동 감속 패치(승인 대기, `review/MORNING_BRIEF.md`)를 적용하기 전에는 하지 않는다.
+- 2.2 다음 단계(2.4·2.6 또는 패치)는 연구실 W015b(실차 3결과로 맞춘 시뮬) 결과로 정한다.
+- 실차에서 확인한 것: 받기·검사(1절), 근접 정지 켠 주행, 녹화. 앞차 시험(4.3)은 아직 안 했다.
 
 ## 0. K9 예선 실행과 다른 점
 
@@ -119,10 +131,10 @@ bash final_k9map/deploy/final.sh check --model B
 **창1 (주행 준비):**
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2
 ```
 
-`[READY] … 모델 B CPU · 근접정지 on · 상한3 / 가속4 / 감속7 · L 입력 대기`를 확인한다.
+`[READY] … 모델 B CPU · 근접정지 on · 상한2 / 가속4 / 감속7 · L 입력 대기`를 확인한다.
 
 **창2 (녹화, 시험 때만):**
 
@@ -160,16 +172,23 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 ### 4.2 단독 주행 (본선 모델, 근접 정지 켬)
 
-- 상한을 3 → 4 → 5 → 6 → 8 순서로 올리고, 단계마다 5랩을 녹화한다.
+- **(11:31 개정) 상한 2 → 2.2 순서로 5랩씩 녹화한다.** 예전 순서(3 → 4 → 5 → 6 → 8)는 실차에서 상한 3이 헤어핀을 스치고 상한 5가 박아서 쓰지 않는다(맨 위 "실차 결과").
 - 단계마다 창1을 Ctrl+C로 끝내고 상한만 바꿔 다시 시작한다.
+- 2.2 다음 단계는 W015b 결과와 패치 승인 뒤 `review/MORNING_BRIEF.md`와 `JETSON_QUICK.md` 4a절에 적는다.
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 3
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2
 ```
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2.2
 ```
+
+**s로 멈춘 뒤 l을 눌러도 출발하지 않을 때(상한 2 마지막에 3번 일어남):**
+
+- 원인: 근접 정지가 걸려 있다(로그 `Close-range stop engaged … v_prev=0.1 … steer=0.37`). 서 있는 B가 크게 조향하면 조향 원호를 따라 휜 정지 상자가 옆 벽(약 0.6m)에 닿고, 차가 움직이지 않으니 풀리지 않는다. 키보드·VESC 문제가 아니다.
+- 대처: s를 누른 뒤 차를 손으로 차로 가운데로 옮기고 앞을 똑바로 놓은 뒤 l을 누른다. 또는 정규 출발 자리에서 다시 시작한다.
+- 노드 수정 후보(`review/closestop_startstraight.patch`)는 적용하지 않았다(승인 필요).
 
 **단계마다 적을 것:**
 
@@ -198,10 +217,10 @@ cd ~/Autonomous-Driving-final-k9map && ~/venv/torch210/bin/python final_k9map/to
   - 참고(예선 트랙, 이 도구로 계산): K9 상한 3은 0.034, K9 상한 8은 0.058–0.097(이 상태로 완주 랩 있음), G3(최대 명령 5.05)은 0.027.
   - 같은 모델의 앞 단계보다 1.5배 이상 커지거나 0.10을 넘으면 그 아래 상한을 후보로 둔다. 시뮬 선택 기준(X9의 1.5배)을 옮긴 잠정 기준이고, 실차로 검증된 경계는 아니다.
 
-단독 주행 중 근접 정지가 한 번이라도 작동하면 같은 상한으로 비교 주행을 한다.
+단독 주행 중 근접 정지가 한 번이라도 작동하면(재출발 때 말고) 같은 상한으로 비교 주행을 한다. 아래는 상한 2의 예다.
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 8 --no-closestop
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model B --speed 2 --no-closestop
 ```
 
 마지막에 정한 상한으로 **10랩 연속**을 녹화한다.
@@ -226,7 +245,9 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 3. **서 있는 차, 첫 코너 출구:** 아래 직선 끝 왼쪽 90° 코너를 돈 직후에 세워 둔다. **시뮬에서 가장 빠르게(4–5m/s) 닿은 장면이다.**
 4. **서 있는 차, 왼쪽 끝 회전부 출구:** 회전부를 빠져나와 아래 직선에 들어선 직후에 세워 둔다.
 
-- 상한은 3에서 시작해 4 → 5 → 4.2에서 정한 값으로 올린다. 닿는 상한이 나오면 그 위로 올리지 않는다.
+- 상한은 4.2에서 실차 단독으로 깨끗했던 값(지금은 2)으로만 한다. 그보다 높이지 않는다. (11:31 개정, 예전 문구: 3에서 시작해 4 → 5)
+- 상한 2에서는 명령이 늘 2m/s 이하라 근접 정지 작동 조건이 늘 참이다. 시뮬 W009는 상한 2를 시험하지 않아 서 있는 차에 닿는지는 모른다.
+- 앞차 뒤에서 선 뒤 앞차가 떠났는데 출발하지 않으면 4.2의 재출발 문제와 같은 원인일 수 있다(큰 조향 + 옆 벽). 로그를 적고 s, 차를 가운데로 옮긴 뒤 l.
 
 **상한별 시뮬 결과(W009, 05:52 KST 추가, dev 시드 3개 × PF·TM, 근접 정지 켬, B):**
 
@@ -239,7 +260,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 | 8 | 30/30 | 2.7–3.7 / 4.4–5.2 / 1.7–2.0m/s | TM 2m/s 앞차 접촉 2(3.3–3.7m/s) | TM 1(−2.5, 5.2) | 10.43초 |
 
 - **상한을 낮춰도 서 있는 차 접촉은 시뮬에서 줄지 않았다.** 닿는 속도만 낮아진다. 근접 정지(범퍼 앞 0.5m, 2m/s 이하에서만 작동)는 1.1–1.3m/s로 다가가도 늦었다. 상한 4 이상의 아래 직선·첫 코너 출구는 2m/s를 넘어 근접 정지가 작동하지 않는다.
-- 달리는 앞차만 보면 상한 5가 시뮬에서 가장 안전한 상한이다(접촉·벽 0). 대신 앞차 없을 때 랩이 약 10% 느리다.
+- (시뮬 W009 결과, 실차 기준으로 쓰지 않는다) 달리는 앞차만 보면 상한 5가 시뮬에서 가장 안전한 상한이었다(접촉·벽 0). **실차에서는 상한 5가 앞차 없이도 벽에 박고 멈췄다.** 이 표의 시뮬 차량 모델은 실제 차보다 잘 돈다.
 - 상한 6·8에서 생긴 벽 접촉 위치 (−2.5, 5.2)는 지도의 가장 좁은 곳이다(W008 단독 D2 TM에서도 1회). 실차 단독 주행에서 이 곳(중심선 s 16.8 부근 굽이, 지름길 합류 근처)의 여유를 녹화로 본다.
 - 실차 결과가 시뮬보다 우선한다. 경기 상한은 4.2 단독 결과와 이 절의 실차 앞차 시험으로 정한다.
 - 조교차가 부딪히면 안 되는 상황이면, 처음 몇 번은 같은 폭(약 20–28cm)·LiDAR 높이의 부딪혀도 되는 상자로 대신할 수 있다. 시뮬 앞차 모양과 다르므로 결과는 참고로만 쓴다.
@@ -249,16 +270,16 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 ### 4.4 대체 모델
 
-B가 단독 주행에서 문제(벽 접촉, 큰 흔들림)를 보이면 A2로 4.2를 반복한다. A2는 앞차가 있으면 시뮬에서 거의 다 닿았으므로(2대 완주 4/40) 4.3은 상한 3에서만 확인한다.
+(11:31 개정) 연구실 W015가 실제 차에 가깝게 맞춘 시뮬 차량 모델(R16a·R16b, 실차보다 비관적)에서 시험한 결과:
+
+- A2는 모든 상한에서 실패했다. **A2는 실차 대체 후보에서 뺀다.**
+- X9는 상한 2에서 완주했다(랩 24.78/25.00초, 여유 14.5/13.8cm). 상한 2.5는 R16b 3/3, R16a 2/3.
+- B는 이 비관적 모델에서 상한 2·2.2도 벽에 닿았다. 실차 상한 2는 깨끗했으므로 시뮬이 실차보다 비관적이라고 본다.
+
+B 상한 2에서 문제(벽 접촉, 큰 흔들림)가 생기면 X9 상한 2로 4.2를 반복한다. X9는 앞차 학습이 없다.
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model A2 --speed 3
-```
-
-B·A2가 모두 실차에서 완주하지 못하면 X9로 4.2를 반복한다. 상한 6까지만 올린다. X9도 앞차 학습이 없다.
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model X9 --speed 3
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model X9 --speed 2
 ```
 
 ### 4.5 기록표 (단계마다 한 줄, 노트북에 사진이나 글로 보낸다)
@@ -267,11 +288,10 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 | 시각 | 모델 | 상한 | 가속/감속 | 앞차 | 완주 랩 | 벽·앞차 접촉 | 근접 정지(앞차 없이) | 랩타임(도구) | hp_rms | 녹화 이름 |
 |---|---|---|---|---|---|---|---|---|---|---|
-|  | B | 3 | 4/7 | 없음 |  |  |  |  |  |  |
-|  | B | 4 | 4/7 | 없음 |  |  |  |  |  |  |
-|  | B | 5 | 4/7 | 없음 |  |  |  |  |  |  |
-|  | B | 6 | 4/7 | 없음 |  |  |  |  |  |  |
-|  | B | 8 | 4/7 | 없음 |  |  |  |  |  |  |
+| 12/16 오전 | B | 3 | 4/7 | 없음 | 5 | 헤어핀 스침 13 |  | 16.17–16.65 |  | `drive_final_B_cson_limit3_a4_d7_cpu_20261216_101101` |
+| 12/16 오전 | B | 5 | 4/7 | 없음 | – | 벽에 박고 멈춤 |  |  |  |  |
+| 12/16 10:48 | B | 2 | 4/7 | 없음 | 5 | 0 |  | 22.86–23.61 |  | `drive_final_B_cson_limit2_a4_d7_cpu_20261216_104805` |
+|  | B | 2.2 | 4/7 | 없음 |  |  |  |  |  |  |
 |  | B |  | 4/7 | 느린 앞차 3m/s |  |  |  |  |  |  |
 |  | B |  | 4/7 | 느린 앞차 2m/s |  |  |  |  |  |  |
 |  | B |  | 4/7 | 서 있는 차: 아래 직선 |  |  |  |  |  |  |
@@ -294,6 +314,12 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 ```bash
 cd ~/projects && /home/jiwon/venv/torch210/bin/python Autonomous-Driving-final-k9map/final_k9map/tools/closestop_bag_replay.py /tmp/closestop_check.json drive_final_B_cson_limit8_a4_d7_cpu_YYYYMMDD_HHMMSS:odom:run1
+```
+
+- 노트북에서 헤어핀 접촉·조향 반응(실제/명령 곡률)·재출발을 보려면(약 45초):
+
+```bash
+cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 tools/field_contact_check.py ~/projects/drive_final_B_cson_limit2_a4_d7_cpu_YYYYMMDD_HHMMSS
 ```
 
 - 노트북에서 여러 녹화를 한 번에 보려면(직선 흔들림, 명령 속도, 바퀴 환산 속도, 근접 정지 작동):
