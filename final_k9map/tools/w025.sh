@@ -28,7 +28,8 @@ ev() {      # ev TAG CAP RAMP WALLS SEEDS NAME=SPEC ... : the car's motor only -
 
 # ---- wait for the two jobs that make the models (one job at a time on the lab machine)
 note "W025 waiting for W024_END and W024L_END (at most $WAIT s)"
-while ! { grep -q "W024_END" "$LR/W024_files/w024_progress.txt" 2> /dev/null && grep -q "W024L_END" "$LR/W024L_files/w024l_progress.txt" 2> /dev/null; }; do
+ended() { grep -q "W024_END" "$LR/W024_files/w024_progress.txt" 2> /dev/null && { [ "${SKIP_W024L:-0}" = 1 ] || grep -q "W024L_END" "$LR/W024L_files/w024l_progress.txt" 2> /dev/null; }; }      # SKIP_W024L=1: W024L was cancelled
+while ! ended; do
   [ $(( $(date +%s) - T0 )) -gt "$WAIT" ] && fin "STOP waited $WAIT s, W024 or W024L has not ended"; sleep 20
 done
 T0=$(date +%s); note "W025 start wk $WK budget $BUDGET s"
