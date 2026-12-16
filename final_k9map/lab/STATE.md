@@ -1,13 +1,13 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 11:56 KST, 연구실 WSL Claude
+갱신: 2026-12-16 13:38 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W015b 11:54 끝, 보고 완료). W016은 초안이라 실행하지 않는다(사용자 승인 대기). 10분 간격으로 새 지시서 확인 중 |
+| 실행 중 작업 | **W016 실행 중**(보정 차량 모델 C3·C4로 교사 재설정 + B에서 DAgger 6회차, 13:37:58 시작, PID 535020, 120분 상한) |
 | 저장공간 | C:(VHDX 볼륨) 여유 95G(df, 11:56). `final_k9map_runs` 13.2GB, `final_k9map_inputs` 191MB |
 | 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), 모두 MANIFEST_OK, 합계 13.2GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
