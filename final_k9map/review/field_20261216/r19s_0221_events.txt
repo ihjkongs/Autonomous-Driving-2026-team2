@@ -1,0 +1,10 @@
+R19s_cson_limit8_a4_d7_cpu_20261217_022109: 208.2 s, scans 8321 (40.0 Hz), odom 39 Hz
+  segment 1:    9.87 -   83.20 s (73.3 s), ended by: Autonomous drive stopped by s
+  segment 2:  117.24 -  196.67 s (79.4 s), ended by: Autonomous drive stopped by s
+   121.50  Close-range stop engaged: v_prev=1.10 m/s steer=-0.040 rad beams=45
+   132.21  Close-range stop engaged: v_prev=1.10 m/s steer=0.081 rad beams=37
+   140.90  Close-range stop engaged: v_prev=1.10 m/s steer=0.183 rad beams=0
+   145.28  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 1)
+   146.18  Close-range stop engaged: v_prev=1.10 m/s steer=-0.037 rad beams=53
+   155.75  Close-range stop engaged: v_prev=1.10 m/s steer=0.368 rad beams=24
+LAST 117.24 196.67

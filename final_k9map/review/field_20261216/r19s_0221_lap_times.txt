@@ -1,0 +1,5 @@
+r19s_0221
+  segment 1 (l 9.9 - s 83.2) gate s=20.0: crossings [12.94, 25.06, 37.21, 49.4, 61.49, 73.57] | laps [12.12, 12.16, 12.18, 12.09, 12.08]
+  segment 1 (l 9.9 - s 83.2) gate s= 0.0: crossings [] | laps []
+  segment 2 (l 117.2 - s 196.7) gate s=20.0: crossings [120.22, 147.48, 165.22, 177.55, 189.64] | laps [27.26, 17.74, 12.32, 12.09]
+  segment 2 (l 117.2 - s 196.7) gate s= 0.0: crossings [135.9] | laps [] | start lap (l key to s=0 a full lap later) 18.66
