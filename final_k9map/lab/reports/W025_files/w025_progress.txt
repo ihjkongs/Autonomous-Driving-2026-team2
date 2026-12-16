@@ -2,3 +2,4 @@
 2026-12-17 04:22:29 W025 start wk 4 budget 3600 s
 2026-12-17 04:22:32 DRIVERS 25: S3 S4 S5 S6 S7 S8 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 A8 B8 K0009m K0019m K0030m K0040m Klast 
 2026-12-17 04:27:49 COND A cap 8 ramp 12/9: SCHOICE B4 pass | S B4        pass score 10.23 | car lap 10.23 complete 12/12 clearance  7.0 cm (FCr 4/4 10.28 8.0cm FEr 4/4 10.;S refR21    pass score 11.43 | car lap 11.43 complete 12/12 clearance 10.4 cm (FCr 4/4 11.43 10.4cm FEr 4/4 11;S refR19s   pass score 11.80 | car lap 11.80 complete 12/12 clearance 16.7 cm (FCr 4/4 11.81 17.5cm FEr 4/4 11;
+2026-12-17 04:32:36 COND B cap 8 ramp 4/7: SCHOICE S6 pass | S S6        pass score 10.32 | car lap 10.32 complete 12/12 clearance  6.6 cm (FCr 4/4 10.32 11.3cm FEr 4/4 10;S refR21    pass score 11.70 | car lap 11.70 complete 12/12 clearance 11.8 cm (FCr 4/4 11.70 12.2cm FEr 4/4 11;S refR19s   pass score 11.97 | car lap 11.97 complete 12/12 clearance 17.3 cm (FCr 4/4 11.97 17.8cm FEr 4/4 11;
