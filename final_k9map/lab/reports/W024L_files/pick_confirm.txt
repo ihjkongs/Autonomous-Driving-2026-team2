@@ -1,0 +1,5 @@
+S A8        pass score 10.18 | car lap 10.18 complete 24/24 clearance  6.7 cm (FCr 8/8 10.22 8.1cm FEr 8/8 10.17 9.3cm FNr 8/8 10.16 6.7cm)
+S refR21    pass score 11.15 | car lap 11.15 complete 24/24 clearance 10.5 cm (FCr 8/8 11.14 10.5cm FEr 8/8 11.11 11.2cm FNr 8/8 11.19 10.6cm)
+S refS3     fail score 10.13 | car lap 10.13 complete 15/24 clearance  0.0 cm (FCr 5/8 10.17 0.1cm FEr 4/8 10.07 0.0cm FNr 6/8 10.15 1.8cm)
+SBEST_car A8 10.18
+SCHOICE A8
