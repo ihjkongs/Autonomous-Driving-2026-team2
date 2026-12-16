@@ -6,13 +6,25 @@ never released (no motion). Fix: CloseStop option start_straight_v (default 0 = 
 Usage: python3 tools/make_startstraight_patch.py OUT.patch [VARIANT]   (prints self-tests; applies nothing)
   VARIANT (as mzK_calib.RESTART_VARIANTS, W015b part C): ssv10 (default: speed command 1.0 m/s), ssm05 / ssm10 (0.5 / 1.0 m of
   commanded travel, sum of v_prev * 0.025 s). The rule code is the same as the sim's mzK_calib.CloseStopS for every variant.
+       python3 tools/make_startstraight_patch.py OUT.patch VARIANT --base OTHER.patch
+  (11:4x KST) one combined patch against HEAD = OTHER.patch (e.g. review/steercap_deploy_<variant>.patch from
+  tools/make_steercap_patch.py; both touch closestop_assist.py, freeze_final.py and preflight_final.py, so the two separate patches
+  do not stack) + this rule. Self-tests: patched close-stop tests (HEAD + OTHER must fail the standing-start side-wall test); if
+  OTHER is the steer-cap patch, also make_steercap_patch.selftest (close-stop + steer cap + STEERCAP_OFF) and its fake-node start.
 """
 import os, subprocess, sys, tempfile, shutil, ast, importlib.util, json, math
 import numpy as np
 VARIANTS = {'ssv10': dict(start_straight_v=1.0), 'ssm05': dict(start_straight_m=0.5), 'ssm10': dict(start_straight_m=1.0)}
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 PATHS = ['final_k9map/deploy/closestop_assist.py', 'final_k9map/deploy/agent_closestop.py', 'final_k9map/deploy/tools/freeze_final.py',
-         'final_k9map/deploy/tools/preflight_final.py', 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py']
+         'final_k9map/deploy/tools/preflight_final.py', 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py',
+         'final_k9map/deploy/tools/final_profile.py', 'final_k9map/overlay/files/src/f1tenth/mzK_steercap.py']   # last two: --base steer cap
+BASE = None
+if '--base' in sys.argv:
+    i = sys.argv.index('--base'); BASE = os.path.abspath(sys.argv[i + 1]); del sys.argv[i:i + 2]
+def apply(tree, patch):
+    r = subprocess.run(['patch', '-p1', '-s', '--no-backup-if-mismatch', '-d', tree, '-i', patch], capture_output=True, text=True)
+    if r.returncode: raise SystemExit('patch failed: %s\n%s%s' % (patch, r.stdout, r.stderr))
 def export(dst):
     os.makedirs(dst); arc = subprocess.run(['git', '-C', REPO, 'archive', 'HEAD'] + PATHS, check=True, capture_output=True).stdout
     subprocess.run(['tar', '-x', '-C', dst], input=arc, check=True)
@@ -76,12 +88,26 @@ def selftest(t, old_tree):
     return res
 out = sys.argv[1]; VAR = sys.argv[2] if len(sys.argv) > 2 else 'ssv10'; tmp = tempfile.mkdtemp(prefix='ss_')
 try:
-    A, B, C = (os.path.join(tmp, x) for x in 'abc'); export(A); export(B); edit(B, VAR)
-    d = subprocess.run(['diff', '-ruN', 'a', 'b'], cwd=tmp, capture_output=True, text=True); open(out, 'w').write(d.stdout)
-    export(C); r = subprocess.run(['patch', '-p1', '-s', '-d', C, '-i', os.path.abspath(out)], capture_output=True, text=True); assert r.returncode == 0, r.stderr
-    res = selftest(C, A)
+    A, B, C, H = (os.path.join(tmp, x) for x in 'abch'); export(A); export(B)
+    if BASE: apply(B, BASE); export(H); apply(H, BASE)
+    edit(B, VAR)
+    d = subprocess.run(['diff', '-ruN', 'a', 'b'], cwd=tmp, capture_output=True, text=True)
+    if d.returncode != 1: raise SystemExit('diff failed %s' % d.stderr)
+    open(out, 'w').write(d.stdout)
+    export(C); apply(C, os.path.abspath(out))
+    res = selftest(C, H if BASE else A)
     p = res['patched'].pop('params') if isinstance(res['patched'], dict) else None
-    print('VARIANT', VAR, VARIANTS[VAR]); print('PATCH', out, d.stdout.count('\n'), 'lines'); print('PARAMS', json.dumps(p, sort_keys=True))
-    print('SELFTEST patched', res['patched']); print('SELFTEST head (expected FAIL on the standing-start side wall)', res['head'] if isinstance(res['head'], str) else 'passed (unexpected)')
+    print('VARIANT', VAR, VARIANTS[VAR], 'BASE', BASE); print('PATCH', out, d.stdout.count('\n'), 'lines'); print('PARAMS', json.dumps(p, sort_keys=True))
+    print('SELFTEST patched', res['patched']); print('SELFTEST head%s (expected FAIL on the standing-start side wall)' % (' + base' if BASE else ''), res['head'] if isinstance(res['head'], str) else 'passed (unexpected)')
+    if isinstance(res['patched'], str) or not isinstance(res['head'], str): raise SystemExit('SELFTEST_BAD')
+    if BASE and 'STEERCAP_REAL_CAR' in open(os.path.join(C, 'final_k9map/deploy/closestop_assist.py')).read():
+        spec = importlib.util.spec_from_file_location('make_steercap_patch', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'make_steercap_patch.py'))
+        MS = importlib.util.module_from_spec(spec); spec.loader.exec_module(MS)
+        r2 = MS.selftest(C); nm = MS.node_mock(C)
+        print('COMBINED steercap', r2['steercap'].get('params'), {k: v for k, v in r2['steercap'].items() if k != 'params'})
+        print('COMBINED closestop', {k: v for k, v in r2['closestop'].items() if k != 'params'})
+        print('COMBINED steercap_with_off_file', r2['steercap_with_off_file'])
+        for k in ('on', 'off'): print('COMBINED NODE_MOCK', k, 'cap', nm[k]['sc'], 'v', nm[k]['v'], nm[k]['state'])
+    print('SELFTEST_OK')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
