@@ -35,6 +35,8 @@ for b in sys.argv[3:]:
     for i in bad:
         nb = [j for j in (i - 4, i - 5, i + 4, i + 5) if 3 <= j < len(S) and all(not ((S[m][4] < S[m][2]).any()) for m in range(j - 3, j + 1))]
         if i < 3 or not nb: continue
-        y = out(i, True); z = np.array([out(j, False) for j in nb]); D.append(np.r_[abs(y - z).min(0), abs(z[0] - z[-1]) if len(z) > 1 else [np.nan, np.nan]])
+        y = out(i, True); z = np.array([out(j, False) for j in nb]); D.append(np.r_[abs(y - z).min(0), abs(z[0] - z[-1]) if len(z) > 1 else [np.nan, np.nan], (R[i][0] - R[0][0]) * 1e-9, int((S[i][4] < S[i][2]).sum())])
     if D:
-        D = np.array(D); print('   model output on %d repaired scans against clean scans 0.1 s away: |steer diff| p50 %.3f max %.3f rad, |speed diff| p50 %.2f max %.2f m/s (clean scans 0.2 s apart differ by p50 %.3f rad, %.2f m/s)' % (len(D), np.median(D[:, 0]), D[:, 0].max(), np.median(D[:, 1]), D[:, 1].max(), np.nanmedian(D[:, 2]), np.nanmedian(D[:, 3])))
+        D = np.array(D)
+        for e in D[np.argsort(-D[:, 1])][:4]: print('   largest speed differences: t %.2f s, %d invalid rays, |steer diff| %.3f rad, |speed diff| %.2f m/s (clean scans 0.2 s apart there: %.3f rad, %.2f m/s)' % (e[4], e[5], e[0], e[1], e[2], e[3]))
+        print('   model output on %d repaired scans against clean scans 0.1 s away: |steer diff| p50 %.3f max %.3f rad, |speed diff| p50 %.2f max %.2f m/s (clean scans 0.2 s apart differ by p50 %.3f rad, %.2f m/s)' % (len(D), np.median(D[:, 0]), D[:, 0].max(), np.median(D[:, 1]), D[:, 1].max(), np.nanmedian(D[:, 2]), np.nanmedian(D[:, 3])))
