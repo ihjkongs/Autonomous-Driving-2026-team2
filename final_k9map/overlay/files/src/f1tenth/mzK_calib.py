@@ -36,8 +36,14 @@ CLI (cwd src/f1tenth, env MZK_MAP set):
   python mzK_calib.py jobs_restart OUT.json 'B=TS'                     part C
   python mzK_calib.py run_restart OUT.json WORKERS SEED JOBS.json
   python mzK_calib.py restart_table OUT_TXT RESULTS.json
+W016 (real-plant DAgger from B, tools/w016_real.sh):
+  python mzK_calib.py teacher_real OUTDIR BASE_TEACHER.json PLANTS.json   T_R0..T_R2 (plan_plant = conservative matched plant, Ku + 0/.03/.06)
+  python mzK_calib.py plant_dr PLANTS.json                               CFG plant_dr JSON (see plant_dr_for)
+  python mzK_calib.py jobs_eval OUT.json PLANTS.json LIMITS 'NAME=TS|teacher:T.json' ...
+  python mzK_calib.py tcheck OUT_TXT RESULTS.json PLANTS.json            TCHOICE
+  python mzK_calib.py rpick OUT_TXT RESULTS.json PLANTS.json W015b_res_AB.json   RPICK
 """
-import json, os, sys, time, traceback
+import json, math, os, sys, time, traceback
 
 import numpy as np
 
@@ -72,7 +78,10 @@ def plant(pn):
 
 def pol_field(spec, limit):
     import mzK_opp as O
-    p = O.S98.pol_combo('K9', 'PF', spec); p['limit'] = float(limit); p['acc'] = ACC; p['dec'] = DEC
+    if spec.startswith('teacher:'):      # W016: privileged teacher as the driver (as mzK_opp._mk)
+        p = O.S98.pol_combo('K9', 'PF', None); p.pop('model'); p.update(driver='teacher', tp=json.load(open(spec[8:]))['tp'], follow={})
+    else: p = O.S98.pol_combo('K9', 'PF', spec)
+    p['limit'] = float(limit); p['acc'] = ACC; p['dec'] = DEC
     p['lon'] = dict(p['lon'], acceleration=ACC, deceleration=DEC, command_acceleration=ACC, command_deceleration=DEC)
     return p
 
@@ -312,6 +321,98 @@ def restart_table(outf, resf):
     txt = '\n'.join(out); open(outf, 'w').write(txt + '\n'); print(txt)
 
 
+# ---------------------------------------------------------------- W016 (real-plant DAgger from B), rules fixed 2026-12-16 11:4x KST
+TEACHER_DKU = (0.0, 0.03, 0.06)          # T_R0 / T_R1 / T_R2: plan Ku = conservative matched plant's Ku + this
+EVAL_LIMITS = (8.0, 5.0, 3.0)
+RPICK_GAIN = 0.97                        # a new model must be >= 3 % faster than B's best field setting on the matched plants
+
+
+def _kmax(q, v=2.5):
+    return math.tan(q['k'] * .48 + q['b']) / (1 + q['Ku'] * v * v)
+
+
+def teacher_real(outdir, base_json, plants_json):
+    """T_R0..T_R2 = base teacher tp (B's teacher W005c T_out) with plan_plant = (k, b, Ku + dKu) of the most conservative matched plant
+    (smallest full-lock curvature at 2.5 m/s). Everything else (path, vmax 6, gamma, fdec, facc ...) stays."""
+    pl = json.load(open(plants_json))['plants']
+    if not pl: print('NO_PLANTS'); sys.exit(3)
+    q = min((PLANTS[p] for p in pl), key=_kmax); base = json.load(open(base_json)); os.makedirs(outdir, exist_ok=True)
+    for i, dku in enumerate(TEACHER_DKU):
+        tp = dict(base['tp'], plan_plant=dict(k=q['k'], b=q['b'], Ku=round(q['Ku'] + dku, 4)))
+        json.dump(dict(name='T_R%d = %s with plan_plant %s (W016)' % (i, base.get('name', '?').split(' ')[0], tp['plan_plant']), combo='K9', tp=tp),
+                  open(os.path.join(outdir, 'T_R%d.json' % i), 'w'), indent=1)
+        print('TEACHER T_R%d plan_plant %s vmax %s' % (i, json.dumps(tp['plan_plant'], sort_keys=True), tp.get('vmax')))
+
+
+def plant_dr_for(plants_json):
+    """W016 DAgger plant randomisation (mzK_dagger CFG plant_dr) around the matched plants: k [min - .07, max + .07], Ku [min - .03,
+    max + .03] clipped to [.07, .18], b [-.03, .02], s [1.00, 1.07], steer_tau [.03, .07], p_delay .3, hard-steer loss [.94, 1.0]
+    with probability .7 (field: ground/command 1.00-1.02 when steering hard vs 1.03-1.06 straight)."""
+    pl = json.load(open(plants_json))['plants']
+    if not pl: print('NO_PLANTS'); sys.exit(3)
+    ks = [PLANTS[p]['k'] for p in pl]; kus = [PLANTS[p]['Ku'] for p in pl]
+    dr = dict(k=[round(min(ks) - .07, 3), round(max(ks) + .07, 3)], Ku=[round(max(.07, min(kus) - .03), 3), round(min(.18, max(kus) + .03), 3)],
+              b=[-.03, .02], s=[1.00, 1.07], steer_tau=[.03, .07], p_delay=.3, loss=[.94, 1.0], p_loss=.7)
+    print(json.dumps(dr, sort_keys=True)); return dr
+
+
+def mkjobs_eval(out, plants_json, limits, drivers):
+    pl_names = json.load(open(plants_json))['plants']
+    if not pl_names: print('NO_PLANTS'); sys.exit(3)
+    J = []
+    for dn, spec in drivers:
+        for pn in pl_names:
+            pq, loss = plant(pn)
+            for lim in limits:
+                J.append(dict(label=_labels(pn, dn, lim, 'none'), plant=pq, loss=loss, pol=pol_field(spec, lim), sc=None))
+    json.dump(J, open(out, 'w'), indent=1); print(len(J), 'jobs', pl_names, list(limits), [d for d, _ in drivers])
+
+
+def _qual(D, pl, dn):
+    laps = []; mcs = []
+    for pn in pl:
+        rr = [r for r in D.get(pn, {}).get(dn, [])]
+        if not rr or any(r['outcome'] != 'complete' for r in rr) or _mc(rr) < MINCLR_CM: return None
+        lp = [x for r in rr for x in r.get('lap_times_s', [])[1:]]
+        if not lp: return None
+        laps.append(float(np.median(lp))); mcs.append(_mc(rr))
+    return max(laps), laps, mcs
+
+
+def tcheck(outf, resf, plants_json):
+    """teacher T_Rk passes when on every matched plant all runs (5 laps, 3 seeds, limit 8) complete with min clearance >= 3 cm.
+    TCHOICE = the first passing in the order T_R0, T_R1, T_R2 (least conservative first); none -> TCHOICE none."""
+    pl = json.load(open(plants_json))['plants']; D = _by(json.load(open(resf))['results']); out = []; ch = None
+    for i in range(len(TEACHER_DKU)):
+        dn = 'T_R%d@L8.0@none' % i; q = _qual(D, pl, dn)
+        rows = [(pn, [(r['outcome'], round(float(r.get('min_clearance_m') or 0.) * 100, 1), (r.get('cloc') or {}).get('s')) for r in D.get(pn, {}).get(dn, [])]) for pn in pl]
+        out.append('TEACHER T_R%d %s %s' % (i, 'pass lap %.2f minclr %s' % (q[0], '/'.join('%.1f' % x for x in q[2])) if q else 'fail', rows))
+        if q and ch is None: ch = 'T_R%d' % i
+    out.append('TCHOICE %s' % (ch or 'none'))
+    txt = '\n'.join(out); open(outf, 'w').write(txt + '\n'); print(txt)
+
+
+def rpick(outf, resf, plants_json, ref_resf, driver_ref='B'):
+    """W016 pick (fixed 2026-12-16 11:4x KST before any W016 result). REF = B's best qualified setting in W015b (ref_resf = W015b
+    res_AB.json, sc 'none' only, the same qualification: every matched plant, all runs complete, min clearance >= 3 cm; ranked by the
+    slower per-plant median lap). A (candidate, limit) qualifies on the same rule; RPICK = the fastest qualified with lap <=
+    RPICK_GAIN x REF lap (none when REF is missing: then RPICK = fastest qualified, flagged no_ref)."""
+    pl = json.load(open(plants_json))['plants']
+    Dr = _by(json.load(open(ref_resf))['results']) if ref_resf and os.path.exists(ref_resf) else {}
+    refs = sorted((q[0], dn) for dn in {d for p in pl for d in Dr.get(p, {})} if dn.startswith(driver_ref + '@') and dn.endswith('@none')
+                  for q in [_qual(Dr, pl, dn)] if q)
+    D = _by(json.load(open(resf))['results']); out = ['PLANTS %s' % ' '.join(pl), 'REF %s' % ('%s %.2f' % (refs[0][1], refs[0][0]) if refs else 'none')]
+    cand = []
+    for dn in sorted({d for p in pl for d in D.get(p, {})}):
+        q = _qual(D, pl, dn)
+        if q: cand.append((q[0], dn, q[2]))
+        out.append('CAND %-22s %s' % (dn, ('qualified lap %.2f minclr %s' % (q[0], '/'.join('%.1f' % x for x in q[2]))) if q else 'not qualified'))
+    cand.sort(); lim = refs[0][0] * RPICK_GAIN if refs else None
+    ok = [c for c in cand if not c[1].startswith(driver_ref + '@') and (lim is None or c[0] <= lim)]
+    out.append('RPICK %s' % (('%s %.2f%s' % (ok[0][1], ok[0][0], '' if refs else ' no_ref')) if ok else 'none'))
+    txt = '\n'.join(out); open(outf, 'w').write(txt + '\n'); print(txt)
+
+
 def _drivers(args):
     return [tuple(a.split('=', 1)) for a in args if '=' in a]
 
@@ -339,4 +440,9 @@ if __name__ == '__main__':
     elif cmd == 'pick': pick(sys.argv[2], sys.argv[3], sys.argv[4])
     elif cmd == 'table': SC.table(sys.argv[2], sys.argv[3])
     elif cmd == 'restart_table': restart_table(sys.argv[2], sys.argv[3])
+    elif cmd == 'plant_dr': plant_dr_for(sys.argv[2])
+    elif cmd == 'teacher_real': teacher_real(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == 'jobs_eval': mkjobs_eval(sys.argv[2], sys.argv[3], [float(x) for x in sys.argv[4].split(',')], _drivers(sys.argv[5:]))
+    elif cmd == 'tcheck': tcheck(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == 'rpick': rpick(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else None)
     else: sys.exit(__doc__)

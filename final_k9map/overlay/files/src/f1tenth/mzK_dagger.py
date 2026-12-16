@@ -9,6 +9,8 @@ Changes vs hj_dagger98a (everything else is the same code):
     episodes without a lead car draw exactly what they drew before) an episode gets a lead car from mzK_opp.sample_opp(CFG opp_spec), runs
     in mzK_opp.drive_opp (2 agents, close-range stop CFG opp_stop, default 'priv') and the teacher follows (mzK_opp.FollowT, CFG follow
     overrides of mzK_opp.FOLLOW). episodes.json rows gain opp / contact / n_stop; the round log key becomes FAM+opp:OUTCOME for them.
+  * real-car plant family (W016, 2026-12-16; inactive unless CFG plant_dr is set): see _sample_real; episodes with a drawn 'loss' run
+    through mzK_calib.LossWrap (hard-steer speed loss). cond rows gain 'loss' only in that mode.
 The map itself comes from hj_eval_qual86.MAP (sitecustomize redirect); route guard and straight-line window from mzK_patch.
 --- original docstring follows ---
 98a COPY of hj_dagger97b.py (original untouched) for a limit combo (CFG combo K0..K4, BRIEF_98_COMMON). Changes:
@@ -68,6 +70,7 @@ def LONC(): return S98.lon_combo(CFG['combo'])
 
 def sample_cond(rng):
     cap, ac, dc = S98.COMBOS[CFG['combo']]
+    if CFG.get('plant_dr'): return _sample_real(rng, cap, ac, dc)
     if rng.rand() < 1. - CFG['tm_share']:
         pl = dict(k=float(rng.uniform(1.22, 1.38)), Ku=float(rng.uniform(.06, .12)), s=float(rng.uniform(1.02, 1.12)), steer_tau=float(rng.uniform(.03, .07)),
                   steer_delay=int(rng.rand() < .3), b=float(rng.uniform(-.045, -.005)))
@@ -82,6 +85,27 @@ def sample_cond(rng):
     if rng.rand() < CFG['p_sd']: pl['delay'] = int(rng.choice([1, 2]))     # REAL default delay=1 frame; 2 = +25 ms
     L = float(CFG['limits'][rng.randint(len(CFG['limits']))]) if CFG.get('limits') else cap
     return dict(plant=pl, lon=lon, limit=L, fam=fam)
+
+
+def _sample_real(rng, cap, ac, dc):
+    """W016 (2026-12-16): CFG plant_dr set -> the non-TM share is the real-car family 'R' (field fits review/field_20261216) instead of
+    PF: plant_dr = {k, b, Ku, s, steer_tau: [lo, hi], p_delay, loss: [lo, hi], p_loss}. loss = hard-steer speed loss factor applied by
+    mzK_calib.LossWrap in _episode (None when not drawn). The TM tail, LON, scan delay and limit draws are as sample_cond.
+    Without plant_dr this function is never called (sample_cond draws exactly as before)."""
+    q = CFG['plant_dr']; U = lambda key: float(rng.uniform(*q[key])); loss = None
+    if rng.rand() < 1. - CFG['tm_share']:
+        pl = dict(k=U('k'), Ku=U('Ku'), s=U('s'), steer_tau=U('steer_tau'), steer_delay=int(rng.rand() < float(q.get('p_delay', .3))), b=U('b'))
+        lon = dict(LONC(), time_constant=float(rng.uniform(.14, .24)), delay=float(rng.uniform(.05, .10))); fam = 'R'
+        if rng.rand() < CFG.get('lon_wide_p', 0.):
+            lon = dict(LONC(), acceleration=float(rng.uniform(1.5, 2.5)) * ac / 2., deceleration=float(rng.uniform(2.0, 3.5)) * dc / 3.,
+                       time_constant=float(rng.uniform(.15, .4)), delay=float(rng.uniform(.05, .2)))
+        if q.get('loss') and rng.rand() < float(q.get('p_loss', 1.)): loss = U('loss')
+    else:
+        pl = dict(k=float(rng.uniform(1.06, 1.22)), Ku=float(rng.uniform(.015, .05)), b=float(rng.uniform(-.04, 0.)), steer_delay=1,
+                  steer_tau=float(rng.uniform(0., .08)), s=float(rng.uniform(1.03, 1.09))); lon = None; fam = 'TM'
+    if rng.rand() < CFG['p_sd']: pl['delay'] = int(rng.choice([1, 2]))
+    L = float(CFG['limits'][rng.randint(len(CFG['limits']))]) if CFG.get('limits') else cap
+    return dict(plant=pl, lon=lon, limit=L, fam=fam, loss=loss)
 
 
 def _episode(job):
@@ -108,13 +132,17 @@ def _episode(job):
         if orng.rand() < float(CFG['p_opp']): opp = OPP.sample_opp(orng, CFG.get('opp_spec'))
     if opp is not None: pol['follow'] = dict(CFG.get('follow') or {}); P = OPP.P98F(pol)
     else: P = T98.P98(pol)
+    Pd = P
+    if cond.get('loss'):           # W016: hard-steer speed loss of the real-car family (plant effect; labels and P.rec are P's own)
+        import mzK_calib
+        Pd = mzK_calib.LossWrap(P, cond['loss'])
     kw = dict(H.S.REAL); kw.update(cond['plant']); kw['cap'] = cap
     try:
         if pol.get('start'): sp = H7.start_fn(pol['start_path'], pol['start'])
         else:
             def sp(p): p[0] += -lat * np.sin(p[2]); p[1] += lat * np.cos(p[2]); p[2] += yaw; return p
-        if opp is not None: r, _ = OPP.drive_opp(seed, P, opp=opp, stop=CFG.get('opp_stop', 'priv'), laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
-        else: r, _ = S98.drive98(seed, P, laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
+        if opp is not None: r, _ = OPP.drive_opp(seed, Pd, opp=opp, stop=CFG.get('opp_stop', 'priv'), laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
+        else: r, _ = S98.drive98(seed, Pd, laps=laps, start_pose=sp, max_steps=int(laps * 58 / 2.5 / .025 + 400), **kw)
     except Exception: r = dict(outcome='error', progress_m=None, tb=traceback.format_exc()[-800:], min_clearance_m=None)
     R = P.rec; n = len(R['u'])
     if n < 5: return dict(round=rnd, idx=idx, seed=seed, cond=cond, opp=opp, outcome='error', tb=r.get('tb'), rows=0)
