@@ -1,0 +1,7 @@
+GAIN4 B8        | limit 8: pass lap 10.40 complete 24/24 clearance  5.3 cm | limit 8.9: pass lap 10.19 complete 24/24 clearance 11.1 cm | gain +0.21 s
+GAIN4 S6        | limit 8: pass lap 10.34 complete 24/24 clearance  6.5 cm | limit 8.9: pass lap 10.20 complete 24/24 clearance  8.5 cm | gain +0.14 s
+GAIN4 A8        | limit 8: pass lap 10.42 complete 24/24 clearance  7.1 cm | limit 8.9: pass lap 10.25 complete 24/24 clearance 11.0 cm | gain +0.17 s
+GAIN4 A5        | limit 8: pass lap 10.45 complete 24/24 clearance  8.2 cm | limit 8.9: pass lap 10.29 complete 24/24 clearance 10.3 cm | gain +0.16 s
+GAIN4 refR21    | limit 8: pass lap 11.37 complete 24/24 clearance 11.7 cm | limit 8.9: pass lap 11.37 complete 24/24 clearance 11.7 cm | gain +0.00 s
+UNLOCK4 A8 YES | limit 8 pass, limit 8.9 pass, gain +0.17 s (YES = passes at both limits and the gain is at least 0.10 s)
+UNLOCK4CHOICE B8 lap 10.19

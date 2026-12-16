@@ -1,3 +1,7 @@
 2026-12-17 06:14:58 W031 waiting for the END lines of W028b (skip: none; at most 21600 s)
 2026-12-17 07:25:51 W031 start wk 4 budget 1200 s
 2026-12-17 07:25:54 DRIVERS A8 S6 A5 B8 refR21
+2026-12-17 07:27:59 ALONE limit 8 ramp 4/7: S6 pass 10.34 24/24 6.5 cm;B8 pass 10.40 24/24 5.3 cm;A8 pass 10.42 24/24 7.1 cm;A5 pass 10.45 24/24 8.2 cm;refR21 pass 11.37 24/24 11.7 cm; | PEAK c8_r4-7 runs 120 peak ground speed min 6.42 median 7.59 max 7.62 share above 7.70 0.00
+2026-12-17 07:29:49 ALONE limit 8.9 ramp 4/7: B8 pass 10.19 24/24 11.1 cm;S6 pass 10.20 24/24 8.5 cm;A8 pass 10.25 24/24 11.0 cm;A5 pass 10.29 24/24 10.3 cm;refR21 pass 11.37 24/24 11.7 cm; | PEAK c89_r4-7 runs 120 peak ground speed min 6.42 median 8.17 max 8.27 share above 7.70 0.80
+2026-12-17 07:29:49 GAIN UNLOCK4 A8 YES | limit 8 pass, limit 8.9 pass, gain +0.17 s (YES = passes at both limits and the gain is at least 0.10 s);UNLOCK4CHOICE B8 lap 10.19;
+2026-12-17 07:29:49 W031_END UNLOCK4 A8 YES | limit 8 pass, limit 8.9 pass, gain +0.17 s ;UNLOCK4CHOICE B8 lap 10.19; elapsed 238 s
