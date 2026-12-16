@@ -1,0 +1,12 @@
+final_R17f_csoff_limit8_a4_d7_cpu_20261216_173228        V 14.1 | tau 0.225 (p10 0.225 p90 0.250) gain 0.92 rms 0.198 n 1961 | wheel accel per A 0.095 m/s2, at 20 A and 3.5 m/s 1.77
+final_R17f_cson_limit8_a4_d7_cpu_20261216_173525         V 14.2 | tau 0.450 (p10 0.450 p90 0.450) gain 0.92 rms 3.506 n 740 | wheel accel per A 0.012 m/s2, at 20 A and 3.5 m/s 0.48
+final_R17f_cson_limit8_a4_d7_cpu_20261216_193451         V 16.0 | tau 0.275 (p10 0.250 p90 0.325) gain 0.92 rms 0.206 n 3555 | wheel accel per A 0.115 m/s2, at 20 A and 3.5 m/s 1.84
+final_R17s_cson_limit8_a4_d7_cpu_20261216_194345         V 16.0 | tau 0.325 (p10 0.225 p90 0.375) gain 0.94 rms 0.196 n 1278 | wheel accel per A 0.154 m/s2, at 20 A and 3.5 m/s 1.89
+final_R19f_cson_limit8_a4_d7_cpu_20261216_195300         V 15.8 | tau 0.300 (p10 0.200 p90 0.400) gain 0.92 rms 0.429 n 863 | wheel accel per A 0.038 m/s2, at 20 A and 3.5 m/s 1.41
+final_R19s_cson_limit8_a4_d7_cpu_20261216_195634         V 15.7 | tau 0.300 (p10 0.200 p90 0.350) gain 0.94 rms 0.230 n 1273 | wheel accel per A 0.138 m/s2, at 20 A and 3.5 m/s 1.97
+final_R19s_cson_limit8_a4_d7_cpu_20261216_195846         V 15.7 | tau 0.250 (p10 0.225 p90 0.250) gain 0.92 rms 0.166 n 2172 | wheel accel per A 0.101 m/s2, at 20 A and 3.5 m/s 1.88
+final_R20s_cson_limit6_a4_d7_cpu_20261216_220728         V 15.1 | tau 0.400 (p10 0.275 p90 0.400) gain 0.96 rms 0.154 n 1411 | wheel accel per A 0.138 m/s2, at 20 A and 3.5 m/s 2.09
+final_R20s_cson_limit8_a4_d7_cpu_20261216_221129         V 15.1 | tau 0.275 (p10 0.250 p90 0.375) gain 0.92 rms 0.140 n 273 | wheel accel per A 0.071 m/s2, at 20 A and 3.5 m/s 2.02
+final_R21_csoff_limit8_a4_d7_cpu_20261216_233636         V 14.5 | tau 0.250 (p10 0.250 p90 0.300) gain 0.92 rms 0.164 n 1070 | wheel accel per A 0.188 m/s2, at 20 A and 3.5 m/s 1.65
+final_R21_cson_limit6_a4_d7_cpu_20261216_233120          V 14.6 | tau 0.325 (p10 0.275 p90 0.375) gain 0.94 rms 0.169 n 1238 | wheel accel per A 0.165 m/s2, at 20 A and 3.5 m/s 1.78
+final_R21_cson_limit8_a4_d7_cpu_20261216_233351          V 14.5 | tau 0.250 (p10 0.250 p90 0.300) gain 0.92 rms 0.159 n 1295 | wheel accel per A 0.167 m/s2, at 20 A and 3.5 m/s 1.75

@@ -1,0 +1,11 @@
+{
+ "name": "FinalIsland_20261216_out_x",
+ "tool": "final_k9map/tools/make_drive_map.py",
+ "walls": "night 12/16 23:31 and 23:33 (R21 drives)",
+ "drives": [
+  "drive_final_R21_cson_limit6_a4_d7_cpu_20261216_233120",
+  "drive_final_R21_cson_limit8_a4_d7_cpu_20261216_233351"
+ ],
+ "frames": 1466,
+ "day": "FinalIsland_20261216_out"
+}

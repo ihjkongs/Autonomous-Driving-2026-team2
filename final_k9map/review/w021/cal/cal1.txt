@@ -1,0 +1,34 @@
+car limit 6  lap 11.79 stretches 0.80 1.74 1.32 1.78 3.86 2.32 | wheel at s6 5.17 | bend median 14.6 min 11.8 | hairpin exit min 16.2
+car limit 8  lap 11.72 stretches 0.72 1.75 1.37 1.73 3.88 2.25 | wheel at s6 5.49 | bend median 2.8 min 0.0 | hairpin exit min 19.2
+C3/old  limit 6 complete  lap 11.58 (-0.21) stretches 0.86 1.66 1.20 1.72 3.70 2.46 rms 0.11 | wheel at s6 5.57 | bend median  22.1 min  19.2 | exit min  14.8
+C3/old  limit 8 complete  lap 11.37 (-0.35) stretches 0.83 1.64 1.22 1.64 3.63 2.46 rms 0.17 | wheel at s6 5.71 | bend median  22.3 min  19.2 | exit min  14.7
+C3/new  limit 6 complete  lap 12.45 (+0.66) stretches 0.91 1.78 1.33 1.87 4.00 2.61 rms 0.15 | wheel at s6 5.20 | bend median  20.2 min  18.8 | exit min  15.7
+C3/new  limit 8 complete  lap 12.21 (+0.49) stretches 0.86 1.74 1.30 1.79 3.93 2.61 rms 0.16 | wheel at s6 5.43 | bend median  21.4 min  20.7 | exit min  15.7
+E1/old  limit 6 complete  lap 11.58 (-0.21) stretches 0.88 1.64 1.19 1.74 3.70 2.46 rms 0.12 | wheel at s6 5.55 | bend median  22.8 min  19.5 | exit min  15.3
+E1/old  limit 8 complete  lap 11.34 (-0.38) stretches 0.81 1.66 1.20 1.64 3.63 2.46 rms 0.16 | wheel at s6 5.68 | bend median  22.4 min  19.2 | exit min  15.2
+E1/new  limit 6 complete  lap 12.44 (+0.65) stretches 0.91 1.77 1.33 1.87 4.00 2.59 rms 0.14 | wheel at s6 5.23 | bend median  21.1 min  19.6 | exit min  16.4
+E1/new  limit 8 complete  lap 12.19 (+0.47) stretches 0.83 1.74 1.32 1.77 3.95 2.59 rms 0.15 | wheel at s6 5.36 | bend median  22.3 min  20.0 | exit min  16.3
+E3/old  limit 6 complete  lap 11.26 (-0.53) stretches 0.86 1.58 1.15 1.72 3.58 2.36 rms 0.15 | wheel at s6 5.48 | bend median  21.9 min  20.0 | exit min  14.0
+E3/old  limit 8 complete  lap 10.77 (-0.95) stretches 0.78 1.57 1.15 1.56 3.35 2.36 rms 0.26 | wheel at s6 5.67 | bend median  23.0 min  18.8 | exit min  14.3
+E3/new  limit 6 complete  lap 11.70 (-0.09) stretches 0.88 1.68 1.20 1.74 3.75 2.46 rms 0.10 | wheel at s6 5.24 | bend median  20.6 min  18.9 | exit min  15.0
+E3/new  limit 8 complete  lap 11.47 (-0.25) stretches 0.79 1.66 1.23 1.67 3.70 2.46 rms 0.14 | wheel at s6 5.37 | bend median  21.2 min  20.6 | exit min  15.1
+N1/old  limit 6 complete  lap 11.60 (-0.19) stretches 0.88 1.63 1.20 1.74 3.68 2.49 rms 0.13 | wheel at s6 5.53 | bend median  22.7 min  20.9 | exit min  15.3
+N1/old  limit 8 complete  lap 11.37 (-0.35) stretches 0.81 1.66 1.20 1.64 3.60 2.47 rms 0.17 | wheel at s6 5.68 | bend median  23.3 min  20.4 | exit min  15.1
+N1/new  limit 6 complete  lap 12.47 (+0.68) stretches 0.91 1.77 1.32 1.87 4.00 2.61 rms 0.15 | wheel at s6 5.20 | bend median  21.6 min  20.0 | exit min  16.0
+N1/new  limit 8 complete  lap 12.20 (+0.48) stretches 0.83 1.74 1.32 1.77 3.93 2.59 rms 0.15 | wheel at s6 5.40 | bend median  22.5 min  21.0 | exit min  16.2
+N2/old  limit 6 complete  lap 11.16 (-0.63) stretches 0.86 1.56 1.15 1.72 3.50 2.36 rms 0.18 | wheel at s6 5.42 | bend median  23.1 min  19.3 | exit min  14.0
+N2/old  limit 8 complete  lap 10.79 (-0.93) stretches 0.81 1.53 1.13 1.54 3.33 2.49 rms 0.29 | wheel at s6 5.67 | bend median  24.8 min  20.7 | exit min   3.6
+N2/new  limit 6 complete  lap 11.46 (-0.33) stretches 0.88 1.64 1.19 1.72 3.63 2.44 rms 0.13 | wheel at s6 5.15 | bend median  22.2 min  20.6 | exit min  14.7
+N2/new  limit 8 complete  lap 11.24 (-0.48) stretches 0.78 1.64 1.19 1.64 3.58 2.44 rms 0.17 | wheel at s6 5.34 | bend median  22.2 min  21.5 | exit min  14.6
+N3/old  limit 6 complete  lap 11.38 (-0.41) stretches 0.86 1.58 1.15 1.77 3.68 2.36 rms 0.12 | wheel at s6 5.32 | bend median  23.9 min  21.1 | exit min  15.0
+N3/old  limit 8 collision lap   nan (+nan) stretches 1.79 1.66 1.15 1.59 3.45 2.44 rms 0.49 | wheel at s6 5.35 | bend median  21.9 min  20.6 | exit min   0.8 END s 41.6
+N3/new  limit 6 complete  lap 11.78 (-0.01) stretches 0.86 1.66 1.20 1.79 3.88 2.41 rms 0.07 | wheel at s6 5.12 | bend median  23.1 min  20.8 | exit min  15.8
+N3/new  limit 8 complete  lap 11.34 (-0.38) stretches 0.78 1.63 1.19 1.67 3.65 2.41 rms 0.15 | wheel at s6 5.32 | bend median  23.9 min  19.8 | exit min  15.6
+N4/old  limit 6 complete  lap 11.40 (-0.39) stretches 0.86 1.58 1.18 1.79 3.73 2.31 rms 0.11 | wheel at s6 5.30 | bend median  22.5 min  17.2 | exit min  14.8
+N4/old  limit 8 collision lap   nan (+nan) stretches nan nan nan nan nan nan rms nan | wheel at s6 4.93 | bend median  18.6 min  18.6 | exit min   nan END s 38.1
+N4/new  limit 6 complete  lap 11.85 (+0.06) stretches 0.86 1.64 1.20 1.84 3.93 2.38 rms 0.08 | wheel at s6 5.18 | bend median  21.0 min  20.2 | exit min  16.5
+N4/new  limit 8 complete  lap 11.72 (+0.00) stretches 0.81 1.67 1.23 1.82 3.90 2.36 rms 0.10 | wheel at s6 5.27 | bend median  21.2 min  20.8 | exit min  16.6
+N5/old  limit 6 complete  lap 11.39 (-0.40) stretches 0.86 1.59 1.17 1.74 3.68 2.34 rms 0.12 | wheel at s6 5.32 | bend median  22.5 min  18.8 | exit min  14.0
+N5/old  limit 8 collision lap   nan (+nan) stretches nan nan nan nan nan nan rms nan | wheel at s6 4.98 | bend median  18.7 min  18.7 | exit min   2.3 END s 41.4
+N5/new  limit 6 complete  lap 11.81 (+0.02) stretches 0.86 1.68 1.20 1.82 3.88 2.39 rms 0.07 | wheel at s6 5.09 | bend median  21.8 min  18.6 | exit min  15.5
+N5/new  limit 8 complete  lap 11.31 (-0.41) stretches 0.78 1.63 1.20 1.67 3.60 2.39 rms 0.16 | wheel at s6 5.28 | bend median  21.6 min  19.0 | exit min  15.5

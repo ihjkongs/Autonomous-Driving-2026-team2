@@ -1,0 +1,24 @@
+R19s  N4  complete  lap 11.19 car 11.79 (-0.60) | stretches 0.69 1.42 1.19 1.74 3.98 2.16 | wheel at s6 5.95 | bend median 26.4 (car 5.8) | exit min 14.1 
+R19s  N4  collision lap   nan car 11.79 (+nan) | stretches 1.76 1.53 1.18 1.72 3.95 2.16 | wheel at s6 5.60 | bend median 29.6 (car 5.8) | exit min 17.1 END s 23.7
+R19s  N6  collision lap   nan car 11.79 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.17 | bend median 35.0 (car 5.8) | exit min nan END s 23.4
+R19s  N6  collision lap   nan car 11.79 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.17 | bend median 36.0 (car 5.8) | exit min nan END s 23.4
+R19s  N7  collision lap   nan car 11.79 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.17 | bend median 32.8 (car 5.8) | exit min nan END s 23.7
+R19s  N7  collision lap   nan car 11.79 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.17 | bend median 34.6 (car 5.8) | exit min nan END s 23.1
+R19s  O6  collision lap   nan car 11.79 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.18 | bend median 32.5 (car 5.8) | exit min nan END s 23.3
+R19s  O6  collision lap   nan car 11.79 (+nan) | stretches 1.76 1.53 1.20 1.72 4.00 2.16 | wheel at s6 5.61 | bend median 34.0 (car 5.8) | exit min 19.0 END s 23.3
+R17s  N4  complete  lap 11.27 car 11.83 (-0.56) | stretches 0.70 1.47 1.17 1.74 4.05 2.16 | wheel at s6 5.76 | bend median 25.2 (car 18.3) | exit min 16.1 
+R17s  N4  complete  lap 11.24 car 11.83 (-0.59) | stretches 0.71 1.47 1.17 1.72 4.03 2.16 | wheel at s6 5.74 | bend median 25.3 (car 18.3) | exit min 15.8 
+R17s  N6  collision lap   nan car 11.83 (+nan) | stretches 1.67 1.52 1.19 1.69 4.05 2.16 | wheel at s6 5.50 | bend median 29.8 (car 18.3) | exit min 16.4 END s 23.6
+R17s  N6  collision lap   nan car 11.83 (+nan) | stretches 1.76 1.52 1.19 1.72 4.10 2.16 | wheel at s6 5.56 | bend median 29.3 (car 18.3) | exit min 16.6 END s 23.6
+R17s  N7  collision lap   nan car 11.83 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.26 | bend median 31.8 (car 18.3) | exit min nan END s 23.3
+R17s  N7  collision lap   nan car 11.83 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.27 | bend median 30.9 (car 18.3) | exit min nan END s 23.1
+R17s  O6  complete  lap 11.27 car 11.83 (-0.56) | stretches 0.69 1.48 1.18 1.72 4.05 2.16 | wheel at s6 5.76 | bend median 27.2 (car 18.3) | exit min 18.3 
+R17s  O6  collision lap   nan car 11.83 (+nan) | stretches 1.76 1.53 1.18 1.69 4.05 2.16 | wheel at s6 5.53 | bend median 28.6 (car 18.3) | exit min 18.9 END s 23.7
+R17f  N4  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.16 | bend median 21.5 (car 8.9) | exit min nan END s 19.1
+R17f  N4  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.10 | bend median 21.1 (car 8.9) | exit min nan END s 19.1
+R17f  N6  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.18 | bend median 22.0 (car 8.9) | exit min nan END s 18.6
+R17f  N6  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.14 | bend median 20.6 (car 8.9) | exit min nan END s 18.6
+R17f  N7  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.21 | bend median 21.3 (car 8.9) | exit min nan END s 18.6
+R17f  N7  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.15 | bend median 20.1 (car 8.9) | exit min nan END s 18.9
+R17f  O6  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.19 | bend median 22.0 (car 8.9) | exit min nan END s 19.1
+R17f  O6  collision lap   nan car 11.77 (+nan) | stretches nan nan nan nan nan nan | wheel at s6 5.14 | bend median 20.0 (car 8.9) | exit min nan END s 18.6
