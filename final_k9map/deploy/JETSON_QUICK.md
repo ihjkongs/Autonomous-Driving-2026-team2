@@ -2,6 +2,30 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
+## 0. 새 모델 R16 실차 시험 (14:17 추가, 지금 이것부터)
+
+- R16은 B를 실제 차에 맞춘 차량 모델로 재학습한 것이다(W016 S_r6). 시뮬 C3·C4에서 상한 3 랩 16.9–17.6초, 여유 약 16cm. **실차는 처음이다.**
+- 지금 등록 상한은 3이다. 5 이상은 추가 평가(W016b) 통과 뒤 푼다(그때 `git pull` 한 번 더).
+- 기본 모델은 B다. R16은 `--model R16`을 꼭 붙인다. `--speed`를 빼면 기본 8이라 거부된다.
+
+받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R16 --speed 3
+```
+
+주행(창1. `[READY] … 모델 R16 … 상한3`을 확인한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R16 --speed 3
+```
+
+녹화(창2)와 키보드(창3)는 2절과 같다. 5랩 녹화 뒤 노트북에서 4a절의 가져오기·분석 명령을 쓴다.
+
+- 볼 곳: 헤어핀 입구 왼쪽 벽(s≈38.5)과 출구 오른쪽 벽(s≈42). B 상한 3이 랩마다 스친 곳이다.
+- 닿거나 흔들리면 S. 되돌릴 때는 B 상한 2(2절 명령)를 쓴다.
+- 앞차는 세우지 않는다. 서 있는 차에 닿는 문제는 B와 같다.
+
 ## 1. 준비 (창1에서 한 번)
 
 폴더가 없을 때(처음):

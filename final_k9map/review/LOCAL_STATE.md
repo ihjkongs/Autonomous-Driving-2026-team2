@@ -899,3 +899,12 @@
 - 노트북 확인: 모델 SHA256 일치. 임시 사본에서 등록과 `preflight_final` 상한 3·5·8 통과(실제 등록 안 함).
 - 변경: W016b 상태 줄, `review/MORNING_BRIEF.md`. 미변경: Jetson, 배포·등록 파일.
 - 모르는 점: C1·C2 결과(W016b), 실차 성능.
+
+## 2026-12-16 14:17 KST — R16(W016 S_r6) 실차 시험용 등록, 상한 3(노트북 Claude)
+
+- 사용자: "그럼 r 16을 실차 평가할 수 있게 명령어를 제공해." → 등록 승인으로 처리했다.
+- 변경: `deploy/release_final.json`에 R16 추가(SHA256 a630a766…, `cap_max` 3), `deploy/models/final_out_R16_S_r6.ts`, `deploy/models/SHA256SUMS`, `deploy/JETSON_QUICK.md` 0절, `review/MORNING_BRIEF.md`. **기본 모델 B, 기존 모델 4개, 배포 코드 해시, 근접 정지 설정은 그대로다.**
+- 상한 3으로 묶은 이유: W016b(C1·C2 평가)가 아직 시작 전이다. 실차 빠른 코너 접촉은 4.4–4.6m/s에서 났다. 통과하면 8로 올린다.
+- 검증: `preflight_final` R16 상한 3 통과, 상한 5 거부, 모델 5개 SHA256 OK. Jetson ROS에서는 실행하지 않았다.
+- 연구실: W016 보고서 도착(14:14), W016b 시작 전.
+- 미변경: Jetson(사용자가 `git pull` 해야 적용).
