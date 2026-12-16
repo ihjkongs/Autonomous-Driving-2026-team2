@@ -1,0 +1,2 @@
+{"label": "R1", "passed": true, "G1": true, "G2": true, "TM": true, "d1": "5/5", "d1_lap": 9.95, "d1_clr": 11.88, "d1_audit": [], "d2": "24/24", "d2_clr": 7.05, "d2_fail": [], "tm6": "6/6", "tm6_clr": 12.55, "tm6_fail": [], "hp_rms": 0.06249, "sign_rate": 3.524, "osc_within_limit": false}
+JUDGE_PASS R1

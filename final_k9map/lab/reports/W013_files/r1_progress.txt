@@ -1,0 +1,4 @@
+2026-12-16 09:57:24 R1 start base B (/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts) train 09:57
+2026-12-16 10:58:11 R1 exported S_r19=/home/jiwonmoon/projects/final_k9map_runs/W013/out/sac/ts/S_r19.ts S_r39=/home/jiwonmoon/projects/final_k9map_runs/W013/out/sac/ts/S_r39.ts S_r59=/home/jiwonmoon/projects/final_k9map_runs/W013/out/sac/ts/S_r59.ts S_r60=/home/jiwonmoon/projects/final_k9map_runs/W013/out/sac/ts/S_r60.ts 
+2026-12-16 11:11:48 STAGE_FAIL R1 R1 S_r60 "why": ["judge2 done 15 < REF 18", "judge2 wall 2"]
+2026-12-16 11:11:48 R1_END DEPLOY B keep

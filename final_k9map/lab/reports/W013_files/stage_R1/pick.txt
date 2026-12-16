@@ -1,0 +1,4 @@
+CAND S_r60 d1_lap 9.95 done 18 n 36 contact 18 wall 0 stalled 0
+CAND S_r59 d1_lap 9.95 done 18 n 36 contact 18 wall 0 stalled 0
+REF d1_lap 10.35 done 16 n 36 contact 20 wall 0 stalled 0
+SPICK S_r60 /home/jiwonmoon/projects/final_k9map_runs/W013/out/sac/ts/S_r60.ts
