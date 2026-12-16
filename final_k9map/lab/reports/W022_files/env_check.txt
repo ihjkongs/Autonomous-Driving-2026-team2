@@ -1,0 +1,7 @@
+FinalIsland_20261216_sc True ((36.5, 1000000000.0), (-1000000000.0, 2.0)) (8.0, 4.0, 4.0) ['FinalIsland_20261216_sc', 'FinalIsland_20261216_sc_d', 'FinalIsland_20261216_sc_e'] {'acceleration': 2.75, 'deceleration': 5.5, 'time_constant': 0.3, 'delay': 0.04} ABCDFG (0.15, 0.19, 0.24) (0.135, 0.15) 7.0 5.0 3.0
+w022_A.npz: OK
+w022_B.npz: OK
+w022_C.npz: OK
+w022_D.npz: OK
+w022_F.npz: OK
+w022_G.npz: OK
