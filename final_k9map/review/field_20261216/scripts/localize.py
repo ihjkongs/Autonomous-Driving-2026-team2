@@ -6,7 +6,8 @@ from scipy.ndimage import distance_transform_edt as edt, binary_dilation
 from PIL import Image
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); sys.path[:0] = [R + '/tools']
 import field_contact_check as F
-M = R + '/overlay/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_'
+MN = os.environ.get('LOC_MAP', 'FinalIsland_20261215_out')      # LOC_MAP=FinalIsland_20261216_sc_e for shortcut drives
+M = R + '/overlay/files/src/f1tenth/installation/maps/%s/%s_' % (MN, MN)
 im = np.array(Image.open(M + 'map.png').convert('L'))[::-1]; RES, OX, OY = .05, -19.275, -2.025
 occ = im < 255 * .35; D = edt(~(occ & binary_dilation(~occ))) * RES;   # distance to the wall EDGE (everything outside the track is filled)
 H, W = D.shape; TR = .30
