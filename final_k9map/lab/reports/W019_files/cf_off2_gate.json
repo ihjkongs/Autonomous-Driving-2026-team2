@@ -1,0 +1,21 @@
+{
+ "rule": "every run complete: no lead-car contact, no wall, no stall",
+ "drivers": {
+  "R19f_S_r3": {
+   "n": 28,
+   "done": 28,
+   "contact": 0,
+   "wall": 0,
+   "stalled": 0,
+   "lap_none": 10.53,
+   "fails": [],
+   "passed": true
+  }
+ },
+ "order": [
+  "R19f_S_r3"
+ ],
+ "opp_pass": [
+  "R19f_S_r3"
+ ]
+}

@@ -5,3 +5,9 @@
 2026-12-16 18:39:31 PARENT2 off2 "driver": "R17f", "n": 28, "done": 13, "contact": 14, "wall": 1, "stalled": 0
 2026-12-16 18:39:31 PARENT2 off2 "driver": "R17s", "n": 28, "done": 17, "contact": 11, "wall": 0, "stalled": 0
 2026-12-16 18:39:31 DAGGER f start parent R17f teacher T2 sub dTf seed0 301850000
+2026-12-16 18:48:59 DAGGER f end rc 0
+2026-12-16 18:50:22 EVAL f done 72 runs 79.4 s errors 0
+2026-12-16 18:52:05 EVAL2 f dev2: wall 38 off2: wall 52
+2026-12-16 18:52:05 PICK f R19f_S_r3 | PARENT2 R17f dev2 done 20/36 contact 16 wall 0 | off2 done 13/28 contact 14 wall 1 | CAND2 R19f_S_r3 dev2 done 20/36 contact 16 wall 0 | off2 done 28/28 contact 0 wall 0 | eligible, gain +15 runs;
+2026-12-16 18:52:05 MODEL final_out_R19f_S_r3.ts 51c63fd19c2f052e3eb7f4a51606bfeb3311bbb8e6d81e023b1ea597c99feb7d (R19f_S_r3)
+2026-12-16 18:52:05 DAGGER s start parent R17s teacher T7 sub dTs seed0 301860000

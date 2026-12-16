@@ -1,13 +1,13 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 18:40 KST, 연구실 WSL Claude
+갱신: 2026-12-16 18:52 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | **W019**(18:36:52 시작, PID 598980, 시간 상한 60분 → 19:37). 부모 2대 평가 끝, 가지 f DAgger 중. 끝나면 W019c(복사만) |
+| 실행 중 작업 | **W019**(18:36:52 시작, PID 598980, 시간 상한 60분 → 19:37). 부모 2대 평가 끝, 가지 f 선택 끝, 가지 s DAgger 중. 끝나면 W019c(복사만) |
 | 저장공간 | C:(VHDX 볼륨) 여유 93G(df, 17:35). `final_k9map_runs` 15.8GB, `final_k9map_inputs` 191MB |
 | 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`, 실행 중), W019 외 모두 MANIFEST_OK, 합계 15.8GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |

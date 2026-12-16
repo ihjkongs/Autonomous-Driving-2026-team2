@@ -1,0 +1,24 @@
+S_r3@L5.0@none             C1 done 0/3 lap - minclr   2.3 cm at s [42.2, 42.4, 42.3] ends(s,laps) [(42.4, 0), (42.5, 0), (42.4, 0)] | vmin h1 1.73 h2 1.87 h3 1.97 c10 nan c15 nan hair 3.47
+S_r3@L5.0@none             C2 done 0/3 lap - minclr   1.8 cm at s [42.2, 42.2, 42.2] ends(s,laps) [(42.3, 0), (42.3, 0), (42.3, 0)] | vmin h1 1.80 h2 1.91 h3 2.00 c10 nan c15 nan hair 3.15
+S_r3@L5.0@none             C3 done 3/3 lap 12.35 minclr  18.0 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.74 h2 1.87 h3 1.97 c10 4.75 c15 4.46 hair 4.77
+S_r3@L5.0@none             C4 done 3/3 lap 11.95 minclr  18.4 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.77 h2 1.90 h3 1.99 c10 4.77 c15 4.53 hair 4.65
+S_r3@L6.0@none             C1 done 0/3 lap - minclr   1.8 cm at s [42.2, 42.2, 42.2] ends(s,laps) [(42.4, 0), (42.3, 0), (42.3, 0)] | vmin h1 2.60 h2 1.88 h3 1.99 c10 nan c15 nan hair 2.70
+S_r3@L6.0@none             C2 done 0/3 lap - minclr   1.3 cm at s [42.1, 42.2, 42.2] ends(s,laps) [(42.2, 0), (42.3, 0), (42.3, 0)] | vmin h1 2.77 h2 1.94 h3 1.99 c10 nan c15 nan hair 2.60
+S_r3@L6.0@none             C3 done 3/3 lap 11.50 minclr  18.4 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.79 h2 1.87 h3 1.96 c10 4.76 c15 4.58 hair 4.68
+S_r3@L6.0@none             C4 done 3/3 lap 11.27 minclr  18.8 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.81 h2 1.89 h3 1.98 c10 4.86 c15 4.60 hair 4.55
+S_r3@L8.0@none             C1 done 0/3 lap - minclr   0.0 cm at s [23.8, 23.8, 23.8] ends(s,laps) [(23.9, 0), (23.9, 0), (23.9, 0)] | vmin h1 nan h2 nan h3 nan c10 nan c15 nan hair nan
+S_r3@L8.0@none             C2 done 0/3 lap - minclr   0.0 cm at s [23.9, 23.7, 23.8] ends(s,laps) [(24.0, 0), (23.8, 0), (23.9, 0)] | vmin h1 nan h2 nan h3 nan c10 nan c15 nan hair nan
+S_r3@L8.0@none             C3 done 3/3 lap 11.20 minclr  17.9 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.81 h2 1.87 h3 1.96 c10 4.80 c15 4.56 hair 4.65
+S_r3@L8.0@none             C4 done 3/3 lap 10.87 minclr  17.5 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.83 h2 1.89 h3 1.98 c10 5.01 c15 4.57 hair 4.50
+S_r4@L5.0@none             C1 done 3/3 lap 12.65 minclr   2.8 cm at s [43.0, 43.0, 43.0] ends(s,laps) [] | vmin h1 1.71 h2 1.83 h3 1.93 c10 4.53 c15 4.36 hair 4.98
+S_r4@L5.0@none             C2 done 0/3 lap - minclr   2.5 cm at s [42.3, 42.3, 42.4] ends(s,laps) [(42.5, 0), (42.5, 0), (42.6, 0)] | vmin h1 1.75 h2 1.86 h3 1.98 c10 nan c15 nan hair 3.25
+S_r4@L5.0@none             C3 done 3/3 lap 12.47 minclr  17.9 cm at s [43.1, 43.1, 43.1] ends(s,laps) [] | vmin h1 1.72 h2 1.84 h3 1.94 c10 4.69 c15 4.33 hair 4.88
+S_r4@L5.0@none             C4 done 3/3 lap 12.07 minclr  18.8 cm at s [43.1, 43.1, 43.1] ends(s,laps) [] | vmin h1 1.75 h2 1.86 h3 1.97 c10 4.71 c15 4.36 hair 4.73
+S_r4@L6.0@none             C1 done 0/3 lap - minclr   2.2 cm at s [42.4, 42.4, 42.5] ends(s,laps) [(42.5, 0), (42.5, 2), (42.6, 1)] | vmin h1 1.98 h2 1.84 h3 1.93 c10 4.59 c15 4.39 hair 3.89
+S_r4@L6.0@none             C2 done 0/3 lap - minclr   2.5 cm at s [42.3, 42.3, 42.3] ends(s,laps) [(42.4, 0), (42.4, 0), (42.4, 0)] | vmin h1 2.61 h2 1.88 h3 1.96 c10 nan c15 nan hair 2.70
+S_r4@L6.0@none             C3 done 3/3 lap 11.60 minclr  17.9 cm at s [43.1, 43.1, 43.1] ends(s,laps) [] | vmin h1 1.77 h2 1.84 h3 1.95 c10 4.80 c15 4.41 hair 4.73
+S_r4@L6.0@none             C4 done 3/3 lap 11.35 minclr  18.7 cm at s [43.1, 43.0, 43.1] ends(s,laps) [] | vmin h1 1.79 h2 1.86 h3 1.97 c10 4.79 c15 4.47 hair 4.60
+S_r4@L8.0@none             C1 done 0/3 lap - minclr   0.0 cm at s [23.9, 24.9, 24.6] ends(s,laps) [(24.1, 0), (25.1, 0), (24.7, 0)] | vmin h1 nan h2 nan h3 nan c10 nan c15 nan hair nan
+S_r4@L8.0@none             C2 done 0/3 lap - minclr   0.0 cm at s [24.0, 24.1, 24.1] ends(s,laps) [(24.2, 0), (24.3, 0), (24.3, 0)] | vmin h1 nan h2 nan h3 nan c10 nan c15 nan hair nan
+S_r4@L8.0@none             C3 done 3/3 lap 11.32 minclr  18.1 cm at s [43.1, 43.1, 35.7] ends(s,laps) [] | vmin h1 1.79 h2 1.84 h3 1.94 c10 4.73 c15 4.45 hair 4.70
+S_r4@L8.0@none             C4 done 3/3 lap 10.97 minclr  17.2 cm at s [35.7, 35.7, 35.7] ends(s,laps) [] | vmin h1 1.83 h2 1.85 h3 1.97 c10 4.83 c15 4.46 hair 4.57

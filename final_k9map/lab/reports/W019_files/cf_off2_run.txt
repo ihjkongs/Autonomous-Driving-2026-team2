@@ -1,0 +1,15 @@
+{"label": "PF|R19f_S_r3|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.29, "minclr": 17.1, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oL20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 25.12, "minclr": 22.3, "mingap": 1.418, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 22.0, "mingap": 1.488, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 21.4, "mingap": 1.415, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.12, "minclr": 21.8, "mingap": 1.525, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.16, "minclr": 20.4, "mingap": 1.439, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "PF|R19f_S_r3|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.82, "minclr": 21.8, "mingap": 1.672, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|none", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 10.77, "minclr": 10.4, "mingap": null, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oL20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 25.1, "minclr": 13.8, "mingap": 1.451, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oR20", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 27.23, "minclr": 11.2, "mingap": 1.225, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oL28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 20.12, "minclr": 13.2, "mingap": 1.467, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oR28", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 22.13, "minclr": 13.6, "mingap": 1.527, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oL35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 17.16, "minclr": 13.7, "mingap": 1.497, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+{"label": "TM|R19f_S_r3|oR35", "done": "2/2", "contact": 0, "wall": 0, "stalled": 0, "lap": 18.82, "minclr": 13.8, "mingap": 1.478, "n_stop": 0, "t_stop": 0.0, "follow": [null, null], "ends": []}
+wall 52
