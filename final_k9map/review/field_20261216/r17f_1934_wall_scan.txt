@@ -1,0 +1,39 @@
+d1732: frames used 111, returns on side R of s 0-20: 25896
+d1934: frames used 139, returns on side R of s 0-20: 34508
+wall on side R, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 20:
+  d1732       -0.78  -0.82  -0.86  -0.78  -0.86  -0.91  -0.92  -0.86  -0.92  -0.90  -0.86    nan    nan    nan    nan    nan    nan    nan    nan    nan
+  d1934       -0.78  -0.82  -0.86  -0.83  -0.89  -0.94  -0.93  -0.87  -0.92  -0.89  -0.85    nan    nan    nan    nan    nan    nan    nan    nan    nan
+  d1934 minus d1732 (negative = further out):  -0.00  +0.00  -0.00  -0.05  -0.03  -0.03  -0.01  -0.01  +0.01  +0.01  +0.02   +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan
+d1732: frames used 111, returns on side L of s 0-20: 22632
+d1934: frames used 139, returns on side L of s 0-20: 28922
+wall on side L, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 20:
+  d1732        0.94   0.90   0.91   0.92   0.86   1.05   0.92   0.97   0.94   0.90    nan    nan    nan    nan    nan    nan    nan    nan    nan    nan
+  d1934        0.93   0.90   0.92   0.96   0.92   1.10   0.92   0.96   0.95   0.90    nan    nan    nan    nan    nan    nan    nan    nan    nan    nan
+  d1934 minus d1732 (negative = further out):  -0.00  +0.00  +0.00  +0.04  +0.05  +0.05  -0.00  -0.01  +0.01  +0.00   +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan   +nan
+s 3: d1732 frames 6 lat -0.07 wheel 5.86 | d1934 frames 6 lat -0.09 wheel 6.16
+   bearing -120.. -60 deg: median range d1732 0.73 m, d1934 0.84 m | per-bearing difference median +0.10, p10 +0.09, p90 +0.25 m, bearings differing by > 0.3 m: 0 of 60
+   bearing  -60.. -30 deg: median range d1732 0.95 m, d1934 1.06 m | per-bearing difference median +0.07, p10 +0.05, p90 +0.17 m, bearings differing by > 0.3 m: 0 of 30
+   bearing  -30.. -10 deg: median range d1732 1.94 m, d1934 2.04 m | per-bearing difference median +0.08, p10 +0.05, p90 +0.10 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  -10.. +10 deg: median range d1732 6.13 m, d1934 6.20 m | per-bearing difference median +0.01, p10 -0.09, p90 +0.23 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  +10.. +30 deg: median range d1732 3.54 m, d1934 3.58 m | per-bearing difference median +0.07, p10 +0.01, p90 +0.30 m, bearings differing by > 0.3 m: 2 of 21
+   bearing  +30.. +60 deg: median range d1732 1.39 m, d1934 1.44 m | per-bearing difference median +0.03, p10 -0.01, p90 +0.12 m, bearings differing by > 0.3 m: 0 of 30
+   bearing  +60..+120 deg: median range d1732 1.03 m, d1934 1.03 m | per-bearing difference median +0.01, p10 -0.07, p90 +0.04 m, bearings differing by > 0.3 m: 0 of 60
+   bearings with > 0.3 m difference (deg: d1732 -> d1934): +14:5.5->6.0 +16:4.6->5.0
+s 4: d1732 frames 7 lat -0.04 wheel 5.68 | d1934 frames 10 lat -0.04 wheel 6.14
+   bearing -120.. -60 deg: median range d1732 0.83 m, d1934 0.84 m | per-bearing difference median +0.01, p10 -0.01, p90 +0.02 m, bearings differing by > 0.3 m: 0 of 60
+   bearing  -60.. -30 deg: median range d1732 1.12 m, d1934 1.13 m | per-bearing difference median +0.01, p10 -0.01, p90 +0.02 m, bearings differing by > 0.3 m: 0 of 30
+   bearing  -30.. -10 deg: median range d1732 2.14 m, d1934 2.09 m | per-bearing difference median -0.03, p10 -0.07, p90 -0.00 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  -10.. +10 deg: median range d1732 5.54 m, d1934 5.47 m | per-bearing difference median +0.01, p10 -0.04, p90 +0.07 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  +10.. +30 deg: median range d1732 3.28 m, d1934 3.35 m | per-bearing difference median +0.03, p10 -0.04, p90 +0.08 m, bearings differing by > 0.3 m: 2 of 21
+   bearing  +30.. +60 deg: median range d1732 2.28 m, d1934 2.33 m | per-bearing difference median +0.04, p10 +0.01, p90 +0.29 m, bearings differing by > 0.3 m: 2 of 30
+   bearing  +60..+120 deg: median range d1732 0.95 m, d1934 1.04 m | per-bearing difference median +0.09, p10 +0.07, p90 +0.11 m, bearings differing by > 0.3 m: 0 of 60
+   bearings with > 0.3 m difference (deg: d1732 -> d1934): +14:5.7->6.0 +16:5.2->4.2 +44:2.3->2.6 +48:1.7->2.0
+s 5: d1732 frames 4 lat -0.16 wheel 4.43 | d1934 frames 7 lat -0.10 wheel 5.91
+   bearing -120.. -60 deg: median range d1732 0.72 m, d1934 0.84 m | per-bearing difference median +0.12, p10 +0.11, p90 +0.14 m, bearings differing by > 0.3 m: 0 of 60
+   bearing  -60.. -30 deg: median range d1732 1.10 m, d1934 1.22 m | per-bearing difference median +0.15, p10 +0.13, p90 +0.17 m, bearings differing by > 0.3 m: 0 of 30
+   bearing  -30.. -10 deg: median range d1732 2.92 m, d1934 3.10 m | per-bearing difference median +0.17, p10 +0.02, p90 +0.22 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  -10.. +10 deg: median range d1732 4.84 m, d1934 4.82 m | per-bearing difference median -0.01, p10 -0.07, p90 +0.04 m, bearings differing by > 0.3 m: 0 of 20
+   bearing  +10.. +30 deg: median range d1732 2.59 m, d1934 2.51 m | per-bearing difference median -0.08, p10 -0.21, p90 -0.06 m, bearings differing by > 0.3 m: 1 of 21
+   bearing  +30.. +60 deg: median range d1732 1.70 m, d1934 1.66 m | per-bearing difference median -0.03, p10 -0.05, p90 -0.00 m, bearings differing by > 0.3 m: 0 of 30
+   bearing  +60..+120 deg: median range d1732 1.19 m, d1934 1.23 m | per-bearing difference median +0.00, p10 -0.59, p90 +0.12 m, bearings differing by > 0.3 m: 12 of 60
+   bearings with > 0.3 m difference (deg: d1732 -> d1934): +14:4.2->3.1 +62:2.7->2.3 +63:2.9->2.3 +64:3.3->2.7 +65:3.5->2.9 +66:3.7->2.9 +67:3.9->2.9 +68:4.0->2.8 +69:4.1->2.8 +70:4.2->2.8 +79:2.3->2.8 +80:1.2->2.4 +81:1.2->1.9

@@ -1,0 +1,48 @@
+drive_final_R17f_cson_limit8_a4_d7_cpu_20261216_193451
+  frames 3617, global searches 135, fit p50/p99 0.024/0.075 m
+  dropped 266 frames with a bad map fit (> 4.5 cm)
+  start s 13.1, driven 13.75 laps
+  lap times (s=0 to s=0): [12.42, 11.82, 11.66, 11.02, 11.46, 19.28, 12.56, 20.58, 12.57, 11.76, 11.87, 11.77, 11.56] crossings [40.2, 52.6, 64.5, 76.1, 87.1, 98.6, 117.9, 130.4, 151.0, 163.6, 175.4, 187.2, 199.0, 210.6]
+  lap 0 min: s 14.5 t  30.92 clr 15.4 cm side L wheel 2.54 cmd 3.34 steer +0.03 lat +0.41 | peak wheel 5.93
+  lap 1 min: s 28.3 t  42.18 clr 18.6 cm side R wheel 4.22 cmd 4.79 steer +0.36 lat -0.41 | peak wheel 6.34
+  lap 2 min: s 10.9 t  53.80 clr  7.5 cm side R wheel 4.36 cmd 4.36 steer +0.15 lat -0.68 | peak wheel 6.14
+  lap 3 min: s 11.3 t  65.67 clr 10.7 cm side R wheel 4.31 cmd 4.82 steer +0.33 lat -0.62 | peak wheel 6.31
+  lap 4 min: s 10.1 t  77.18 clr  0.0 cm side R wheel 3.88 cmd 4.20 steer +0.37 lat -0.61 | peak wheel 6.07
+  lap 5 min: s 38.8 t  99.91 clr  0.0 cm side R wheel 2.51 cmd 0.00 steer +0.16 lat -0.43 | peak wheel 6.42
+  lap 6 min: s 16.1 t 109.07 clr 13.5 cm side R wheel 4.76 cmd 5.83 steer +0.45 lat -0.23 | peak wheel 6.05
+  lap 7 min: s 10.6 t 119.84 clr 15.1 cm side R wheel 4.31 cmd 4.73 steer +0.28 lat -0.50 | peak wheel 6.39
+  lap 8 min: s 10.4 t 131.40 clr  0.0 cm side R wheel 4.23 cmd 4.72 steer +0.39 lat -0.85 | peak wheel 6.06
+  lap 9 min: s 27.8 t 153.59 clr  5.9 cm side R wheel 4.62 cmd 4.49 steer +0.38 lat -0.66 | peak wheel 5.97
+  lap 10 min: s 10.7 t 165.45 clr 15.4 cm side R wheel 4.34 cmd 5.03 steer +0.40 lat -0.46 | peak wheel 6.35
+  lap 11 min: s 11.0 t 177.22 clr  8.9 cm side R wheel 4.41 cmd 4.88 steer +0.40 lat -0.52 | peak wheel 6.20
+  lap 12 min: s 16.0 t 190.30 clr 10.0 cm side R wheel 4.31 cmd 4.44 steer +0.22 lat -0.32 | peak wheel 6.32
+  lap 13 min: s 10.4 t 200.70 clr  0.0 cm side R wheel 4.25 cmd 4.99 steer +0.48 lat -0.82 | peak wheel 6.48
+  lap 14 min: s  0.5 t 210.66 clr 52.9 cm side R wheel 0.55 cmd 0.00 steer +0.00 lat -0.02 | peak wheel 1.85
+  close-stop at s  5.9 t  99.61 clr 31.0 cm side L wheel 3.02 cmd 1.94 steer +0.03 lat -0.28
+  s bin: min clr cm (p50 of per-lap minima) side | wheel p50 min-max | cmd p50 | steer p50
+      0   42.2 ( 54.2) R | 5.99  0.55-6.41 | 6.21 | +0.02
+      2   30.6 ( 43.0) R | 5.99  2.83-6.48 | 6.20 | +0.01
+      4   31.0 ( 45.7) L | 5.79  3.02-6.30 | 5.61 | +0.13
+      6   36.6 ( 45.1) R | 5.19  4.74-5.92 | 5.02 | +0.36
+      8    0.0 ( 29.2) R | 4.46  1.47-5.19 | 4.68 | +0.39
+     10    0.0 (  9.8) R | 4.23  2.95-4.67 | 4.74 | +0.34
+     12   20.0 ( 32.8) R | 3.68  0.58-4.84 | 3.87 | +0.32
+     14   10.0 ( 22.3) R | 4.03  1.75-5.29 | 4.71 | +0.37
+     16   11.4 ( 23.2) R | 4.81  2.82-5.94 | 5.80 | +0.20
+     18   25.9 ( 40.2) R | 4.98  4.02-5.51 | 5.65 | -0.09
+     20   25.2 ( 40.0) R | 4.91  4.08-5.51 | 4.86 | -0.31
+     22   39.8 ( 60.6) R | 5.22  4.11-6.16 | 6.00 | -0.34
+     24   41.0 ( 52.0) L | 5.39  4.55-6.32 | 6.22 | +0.03
+     26    5.9 ( 49.5) R | 5.34  4.00-5.77 | 5.46 | +0.21
+     28   15.1 ( 52.5) R | 5.02  3.76-5.67 | 4.69 | +0.04
+     30   14.3 ( 23.5) R | 3.44  2.34-4.72 | 2.88 | +0.20
+     32   18.9 ( 21.7) L | 1.72  1.38-3.17 | 1.79 | +0.36
+     34   17.5 ( 19.5) L | 2.34  1.55-2.65 | 2.85 | +0.16
+     36   17.9 ( 23.0) R | 1.99  1.75-2.62 | 1.97 | -0.47
+     38    0.0 ( 27.8) R | 2.41  1.32-2.73 | 2.74 | +0.14
+     40   42.6 ( 44.4) R | 2.12  1.96-2.62 | 2.30 | +0.44
+     42   18.0 ( 18.8) R | 2.98  2.06-6.37 | 3.81 | +0.21
+     44   21.5 ( 27.1) R | 4.25  3.05-6.39 | 5.28 | -0.01
+     46   32.5 ( 58.5) R | 5.08  3.19-6.32 | 5.82 | +0.00
+     48   31.9 ( 41.4) R | 5.53  0.53-6.19 | 6.50 | -0.00
+     50   32.0 ( 57.8) R | 5.85  0.76-6.08 | 6.29 | +0.05
