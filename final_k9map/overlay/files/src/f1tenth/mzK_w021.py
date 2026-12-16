@@ -77,7 +77,7 @@ def maps(*dirs):
             n = MAP + sfx; o = '%s/%s' % (d, n); os.makedirs(o, exist_ok=True); Image.fromarray(np.where(m, 255, 0).astype(np.uint8)).save('%s/%s_map.png' % (o, n))
             for x in ('_centerline.csv', '_route.png'): shutil.copyfile('%s/%s/%s%s' % (base, MAP, MAP, x), '%s/%s%s' % (o, n, x))
             open('%s/%s_map.yaml' % (o, n), 'w').write(open('%s/%s/%s_map.yaml' % (base, MAP, MAP)).read().replace(MAP, n))
-            json.dump(dict(name=n, tool='final_k9map/laptop/mzK_w021.py maps', walls='free in day AND evening' if sfx == '_n' else 'evening 12/16 19:58 (= FinalIsland_20261216_sc_e)', day=MAP), open('%s/provenance.json' % o, 'w'), indent=1)
+            json.dump(dict(name=n, tool='final_k9map/overlay mzK_w021.py maps', walls='free in day AND evening' if sfx == '_n' else 'evening 12/16 19:58 (= FinalIsland_20261216_sc_e)', day=MAP), open('%s/provenance.json' % o, 'w'), indent=1)
     print('narrow: cells free by day but not here', int((day & ~nar).sum()), '| evening: wall->free', int((eve & ~day).sum()), 'free->wall', int((day & ~eve).sum()))
 
 
