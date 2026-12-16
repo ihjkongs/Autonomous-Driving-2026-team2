@@ -1072,3 +1072,13 @@
 - 변경 파일: `deploy/models/final_out_R17f_S_r5.ts`(새 파일), `deploy/models/SHA256SUMS`, `deploy/release_final.json`, `deploy/JETSON_QUICK.md`(0000절), `review/MORNING_BRIEF.md`, 새 스크립트와 출력, 이 기록.
 - 미변경: 등록된 배포 코드, Jetson(사용자가 `git pull`로 받는다).
 - 모르는 점: R17f의 실차 주행(지금 시험 예정), W018 결과.
+
+## 2026-12-16 17:21 KST — 정기 점검: W017c 보고, W018 교사 단계(TCHOICE T7), 교사 속도 정정
+
+- 요청: 15분 정기 점검.
+- 새 보고: `lab/reports/W017c.md`(17:16:39 복사, SHA256 일치, 2,519,270 B). W018은 17:17:17 시작, 교사 30회 43.1초 오류 0 → `TCHOICE T7`, 17:18:03 DAgger 시작(실행 중).
+- 교사 표(`W018_files/table_t.txt`, 상한 8, 5랩 × 3, C3 / C4): T7 10.77 / 10.97초 여유 19.6 / 19.1cm, T5 11.17 / 11.35초, T3 11.17 / 11.40초, T1 11.47 / 11.67초, 모두 3/3. T2는 C3에서 0/3(s 10.4 벽).
+- **정정:** 16:2x에 `SAFE` 교사가 충돌 코너를 R16보다 0.26–0.39m/s 느리게 돈다고 적은 것은 C4 값이었다. C3에서는 T7 4.55(−0.07), T5 4.54, T1·T3 4.40(−0.22)m/s다. `R16_FIELD.md`에 정정 절을 넣었다.
+- 판단: W018은 실행 중이라 바꾸지 않는다. 학생의 `vmin c15`(C3)가 R16과 비슷하면 T3 교사로 한 번 더 학습하는 지시서를 검토한다(사용자 승인 필요).
+- 변경 파일: `review/field_20261216/R16_FIELD.md`, `review/MORNING_BRIEF.md`, 이 기록. 미변경: 지시서, 배포 코드, `release_final.json`, Jetson.
+- 모르는 점: R17f 실차 시험 결과(사용자 진행 중), W018 학생 결과.
