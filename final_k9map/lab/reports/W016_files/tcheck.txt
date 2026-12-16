@@ -1,0 +1,4 @@
+TEACHER T_R0 fail [('C3', [('collision', 0.0, 9.76), ('collision', 0.0, 9.89), ('collision', 0.0, 9.72)]), ('C4', [('complete', 8.9, None), ('complete', 8.6, None), ('complete', 6.6, None)])]
+TEACHER T_R1 pass lap 11.67 minclr 19.8/18.6 [('C3', [('complete', 19.8, None), ('complete', 19.8, None), ('complete', 19.8, None)]), ('C4', [('complete', 18.6, None), ('complete', 18.6, None), ('complete', 19.0, None)])]
+TEACHER T_R2 pass lap 12.27 minclr 18.3/18.9 [('C3', [('complete', 18.3, None), ('complete', 18.3, None), ('complete', 18.3, None)]), ('C4', [('complete', 19.0, None), ('complete', 19.0, None), ('complete', 18.9, None)])]
+TCHOICE T_R1
