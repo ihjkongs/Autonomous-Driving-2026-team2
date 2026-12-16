@@ -1,0 +1,60 @@
+2026-12-16 09:06:23 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:21 KST "오전 11시까지 자동으로 높은 성능의 모델을 만들도록" + 05:35–05:41 KST "학생이 따라갈 수 있는 가장 빠른 교사로 DAgger … 11시까지 이 방식으로 계속 지시서를 내" + 05:53–05:56 KST "지금 W011 사다리는 경기용 후보로 계속 돌리고 … 자원이 겹치면 사다리를 먼저 끝내"). **W014b가 끝난 뒤(`W014b.md`가 있을 때)에만 시작한다. W013보다 먼저 한다**(W013은 `W011e.md`를 기다리게 고쳤다, 커밋 a939ad6) |
+COMMIT_OK
+TOOLS_SAME
+5e387f703db26b2184846e7d0105bc1eeb65e1af7c602a247fcd7674daa28d65  final_k9map/tools/ladder_level_e.sh
+8373b0ec98c1a26d2def5306ad77516a3150017e37178fd5c2409a7a710722a8  final_k9map/tools/ladder_level.sh
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W011d.md
+final_k9map/lab/reports/W014b.md
+W011 NOT_RUNNING
+W011b NOT_RUNNING
+W011c NOT_RUNNING
+W011d NOT_RUNNING
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/ladder/state.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/ref.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/teach/lad/ladder.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r3.pt
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/ts/S_r3.ts
+51700f7959887959499389b62c3251165bc29e727f18d8386d934a1d3fffd8e2  /home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/ts/S_r3.ts
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r1/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r2/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r3/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r4/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r5/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/dagger/dL65/data/r6/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r1/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r2/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r3/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r4/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r5/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011c/out/dagger/dL65/data/r6/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r1/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r2/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r3/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r4/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r5/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/data/r6/episodes.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v65.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v70.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v75.json
+/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad/T_Ku12v80.json
+09:06
+ 09:06:24 up 1 day, 20:39,  1 user,  load average: 0.16, 0.37, 1.50
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.9Gi        28Gi       303Mi       1.1Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   26G  931G   3% /
+C:\             465G  368G   98G  80% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1723 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 337137  2.1    09:33:52 MainThread
+ 337544  0.2    09:33:36 claude
+ 185936  0.1    22:51:22 MainThread
+ 186111  0.0    22:51:20 MainThread
+    646  0.0  1-20:29:23 code
+ 186067  0.0    22:51:21 MainThread
+ 337260  0.0    09:33:48 codex

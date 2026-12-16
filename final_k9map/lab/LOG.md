@@ -312,11 +312,14 @@
 - **5단계(08:54:35):** `MANIFEST_OK`. 사본 명령이 W014와 같은 `KeyError` → `res_all.json`만 빼고 다시 실행(보고에 적음). 사본 380KB
 - 판정 시드 안 씀. 보고: `reports/W014b.md`. 다음 W013(선행 조건 확인)
 
-## 2026-12-16 09:06– — W011e 실행 중(커밋 `3339450`, 사다리 도구 `ladder_level_e.sh` `b5cc529`, 실행 폴더 `~/projects/final_k9map_runs/W011e`)
+## 2026-12-16 09:06–09:44 — W011e(커밋 `3339450`, 사다리 도구 `ladder_level_e.sh` `b5cc529`, 실행 폴더 `~/projects/final_k9map_runs/W011e`)
 
 - 08:56 감시 시작, 09:06 pull에서 W011e 지시서(승인, `ccf74b9`)를 받았다. W013은 W011e 보고를 기다린다(`a939ad6`).
 - **0단계(09:06:23):** 조건 모두 충족(`COMMIT_OK`, `TOOLS_SAME`, `ladder_level_e.sh` `5e387f70…8d65`·`ladder_level.sh` `8373b0ec…22a8`·`S_r3.ts` `51700f79…8e2` 일치, `W011d.md`·`W014b.md` 있음, W011–W011d `NOT_RUNNING`, 입력 18폴더 있음, 09:06 < 10:00, GPU 계산 프로세스 0)
 - **1–2단계(09:06:33–09:06:40):** stage `[OK]`, overlay 21. `env_check.txt`는 W011d와 경로만 다름. `W011E_LADDER` 4단계, `REF B PREV B None 10.35 … history 3`, `EXTRA0 18 dirs … 1080`, `OPP_SPEC_CHECK … pp 0.417 pp_v>=4.5 0.141 … wait 0.307`, `OUTF` = `W011e_files`
 - **3단계:** 사다리 09:06:45 시작(PID 474243). 첫 줄 `… stop_after 1000 … seed0 301800000 tm_share 0.7 tm_w 1.0 opp_spec {"p_wait": 0.3, "v": [2.5, 5.5]} init0 …/W011d/…/S_r3.ts extra0 [18개]`
 - STATE 저장공간 합계 정정: 10.5GB → 10.7GB(`du -s` 10717MB, 08:56)
-
+- **세션 재시작(09:34쯤):** 연구실 Claude 세션이 다시 시작되면서 감시·자원 기록 프로세스가 죽었다(마지막 자원 기록 09:34:05). 사다리는 `nohup`이라 그대로 끝났다. 09:53에 확인했고, 09:44:44–09:54:44에는 아무것도 돌지 않았다.
+- **사다리(09:06:45–09:44:44):** 교사 `TCHECK ok`. DAgger 09:08:36–09:33:10, r1 error 0·TM 42/60. 후보 S_r3·S_r5·S_r6, dev2 벽 0 → `SPICK S_r3`. 판정 시드로 D65 판정: 단독 `JUDGE_PASS`, 2대 18/40 벽 2(TM `opp5` s 16.84·16.34) → `STAGE_FAIL 6.5 D65 judge2 wall 2`, `LADDER_END DEPLOY B keep`. 단계 결과 push 09:54(`fa8ce10`, 위 공백으로 약 10분 늦음)
+- **4단계(09:54:44):** `MANIFEST_OK`, 720MB, 사본 208KB
+- **판정:** 중단 기준 해당 없음. 판정 시드는 D65 하나에 1회. 보고: `reports/W011e.md`(09:56). 다음 W013

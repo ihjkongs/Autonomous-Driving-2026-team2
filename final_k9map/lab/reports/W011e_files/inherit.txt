@@ -1,0 +1,6 @@
+REF B PREV B None 10.35 /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts history 3
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+51700f7959887959499389b62c3251165bc29e727f18d8386d934a1d3fffd8e2  /home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/ts/S_r3.ts
+be584969c80a2e94c89fbad2e5f09f61b3caf22ce3243ec6f93e0112216856dc  /home/jiwonmoon/projects/final_k9map_runs/W011d/out/dagger/dL65/students/S_r3.pt
+EXTRA0 18 dirs [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] episodes 1080
+OPP_SPEC_CHECK {'p_wait': 0.3, 'v': [2.5, 5.5]} pp 0.417 pp_v>=4.5 0.141 v 2.5 5.49 wait 0.307

@@ -1,0 +1,9 @@
+INIT0_LABEL=W011d_S_r3
+LADDER_JSON=/home/jiwonmoon/projects/final_k9map_runs/W011e/out/teach/lad/ladder.json
+OPP_SPEC={"p_wait": 0.3, "v": [2.5, 5.5]}
+OUTF=/home/jiwonmoon/projects/Autonomous-Driving-final-k9map/final_k9map/lab/reports/W011e_files
+SEED0=301800000
+STOP_AFTER=1000
+TEACH_DIR=/home/jiwonmoon/projects/final_k9map_runs/W011/out/teach/lad
+TM_SHARE=0.7
+TM_W=1.0
