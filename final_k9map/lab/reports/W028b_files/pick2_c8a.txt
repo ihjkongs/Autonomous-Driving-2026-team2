@@ -1,0 +1,4 @@
+TWO2 P20       alone lap 10.06 clearance  8.8 cm | with a car: not complete 42/60 (none 0/4 offset 21/24 online 1/12 standing 16/16 stopgo 4/4) | NO
+TWO2 Qlast     alone lap 10.14 clearance  8.1 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | OK
+TWO2 refR21    alone lap 11.15 clearance 10.6 cm | with a car: not complete 12/60 (none 0/4 offset 0/24 online 0/12 standing 12/16 stopgo 0/4) | ref
+TWOCHOICE Qlast
