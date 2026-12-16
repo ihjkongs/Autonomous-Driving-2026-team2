@@ -343,9 +343,14 @@
 - **4단계(11:14:25):** `REAL_PICK_NOCODE X9@L2.0@none(25.00; 24.78/25.00)`, `REAL_PICK_SC none`, `QUALIFIED 1 of 31`. `MANIFEST_OK`, 540MB, 사본 356KB. 전체 결과 push 11:15(`1007580`)
 - 중단 기준 해당 없음. 판정 시드 안 씀. 보고: `reports/W015.md`(11:15)
 
-## 2026-12-16 11:25– — W015b 실행 중(커밋 `0be05e0`, 실행 폴더 `~/projects/final_k9map_runs/W015b`)
+## 2026-12-16 11:25–11:54 — W015b(커밋 `0be05e0`, 실행 폴더 `~/projects/final_k9map_runs/W015b`)
 
 - 11:25 pull에서 W015b 지시서(승인)와 W016 초안(승인 대기)을 받았다. W016은 실행하지 않는다.
 - **0단계(11:25:47):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, `W015_DONE`). `W013_NOT_RUNNING` → `WK=4`(2단계 블록의 `WK=2`만 4로 바꿈)
 - **1–2단계(11:25:5x–11:26:21):** stage `[OK]`, overlay 25. B SHA256·`env_check.txt`·`jobs.txt`(35 jobs, 765 jobs·poses 153·track 50.9) 기대와 같음. 작동 확인 두 줄 모두 `errors 0`
 - **3–5단계:** 11:26:42 시작(PID 507301)
+- **A(11:26:42–11:33:29):** 105회 오류 0, `CALIB_MATCH C3 C4`. `early_A/` 11:33 push(`9082355`)
+- **B(–11:45:34):** 114회 오류 0. `FIELD_PICK_NOCODE B@L2.6@none(19.63 s)`, `FIELD_PICK_SC B@L5.0@sc20n(15.31 s)`, `QUALIFIED 20 of 22`
+- **C(–11:54:31):** 765회 오류 0. 모든 변형 `locked` 0, 충돌 18 → `RESTART_BEST cs0`(동점). 현장 잠김 재현 안 됨
+- **6단계(11:54:40):** `MANIFEST_OK`, 541MB, 사본 880KB. 전체 결과 push 11:55(`a58aa1c`). 중단 기준 해당 없음. 보고: `reports/W015b.md`(11:56)
+- W016은 초안(승인 대기)이라 실행하지 않았다.
