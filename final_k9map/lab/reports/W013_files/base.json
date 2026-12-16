@@ -1,0 +1,12 @@
+{
+ "label": "B",
+ "level": null,
+ "d1_lap": 10.35,
+ "ts": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts",
+ "pt": "/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt",
+ "teacher": "W005c",
+ "teacher_json": "/home/jiwonmoon/projects/final_k9map_runs/W005c/out/teach/T_out.json",
+ "vprof": "/home/jiwonmoon/projects/Autonomous-Driving-final-k9map/final_k9map/rl/vprof/vprof_Ku12v60.npz",
+ "ref": "B",
+ "state_src": "/home/jiwonmoon/projects/final_k9map_runs/W011e"
+}

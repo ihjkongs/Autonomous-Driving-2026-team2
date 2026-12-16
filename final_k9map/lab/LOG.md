@@ -324,15 +324,18 @@
 - **4단계(09:54:44):** `MANIFEST_OK`, 720MB, 사본 208KB
 - **판정:** 중단 기준 해당 없음. 판정 시드는 D65 하나에 1회. 보고: `reports/W011e.md`(09:56). 다음 W013
 
-## 2026-12-16 09:56– — W013 실행 중(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W013`)
+## 2026-12-16 09:56–11:12 — W013(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W013`)
 
 - **0단계(09:56:55):** 조건 모두 충족(`COMMIT_OK`, `LADDER_PY_SAME`, 보고 8개 있음, W011–W011e `NOT_RUNNING`, `vprof` 10개, GPU 계산 프로세스 0)
 - **1–2단계(09:57:02–09:57:12):** stage `[OK]`, overlay 21. `env_check.txt`·`cfg.txt` 지시서 기대와 글자까지 같음. `BASE B level None d1_lap 10.35 teacher W005c ref B from W011e_files`, B sha `bd0f841a…065b`
 - **3단계:** `w013_sac.sh` 09:57:24 시작(PID 485802). 자원 기록은 세션과 분리해(`setsid`) 돌린다.
 - 세션이 다시 시작돼 W013 감시가 죽었고 10:57에 다시 걸었다. 학습과 자원 기록은 끊기지 않았다(`Traceback` 0). 체크포인트 이름이 지시서의 `ck_0020m`·`ck_0040m`이 아니라 `ck_0019m`·`ck_0039m`이다(스크립트가 이름의 분으로 라벨을 붙인다).
+- **학습·판정(09:57:24–11:11:48):** SAC rc 0. 후보 4개 내보냄(`S_r59`와 `S_r60`은 같은 가중치). dev2 벽 0 → `SPICK S_r60`. 판정 시드로 R1 판정: 단독 `JUDGE_PASS` 9.95초, 2대 15/40 벽 2 → `STAGE_FAIL`, `R1_END DEPLOY B keep`. 단계 결과 push 11:12(`830b75f`)
+- **4단계(11:12:29):** `MANIFEST_OK`, 658MB, 사본 184KB. 중단 기준 해당 없음. 보고: `reports/W013.md`(11:13)
 
 ## 2026-12-16 10:57– — W015 실행 중(커밋 `2162a5d`, 실행 폴더 `~/projects/final_k9map_runs/W015`)
 
 - **0단계(10:57:48):** 조건 모두 충족(`COMMIT_OK`, `SIM_SAME`, 호스트 `[OK]`). `W013_RUNNING` → `WK=2`. pull에서 바뀐 도구는 새 파일 2개뿐이고 `w013_sac.sh`·`ladder.py`는 그대로다
 - **1–2단계(10:57:5x–10:58:32):** stage `[OK]`, overlay 24. 모델 SHA256 3개, `env_check.txt`, `jobs.txt` 모두 기대와 같음. 작동 확인 `done 2 runs 20.3 s errors 0`
 - **3단계:** 10:58:44 시작(PID 499701, 워커 2, `c1` → `c2` → `c4` → `c3`)
+- **`c1`(10:58:44–11:00:07):** 36회, 오류 0. B는 R16a·R16b에서 상한 2.0–5.0 모두 완주 0/3 → `REAL_PICK_NOCODE none`, `PLANT_CHECK` 4줄 `consistent`. `W015_files/early_c1/` 11:00 push(`dd7a282`)

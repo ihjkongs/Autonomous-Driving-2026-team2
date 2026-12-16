@@ -1,0 +1,46 @@
+2026-12-16 09:56:55 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:53–05:56 KST "BC 말고 강화학습(예: B나 사다리 결과 위에 잔차 SAC …)도 검토해. 새 방식은 별도 지시서·별도 폴더로 해서 기존 모델을 덮어쓰지 마. 연구실 자원이 겹치면 사다리를 먼저 끝내. 사다리와 자원이 겹치지 않으면 지시서로 내도 된다"). **W011·W011b·W012·W011c·W014·W011d·W014b·W011e가 모두 끝난 뒤에만 시작한다**(06:45 수정: W011c 추가. 07:37 수정: W014 추가, 사용자 07:3x "서 있는 차 접촉을 근본적으로 고치는 작업을 W013보다 먼저 해". 07:54 수정: W011d 추가, 사용자 "자원이 겹치면 사다리를 먼저 끝내". 08:32 수정: W014b(사전 감속 개선 시뮬, W011d 뒤) 추가. 08:53 수정(W011d 보고 08:44 뒤, 이 지시서 시작 전): W011e(6.5 단계 네 번째, 앞차 5m/s까지 수집, W014b 뒤) 추가, 사용자 "자원이 겹치면 사다리를 먼저 끝내") |
+COMMIT_OK
+LADDER_PY_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W011.md
+final_k9map/lab/reports/W011b.md
+final_k9map/lab/reports/W011c.md
+final_k9map/lab/reports/W011d.md
+final_k9map/lab/reports/W011e.md
+final_k9map/lab/reports/W012.md
+final_k9map/lab/reports/W014.md
+final_k9map/lab/reports/W014b.md
+W011 NOT_RUNNING
+W011b NOT_RUNNING
+W011c NOT_RUNNING
+W011d NOT_RUNNING
+W011e NOT_RUNNING
+vprof_Ku11v60.npz
+vprof_Ku11v65.npz
+vprof_Ku11v70.npz
+vprof_Ku11v75.npz
+vprof_Ku11v80.npz
+vprof_Ku12v60.npz
+vprof_Ku12v65.npz
+vprof_Ku12v70.npz
+vprof_Ku12v75.npz
+vprof_Ku12v80.npz
+ 09:56:55 up 1 day, 21:30,  1 user,  load average: 0.23, 0.51, 1.60
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       2.0Gi        28Gi       303Mi       1.8Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   27G  930G   3% /
+C:\             465G  369G   97G  80% /mnt/c
+memory.used [MiB], memory.total [MiB]
+1723 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 480398  2.8       22:56 MainThread
+ 480773  0.4       22:36 claude
+ 185936  0.1    23:41:54 MainThread
+ 186111  0.0    23:41:51 MainThread
+    646  0.0  1-21:19:54 code
+ 480483  0.0       22:52 codex
+ 480387  0.0       22:56 MainThread

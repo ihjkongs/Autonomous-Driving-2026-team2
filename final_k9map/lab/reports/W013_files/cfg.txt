@@ -1,0 +1,2 @@
+CFG_DIFF {"gpu_frac": [0.1, 0.25], "hours": [3, 1.0], "init_actor": ["../../.local/hj/disposable/261207/99d/sac/A4/ck_last.pt", null], "init_critic": ["../../.local/hj/disposable/261207/99d/sac/A4/ck_last.pt", null], "seed": [993580, 301680], "seed_lo": [993500, 301600], "workers": [1, 2]}
+CFG_SAME_REWARD True rlpd True demo_src teacher r_vp 2.0 r_vn 1.5
