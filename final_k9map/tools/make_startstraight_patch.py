@@ -3,10 +3,13 @@
 Field 12/16 B cap 2: after s then l the car did not move. B commanded ~0.36 rad at a standstill on a straight, the
 steering-bent close-stop box reached a side wall 0.57 m left, v_prev ~ 0 <= vmax, so the stop engaged within 0.07 s and
 never released (no motion). Fix: CloseStop option start_straight_v (default 0 = off, sim unchanged); deploy REAL_CAR 1.0.
-Usage: python3 tools/make_startstraight_patch.py review/closestop_startstraight.patch   (prints self-tests; applies nothing)
+Usage: python3 tools/make_startstraight_patch.py OUT.patch [VARIANT]   (prints self-tests; applies nothing)
+  VARIANT (as mzK_calib.RESTART_VARIANTS, W015b part C): ssv10 (default: speed command 1.0 m/s), ssm05 / ssm10 (0.5 / 1.0 m of
+  commanded travel, sum of v_prev * 0.025 s). The rule code is the same as the sim's mzK_calib.CloseStopS for every variant.
 """
-import os, subprocess, sys, tempfile, shutil, ast, importlib.util, json
+import os, subprocess, sys, tempfile, shutil, ast, importlib.util, json, math
 import numpy as np
+VARIANTS = {'ssv10': dict(start_straight_v=1.0), 'ssm05': dict(start_straight_m=0.5), 'ssm10': dict(start_straight_m=1.0)}
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 PATHS = ['final_k9map/deploy/closestop_assist.py', 'final_k9map/deploy/agent_closestop.py', 'final_k9map/deploy/tools/freeze_final.py',
          'final_k9map/deploy/tools/preflight_final.py', 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py']
@@ -17,27 +20,39 @@ def sub1(path, old, new):
     s = open(path).read()
     if s.count(old) != 1: raise SystemExit('match %s %r' % (path, old[:80]))
     open(path, 'w').write(s.replace(old, new))
-def edit(t):
+def edit(t, var):
+    vv = VARIANTS[var]; kv = ', '.join('%s=%s' % kv for kv in vv.items())
     cs = os.path.join(t, 'final_k9map/overlay/files/src/f1tenth/mzK_closestop.py')
     sub1(cs, "  engage = hit on FRAMES consecutive frames AND speed <= VMAX\n",
          "  engage = hit on FRAMES consecutive frames AND speed <= VMAX\n"
-         "  standing start (START_STRAIGHT_V > 0, 2026-12-16 field fix): until the speed command first reaches START_STRAIGHT_V after the\n"
-         "           rule is (re)created (the node recreates it on every l / s), the box is straight ahead (steering ignored). At a standstill\n"
-         "           the policy can output a hard turn (B: 0.36 rad on a straight, field 12/16 cap 2) and the bent box then held a side wall\n"
-         "           0.57 m away for ever (no motion -> no release). Default 0 = off (sim unchanged).\n")
-    sub1(cs, "               wheelbase=0.33, steer_avg=4)", "               wheelbase=0.33, steer_avg=4, start_straight_v=0.)")
+         "  standing start (2026-12-16 field fix; both 0 = off, sim unchanged): after the rule is (re)created (the node recreates it on every\n"
+         "           l / s) the box is straight ahead (steering ignored) until the speed passed in first reaches START_STRAIGHT_V, or while the\n"
+         "           travel seen by the rule (sum of speed * FRAME_DT) is below START_STRAIGHT_M. At a standstill the policy can output a hard\n"
+         "           turn (B: 0.37 rad on a straight, field 12/16 cap 2) and the bent box then held a side wall 0.57 m away for ever (no motion\n"
+         "           -> no release). Same code as the sim's mzK_calib.CloseStopS (W015b restart test).\n")
+    sub1(cs, "               wheelbase=0.33, steer_avg=4)", "               wheelbase=0.33, steer_avg=4, start_straight_v=0., start_straight_m=0., frame_dt=0.025)")
     sub1(cs, "        self.fov = np.abs(ANG) <= math.radians(self.p['fov_deg']); self.sh = []",
-         "        self.fov = np.abs(ANG) <= math.radians(self.p['fov_deg']); self.sh = []; self.rolled = False")
+         "        self.fov = np.abs(ANG) <= math.radians(self.p['fov_deg']); self.sh = []; self.rolled = False; self.dist = 0.")
     sub1(cs, "        hit = self.hits(scan, float(np.mean(self.sh))) >= p['min_beams']",
-         "        if v_prev >= p['start_straight_v']: self.rolled = True\n"
-         "        hit = self.hits(scan, float(np.mean(self.sh)) if self.rolled else 0.) >= p['min_beams']")
+         "        if p['start_straight_v'] > 0 and v_prev >= p['start_straight_v']: self.rolled = True\n"
+         "        self.dist += max(0., float(v_prev)) * p['frame_dt']\n"
+         "        straight = (p['start_straight_v'] > 0 and not self.rolled) or (p['start_straight_m'] > 0 and self.dist < p['start_straight_m'])\n"
+         "        hit = self.hits(scan, 0. if straight else float(np.mean(self.sh))) >= p['min_beams']")
     ca = os.path.join(t, 'final_k9map/deploy/closestop_assist.py')
     sub1(ca, "REAL_CAR = dict(bumper=0.22)\n",
-         "REAL_CAR = dict(bumper=0.22, start_straight_v=1.0)   # start_straight_v: straight box at a standing start (field 12/16 restart lock)\n")
+         "REAL_CAR = dict(bumper=0.22, %s)   # straight box at a standing start (field 12/16 restart lock, W015b restart test %s)\n" % (kv, var))
     ff = os.path.join(t, 'final_k9map/deploy/tools/freeze_final.py')
     sub1(ff, "rel['closestop'] = dict(bumper=0.22, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper overridden')",
-         "rel['closestop'] = dict(bumper=0.22, start_straight_v=1.0, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and start_straight_v overridden (deploy/closestop_assist.REAL_CAR)')")
+         "rel['closestop'] = dict(bumper=0.22, %s, rule='final_k9map/overlay/files/src/f1tenth/mzK_closestop.py DEFAULT, bumper and the standing-start option overridden (deploy/closestop_assist.REAL_CAR)')" % kv)
     pf = os.path.join(t, 'final_k9map/deploy/tools/preflight_final.py')
+    if 'start_straight_m' in vv:      # distance variants: the box is straight for the first metres after (re)creation, so the old
+        n_pre = int(math.ceil(vv['start_straight_m'] / 0.025)) + 1     # turning-wall test is run after that phase, and the phase is tested
+        sub1(pf, "    turn = [step(C, wall, .45, 1.0) for _ in range(4)]\n",
+             "    [step(C, np.full(1080, 8., np.float32), .45, 1.0) for _ in range(%d)]   # past start_straight_m (%s m at 1 m/s)\n"
+             "    turn = [step(C, wall, .45, 1.0) for _ in range(4)]\n"
+             "    F = CloseStopAssist(lambda: 1.0); fresh = [step(F, wall, .45, 1.0) for _ in range(4)]\n"
+             "    out['fresh_rule_wall_0.48m_steer_0.45_straight_phase'] = fresh\n"
+             "    if fresh != [False, False, True, True]: raise ValueError('close-stop self-test: straight phase after start did not stop for a wall ahead: %%s' %% fresh)\n" % (n_pre, vv['start_straight_m']))
     sub1(pf, "    out['params'] = A.params\n",
          "    side = np.full(1080, 8., np.float32); ms = (ang > .15) & (ang < 2.9); side[ms] = np.minimum(8., .57 / np.sin(ang[ms]))   # wall 0.57 m left\n"
          "    D = CloseStopAssist(lambda: 0.0); stand = [step(D, side, .36, 0.0) for _ in range(5)]\n"
@@ -59,14 +74,14 @@ def selftest(t, old_tree):
         except ValueError as e: res[tag] = 'FAIL: %s' % e
         sys.path.remove(dep); sys.modules.pop('closestop_assist', None)
     return res
-out = sys.argv[1]; tmp = tempfile.mkdtemp(prefix='ss_')
+out = sys.argv[1]; VAR = sys.argv[2] if len(sys.argv) > 2 else 'ssv10'; tmp = tempfile.mkdtemp(prefix='ss_')
 try:
-    A, B, C = (os.path.join(tmp, x) for x in 'abc'); export(A); export(B); edit(B)
+    A, B, C = (os.path.join(tmp, x) for x in 'abc'); export(A); export(B); edit(B, VAR)
     d = subprocess.run(['diff', '-ruN', 'a', 'b'], cwd=tmp, capture_output=True, text=True); open(out, 'w').write(d.stdout)
     export(C); r = subprocess.run(['patch', '-p1', '-s', '-d', C, '-i', os.path.abspath(out)], capture_output=True, text=True); assert r.returncode == 0, r.stderr
     res = selftest(C, A)
     p = res['patched'].pop('params') if isinstance(res['patched'], dict) else None
-    print('PATCH', out, d.stdout.count('\n'), 'lines'); print('PARAMS', json.dumps(p, sort_keys=True))
+    print('VARIANT', VAR, VARIANTS[VAR]); print('PATCH', out, d.stdout.count('\n'), 'lines'); print('PARAMS', json.dumps(p, sort_keys=True))
     print('SELFTEST patched', res['patched']); print('SELFTEST head (expected FAIL on the standing-start side wall)', res['head'] if isinstance(res['head'], str) else 'passed (unexpected)')
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
