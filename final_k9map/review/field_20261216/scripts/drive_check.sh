@@ -17,4 +17,5 @@ $PY $H/bend_pass.py ${N}_segment=$S/$N.npz:$T0:$T1 ${N}_all=$S/$N.npz $X > $D/${
 $PY $H/approach_speed.py ${N}_segment=$S/$N.npz:$T0:$T1 ${N}_all=$S/$N.npz $X > $D/${N}_approach_speed.txt 2>&1; grep -E 'passes|p50' $D/${N}_approach_speed.txt | cut -c1-200
 W=drive_final_R17f_csoff_limit8_a4_d7_cpu_20261216_173228
 if [ -f $S/r17f_off.npz ] && [ -d ~/projects/$W ]; then ( for side in R L; do SIDE=$side S0=0 S1=12 FW=70 $PY $H/wall_place.py d1732=$W:$S/r17f_off.npz $N=$B:$S/$N.npz; done ) > $D/${N}_wall_place.txt 2>&1; grep -E 'minus|wall on' $D/${N}_wall_place.txt | cut -c1-200; fi
+$PY $H/lap_times.py $N=$B:$S/$N.npz | tee $D/${N}_lap_times.txt      # laps at the s = 20 gate; the s = 0 lines are unreliable (pose is loose along the straight)
 echo "DONE $N segment $T0 $T1"

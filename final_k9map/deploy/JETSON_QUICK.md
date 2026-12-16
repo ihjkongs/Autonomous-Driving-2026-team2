@@ -2,51 +2,46 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
-## 000000. R19f·R19s 시험: 옆으로 비킨 앞차도 따라가는 모델 (12/16 19:2x 추가)
+## 000000. 다음 시험: R19s 혼자 상한 5, 6 (12/16 20:30 개정)
 
-사용자 승인(19:2x)으로 등록한 실차 시험용 모델이다(기본 아님). **실차에서 달린 적이 없다.**
+12/16 저녁 결과: **R19f는 쓰지 않는다**(빠르게 지난 3번 중 2번 벽에 닿음). **R19s는 다른 차 뒤를 8바퀴 따라가며 접촉 0번**이었지만, 혼자 상한 8로 달리면 첫 직선 끝 굽이(s 10.4) 여유가 1.4–12.4cm로 작다. 상한을 낮추면 이 여유가 느는지 본다.
 
-- **R19f:** R17f에서 이어 학습했다. 혼자 달릴 때는 R17f와 같을 것으로 본다(시뮬 랩 11.20초 대 11.12초). 달라진 점은 앞차가 진행선 옆으로 비켜 있어도 줄이고 따라간다는 것이다. **추월하지 않는다.** 느린 차 뒤에서는 그 차 속도로 돈다.
-- **R19s:** R17s에서 같은 학습을 했다. R17s 계열은 실차에서 달린 적이 없으므로 R19f 다음에 본다.
-- 볼 것: (1) 혼자 상한 8로 달려 랩이 R17f(11.4–11.9초)와 같은지, (2) 다른 차 뒤에서 줄이고 따라가는지, 옆으로 지나가려 하지 않는지.
-- 서 있는 차는 이 모델로 나아지지 않았다. 근접 정지에 맡긴다.
+- 시험 전에 첫 직선 끝 왼쪽 벽(호스)을 경기 배치대로 맞춘다. 저녁 동안 약 10cm 바깥으로 밀려 있었다.
+- 상한 5로 5바퀴, S로 멈추고 창1을 Ctrl+C로 끝낸 뒤 상한 6으로 다시 띄워 5바퀴. 상한마다 녹화를 따로 한다.
+- 볼 것: 첫 직선 끝 굽이에서 오른쪽 벽과의 거리. 랩은 상한 6이 약 0.2초, 상한 5가 약 0.7초 느릴 것으로 추정한다(실차 미확인).
 
-받기와 검사(창1, 한 번):
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R19f --speed 8
-```
-
-R19f 혼자 달릴 때(창1):
+검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다. 모델은 아까 받은 것과 같아 `git pull`은 하지 않아도 된다):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19f --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R19s --speed 5
 ```
 
-R19f 다른 차와 달릴 때(창1, 아까 2대 주행과 같은 상한 4):
+상한 5 주행 준비(창1):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19f --speed 4
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 5
 ```
 
-R19s 검사와 주행 준비(창1):
+상한 6 주행 준비(창1):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R19s --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 6
 ```
+
+녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 끝나면 노트북 터미널에서 상한 5·6 녹화를 가져온다:
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 8
+ssh team2@10.106.0.206 'cd ~ && tar cf - drive_final_R19s_cson_limit[56]_*' | tar xvf - -C ~/projects/
 ```
 
-녹화(창2)와 키보드(창3)는 000절 4·5번과 같다.
+- R19s는 느린 차를 추월하지 않고 따라간다. 서 있는 차, 급히 멈추는 차는 아직 시험하지 않았다.
 
 ## 00000. 스캔 보정 적용 뒤 받기, R17s 시험 (12/16 19:1x 추가)
 
 사용자 승인(19:1x)으로 두 가지가 들어갔다. **Jetson에서 `git pull`을 해야 적용된다.**
 
 - **스캔 보정:** 다른 차 근처에서 LiDAR가 오류 값(0.004m)을 내도 주행이 풀리지 않는다. 한 스캔에서 60줄기까지 이웃 값으로 메운다. 메우면 창1에 `Scan repaired: …`가 1초에 한 번까지 나온다. 근접 정지를 켠 주행(기본)에만 들어간다. `--no-closestop`으로 띄우면 예전처럼 주행이 풀린다.
-- **R17s 등록(실차 시험용, 기본 아님):** W018 학생이다. R17f가 상한 8에서 닿은 굽이(s 10.4)를 시뮬에서 0.2–0.25m/s 느리게 돈다. **실차에서 달린 적이 없다.**
+- **R17s 등록(실차 시험용, 기본 아님):** W018 학생이다. R17f가 상한 8에서 닿은 굽이(s 10.4)를 시뮬에서 0.2–0.25m/s 느리게 돈다. 12/16 저녁 실차 상한 8: 랩 11.70–11.94초, 그 굽이 5번 접촉 0.
 - 실차에서 확인된 적이 없는 수정이다. 녹화 재생으로는 거부 41 → 0을 확인했다. 첫 주행은 차 한 대로 평소처럼 달려 이상이 없는지 본다.
 
 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
