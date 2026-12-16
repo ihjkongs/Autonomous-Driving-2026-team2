@@ -711,3 +711,11 @@
 - 문서: `review/MORNING_BRIEF.md`(머리·1·7·8절), `review/approach_slow_20261216.md` 10절
 - 미변경: Jetson, `deploy/`(동결 파일 포함), 배포 패치 미적용, 지시서(W011e 실행 중, W013 바꿀 입력 없음), `k9_trial/`, `src/`
 - 모르는 것: W011e 결과(~09:45), 사전 감속·근접 정지 1.0m 승인 여부, 본선 빠른 주행 거짓 감속, 경기 시작 시각
+
+## 2026-12-16 09:34–09:35 KST — 루프 확인 37(새 보고 없음, ab3 패치 파일, 사용자 학교 도착)
+
+- 새 연구실 보고: 없음(09:34 `git pull`). W011e 실행 중(09:06 시작, 6.5 결과 ~09:45 예상)
+- 한 일: 승인 시 쓸 패치 `review/approach_slow_deploy_ab3.patch`(SHA256 3abb29b6…90b5, `git apply --check` 통과)·`review/approach_slow_deploy_ab3_after_gap10.patch`(dcb7e716…177e) 생성(자체시험·노드 시작 모의 통과, 커밋 75f0608), `review/approach_slow_20261216.md` 11절. W011e 통과 시 등록 경로 확인(`stage_D65/models/final_out_D65_*.ts` → `freeze_final.py --add`)
+- 사용자 09:35: "학교 옴. 작업 이어서 진행하자. 젯슨에서 바로 돌려볼 수 있는 모델이 있나?" → 노트북 확인: `release_final.json` 기본 B, 코드 8개·모델 4개 해시가 HEAD와 같음. 답: B를 `FINAL_DAY.md` 1·2절 → 4.1 → 4.2 순서로
+- 미변경: Jetson, `deploy/`, 패치 미적용, 지시서
+- 모르는 것: Jetson에 worktree·빌드가 이미 있는지(1절을 했는지), W011e 결과, 사전 감속·근접 정지 1.0m 승인 여부
