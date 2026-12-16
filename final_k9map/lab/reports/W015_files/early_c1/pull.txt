@@ -1,0 +1,52 @@
+2026-12-16 10:57:47 KST
+Updating 0de47cf..3d70d4f
+Fast-forward
+ final_k9map/PLAN.md                                |   3 +-
+ final_k9map/deploy/JETSON_QUICK.md                 |  19 ++
+ final_k9map/orders/W015_out_real_plant_eval.md     | 179 +++++++++++++++++
+ .../overlay/files/src/f1tenth/mzK_steercap.py      | 202 +++++++++++++++++++
+ final_k9map/review/LOCAL_STATE.md                  |  59 ++++++
+ final_k9map/review/MORNING_BRIEF.md                |  59 +++---
+ final_k9map/review/field_20261216/ANALYSIS.md      |  59 ++++++
+ final_k9map/review/field_20261216/bagcheck.json    |  90 +++++++++
+ final_k9map/review/field_20261216/compare.txt      |  12 ++
+ final_k9map/review/field_20261216/events.txt       |  23 +++
+ final_k9map/review/field_20261216/fitreal.txt      |  19 ++
+ final_k9map/review/field_20261216/scripts/clear.py |  14 ++
+ .../review/field_20261216/scripts/compare.py       |  33 ++++
+ .../review/field_20261216/scripts/events.py        |  16 ++
+ .../review/field_20261216/scripts/fitreal.py       |  32 +++
+ final_k9map/review/field_20261216/scripts/icp.py   |  39 ++++
+ final_k9map/review/field_20261216/scripts/load.py  |  34 ++++
+ .../review/field_20261216/scripts/sc_test.py       |  30 +++
+ final_k9map/review/field_20261216/scripts/steer.py |  38 ++++
+ .../review/field_20261216/scripts/timing.py        |  17 ++
+ .../review/field_20261216/scripts/vcheck.py        |  15 ++
+ final_k9map/review/field_20261216/timing.txt       |  13 ++
+ final_k9map/review/field_20261216/vcheck.txt       |   5 +
+ final_k9map/review/steercap_deploy_sc18n.patch     | 157 +++++++++++++++
+ final_k9map/tools/field_contact_check.py           | 136 +++++++++++++
+ final_k9map/tools/make_steercap_patch.py           | 214 +++++++++++++++++++++
+ 26 files changed, 1492 insertions(+), 25 deletions(-)
+ create mode 100644 final_k9map/orders/W015_out_real_plant_eval.md
+ create mode 100644 final_k9map/overlay/files/src/f1tenth/mzK_steercap.py
+ create mode 100644 final_k9map/review/field_20261216/ANALYSIS.md
+ create mode 100644 final_k9map/review/field_20261216/bagcheck.json
+ create mode 100644 final_k9map/review/field_20261216/compare.txt
+ create mode 100644 final_k9map/review/field_20261216/events.txt
+ create mode 100644 final_k9map/review/field_20261216/fitreal.txt
+ create mode 100644 final_k9map/review/field_20261216/scripts/clear.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/compare.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/events.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/fitreal.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/icp.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/load.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/sc_test.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/steer.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/timing.py
+ create mode 100644 final_k9map/review/field_20261216/scripts/vcheck.py
+ create mode 100644 final_k9map/review/field_20261216/timing.txt
+ create mode 100644 final_k9map/review/field_20261216/vcheck.txt
+ create mode 100644 final_k9map/review/steercap_deploy_sc18n.patch
+ create mode 100644 final_k9map/tools/field_contact_check.py
+ create mode 100644 final_k9map/tools/make_steercap_patch.py
