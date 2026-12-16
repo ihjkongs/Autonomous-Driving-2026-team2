@@ -1046,3 +1046,15 @@
 - **읽을 곳:** 경기 당일 순서 `deploy/JETSON_QUICK.md` 000절, 실차 분석 `review/field_20261216/R16_FIELD.md`·`MAP_GAP.md`·`FALSE_STOP.md`, 브리핑 `review/MORNING_BRIEF.md`.
 - 변경 파일: `review/MORNING_BRIEF.md`(갱신 시각), 이 기록. 미변경: 지시서, 배포 코드, `release_final.json`, Jetson, 연구실 작업.
 - 모르는 점: W018 승인 여부, 경기 전 실차 시험 가능 여부, 경기 시작 시각, 중간 상한의 실제 랩과 여유, 각도 50°의 실차 확인.
+
+## 2026-12-16 17:16 KST — 사용자 승인: W018 실행, W017 학생 실차 시험(상한 8)
+
+- 요청(사용자, 17:1x): "연구실에 승인 전달하고, 그럼 일단 w17 시험할 수 있다고 이해했으니까 이거 상한 8로 달려보자 바로."
+- 한 일:
+  - `orders/W018_out_safe_corner_dagger.md` 상태 줄만 `승인(…)`으로 바꿨다(사용자 문구 인용, W017c 뒤에 시작).
+  - 새 지시서 `orders/W017c_out_export_student.md`(승인, 복사만): W017 학생 `S_r5.ts`(SHA256 4cc9f375…d21bf0ca)를 `lab/reports/W017c_files/models/final_out_R17f_S_r5.ts`로 복사해 먼저 push. W018 끝(약 25분)을 기다리지 않기 위해서다. 커밋 c6d0d74, 17:15 push.
+  - 고른 모델 근거: W018에 고정한 규칙을 W017 `res_e.json`에 적용하면 `S_r5@L8.0` 11.12초, 여유 18.0cm.
+- 다음: 연구실이 파일을 push하면 `freeze_final.py`로 `R17f`(실차 시험용, 기본 아님, `cap_max` 8)를 등록하고 preflight 뒤 push한다. Jetson은 사용자가 `git pull`로 받는다.
+- 사용자에게 알린 주의: W017 학생은 충돌 코너(s 13–17)를 R16과 거의 같은 속도로 돈다(시뮬 최저 4.53–4.61 대 4.62–4.63m/s). R16은 상한 8에서 그 코너에 박았다. 실차에서 더 안전하다는 근거가 없다.
+- 미변경: 등록된 배포 코드, `release_final.json`(아직), Jetson.
+- 모르는 점: 연구실이 두 지시서를 집는 시각(10분 간격), W017 학생의 실차 주행.
