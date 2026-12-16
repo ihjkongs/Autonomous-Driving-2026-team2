@@ -1,3 +1,7 @@
 2026-12-17 07:25:59 W033 waiting for the END lines of W032 (skip: none; at most 21600 s)
 2026-12-17 07:36:09 W033 start wk 4 at most 3 models budget 1200 s
 2026-12-17 07:36:12 MODELS Q20 Qlast refA8 refR21
+2026-12-17 07:37:56 ALONE limit 8 ramp 4/7: Qlast pass 10.23 24/24 11.0 cm;Q20 pass 10.24 24/24 11.1 cm;refA8 pass 10.42 24/24 7.2 cm;refR21 pass 11.38 24/24 11.6 cm; | PEAK c8_r4-7 runs 96 peak ground speed min 6.44 median 7.59 max 7.61 share above 7.70 0.00
+2026-12-17 07:39:26 ALONE limit 8.9 ramp 4/7: Qlast pass 10.09 24/24 10.3 cm;Q20 pass 10.09 24/24 9.7 cm;refA8 pass 10.25 24/24 10.7 cm;refR21 pass 11.38 24/24 11.6 cm; | PEAK c89_r4-7 runs 96 peak ground speed min 6.44 median 8.17 max 8.22 share above 7.70 0.75
+2026-12-17 07:39:26 GAIN UNLOCK5 Qlast YES | limit 8 pass, limit 8.9 pass, gain +0.14 s (YES = ;UNLOCK5 Q20 YES | limit 8 pass, limit 8.9 pass, gain +0.15 s (YES = pa;UNLOCK5CHOICE Q20 lap 10.09 (refA8 at limit 8.9: pass lap 10.25);
+2026-12-17 07:39:26 W033_END UNLOCK5CHOICE Q20 lap 10.09 (refA8 at limit 8.9: pass lap 10.25) | elapsed 197 s

@@ -1,0 +1,7 @@
+GAIN5 Qlast     | limit 8: pass lap 10.23 complete 24/24 clearance 11.0 cm | limit 8.9: pass lap 10.09 complete 24/24 clearance 10.3 cm | gain +0.14 s
+UNLOCK5 Qlast YES | limit 8 pass, limit 8.9 pass, gain +0.14 s (YES = passes at both limits and the gain is at least 0.10 s)
+GAIN5 Q20       | limit 8: pass lap 10.24 complete 24/24 clearance 11.1 cm | limit 8.9: pass lap 10.09 complete 24/24 clearance  9.7 cm | gain +0.15 s
+UNLOCK5 Q20 YES | limit 8 pass, limit 8.9 pass, gain +0.15 s (YES = passes at both limits and the gain is at least 0.10 s)
+GAIN5 refA8     | limit 8: pass lap 10.42 complete 24/24 clearance  7.2 cm | limit 8.9: pass lap 10.25 complete 24/24 clearance 10.7 cm | gain +0.17 s
+GAIN5 refR21    | limit 8: pass lap 11.38 complete 24/24 clearance 11.6 cm | limit 8.9: pass lap 11.38 complete 24/24 clearance 11.6 cm | gain +0.00 s
+UNLOCK5CHOICE Q20 lap 10.09 (refA8 at limit 8.9: pass lap 10.25)

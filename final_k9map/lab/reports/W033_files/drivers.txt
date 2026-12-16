@@ -1,0 +1,2 @@
+Q20 828142195706c8d7908683b0b4f1c99be26e3c2a9807228aeb2a179fe6ffbbce /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Q20.ts
+Qlast 0980f87bcd164182ae8c6a82ad5d13d297cb75cfcb22aad86e7954342dc4547f /home/jiwonmoon/projects/final_k9map_runs/W028b/out/w028b/sac/Qlast.ts
