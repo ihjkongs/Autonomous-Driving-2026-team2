@@ -1,6 +1,6 @@
 # 브리핑 (노트북 Claude, 15분마다 덮어씀)
 
-마지막 갱신: **2026-12-16 11:17 KST**. 사용자는 4시간 이상 자리를 비웠다(11:0x). 노트북은 분석·지시서만 하고, Jetson·배포 파일은 바꾸지 않는다.
+마지막 갱신: **2026-12-16 11:25 KST**. 사용자는 4시간 이상 자리를 비웠다(11:0x). 노트북은 분석·지시서만 하고, Jetson·배포 파일은 바꾸지 않는다.
 
 ## 1. 한눈에
 
@@ -31,7 +31,7 @@
 
 1. `git pull` 뒤 이 파일과 `final_k9map/lab/reports/W015b.md`를 본다(W015b 결과로 2.2 다음 단계와 패치 형태가 정해진다).
 2. 현장(선택): B 상한 2.2로 5랩 녹화 → 노트북으로 가져와 `tools/field_contact_check.py`. 명령은 `deploy/JETSON_QUICK.md` 4a절이다.
-3. **승인 결정이 필요한 것**(아래 4절).
+3. **승인 결정이 필요한 것**(아래 4절). 가장 급한 것은 W016(연구실 학습, 실차·Jetson과 무관)이다. W015b가 일치 모델을 찾았는데 W016이 승인 대기라 연구실이 놀고 있을 수 있다.
 
 ## 4. 승인 대기(적용 안 함)
 
@@ -41,7 +41,7 @@
 | 조향 연동 감속 | `review/steercap_deploy_sc18n.patch`(+ `tools/make_steercap_patch.py`) | W015b B단계 `FIELD_PICK_SC` 변형으로 다시 만든다 |
 | 근접 정지 거리 1.0m | `review/closestop_gap10.patch` | 이전과 같음 |
 | 서 있는 차 사전 감속 ab3 | `review/approach_slow_deploy.patch` 계열 | 이전과 같음(효과 작음) |
-| 실제 차 모델 재학습(W016) | 준비 중 | W015b 일치 모델로 교사 확인 → B에서 DAgger → 보정 모델·PF·2대 판정 |
+| **실제 차 모델 재학습(W016)** | `orders/W016_out_real_plant_dagger.md`(**초안**), 코드 `tools/w016_real.sh`·`mzK_calib`·`mzK_dagger`(커밋 ffbe4fd) | W015b 일치 모델로 교사 계획을 다시 세우고(B 교사 + 보정 모델, 3변형 중 통과한 첫 것), B에서 DAgger 6회차 → 보정 모델 상한 8·5·3 평가 → B 최선보다 3% 이상 빠르면 RPICK. 연구실 약 60–90분. **승인하면 상태 줄을 `승인`으로 바꿔 push한다** |
 
 ## 5. 모르는 점
 
