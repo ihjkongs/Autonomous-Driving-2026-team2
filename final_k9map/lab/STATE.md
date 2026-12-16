@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 13:38 KST, 연구실 WSL Claude
+갱신: 2026-12-16 14:14 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | **W016 실행 중**(보정 차량 모델 C3·C4로 교사 재설정 + B에서 DAgger 6회차, 13:37:58 시작, PID 535020, 120분 상한) |
-| 저장공간 | C:(VHDX 볼륨) 여유 95G(df, 11:56). `final_k9map_runs` 13.2GB, `final_k9map_inputs` 191MB |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), 모두 MANIFEST_OK, 합계 13.2GB |
+| 실행 중 작업 | 없음(W016 14:12 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 저장공간 | C:(VHDX 볼륨) 여유 95G(df, 14:14). `final_k9map_runs` 13.9GB, `final_k9map_inputs` 191MB |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`(커밋 `ffbe4fd`), 모두 MANIFEST_OK, 합계 13.9GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -42,6 +42,7 @@
 | W013 | 완료 11:11(보고 11:13). R1 = B 위 잔차 SAC 60분, `S_r60`(`84c63986…`). **판정 시드 1회 사용**: 단독 `JUDGE_PASS`(D1 5/5 **9.95초**, D2 24/24, TM6 6/6), 2대 **15/40**·접촉 23·**벽 2**(TM `opp5` s 16.74·16.54) → `STAGE_FAIL judge2 done 15 < REF 18, wall 2`, **`DEPLOY B keep`** | `reports/W013.md`, `reports/W013_files/` |
 | W015 | 완료 11:14(보고 11:15, dev 시드, 판정 시드 안 씀). 실제 차 조향 모델 R16a·R16b, 198회 오류 0. `PLANT_CHECK` 4줄 `consistent`. **B는 상한 2.0–5.0 모두 0/3**, A2 모두 0/3 → **`REAL_PICK_NOCODE X9@L2.0@none`**(24.78 / 25.00초, 여유 14.5 / 13.8cm), `REAL_PICK_SC none`(`sc16`은 R16a만 모두 3/3, R16b는 0/3) | `reports/W015.md`, `reports/W015_files/`(`early_c1/`) |
 | W015b | 완료 11:54(보고 11:56, dev 시드, 판정 시드 안 씀, 오류 0). 실차 3결과를 재현하는 차량 모델 **`CALIB_MATCH C3 C4`**. 코드 변경 없음 1위 **B 상한 2.6**(19.63초, 여유 6.3cm; 2.5 20.33초 8.3cm; 2.4 21.10초 10.0cm), 조향 연동 감속 1위 **B 상한 5.0 + `sc20n`**(15.31초, 여유 13.4 / 7.4cm, 노드 패치 필요). 재출발 잠김은 **재현 안 됨**(모든 변형 `locked` 0, `RESTART_BEST cs0`은 동점 순서) | `reports/W015b.md`, `reports/W015b_files/`(`early_A/`) |
+| W016 | 완료 14:12(보고 14:14, dev 시드, 판정 시드 안 씀). 보정 모델 C3·C4로 교사 재설정(`TCHOICE T_R1` 11.67초) + B에서 DAgger 6회차 → **`RPICK S_r6@L8.0@none`** 느린 쪽 랩 **12.07초**, 여유 16.0 / 16.0cm(REF B 상한 2.6 19.63초). 2대 dev2 16/36·벽 0(B와 합계 같음). 실차 확인·등록 전 | `reports/W016.md`, `reports/W016_files/`(`models/final_out_R16_S_r6.ts` `a630a766…`) |
 
 ## W001 핵심 숫자
 
@@ -219,3 +220,12 @@
 - B 변형 없음 최소 여유(C3/C4): 상한 2.0 13.9/14.3, 2.2 13.0/13.2, 2.4 10.0/10.2, 2.5 8.3/8.5, 2.6 6.4/6.3cm. 3.0·5.0 0/3
 - B + 조향 연동 감속: 변형 5 × 상한 3·4·5 모두 3/3. 상한 5 느린 쪽 랩 `sc20n` 15.31, `sc18n` 15.40, `sc20` 15.56, `sc18` 16.05, `sc16` 16.37초
 - 재출발 시험(C1, 상한 2.0, 중심선 접선 출발 153자리): 모든 변형 충돌 18(같은 자리), `locked` 0
+
+## W016 핵심 숫자(판정 시드 안 씀, 평가 가속 4·감속 7)
+
+- 교사(상한 8, C3·C4): T_R0 C3 0/3(s 9.7–9.9 벽), T_R1 6/6 11.67초 여유 18.6cm(채택), T_R2 6/6 12.27초
+- DAgger 26분 39초, 오류 0. r1 완주 29/60 → r6 48/60. 후보 S_r4·S_r5·S_r6(r2·r3은 TM 1/2)
+- 평가 54회 모두 완주. 상한 8 느린 쪽 랩 S_r4 12.27, S_r5 12.17, **S_r6 12.07초**. S_r6 상한 5 12.70, 상한 3 17.62초. 최소 여유 15.6–17.2cm
+- S_r6 TS SHA256 `a630a766ae4f5e879241493421cc6984e46ebb2574396315bd84190f71a2715a`
+- 2대 dev2(R16 / B): TM `pp2` 2/2 / 0/2, `sg3a` PF·TM 각각 0/2 / 1/2, 서 있는 차 둘 다 0/16, 벽 0. PF 단독 랩 11.23 / 10.36초
+- 자원: GPU used 최대 1983MiB, RAM used 최대 3702MiB
