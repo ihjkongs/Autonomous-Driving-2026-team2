@@ -1,0 +1,22 @@
+2026-12-16 10:57:48 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 05:3x KST "오전 11시까지는 기존처럼 자동화로 계속 뭔가 작업하면서 높은 성능의 모델을 만들도록" + 10:2x 실차 녹화 "가져옴. 분석해봐"). 시뮬 평가만 한다. 배포 코드·Jetson·실차 설정은 바꾸지 않는다 |
+COMMIT_OK
+SIM_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+W013_RUNNING
+ 10:57:48 up 1 day, 22:31,  1 user,  load average: 1.71, 1.86, 1.83
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       3.6Gi        23Gi       382Mi       4.8Gi        27Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   27G  929G   3% /
+C:\             465G  369G   96G  80% /mnt/c
+    PID %CPU     ELAPSED COMMAND
+ 485821 98.7    01:00:24 python
+ 485886 40.2    01:00:11 python
+ 485887 39.9    01:00:11 python
+ 498246  8.9       02:36 MainThread
+ 498609  1.4       02:28 claude
+ 498329  0.1       02:32 codex
+ 498253  0.1       02:36 MainThread

@@ -1,0 +1,7 @@
+PLANT_CHECK B@L3.0@none R16a consistent collision 3/3 minclr 1.4 cm
+PLANT_CHECK B@L3.0@none R16b consistent collision 3/3 minclr 1.8 cm
+PLANT_CHECK B@L5.0@none R16a consistent collision 3/3 minclr 0.0 cm
+PLANT_CHECK B@L5.0@none R16b consistent collision 3/3 minclr 0.0 cm
+REAL_PICK_NOCODE X9@L2.0@none(25.00; 24.78/25.00)
+REAL_PICK_SC none
+QUALIFIED 1 of 31
