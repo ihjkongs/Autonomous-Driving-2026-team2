@@ -1,0 +1,43 @@
+2026-12-16 13:38:00 W016 start rounds 6 seed0 301800000 wk 4 gpu_frac 0.279 plants {"tag": "CALIB_MATCH", "plants": ["C3", "C4"]}
+6 jobs ['C3', 'C4'] [8.0] ['T_R0', 'T_R1', 'T_R2']
+TEACHER T_R0 fail [('C3', [('collision', 0.0, 9.76), ('collision', 0.0, 9.89), ('collision', 0.0, 9.72)]), ('C4', [('complete', 8.9, None), ('complete', 8.6, None), ('complete', 6.6, None)])]
+TEACHER T_R1 pass lap 11.67 minclr 19.8/18.6 [('C3', [('complete', 19.8, None), ('complete', 19.8, None), ('complete', 19.8, None)]), ('C4', [('complete', 18.6, None), ('complete', 18.6, None), ('complete', 19.0, None)])]
+TEACHER T_R2 pass lap 12.27 minclr 18.3/18.9 [('C3', [('complete', 18.3, None), ('complete', 18.3, None), ('complete', 18.3, None)]), ('C4', [('complete', 19.0, None), ('complete', 19.0, None), ('complete', 18.9, None)])]
+TCHOICE T_R1
+2026-12-16 13:39:13 TEACHER done 18 runs 70.9 s errors 0 -> TCHOICE T_R1
+2026-12-16 13:39:13 DAGGER start teacher T_R1 plant_dr {"Ku": [0.09, 0.15], "b": [-0.03, 0.02], "k": [1.11, 1.25], "loss": [0.94, 1.0], "p_delay": 0.3, "p_loss": 0.7, "s": [1.0, 1.07], "steer_tau": [0.03, 0.07]}
+2026-12-16 14:05:52 DAGGER end rc 0
+18 jobs ['C3', 'C4'] [8.0, 5.0, 3.0] ['S_r4', 'S_r5', 'S_r6']
+S_r4@L3.0@none                     C3     done 3/3 wall 0 err 0 lap 17.65 minclr 17.2 cm t_sc 0.0 ends []
+S_r4@L3.0@none                     C4     done 3/3 wall 0 err 0 lap 16.90 minclr 16.7 cm t_sc 0.0 ends []
+S_r4@L5.0@none                     C3     done 3/3 wall 0 err 0 lap 12.77 minclr 15.8 cm t_sc 0.0 ends []
+S_r4@L5.0@none                     C4     done 3/3 wall 0 err 0 lap 12.32 minclr 15.7 cm t_sc 0.0 ends []
+S_r4@L8.0@none                     C3     done 3/3 wall 0 err 0 lap 12.27 minclr 15.8 cm t_sc 0.0 ends []
+S_r4@L8.0@none                     C4     done 3/3 wall 0 err 0 lap 11.85 minclr 15.8 cm t_sc 0.0 ends []
+S_r5@L3.0@none                     C3     done 3/3 wall 0 err 0 lap 17.62 minclr 16.5 cm t_sc 0.0 ends []
+S_r5@L3.0@none                     C4     done 3/3 wall 0 err 0 lap 16.88 minclr 17.2 cm t_sc 0.0 ends []
+S_r5@L5.0@none                     C3     done 3/3 wall 0 err 0 lap 12.75 minclr 15.9 cm t_sc 0.0 ends []
+S_r5@L5.0@none                     C4     done 3/3 wall 0 err 0 lap 12.27 minclr 15.9 cm t_sc 0.0 ends []
+S_r5@L8.0@none                     C3     done 3/3 wall 0 err 0 lap 12.17 minclr 15.8 cm t_sc 0.0 ends []
+S_r5@L8.0@none                     C4     done 3/3 wall 0 err 0 lap 11.77 minclr 15.9 cm t_sc 0.0 ends []
+S_r6@L3.0@none                     C3     done 3/3 wall 0 err 0 lap 17.62 minclr 15.6 cm t_sc 0.0 ends []
+S_r6@L3.0@none                     C4     done 3/3 wall 0 err 0 lap 16.88 minclr 15.9 cm t_sc 0.0 ends []
+S_r6@L5.0@none                     C3     done 3/3 wall 0 err 0 lap 12.70 minclr 16.1 cm t_sc 0.0 ends []
+S_r6@L5.0@none                     C4     done 3/3 wall 0 err 0 lap 12.22 minclr 16.1 cm t_sc 0.0 ends []
+S_r6@L8.0@none                     C3     done 3/3 wall 0 err 0 lap 12.07 minclr 16.0 cm t_sc 0.0 ends []
+S_r6@L8.0@none                     C4     done 3/3 wall 0 err 0 lap 11.70 minclr 16.0 cm t_sc 0.0 ends []
+PLANTS C3 C4
+REF B@L2.6@none 19.63
+CAND S_r4@L3.0@none         qualified lap 17.65 minclr 17.2/16.7
+CAND S_r4@L5.0@none         qualified lap 12.77 minclr 15.8/15.7
+CAND S_r4@L8.0@none         qualified lap 12.27 minclr 15.8/15.8
+CAND S_r5@L3.0@none         qualified lap 17.62 minclr 16.5/17.2
+CAND S_r5@L5.0@none         qualified lap 12.75 minclr 15.9/15.9
+CAND S_r5@L8.0@none         qualified lap 12.17 minclr 15.8/15.9
+CAND S_r6@L3.0@none         qualified lap 17.62 minclr 15.6/15.9
+CAND S_r6@L5.0@none         qualified lap 12.70 minclr 16.1/16.1
+CAND S_r6@L8.0@none         qualified lap 12.07 minclr 16.0/16.0
+RPICK S_r6@L8.0@none 12.07
+2026-12-16 14:10:06 EVAL done 54 runs 248.9 s errors 0 -> REF B@L2.6@none 19.63 RPICK S_r6@L8.0@none
+36 jobs dev2 K9 ['PF', 'TM'] ['R16_S_r6', 'REF'] stop lidar
+2026-12-16 14:12:35 W016_END RPICK S_r6@L8.0@none a630a766ae4f5e879241493421cc6984e46ebb2574396315bd84190f71a2715a

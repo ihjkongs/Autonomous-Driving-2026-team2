@@ -1,0 +1,1 @@
+FinalIsland_20261215_out /home/jiwonmoon/projects/final_k9map_runs/W016/out/dagger (8.0, 4.0, 4.0) (0.0, 0.03, 0.06) (8.0, 5.0, 3.0) 0.97 True True

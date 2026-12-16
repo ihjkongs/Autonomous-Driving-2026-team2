@@ -1,0 +1,12 @@
+PLANTS C3 C4
+REF B@L2.6@none 19.63
+CAND S_r4@L3.0@none         qualified lap 17.65 minclr 17.2/16.7
+CAND S_r4@L5.0@none         qualified lap 12.77 minclr 15.8/15.7
+CAND S_r4@L8.0@none         qualified lap 12.27 minclr 15.8/15.8
+CAND S_r5@L3.0@none         qualified lap 17.62 minclr 16.5/17.2
+CAND S_r5@L5.0@none         qualified lap 12.75 minclr 15.9/15.9
+CAND S_r5@L8.0@none         qualified lap 12.17 minclr 15.8/15.9
+CAND S_r6@L3.0@none         qualified lap 17.62 minclr 15.6/15.9
+CAND S_r6@L5.0@none         qualified lap 12.70 minclr 16.1/16.1
+CAND S_r6@L8.0@none         qualified lap 12.07 minclr 16.0/16.0
+RPICK S_r6@L8.0@none 12.07

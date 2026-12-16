@@ -1,0 +1,113 @@
+{
+  "job": "W016",
+  "commit": "ffbe4fdaeb0a544995effad3494f6250748e7df4",
+  "package_archive_sha256": "a5d2c093053a79d13b6f6edf36c7fb9902283c2c66b51aa402cd8f423c5716c5",
+  "package_manifest_checked": true,
+  "overlay_added": [
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_centerline.csv",
+      "sha256": "50d8be91d655c63aae1f67c60851116d45b34c803eefea1775a27f2b63365f4b"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_map.png",
+      "sha256": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_map.yaml",
+      "sha256": "0c8b791a54171144584780c00cf9136137b2b1448ebfbd4473832335fbf1a416"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/FinalIsland_20261215_out_route.png",
+      "sha256": "3472904bb21502f54a2f838bf697d0a1820817bb1c429f836c38e560fcfccfa2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_out/provenance.json",
+      "sha256": "04b22be78d7ac1ff703e487e9b7e65764e9e6cc30c768d11aeeddc7a6bcf9cbe"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_centerline.csv",
+      "sha256": "8f8e053360cae8d5b084ddd117c643a1ffd7a7f9a17cf6378e974e00f1fc43ea"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_map.png",
+      "sha256": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_map.yaml",
+      "sha256": "d8e542c0815e279749f6bde1086db0bc1180ccbd8842c8f9dbf38b224af4e963"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/FinalIsland_20261215_sc_route.png",
+      "sha256": "98c5eed0f2d5601e8cced21226cae5922328c1dae603677ed12d86166f3b78c7"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/installation/maps/FinalIsland_20261215_sc/provenance.json",
+      "sha256": "8b5fdb1e3821501f62ed76c41285965815983090980f03c2c20d8ed10639edb2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_approach.py",
+      "sha256": "da0580b01f558b2907e75940689a165a389ef99a00cbbe24c776a11ec4e16ec6"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_bound97b.py",
+      "sha256": "ac98e97a4781b967beb9b1caad76b86c3c2cab88d10865c6f1282f80fa911be4"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_boundK.py",
+      "sha256": "2277908bcbe5362d3e8e6b0533e3eaffefb08559589510b927342dbcb61e5d13"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_calib.py",
+      "sha256": "37e8d50c9e0e949e0f3770ff5cbefe3c5fe54f1a53b5f254bfa5fc38911314cb"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_closestop.py",
+      "sha256": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_dagger.py",
+      "sha256": "0b0ea9c239cd6e8781adce599e177006d13a09e00f35993628076c6bb8ec9d17"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_dev.py",
+      "sha256": "a07abbbcabd2aa41af55cae314d5f936dddc15ae8b91dfd0b87984bed0d1b6be"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_eval_qual86.py",
+      "sha256": "405e46879089d2ffc5e694d45cb5a7a2ba556b109aac390c32b9b4896d2ea3e8"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_opp.py",
+      "sha256": "b83e4b98fcc6fee7b9ad556ec690fb5c36165404e882a7b464680f15a29effd0"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_patch.py",
+      "sha256": "b0015b1b8fb3d6ce949d1c88e37c130bf0d477cb7938a9daf2eb85ae8d62b8c2"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_select.py",
+      "sha256": "3e368ea2c39299104bcab7de3b70fe1881eb59a56d13de2333022b31bdbc52de"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_slow.py",
+      "sha256": "ec507024230e2f6b08c74c06b16fee3d52c9f5257bfa1836930473e8abd45e1d"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_steercap.py",
+      "sha256": "c3253ded3c77daf4a94b79ad38509832cd58b66ddd39c7025fffb25e66dabc9a"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/mzK_tsweep.py",
+      "sha256": "1b556df3c5968a896677957ec4d965e447d7e1a1cfaa46d0a36f241c27df8a11"
+    },
+    {
+      "path": "k9_knowhow_pkg/files/src/f1tenth/sitecustomize.py",
+      "sha256": "68a184b67b16ab1a8e3f535dc17db228a78c637c93d75d71f5ab8b34500b11b7"
+    }
+  ],
+  "host": "DESKTOP-G6LDQDH",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "created_kst": "2026-12-16T13:37:28+09:00",
+  "src_readonly": true,
+  "note": "staging only; no training or simulation was run by this script"
+}

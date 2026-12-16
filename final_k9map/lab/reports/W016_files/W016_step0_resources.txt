@@ -1,0 +1,29 @@
+2026-12-16 13:37:22 KST
+Already up to date.
+| 상태 | 승인(사용자, 2026-12-16 13:35 KST 확인. 노트북이 "W016 지시서를 '승인'으로 바꿔 연구실에서 재학습을 시작하게 할까요?"라고 물은 데 대한 답: "2.몇을 하는 이유는 없을거같고, 재학습 해야하는거아닌가?"). 시뮬 학습·평가만 하고 배포 코드·등록 파일·Jetson·실차 설정은 바꾸지 않는다. W015b는 11:54에 끝났으므로(`CALIB_MATCH C3 C4`) **바로 시작한다** |
+COMMIT_OK
+SIM_SAME
+[OK] 연구실 WSL: DESKTOP-G6LDQDH / 6.18.58.1-microsoft-standard-WSL2
+final_k9map/lab/reports/W015b.md
+W015B_DONE
+{"tag": "CALIB_MATCH", "plants": ["C3", "C4"]}/home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/students/S_r7.pt
+/home/jiwonmoon/projects/final_k9map_runs/W005c/out/teach/T_out.json
+/home/jiwonmoon/projects/final_k9map_runs/W015b/out/res_AB.json
+bd0f841ae24efdf0d7c83f2a6f35aa6a8b310e29f627630801c9cf5de9f8065b  /home/jiwonmoon/projects/final_k9map_runs/W005b2/out/dagger/dOpp/ts/S_r7.ts
+ 13:37:22 up 2 days,  1:10,  1 user,  load average: 0.20, 0.11, 0.09
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       1.9Gi        28Gi       304Mi       1.3Gi        29Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   28G  928G   3% /
+C:\             465G  370G   95G  80% /mnt/c
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 2070, 1774 MiB, 8192 MiB
+    PID %CPU     ELAPSED COMMAND
+ 531820  2.7       13:49 MainThread
+ 532074  0.3       13:44 claude
+ 185936  0.1  1-03:22:21 MainThread
+ 186111  0.0  1-03:22:18 MainThread
+    646  0.0  2-01:00:21 code
+ 531919  0.0       13:46 codex
+ 531809  0.0       13:50 MainThread

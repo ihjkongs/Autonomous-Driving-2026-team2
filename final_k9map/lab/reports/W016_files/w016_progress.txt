@@ -1,3 +1,6 @@
 2026-12-16 13:38:00 W016 start rounds 6 seed0 301800000 wk 4 gpu_frac 0.279 plants {"tag": "CALIB_MATCH", "plants": ["C3", "C4"]}
 2026-12-16 13:39:13 TEACHER done 18 runs 70.9 s errors 0 -> TCHOICE T_R1
 2026-12-16 13:39:13 DAGGER start teacher T_R1 plant_dr {"Ku": [0.09, 0.15], "b": [-0.03, 0.02], "k": [1.11, 1.25], "loss": [0.94, 1.0], "p_delay": 0.3, "p_loss": 0.7, "s": [1.0, 1.07], "steer_tau": [0.03, 0.07]}
+2026-12-16 14:05:52 DAGGER end rc 0
+2026-12-16 14:10:06 EVAL done 54 runs 248.9 s errors 0 -> REF B@L2.6@none 19.63 RPICK S_r6@L8.0@none
+2026-12-16 14:12:35 W016_END RPICK S_r6@L8.0@none a630a766ae4f5e879241493421cc6984e46ebb2574396315bd84190f71a2715a
