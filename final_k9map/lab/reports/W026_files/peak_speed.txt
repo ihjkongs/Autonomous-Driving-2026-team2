@@ -1,2 +1,3 @@
 PEAK T8 v_max 8 runs 42 peak speed min 6.89 median 8.01 max 8.01 share above 8.05 0.00
 PEAK T12 v_max 12 runs 42 peak speed min 6.89 median 8.32 max 8.45 share above 8.05 0.86
+PEAK S12 v_max 12 runs 252 peak speed min 6.83 median 8.30 max 8.61 share above 8.05 0.86
