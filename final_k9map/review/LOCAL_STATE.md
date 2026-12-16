@@ -728,3 +728,12 @@
 - USB 대비: `~/projects/exports/jetson_bundle_20261216/final_k9map_full.bundle`(179MB, `git bundle verify` 완전 기록, 751220c), `final_k9map.bundle`(16MB, 7f5ce87 필요). 저장소에는 넣지 않음. `deploy/JETSON_QUICK.md` 7절에 네트워크·USB 절차 추가
 - 미변경: Jetson, 등록 파일(`release_final.json`·동결 파일), 패치 미적용, 지시서
 - 모르는 것: Jetson Wi-Fi가 안 되는 원인, Jetson에 worktree가 이미 있는지, W011e 결과, 사전 감속·근접 정지 1.0m 승인 여부
+
+## 2026-12-16 09:51–10:07 KST — 루프 확인 39(W011e 보고, W013 시작, 현장 Wi-Fi)
+
+- 새 연구실 보고: **W011e**(커밋 fa8ce10 단계 결과 09:44, 451b0a6 보고). W013 시작 기록(0de47cf, 09:57, 기반 B `from W011e_files`, PID 485802)
+- **W011e 검토:** `STAGE_FAIL 6.5 D65 S_r3 judge2 wall 2` → `DEPLOY B keep`. D65 단독 판정 통과(D1 10.10초 여유 14.77cm, D2 23/24(TM audit@12.3), TM6 6/6), 2대 18/40, 벽 2: TM `opp5` 309941 s 16.84 (−2.57, 5.20), 309942 s 16.34 (−2.17, 5.34), 앞차 간격 2.68–2.74m. 4.5m/s 이상 앞차 수집 31에피소드(W011d 0)에도 남음. 지시서에 미리 정한 대로 6.5는 오늘 더 하지 않음. 새 지시서 없음(W013 실행 중, 11:00 이후 끝)
+- 사용자 현장(09:5x–10:0x): `ip -br link`/`dmesg` 출력 없음이라 함(두 번째 줄 끝 `ㅍ` 오타 지적), `ls /sys/class/net`에 docker0·dummy0·eth0·l4tbr0·lo 등만, wlan0 없음 → 무선 카드 미인식으로 판단. `lspci | grep -iE "network|wireless"`, `sudo modprobe iwlwifi` 확인 요청. 대안: USB 케이블 SSH(192.168.55.1, l4tbr0), 무선 정지 수단(USB Wi-Fi 동글·무선 키보드) 없이는 트랙 주행 금지 안내
+- 문서: `review/MORNING_BRIEF.md`(머리·1·8절), `PLAN.md`(W011e 줄, W013 실행 중)
+- 미변경: Jetson, 등록 파일, 패치 미적용, 실행 중 W013 지시서
+- 모르는 것: Jetson 무선 카드 상태(`lspci` 결과), W013 결과(~11:15), 사전 감속·근접 정지 1.0m 승인 여부, 경기 시작 시각
