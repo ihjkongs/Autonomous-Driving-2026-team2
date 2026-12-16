@@ -1,8 +1,16 @@
 """Every pass of a field drive through the given places (read only): smallest body clearance with its side, s and wheel speed, plus entry / lowest / exit wheel speed and the mean command. Clearance is
-the LiDAR points' distance to the body box (contact about 0-3 cm); it does not use the map. Places are centre-line s of LOC_MAP.
+the LiDAR points' distance to the body box (contact about 0-3 cm); it does not use the map. Places are centre-line s of LOC_MAP, made consistent with the driven distance.
 usage: zone_pass.py TRACK.npz NAME=S0:S1 [...]      (TRACK from lap_profile.py with OUT= and the same LOC_MAP)"""
-import sys, numpy as np
-A = np.load(sys.argv[1])['A']
+import sys, os, numpy as np
+A = np.load(sys.argv[1])['A']; L = float(os.environ.get('LAP', 42.5 if '_sc' in os.environ.get('LOC_MAP', '') else 50.9))
+def steady_s(A, half=2.0, k=1.07):
+    """Place along the lap that agrees with the distance driven: where a wall has moved, single frames match another part of the map (12/16 19:56: the first bend read as s 27.8). Each
+    frame gets the place most of its neighbours within +-half s agree on after adding k x wheel speed x time (circular vote, 0.5 m bins, then the median of the winners)."""
+    t, v = A[:, 0], A[:, 10]; D = np.r_[0, np.cumsum((v[1:] + v[:-1]) / 2 * np.minimum(np.diff(t), .3))] * k; o = (A[:, 1] - D) % L; out = np.empty(len(A)); w = np.where(A[:, 6] < .045, 1., .2)
+    for i in range(len(A)):
+        j = np.flatnonzero(abs(t - t[i]) <= half); d = abs((o[j][:, None] - o[j][None] + L / 2) % L - L / 2) < 1.; b = np.argmax(d @ w[j]); q = d[b]; r = (o[j][q] - o[j][b] + L / 2) % L - L / 2; out[i] = (D[i] + o[j][b] + np.median(r)) % L
+    return out
+RAW = A[:, 1].copy(); A[:, 1] = steady_s(A); print('places corrected by the driven distance (> 2 m): %d of %d frames' % ((abs((A[:, 1] - RAW + L / 2) % L - L / 2) > 2).sum(), len(A)))
 for a in sys.argv[2:]:
     n, r = a.split('='); lo, hi = map(float, r.split(':')); B = A[(A[:, 1] >= lo) & (A[:, 1] <= hi) & (A[:, 10] > .1)]; print('%s (s %.1f-%.1f)' % (n, lo, hi)); C = []
     if not len(B): print('  no frames'); continue
