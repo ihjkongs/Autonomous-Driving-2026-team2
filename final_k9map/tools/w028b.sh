@@ -126,11 +126,11 @@ else note "TWO limit 8 ramp 12/9 skipped ($(left) s left)"; fi
 if [ -s "$D/pick_c8b.txt" ] && [ "$(left)" -gt 600 ]; then two c8b 4,7 "$D/pick_c8b.txt"; T2B=$(awk '$1=="TWOCHOICE"{print $2}' "$D/pick2_c8b.txt" 2> /dev/null); note "TWO limit 8 ramp 4/7: TWOCHOICE ${T2B:-none} | $(grep -v TWOCHOICE "$D/pick2_c8b.txt" 2> /dev/null | cut -c1-150 | tr '\n' ';')"; keep
 else note "TWO limit 8 ramp 4/7 skipped ($(left) s left)"; fi
 
-# ---- 4: the simulator without its 8 m/s limit (v_max 12): the choices at node limit 8 and at 8.9 (what the VESC driver config allows), ramp 12/9, walls x e, seeds of W029
+# ---- 4: the simulator without its 8 m/s limit (v_max 12): the choices at node limit 8 and at 8.9 (what the VESC driver config allows), ramp 12/9, the four wall sets and the seeds of W029 (24 runs per model, comparable with W029)
 U8=""; U89=""; SEL4=""; for n in $(echo "${CA:-} ${CB:-} ${T2A:-} ${T2B:-} $(for r in Q R P; do top "$D/pick_c8a.txt" $r 1; done)" | tr ' ' '\n' | grep -v -x -e none -e '' | sort -u); do SEL4="$SEL4 $n=$(spec "$n")"; done
 if [ -n "$SEL4" ] && [ "$(left)" -gt 300 ] && { CAP=8.9; RAMP=12,9; M6 check > "$D/check_u.txt" 2>&1; grep -q "request of 3: 3.00 (package 0.00) | cap 8.9" "$D/check_u.txt"; }; then
   for c in 8 8.9; do t=u${c/./}; CAP=$c; RAMP=12,9
-    M6 jobs "$D/jobs_$t.json" x,e "refA8=$A8_TS" "refR21=$R21_TS" $SEL4 >> "$LOG" 2>&1 && M6 run "$D/res_$t.json" "$WK" 3 301981,301982 "$D/jobs_$t.json" > "$D/run_$t.txt" 2>&1 && M6 pick "$D/pick_$t.txt" S "car=$D/res_$t.json" >> "$LOG" 2>&1
+    M6 jobs "$D/jobs_$t.json" x,e,n,d "refA8=$A8_TS" "refR21=$R21_TS" $SEL4 >> "$LOG" 2>&1 && M6 run "$D/res_$t.json" "$WK" 3 301981,301982 "$D/jobs_$t.json" > "$D/run_$t.txt" 2>&1 && M6 pick "$D/pick_$t.txt" S "car=$D/res_$t.json" >> "$LOG" 2>&1
   done
   U8=$(choice "$D/pick_u8.txt"); U89=$(choice "$D/pick_u89.txt")
   note "NO 8 M/S LIMIT ramp 12/9: limit 8 SCHOICE ${U8:-none} | limit 8.9 SCHOICE ${U89:-none} | $(rows "$D/pick_u89.txt" "refA8|refR21|${U89:-xx}")"; keep
