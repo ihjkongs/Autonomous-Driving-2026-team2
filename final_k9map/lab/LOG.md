@@ -323,3 +323,9 @@
 - **사다리(09:06:45–09:44:44):** 교사 `TCHECK ok`. DAgger 09:08:36–09:33:10, r1 error 0·TM 42/60. 후보 S_r3·S_r5·S_r6, dev2 벽 0 → `SPICK S_r3`. 판정 시드로 D65 판정: 단독 `JUDGE_PASS`, 2대 18/40 벽 2(TM `opp5` s 16.84·16.34) → `STAGE_FAIL 6.5 D65 judge2 wall 2`, `LADDER_END DEPLOY B keep`. 단계 결과 push 09:54(`fa8ce10`, 위 공백으로 약 10분 늦음)
 - **4단계(09:54:44):** `MANIFEST_OK`, 720MB, 사본 208KB
 - **판정:** 중단 기준 해당 없음. 판정 시드는 D65 하나에 1회. 보고: `reports/W011e.md`(09:56). 다음 W013
+
+## 2026-12-16 09:56– — W013 실행 중(커밋 `3339450`, 실행 폴더 `~/projects/final_k9map_runs/W013`)
+
+- **0단계(09:56:55):** 조건 모두 충족(`COMMIT_OK`, `LADDER_PY_SAME`, 보고 8개 있음, W011–W011e `NOT_RUNNING`, `vprof` 10개, GPU 계산 프로세스 0)
+- **1–2단계(09:57:02–09:57:12):** stage `[OK]`, overlay 21. `env_check.txt`·`cfg.txt` 지시서 기대와 글자까지 같음. `BASE B level None d1_lap 10.35 teacher W005c ref B from W011e_files`, B sha `bd0f841a…065b`
+- **3단계:** `w013_sac.sh` 09:57:24 시작(PID 485802). 자원 기록은 세션과 분리해(`setsid`) 돌린다.
