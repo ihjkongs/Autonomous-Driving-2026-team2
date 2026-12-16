@@ -1,0 +1,18 @@
+== T
+TBEST_amp Tb02 9.81
+TBEST_car Ta02 10.02
+TCHOICE Tb02
+== Tsc
+TBEST_amp none
+TBEST_car none
+TCHOICE C110 RELAXED
+== S
+SBEST_amp none
+SBEST_car none
+SCHOICE none
+S refR21    pass score 11.41 | amp lap 11.40 complete 12/12 clearance 10.1 cm (FCr 4/4 11.42 10.1cm FEr 4/4 11.37 11.7cm
+== R
+RBEST_amp K0019m 10.19
+RBEST_car K0019m 10.29
+RCHOICE K0019m
+R refBase   pass score 11.41 | amp lap 11.40 complete 12/12 clearance 10.1 cm (FCr 4/4 11.42 10.1cm FEr 4/4 11.37 11.7cm
