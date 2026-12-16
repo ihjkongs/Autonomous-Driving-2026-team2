@@ -2,15 +2,14 @@
 
 노트북 Claude, 2026-12-16 09:4x KST, 11:31 개정(실차 결과로 상한 2 기본). 자세한 설명과 기준은 `FINAL_DAY.md`. 모든 창은 Jetson SSH에서 연다.
 
-## 00000000. 다음 시험: R21과 R19s를 상한 8로 비교 (12/16 22:55 추가, 23:21 개정)
+## 00000000. R21 상한 6 (12/16 23:5x 개정: 실차 결과 반영)
 
-시뮬 랩 10.79초(R19s 11.31초), 움직이는 앞차 36회 접촉 0. **실차로 달린 적이 없다.** 첫 직선 끝 굽이(s 8.5–12)의 시뮬 여유가 20cm로 R19s(29cm)보다 작다. 실차 R19s가 1.4–12.4cm로 지난 곳이니 여기를 본다.
+**R21은 상한 6으로 쓴다.** 12/16 23:31 실차에서 랩 11.75–11.80초, 벽 접촉 0(약 5바퀴, 혼자). 상한 8은 랩이 거의 같은데(11.60–11.99초) 첫 직선 끝 굽이 바깥 벽에 8번 중 6번 닿았고 마지막에 멈췄다. **상한 8은 쓰지 않는다.** 분석: `review/field_20261216/R21_FIELD.md`.
 
-- 달리기 전에 **VESC USB 케이블이 단단히 꽂혔는지**, 오른쪽 앞 바퀴와 범퍼가 괜찮은지 본다(22:11 충돌). 첫 직선 끝 왼쪽 벽 호스를 경기 배치대로 맞춘다.
-- 순서: **R21 상한 6으로 2바퀴**(처음 달리는 모델이라 이상이 없는지만 본다) → **R21 상한 8로 5바퀴** → **R19s 상한 8로 5바퀴**. 모두 혼자, 근접 정지 켬.
-- 두 모델 사이에 호스를 같은 위치로 맞춘다. 벽 위치가 다르면 비교가 되지 않는다.
-- R21이 상한 8에서 닿으면 S로 멈추고 `--speed 7`로 다시 한다(시뮬에서 8과 0.1초 차이 안쪽이다).
-- 근접 정지를 끌 수도 있지만(`start` 끝에 `--no-closestop`) 권하지 않는다. 걸리지 않을 때는 속도를 바꾸지 않고, 끄면 스캔 보정도 함께 꺼진다.
+- 다음 시험: **R21 상한 6으로 혼자 10바퀴 연속**, 그다음 다른 차를 앞에 두고 몇 바퀴. 둘 다 아직 해 보지 않았다.
+- 달리기 전에 오른쪽 앞 바퀴, 범퍼, VESC USB 케이블을 본다(23:37에 또 오른쪽을 벽에 대고 멈췄다). 첫 직선 끝 벽 호스를 경기 배치대로 되돌린다.
+- 근접 정지는 켠다. 혼자 달릴 때는 걸리지 않아 랩 손해가 없고, 끄면 스캔 보정도 꺼져 벽에 닿은 뒤 주행이 해제된다.
+- `start` 화면의 R21 설명에 "실차 미주행"이 나온다. 등록 때 적은 문구다.
 
 USB 확인(창1. 모터 명령은 나가지 않는다):
 
@@ -18,10 +17,10 @@ USB 확인(창1. 모터 명령은 나가지 않는다):
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh vesc
 ```
 
-받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+검사(창1. `[OK] 검사 결과:`가 나와야 한다):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R21 --speed 6
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R21 --speed 6
 ```
 
 주행 준비(창1). `[READY] … 모델 R21 … 상한6`을 확인한다:
@@ -42,22 +41,10 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 ```
 
-R21 상한 8(창1을 Ctrl+C로 끝낸 뒤. 녹화와 키보드도 다시 한다):
+가져오기(노트북 터미널, 12/17에 달린 R21 녹화):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R21 --speed 8
-```
-
-R19s 상한 8(같은 방법으로):
-
-```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 8
-```
-
-가져오기(노트북 터미널. 자정을 넘겨 달린 R19s 녹화는 날짜를 `20261217_0*`으로 바꾼다):
-
-```bash
-scp -r "team2@10.106.0.206:drive_final_R21_*" "team2@10.106.0.206:drive_final_R19s_*_20261216_2[23]*" ~/projects/
+scp -r "team2@10.106.0.206:drive_final_R21_*_20261217_*" ~/projects/
 ```
 
 ## 0000000. 지름길 모델 R20s 시험, 상한 6 (12/16 21:4x 추가, 22:4x 결과)
@@ -178,21 +165,21 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 
 녹화(창2)와 키보드(창3)는 000절 4·5번과 같다. 상한 5로 먼저 볼 때는 두 명령의 `--speed 8`을 `--speed 5`로 바꾼다.
 
-## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성, 20:30 개정: 저녁 R17s·R19 결과 반영)
+## 000. 경기 당일(12/17 오전) 순서 (12/16 16:00 작성, 23:5x 개정: R21 결과 반영)
 
-실차로 달려 본 설정만 후보 표에 적었다. **R16 상한 8은 쓰지 않는다**(충돌). **R19f도 쓰지 않는다**(빠르게 지난 3번 중 2번 벽에 닿음).
+실차로 달려 본 설정만 후보 표에 적었다. **R16과 R21의 상한 8은 쓰지 않는다**(충돌). **R19f도 쓰지 않는다**(빠르게 지난 3번 중 2번 벽에 닿음).
 
 1. **VESC USB 케이블이 양쪽 다 단단히 꽂혀 있는지 본다**(12/16 22:11 주행 중 모터 제어기 신호가 끊기며 박았다). 배터리를 완충한다(12/16 주행은 모두 14.6V에서 시작했다). Jetson을 한 번 다시 켠다(R17f 셋째 주행에서 `/odom`이 두 곳에서 나왔다).
 2. 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다). 스캔 보정과 근접 정지 각도 50° 수정이 이때 적용된다. `--model`과 `--speed`는 아래 후보 표에서 고른 값으로 쓴다(`check`와 `start`에 같은 값):
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R17f --speed 8
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R21 --speed 6
 ```
 
-3. 주행 준비(창1). `[READY] … 모델 R17f … 상한8`을 확인한다:
+3. 주행 준비(창1). `[READY] … 모델 R21 … 상한6`을 확인한다:
 
 ```bash
-cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R17f --speed 8
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R21 --speed 6
 ```
 
 4. `[READY]` 5초 뒤 녹화(창2):
@@ -212,6 +199,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 
 | 설정 | 실차 랩 | 실차 근거(12/16) |
 |---|---|---|
+| **`--model R21 --speed 6`**(제안) | 11.75–11.80초 | 혼자 약 5바퀴 접촉 0, 첫 직선 끝 굽이 여유 11.8–24.6cm. 10바퀴 연속과 다른 차가 있는 주행은 해 보지 않았다. 상한 8에서는 같은 굽이에 닿고 충돌했다 |
 | `--model R17f --speed 8` | 11.44–11.91초 | 첫 직선 끝 굽이(s 10.4) 벽 접촉이 세 주행 26번 통과 중 4번(10랩이면 1–3번으로 본다). 헤어핀 오작동 0번. 정면 장애물 앞 27–39cm에서 섰다 |
 | `--model R19s --speed 8` | 혼자 11.69–11.86초, 앞차 뒤 14.7–15.2초 | **다른 차 뒤를 8바퀴 따라가며 접촉 0(최소 거리 0.60m).** 혼자 5번 중 같은 굽이 여유가 1.4–12.4cm로 작다. 느린 차를 추월하지 않는다 |
 | `--model R17s --speed 8` | 11.70–11.94초 | 같은 굽이 5번 접촉 0(7.6–27.6cm). 벽이 덜 벌어졌을 때의 결과다. 다른 차와는 달려 보지 않았다 |
@@ -219,7 +207,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
 | `--model R16 --speed 3` | 16.3–16.5초 | 약 4랩 접촉 0 |
 | `--model B --speed 2` | 22.9–23.6초 | 5랩 접촉 0 |
 
-- **순서 변경 제안(20:30, 사용자 결정 대기):** 다른 차가 있는 경기라면 R19s를 첫 후보로 올린다. 그 전에 혼자 상한 5와 6으로 5바퀴씩 달려 굽이 여유가 느는지 본다. 명령은 위와 같고 `--model R19s --speed 5`(또는 6)만 바꾼다. 랩 손해는 상한 6 약 0.2초, 상한 5 약 0.7초로 추정한다(실차 미확인). 근거: `review/field_20261216/EVENING_R17S_R19.md`.
+- **첫 후보 제안(23:5x, 사용자 결정 대기): R21 상한 6.** 다른 차를 따라가는 동작이 실차에서 확인된 모델은 R19s뿐이다. R21은 R19s에서 이어 학습했고 시뮬에서는 앞차에 닿지 않았지만 실차로는 보지 않았다. 앞차 시험에서 이상하면 R19s 상한 6으로 바꾼다(이 조합도 실차로 달리지 않았다).
 - **다른 차가 같이 달릴 때:** R17f는 정면의 차에는 줄이지만, 옆으로 비킨 차는 지나가려다 상한 4에서 1–2번 닿았다. 앞차가 가까우면 S로 세울 준비를 한다. 창1에 `Scan rejected … press l again`이 나오고 차가 서면 L을 다시 누른다(스캔 보정 뒤에는 드물 것으로 본다. 실차 미확인).
 - **달려 보지 않은 중간 상한(16:1x 추가, 선택):** `--speed` 값만 바꾼다. 모델과 코드는 같다. 런처가 4.25와 4.5를 받는 것은 노트북에서 확인했다(허용 범위 1.1–8). `check`와 `start`의 `--speed`를 같은 값으로 쓴다.
 

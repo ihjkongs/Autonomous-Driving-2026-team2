@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/jiwon/projects/Autonomous-Driving-final-k9map/final_k9map/review/field_20261216/scripts/approach_speed.py", line 14, in <module>
+    R = np.array(R); fl = R[:, 2] > 5.; print('%s: passes %d, at speed (wheel > 5 m/s at s 2) %d' % (name, len(R), fl.sum())); print('     s (m):                      ' + ' '.join('%5.0f' % x for x in G))
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed

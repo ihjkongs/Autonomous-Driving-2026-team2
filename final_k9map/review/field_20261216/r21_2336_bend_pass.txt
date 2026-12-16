@@ -1,0 +1,46 @@
+r21_2336_segment: passes 3 | smallest clearance per pass cm: 19.9 1.0 0.0
+   below 3 cm: 2, below 8 cm: 2, median 1.0 cm | straight-end wheel max p50 6.60 (4.81-6.63) | wheel at the tightest point p50 3.96 | lowest wheel in the bend p50 3.65
+   in t   15.22  1.70 s through | straight max 4.81 entry 4.77 | min clr  19.9 cm at t   16.32 wheel 4.35 cmd 4.72 steer +0.27 | bend min wheel 3.65 | frames <3cm 0, badly fitted 4
+   in t   38.85  1.70 s through | straight max 6.60 entry 5.51 | min clr   1.0 cm at t   39.80 wheel 3.96 cmd 4.80 steer +0.30 | bend min wheel 3.61 | frames <3cm 2, badly fitted 15
+   in t   61.83  0.95 s through | straight max 6.63 entry 6.47 | min clr   0.0 cm at t   62.73 wheel 3.76 cmd 4.03 steer +0.48 | bend min wheel 3.70 | frames <3cm 2, badly fitted 11
+   correlation of smallest clearance with straight-end max wheel -1.00, with wheel at the tightest point 0.96
+r21_2336_all: passes 3 | smallest clearance per pass cm: 19.9 1.0 0.0
+   below 3 cm: 2, below 8 cm: 2, median 1.0 cm | straight-end wheel max p50 6.60 (4.81-6.63) | wheel at the tightest point p50 3.96 | lowest wheel in the bend p50 3.65
+   in t   15.22  1.70 s through | straight max 4.81 entry 4.77 | min clr  19.9 cm at t   16.32 wheel 4.35 cmd 4.72 steer +0.27 | bend min wheel 3.65 | frames <3cm 0, badly fitted 4
+   in t   38.85  1.70 s through | straight max 6.60 entry 5.51 | min clr   1.0 cm at t   39.80 wheel 3.96 cmd 4.80 steer +0.30 | bend min wheel 3.61 | frames <3cm 2, badly fitted 15
+   in t   61.83  0.95 s through | straight max 6.63 entry 6.47 | min clr   0.0 cm at t   62.73 wheel 3.76 cmd 4.03 steer +0.48 | bend min wheel 3.70 | frames <3cm 2, badly fitted 11
+   correlation of smallest clearance with straight-end max wheel -1.00, with wheel at the tightest point 0.96
+R17f_1934: passes 12 | smallest clearance per pass cm: 18.6 7.5 10.7 0.0 5.9 15.1 0.0 5.2 15.4 8.9 14.2 0.0
+   below 3 cm: 3, below 8 cm: 6, median 8.2 cm | straight-end wheel max p50 6.32 (5.65-6.48) | wheel at the tightest point p50 4.31 | lowest wheel in the bend p50 3.60
+   in t   41.28  1.56 s through | straight max 6.34 entry 5.66 | min clr  18.6 cm at t   42.18 wheel 4.22 cmd 4.79 steer +0.36 | bend min wheel 3.89 | frames <3cm 0, badly fitted 8
+   in t   52.85  1.70 s through | straight max 6.32 entry 5.81 | min clr   7.5 cm at t   53.80 wheel 4.36 cmd 4.36 steer +0.15 | bend min wheel 3.36 | frames <3cm 0, badly fitted 6
+   in t   64.66  1.61 s through | straight max 6.11 entry 5.22 | min clr  10.7 cm at t   65.67 wheel 4.31 cmd 4.82 steer +0.33 | bend min wheel 3.58 | frames <3cm 0, badly fitted 4
+   in t   76.38  1.70 s through | straight max 6.31 entry 5.23 | min clr   0.0 cm at t   77.18 wheel 3.88 cmd 4.20 steer +0.37 | bend min wheel 3.49 | frames <3cm 6, badly fitted 5
+   in t   88.00  1.60 s through | straight max 6.42 entry 5.92 | min clr   5.9 cm at t   88.90 wheel 4.23 cmd 4.25 steer +0.20 | bend min wheel 3.92 | frames <3cm 0, badly fitted 9
+   in t  118.89  1.60 s through | straight max 6.05 entry 5.20 | min clr  15.1 cm at t  119.84 wheel 4.31 cmd 4.73 steer +0.28 | bend min wheel 3.65 | frames <3cm 0, badly fitted 3
+   in t  130.55  1.66 s through | straight max 6.39 entry 5.83 | min clr   0.0 cm at t  131.35 wheel 4.28 cmd 4.65 steer +0.47 | bend min wheel 3.56 | frames <3cm 8, badly fitted 5
+   in t  152.63  1.71 s through | straight max 5.65 entry 5.59 | min clr   5.2 cm at t  153.63 wheel 4.49 cmd 4.22 steer +0.29 | bend min wheel 3.17 | frames <3cm 0, badly fitted 10
+   in t  164.50  1.60 s through | straight max 6.35 entry 5.63 | min clr  15.4 cm at t  165.45 wheel 4.34 cmd 5.03 steer +0.40 | bend min wheel 3.80 | frames <3cm 0, badly fitted 0
+   in t  176.26  1.56 s through | straight max 6.20 entry 5.54 | min clr   8.9 cm at t  177.22 wheel 4.41 cmd 4.88 steer +0.40 | bend min wheel 3.52 | frames <3cm 0, badly fitted 5
+   in t  188.18  1.55 s through | straight max 6.01 entry 5.47 | min clr  14.2 cm at t  189.18 wheel 4.47 cmd 5.03 steer +0.27 | bend min wheel 3.62 | frames <3cm 0, badly fitted 7
+   in t  199.80  1.65 s through | straight max 6.48 entry 5.85 | min clr   0.0 cm at t  200.70 wheel 4.25 cmd 4.99 steer +0.48 | bend min wheel 3.84 | frames <3cm 7, badly fitted 5
+   correlation of smallest clearance with straight-end max wheel -0.22, with wheel at the tightest point 0.37
+R17f_1732: passes 8 | smallest clearance per pass cm: 19.7 16.4 8.2 8.3 24.6 24.7 0.0 16.1
+   below 3 cm: 1, below 8 cm: 1, median 16.3 cm | straight-end wheel max p50 6.21 (4.31-6.26) | wheel at the tightest point p50 4.40 | lowest wheel in the bend p50 4.00
+   in t    8.90  1.56 s through | straight max 4.31 entry 4.31 | min clr  19.7 cm at t    9.90 wheel 4.42 cmd 5.14 steer +0.32 | bend min wheel 3.52 | frames <3cm 0, badly fitted 0
+   in t   20.62  1.55 s through | straight max 6.24 entry 5.05 | min clr  16.4 cm at t   21.62 wheel 4.28 cmd 4.86 steer +0.18 | bend min wheel 4.00 | frames <3cm 0, badly fitted 5
+   in t   32.24  1.70 s through | straight max 6.09 entry 4.89 | min clr   8.2 cm at t   33.24 wheel 4.30 cmd 4.83 steer +0.32 | bend min wheel 3.55 | frames <3cm 0, badly fitted 2
+   in t   44.15  1.55 s through | straight max 6.19 entry 5.02 | min clr   8.3 cm at t   45.10 wheel 4.32 cmd 4.79 steer +0.39 | bend min wheel 3.63 | frames <3cm 0, badly fitted 5
+   in t   55.97  0.75 s through | straight max 6.17 entry 4.99 | min clr  24.6 cm at t   56.72 wheel 4.63 cmd 5.02 steer +0.38 | bend min wheel 4.58 | frames <3cm 0, badly fitted 7
+   in t   67.63  1.50 s through | straight max 6.26 entry 4.90 | min clr  24.7 cm at t   68.68 wheel 4.38 cmd 5.23 steer +0.32 | bend min wheel 4.12 | frames <3cm 0, badly fitted 7
+   in t   79.20  1.65 s through | straight max 6.25 entry 5.65 | min clr   0.0 cm at t   80.00 wheel 5.09 cmd 5.28 steer +0.48 | bend min wheel 4.01 | frames <3cm 10, badly fitted 3
+   in t   90.89  1.45 s through | straight max 6.23 entry 4.83 | min clr  16.1 cm at t   91.84 wheel 4.74 cmd 5.09 steer +0.39 | bend min wheel 4.27 | frames <3cm 0, badly fitted 1
+   correlation of smallest clearance with straight-end max wheel -0.22, with wheel at the tightest point -0.38
+R19s_1956: passes 5 | smallest clearance per pass cm: 10.4 6.8 4.8 1.4 12.4
+   below 3 cm: 1, below 8 cm: 3, median 6.8 cm | straight-end wheel max p50 6.65 (5.66-6.70) | wheel at the tightest point p50 4.45 | lowest wheel in the bend p50 3.38
+   in t    8.16  1.65 s through | straight max 5.66 entry 5.41 | min clr  10.4 cm at t    9.16 wheel 4.45 cmd 4.51 steer +0.15 | bend min wheel 3.30 | frames <3cm 0, badly fitted 0
+   in t   20.03  1.65 s through | straight max 6.52 entry 5.59 | min clr   6.8 cm at t   20.98 wheel 4.30 cmd 4.60 steer +0.18 | bend min wheel 3.38 | frames <3cm 0, badly fitted 14
+   in t   31.74  1.70 s through | straight max 6.70 entry 5.57 | min clr   4.8 cm at t   32.70 wheel 4.38 cmd 4.39 steer +0.14 | bend min wheel 3.35 | frames <3cm 0, badly fitted 19
+   in t   43.61  1.65 s through | straight max 6.66 entry 5.87 | min clr   1.4 cm at t   44.56 wheel 4.58 cmd 4.84 steer +0.33 | bend min wheel 3.42 | frames <3cm 3, badly fitted 13
+   in t   55.25  1.60 s through | straight max 6.65 entry 6.16 | min clr  12.4 cm at t   56.25 wheel 4.50 cmd 4.49 steer +0.09 | bend min wheel 3.59 | frames <3cm 0, badly fitted 13
+   correlation of smallest clearance with straight-end max wheel -0.43, with wheel at the tightest point -0.13

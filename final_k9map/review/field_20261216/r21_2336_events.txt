@@ -1,0 +1,4 @@
+R21_csoff_limit8_a4_d7_cpu_20261216_233636: 69.0 s, scans 2756 (39.9 Hz), odom 39 Hz
+  segment 1:   12.98 -   63.16 s (50.2 s), ended by: Scan rejected: LaserScan contains a return below range_min; 
+    63.16  Scan rejected: LaserScan contains a return below range_min; drive disarmed, press l again after resolving the error
+LAST 12.98 63.16

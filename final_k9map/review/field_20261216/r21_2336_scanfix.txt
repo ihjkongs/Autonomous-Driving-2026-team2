@@ -1,0 +1,3 @@
+R21_csoff_limit8_a4_d7_cpu_20261216_233636: scans 2756 (69 s) | with rays below range_min: 26 (rays per scan 1-3) -> within the repair limit 60: 26, over it: 0
+   node log: "Scan repaired" lines 0, node count of repaired scans 0 | scan rejected lines 1 | enabled by l 1, stopped 0
+   rejected  t   63.16  Scan rejected: LaserScan contains a return below range_min; drive disarmed, press l again after resolving the 
