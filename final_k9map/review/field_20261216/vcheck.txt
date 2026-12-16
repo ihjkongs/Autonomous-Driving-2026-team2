@@ -1,0 +1,5 @@
+survey1215  ground/wheel in corners by wheel v: 1.04(2649)   -     -     -  
+k9q1214     ground/wheel in corners by wheel v: 1.00(68) 1.08(2126) 1.13(1257) 1.13(195)
+k838_1215   ground/wheel in corners by wheel v: 1.07(78) 1.10(1516) 1.15(665) 1.13(80)
+c3          ground/wheel in corners by wheel v:   -   1.09(854) 1.09(830)   -  
+c5          ground/wheel in corners by wheel v:   -   1.15(80) 1.11(71) 1.04(166)

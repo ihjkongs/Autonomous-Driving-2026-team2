@@ -1,0 +1,13 @@
+contact  48.75 | first |u|>0.40 in prev 3s: 2.99s before (v 1.57) | this episode |u|>0.40 started 0.84s before, v then 2.40
+contact  63.97 | first |u|>0.40 in prev 3s: 2.12s before (v 2.43) | this episode |u|>0.40 started 0.96s before, v then 2.55
+contact  65.78 | first |u|>0.40 in prev 3s: 2.77s before (v 2.55) | this episode |u|>0.40 started nans before, v then nan
+contact  80.70 | first |u|>0.40 in prev 3s: 2.14s before (v 2.21) | this episode |u|>0.40 started nans before, v then nan
+contact  81.90 | first |u|>0.40 in prev 3s: 2.99s before (v 1.70) | this episode |u|>0.40 started 0.76s before, v then 2.43
+contact  98.20 | first |u|>0.40 in prev 3s: 2.99s before (v 1.70) | this episode |u|>0.40 started 0.77s before, v then 2.41
+contact 112.07 | first |u|>0.40 in prev 3s: 0.96s before (v 2.43) | this episode |u|>0.40 started nans before, v then nan
+contact 113.20 | first |u|>0.40 in prev 3s: 2.09s before (v 2.43) | this episode |u|>0.40 started 0.97s before, v then 2.60
+contact 114.98 | first |u|>0.40 in prev 3s: 2.75s before (v 2.60) | this episode |u|>0.40 started 1.14s before, v then 2.10
+contact 129.78 | first |u|>0.40 in prev 3s: 2.02s before (v 2.22) | this episode |u|>0.40 started 0.91s before, v then 2.60
+contact 131.18 | first |u|>0.40 in prev 3s: 2.99s before (v 1.64) | this episode |u|>0.40 started 0.84s before, v then 2.16
+contact 146.00 | first |u|>0.40 in prev 3s: 2.01s before (v 2.29) | this episode |u|>0.40 started 0.89s before, v then 2.63
+contact 147.93 | first |u|>0.40 in prev 3s: 2.82s before (v 2.63) | this episode |u|>0.40 started 1.19s before, v then 1.76

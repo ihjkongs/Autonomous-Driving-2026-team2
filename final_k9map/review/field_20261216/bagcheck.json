@@ -1,0 +1,90 @@
+[
+ {
+  "bag": "ㅍ",
+  "duration_s": 179.8,
+  "drive_hz": 49.8,
+  "run_s": 116.2,
+  "cmd_speed_max": 3.0,
+  "cmd_speed_p95": 3.0,
+  "wheel_speed_max": 2.97,
+  "closestop_wrapper": null,
+  "closestop_status": [],
+  "closestop_engaged": 0,
+  "closestop_logs": [],
+  "wobble": {
+   "n_pass": 1,
+   "dur_s": 3.45,
+   "hp_rms": 0.02327,
+   "sign_rate": 6.087,
+   "passes": [
+    {
+     "t0": 98.8,
+     "dur_s": 3.45,
+     "hp_rms": 0.02327,
+     "v_mean": 3.0
+    }
+   ]
+  },
+  "laps": {
+   "ref_t": 45.9,
+   "separation": 9.14,
+   "match_max": 0.0249,
+   "next_nonmatch": 0.228,
+   "pass_t": [
+    45.9,
+    62.42,
+    79.07,
+    95.5,
+    111.67,
+    128.28,
+    144.53
+   ],
+   "lap_s": [
+    16.52,
+    16.65,
+    16.43,
+    16.17,
+    16.61,
+    16.25
+   ],
+   "flags": []
+  },
+  "rosout_notes": []
+ },
+ {
+  "bag": "drive_final_B_cson_limit5_a4_d7_cpu_20261216_101442",
+  "duration_s": 87.7,
+  "drive_hz": 63.0,
+  "run_s": 16.0,
+  "cmd_speed_max": 5.0,
+  "cmd_speed_p95": 5.0,
+  "wheel_speed_max": 4.78,
+  "closestop_wrapper": "Close-range stop enabled (final_k9map L-D): {\"bumper\": 0.22, \"fov_deg\": 60.0, \"frames\": 3, \"gap\": 0.5, \"half_w\": 0.15, \"kappa_gain\": 1.0, \"min_beams\": 8, \"release\": 8, \"steer_avg\": 4, \"vmax\": 2.0, \"wh",
+  "closestop_status": [
+   [
+    26.46,
+    "blocked_close"
+   ],
+   [
+    27.03,
+    "idle"
+   ]
+  ],
+  "closestop_engaged": 1,
+  "closestop_logs": [
+   {
+    "t": 26.46,
+    "log": "Close-range stop engaged: v_prev=1.92 m/s steer=-0.473 rad beams=241"
+   }
+  ],
+  "wobble": {
+   "n_pass": 0
+  },
+  "laps": {
+   "error": "no recurring scene found (fewer than 2 laps?)"
+  },
+  "rosout_notes": [
+   "0.0 agent_node: Model loaded on cpu; dry_run=False; waiting for /scan. Predictions: /agent/prediction; speed_limit=5.00 m/s, acceleration=4.00, deceleration"
+  ]
+ }
+]

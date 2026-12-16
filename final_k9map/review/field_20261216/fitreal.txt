@@ -1,0 +1,19 @@
+survey1215+k9q1214+k838_1215+c3          wheel k 1.18 b -0.009 Ku 0.150  n 12750  |res| med 0.030
+survey1215+k9q1214+k838_1215+c3          icp   k 1.18 b -0.011 Ku 0.151  n 12422  |res| med 0.025
+k9q1214+k838_1215                        wheel k 0.99 b -0.002 Ku 0.091  n 7239  |res| med 0.023
+k9q1214+k838_1215                        icp   k 0.99 b +0.002 Ku 0.097  n 7023  |res| med 0.020
+c3+c5                                    wheel k 1.06 b +0.020 Ku 0.119  n 2239  |res| med 0.019
+c3+c5                                    icp   k 1.03 b +0.019 Ku 0.111  n 2225  |res| med 0.017
+survey1215+c3                            wheel k 1.25 b -0.016 Ku 0.160  n 5511  |res| med 0.030
+survey1215+c3                            icp   k 1.22 b -0.020 Ku 0.145  n 5399  |res| med 0.022
+
+min radius at u=+/-0.48 (left / right), ground speed v:
+  v 1.0  real L 0.61 R 0.58 m   PF plant 0.53 m
+  v 1.5  real L 0.71 R 0.68 m   PF plant 0.58 m
+  v 1.8  real L 0.79 R 0.75 m   PF plant 0.62 m
+  v 2.0  real L 0.85 R 0.81 m   PF plant 0.66 m
+  v 2.2  real L 0.92 R 0.87 m   PF plant 0.69 m
+  v 2.5  real L 1.03 R 0.98 m   PF plant 0.76 m
+  v 3.0  real L 1.25 R 1.19 m   PF plant 0.87 m
+  v 3.5  real L 1.51 R 1.44 m   PF plant 1.02 m
+  v 4.0  real L 1.81 R 1.72 m   PF plant 1.18 m
