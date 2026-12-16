@@ -1697,3 +1697,11 @@
   - 검증(노트북, 주행 없음): `bash -n`, 가짜 도구로 흐름과 선택 규칙 확인.
 - W025는 연구실이 03:35에 띄웠으므로 손대지 않았다(그 전 03:28에 해석 문장만 고친 것이 마지막).
 - 미변경: 배포 코드, 등록부(기본 모델 B), Jetson.
+
+## 2026-12-17 03:52 KST — 정기 확인(새 보고 없음), W024 모델의 실차 노드 호환 확인
+
+- pull: 새 연구실 commit 없음(마지막 e9d8258, 03:38). W024L은 `DAGGER dA`(교사 `Ta01`) 진행 중, W025는 대기. W026·W027은 연구실이 아직 띄우지 않았다(진행 파일 없음). 새 녹화 없음.
+- 확인(노트북, 모델을 CPU로 불러 본 것뿐, 주행 없음): `lab/reports/W024_files/models/w024_out_sac_K0019m.ts`(SHA256 d5fa9bce…2a84a8)의 메타데이터는 max_speed 10.0, min_speed 1.0, max_steer 0.48, obs_dim 4320이고 출력은 (조향, 속도 m/s)다. R21·K9ref와 같은 형식이다.
+- 노드(`src/…/agent_node.py`, 읽기만): `policy_runtime.predict`의 속도를 `min(speed, speed_limit)`으로 자른다. `preflight_final.py`는 모델 자신의 메타데이터와 등록값이 같은지, 출력이 그 범위 안인지 본다. 최대 속도 10인 모델을 막는 검사는 없다.
+- 그래서 W024 계열 모델은 `freeze_final.py --add … --status … --cap-max …=8` 등록만으로 상한 8 이하에서 돌릴 수 있다. 등록은 하지 않았다(사용자 승인 필요).
+- 변경: `review/MORNING_BRIEF.md`. 미변경: 지시서, 배포 코드, 등록부, Jetson.
