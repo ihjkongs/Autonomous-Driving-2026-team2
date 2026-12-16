@@ -1,0 +1,3 @@
+== /home/jiwon/projects/drive_final_R19s_cson_limit8_a4_d7_cpu_20261216_195846/drive_final_R19s_cson_limit8_a4_d7_cpu_20261216_195846_0.db3  202.1 s, cmd max 7.19, wheel max 6.53 m/s (wheel = ERPM/3350, not ground)
+contact events (body box, < 3 cm): 1   moving clearance p1 18.5 cm, min 0.0 cm (sim minclr), frames < 3 cm 1
+  t  182.16 dur 0.00 clr  0.0 cm side R x +0.06 | wheel 4.09 m/s steer(1s) [-0.08, 0.14] | |steer|>0.40 for None s

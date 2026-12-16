@@ -1,0 +1,21 @@
+first seen 76.7 s; from then on seen in 63% of 2404 frames
+distance (our body to the nearest seen point): p5 1.11 p25 1.47 p50 1.86 p75 2.82 p95 4.36 min 0.60 m
+time headway distance/own wheel speed: p5 0.45 p50 0.77 s
+lead speed along the track p10/p50/p90 1.69/2.72/4.04 | our wheel over the same frames 1.56/2.67/4.12
+band          frames  own wheel p10/p50/p90    command p50   closing speed p50
+0.0-0.8 m       23   1.41/1.67/2.77            1.66          -0.68
+0.8-1.2 m       74   1.26/1.60/3.23            1.39          +0.07
+1.2-1.6 m      421   1.47/2.00/2.61            1.90          -0.11
+1.6-2.2 m      434   1.56/2.39/3.69            2.38          -0.54
+2.2-3.0 m      226   2.79/3.81/4.87            3.82          +0.50
+3.0-4.0 m      210   3.15/3.70/4.19            3.81          +0.64
+4.0-6.0 m      127   2.94/3.87/4.23            4.15          +0.81
+moments closer than 1.2 m: 10
+  t 93.29-93.45 | min 0.84 m at t 93.45, bearing +46 deg, s 4.3 | own wheel 3.02 command 2.77 lead 1.01 | our clearance to anything 67 cm
+  t 113.28-113.38 | min 1.17 m at t 113.33, bearing +18 deg, s 26.4 | own wheel 3.66 command 2.71 lead 3.10 | our clearance to anything 43 cm
+  t 115.83-116.63 | min 1.05 m at t 116.33, bearing +44 deg, s 33.4 | own wheel 1.31 command 1.39 lead 1.76 | our clearance to anything 34 cm
+  t 123.29-123.44 | min 1.05 m at t 123.39, bearing +23 deg, s 3.8 | own wheel 2.33 command 1.90 lead 0.91 | our clearance to anything 58 cm
+  t 128.25-128.80 | min 0.75 m at t 128.50, bearing +16 deg, s 26.4 | own wheel 3.14 command 2.11 lead 3.31 | our clearance to anything 52 cm
+  t 153.29-153.44 | min 1.07 m at t 153.44, bearing +36 deg, s 4.3 | own wheel 2.20 command 2.10 lead 0.71 | our clearance to anything 69 cm
+  t 168.11-168.41 | min 0.95 m at t 168.41, bearing +57 deg, s 4.5 | own wheel 2.68 command 3.54 lead 0.81 | our clearance to anything 61 cm
+  t 190.80-192.95 | min 0.60 m at t 192.05, bearing +12 deg, s 34.7 | own wheel 1.68 command 1.66 lead 2.67 | our clearance to anything 22 cm

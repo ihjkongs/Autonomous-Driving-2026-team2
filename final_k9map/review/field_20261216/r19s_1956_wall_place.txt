@@ -1,0 +1,12 @@
+d1732: frames used 111, returns on side R of s 0-12: 25896
+r19s_1956: frames used 76, returns on side R of s 0-12: 19584
+wall on side R, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 12:
+  d1732       -0.78  -0.82  -0.86  -0.78  -0.86  -0.91  -0.92  -0.86  -0.92  -0.90  -0.86    nan
+  r19s_1956   -0.79  -0.83  -0.88  -0.84  -0.93  -1.00  -0.94  -0.90  -0.95  -0.97  -0.95    nan
+  r19s_1956 minus d1732 (negative = further out):  -0.01  -0.00  -0.02  -0.06  -0.07  -0.09  -0.02  -0.04  -0.03  -0.07  -0.09   +nan
+d1732: frames used 111, returns on side L of s 0-12: 22632
+r19s_1956: frames used 76, returns on side L of s 0-12: 16983
+wall on side L, median lateral offset from the centre line (m, negative = right) per 1 m of s from 0 to 12:
+  d1732        0.94   0.90   0.91   0.92   0.86   1.05   0.92   0.97   0.94   0.90    nan    nan
+  r19s_1956    0.99   0.92   0.92   1.04   1.03   1.03   0.93   0.97   0.95   0.80    nan    nan
+  r19s_1956 minus d1732 (negative = further out):  +0.05  +0.02  +0.01  +0.13  +0.17  -0.02  +0.01  -0.01  +0.01  -0.10   +nan   +nan
