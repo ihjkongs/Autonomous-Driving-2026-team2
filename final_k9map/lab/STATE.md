@@ -1,15 +1,15 @@
 # 연구실 현재 상태
 
-갱신: 2026-12-16 22:37 KST, 연구실 WSL Claude
+갱신: 2026-12-17 00:35 KST, 연구실 WSL Claude
 
 | 항목 | 값 |
 |---|---|
 | 호스트 | DESKTOP-G6LDQDH, WSL2 6.18.58.1-microsoft-standard-WSL2, i5-10400(6코어/12스레드), RAM 31GiB |
 | GPU | RTX 2070 8GB, compute 프로세스 0개, torch 2.1.0+cu118 CUDA True |
 | Python | `~/venv/final/bin/python` 3.10.22, W000 import 전부 성공 |
-| 실행 중 작업 | 없음(W022 22:35 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
-| 저장공간 | C:(VHDX 볼륨) 여유 90G(df, 22:37). `final_k9map_runs` 18.4GB, `final_k9map_inputs` 191MB(15GB 한도는 21:06 해제) |
-| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`), `W022`(커밋 `41729d8`), 모두 MANIFEST_OK, 합계 18.4GB |
+| 실행 중 작업 | 없음(W023b 00:34 끝, 보고 완료). 10분 간격으로 새 지시서 확인 중 |
+| 저장공간 | C:(VHDX 볼륨) 여유 87G(df, 00:35). `final_k9map_runs` 19.0GB, `final_k9map_inputs` 191MB(15GB 한도는 12/16 21:06 해제) |
+| 실행 폴더 | `~/projects/final_k9map_runs/W001`(커밋 `f56687e`), `W004`·`W005a`(커밋 `6758de7`), `W004b`·`W005a2`(커밋 `c91e043`), `W005b`(커밋 `db6a0d4`, 스테이징만), `W005c`(커밋 `c91e043`), `W005b2`(커밋 `db6a0d4`), `W007`·`W008`·`W009`(커밋 `48beeaf`), `W010`(커밋 `3339450`, 4단계까지), `W011`·`W012`·`W011c`(커밋 `3339450`), `W011d`·`W011e`·`W013`(커밋 `3339450`), `W014`(커밋 `2e313b9`), `W014b`(커밋 `a9231af`), `W015`(커밋 `2162a5d`), `W015b`(커밋 `0be05e0`), `W016`·`W016b`(커밋 `ffbe4fd`), `W017`(커밋 `6091d85`), `W018`(커밋 `6091d85`), `W019`(커밋 `ad85a21`), `W020`(커밋 `e8fe259`), `W022`(커밋 `41729d8`), `W023b`(커밋 `d09a5d0`), 모두 MANIFEST_OK, 합계 19.0GB |
 | push | 2026-12-16 00:14부터 작동. clone 로컬 설정 `credential.helper`를 Windows Git Credential Manager로 두고 `GCM_INTERACTIVE=never`로 push |
 | 입력 | `~/projects/final_k9map_inputs/k9_knowhow_pkg_261210.tar.gz` SHA256 `a5d2c093…16c5` OK |
 | 조정용 clone | `~/projects/Autonomous-Driving-final-k9map` (branch `research/final-k9map-20261215`) |
@@ -51,6 +51,7 @@
 | W019c | 완료 19:08(복사만). W019 후보 3개(R19f `S_r3`, R19s `S_r3`·`S_r4`) | `reports/W019c.md`, `reports/W019c_files/models/` |
 | W020 | 완료 21:28(보고 21:30, dev 시드, 판정 시드 안 씀). 지름길 지도(벽 3종)에서 R19s 이어 학습 → **`PICK_s none`, `PICK_f none`(내보낸 모델 없음)**. 후보 `S_r7`·`S_r8`은 C1–C4 × 벽 3종 모두 완주했지만 통로 출구 s 9.2 여유가 0.8–2.4cm(저녁 벽 5.8–6.7cm)로 기준 5cm 미달. 빠른 교사 T3–T5는 충돌이 많아 가지 f 시작 안 함. 사용자 요청으로 `S_r8`을 실차 시험용으로 복사(21:37, 규칙 미통과, 등록 전) | `reports/W020.md`, `reports/W020_files/`(`models/final_sc_R20s_S_r8_field_test.ts` `2f862b14…`) |
 | W022 | 완료 22:35(보고 22:37, dev 시드, 판정 시드 안 씀, 오류 0). 통로 여유를 늘린 지름길 재학습(교사 `C20` 11.85초) → 단독 통과 `V8` 11.79초 5.1cm, `V5` 11.82초 5.7cm. 2대에서 외곽 차와 합류 지점 s 10.1–10.7 접촉(`V8` 7/36, `V5` 5/36) → **`PICK none`**. 같은 길의 앞차와 `sg3a`는 접촉 0. `V8`만 `_not_picked`로 복사. 등록 전 | `reports/W022.md`, `reports/W022_files/`(`models/final_sc_R22s_V8_not_picked.ts` `b3d7bcff…`) |
+| W023b | 완료 12/17 00:34(보고 00:35, 시드 301991–92, 판정 시드 안 씀, 학습 없음, 396회 오류 0). R19s 가속·감속 제한과 ERPM 게인. 게인 3350은 17조합 모두 12/12 완주 11.71–12.18초, `SAFE` 최고 **8/8/6 11.71초**(8/4/7 11.96초). 게인 3560은 8/4/7 11.28초 12/12이나 여유 기준 미달, 3800은 2/36, 4000·4400은 0/72 완주. W023은 폐기(실행 안 함) | `reports/W023b.md`, `reports/W023b_files/` |
 
 ## W001 핵심 숫자
 
