@@ -1,0 +1,5 @@
+SOLO S_r7@L6.0 fail | all plants 24/24 clr 1.4 stops 0
+SOLO S_r7@L8.0 fail | all plants 24/24 clr 0.8 stops 0
+SOLO S_r8@L6.0 fail | all plants 24/24 clr 1.4 stops 0
+SOLO S_r8@L8.0 fail | all plants 24/24 clr 1.2 stops 0
+TWO 

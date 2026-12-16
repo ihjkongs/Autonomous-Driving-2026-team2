@@ -2,3 +2,8 @@
 2026-12-16 21:09:51 TEACHER done 144 runs 85.0 s errors 0 -> s TCHOICE T1 RELAXED f TCHOICE none | T0@L8.0 fail | C3/C4 12/12 clr 1.6 stops 0;T1@L8.0 fail | C3/C4 12/12 clr 2.9 stops 0;T2@L8.0 fail | C3/C4 12/12 clr 0.7 stops 0;T3@L8.0 fail | C3/C4 4/12 clr 0.0 stops 0;T4@L8.0 fail | C3/C4 8/12 clr 0.0 stops 0;T5@L8.0 fail | C3/C4 2/12 clr 0.0 stops 0;
 2026-12-16 21:10:34 TEACHER2 PF|T1|none 2/2 c0 w0;PF|T1|pp2 2/2 c0 w0;PF|T1|pp3 2/2 c0 w0;PF|T1|pp45 2/2 c0 w0;PF|T1|oL28 2/2 c0 w0;PF|T1|oR28 2/2 c0 w0;PF|T1|m28 2/2 c0 w0;PF|T1|m35 2/2 c0 w0;PF|T1|m45 2/2 c0 w0;PF|T1|m50 2/2 c0 w0;PF|T1|sg3a 2/2 c0 w0;TM|T1|none 0/2 c0 w2;TM|T1|pp2 0/2 c0 w2;TM|T1|pp3 0/2 c0 w2;TM|T1|pp45 0/2 c0 w2;TM|T1|oL28 0/2 c0 w2;TM|T1|oR28 0/2 c0 w2;TM|T1|m28 0/2 c0 w2;TM|T1|m35 0/2 c0 w2;TM|T1|m45 0/2 c0 w2;TM|T1|m50 0/2 c0 w2;TM|T1|sg3a 1/2 c0 w1;
 2026-12-16 21:10:34 DAGGER s start teacher T1 rounds 8 from dTs/S_r4.pt
+2026-12-16 21:26:18 DAGGER s end rc 0
+2026-12-16 21:28:45 EVAL s done 96 runs 144.0 s errors 0 | SOLO S_r7@L8.0 fail | all plants 24/24 clr 0.8 stops 0;SOLO S_r8@L8.0 fail | all plants 24/24 clr 1.2 stops 0;
+2026-12-16 21:28:45 PICK s none (no candidate passes the solo rule)
+2026-12-16 21:28:45 PICK f none (no teacher or no branch s student)
+2026-12-16 21:28:45 W020_END PICK_s  PICK_f 

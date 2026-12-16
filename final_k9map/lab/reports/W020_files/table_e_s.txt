@@ -1,0 +1,48 @@
+S_r7@L6.0      C1 d done 2/2 lap 11.25 clr   3.8 cm stops 0 at [9.2] ends [] | mouth 2.79m/s 0.67s chan 2.16m/s 0.62s exit 1.81m/s 0.89s hp 1.81m/s 2.88s
+S_r7@L6.0      C1 e done 2/2 lap 11.22 clr   4.2 cm stops 0 at [34.9] ends [] | mouth 2.78m/s 0.68s chan 2.14m/s 0.63s exit 1.81m/s 0.85s hp 1.83m/s 2.88s
+S_r7@L6.0      C1 n done 2/2 lap 11.32 clr   3.2 cm stops 0 at [9.2] ends [] | mouth 2.74m/s 0.69s chan 2.10m/s 0.65s exit 1.76m/s 0.89s hp 1.79m/s 2.88s
+S_r7@L6.0      C2 d done 2/2 lap 11.02 clr   3.1 cm stops 0 at [9.2] ends [] | mouth 2.85m/s 0.65s chan 2.20m/s 0.61s exit 1.83m/s 0.88s hp 1.85m/s 2.83s
+S_r7@L6.0      C2 e done 2/2 lap 11.00 clr   4.1 cm stops 0 at [34.9] ends [] | mouth 2.84m/s 0.65s chan 2.19m/s 0.60s exit 1.83m/s 0.85s hp 1.84m/s 2.83s
+S_r7@L6.0      C2 n done 2/2 lap 11.10 clr   3.2 cm stops 0 at [9.2] ends [] | mouth 2.81m/s 0.68s chan 2.15m/s 0.61s exit 1.78m/s 0.89s hp 1.81m/s 2.84s
+S_r7@L6.0      C3 d done 2/2 lap 11.23 clr   1.7 cm stops 0 at [9.2] ends [] | mouth 2.76m/s 0.67s chan 2.16m/s 0.63s exit 1.83m/s 0.85s hp 1.83m/s 2.86s
+S_r7@L6.0      C3 e done 2/2 lap 11.22 clr   6.1 cm stops 0 at [8.6] ends [] | mouth 2.75m/s 0.68s chan 2.15m/s 0.63s exit 1.83m/s 0.84s hp 1.83m/s 2.85s
+S_r7@L6.0      C3 n done 2/2 lap 11.35 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.71m/s 0.69s chan 2.15m/s 0.63s exit 1.79m/s 0.88s hp 1.80m/s 2.88s
+S_r7@L6.0      C4 d done 2/2 lap 10.95 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.88m/s 0.65s chan 2.22m/s 0.61s exit 1.85m/s 0.85s hp 1.86m/s 2.80s
+S_r7@L6.0      C4 e done 2/2 lap 10.96 clr   5.8 cm stops 0 at [8.5, 8.6] ends [] | mouth 2.85m/s 0.65s chan 2.19m/s 0.61s exit 1.83m/s 0.84s hp 1.85m/s 2.79s
+S_r7@L6.0      C4 n done 2/2 lap 11.02 clr   1.4 cm stops 0 at [9.2] ends [] | mouth 2.80m/s 0.66s chan 2.19m/s 0.61s exit 1.81m/s 0.85s hp 1.83m/s 2.80s
+S_r7@L8.0      C1 d done 2/2 lap 11.15 clr   3.6 cm stops 0 at [9.2] ends [] | mouth 2.79m/s 0.67s chan 2.15m/s 0.63s exit 1.81m/s 0.89s hp 1.83m/s 2.87s
+S_r7@L8.0      C1 e done 2/2 lap 11.13 clr   4.3 cm stops 0 at [34.9] ends [] | mouth 2.78m/s 0.68s chan 2.16m/s 0.63s exit 1.81m/s 0.86s hp 1.83m/s 2.88s
+S_r7@L8.0      C1 n done 2/2 lap 11.20 clr   2.9 cm stops 0 at [9.2] ends [] | mouth 2.75m/s 0.68s chan 2.09m/s 0.65s exit 1.76m/s 0.89s hp 1.79m/s 2.88s
+S_r7@L8.0      C2 d done 2/2 lap 10.91 clr   2.5 cm stops 0 at [3.3] ends [] | mouth 2.84m/s 0.66s chan 2.20m/s 0.61s exit 1.83m/s 0.88s hp 1.85m/s 2.83s
+S_r7@L8.0      C2 e done 2/2 lap 10.86 clr   4.3 cm stops 0 at [34.9] ends [] | mouth 2.85m/s 0.65s chan 2.20m/s 0.60s exit 1.84m/s 0.85s hp 1.84m/s 2.83s
+S_r7@L8.0      C2 n done 2/2 lap 10.96 clr   2.0 cm stops 0 at [3.3] ends [] | mouth 2.80m/s 0.66s chan 2.17m/s 0.62s exit 1.79m/s 0.88s hp 1.81m/s 2.84s
+S_r7@L8.0      C3 d done 2/2 lap 11.00 clr   2.4 cm stops 0 at [9.2] ends [] | mouth 2.73m/s 0.67s chan 2.20m/s 0.61s exit 1.85m/s 0.86s hp 1.87m/s 2.83s
+S_r7@L8.0      C3 e done 2/2 lap 11.02 clr   6.1 cm stops 0 at [8.6] ends [] | mouth 2.76m/s 0.68s chan 2.12m/s 0.65s exit 1.82m/s 0.84s hp 1.83m/s 2.83s
+S_r7@L8.0      C3 n done 2/2 lap 11.16 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.68m/s 0.69s chan 2.12m/s 0.64s exit 1.78m/s 0.87s hp 1.83m/s 2.87s
+S_r7@L8.0      C4 d done 2/2 lap 10.70 clr   1.7 cm stops 0 at [9.2] ends [] | mouth 2.87m/s 0.65s chan 2.23m/s 0.61s exit 1.85m/s 0.85s hp 1.88m/s 2.77s
+S_r7@L8.0      C4 e done 2/2 lap 10.72 clr   5.8 cm stops 0 at [8.6] ends [] | mouth 2.86m/s 0.65s chan 2.17m/s 0.61s exit 1.83m/s 0.84s hp 1.85m/s 2.77s
+S_r7@L8.0      C4 n done 2/2 lap 10.81 clr   0.8 cm stops 0 at [9.2] ends [] | mouth 2.81m/s 0.65s chan 2.19m/s 0.61s exit 1.81m/s 0.85s hp 1.84m/s 2.79s
+S_r8@L6.0      C1 d done 2/2 lap 11.30 clr   4.1 cm stops 0 at [9.2] ends [] | mouth 2.80m/s 0.68s chan 2.17m/s 0.62s exit 1.82m/s 0.90s hp 1.81m/s 2.91s
+S_r8@L6.0      C1 e done 2/2 lap 11.25 clr   5.2 cm stops 0 at [34.3] ends [] | mouth 2.82m/s 0.67s chan 2.21m/s 0.62s exit 1.83m/s 0.86s hp 1.81m/s 2.91s
+S_r8@L6.0      C1 n done 2/2 lap 11.37 clr   3.5 cm stops 0 at [9.2] ends [] | mouth 2.75m/s 0.70s chan 2.12m/s 0.65s exit 1.76m/s 0.89s hp 1.79m/s 2.90s
+S_r8@L6.0      C2 d done 2/2 lap 11.05 clr   3.3 cm stops 0 at [9.2] ends [] | mouth 2.86m/s 0.66s chan 2.21m/s 0.61s exit 1.84m/s 0.86s hp 1.83m/s 2.87s
+S_r8@L6.0      C2 e done 2/2 lap 11.02 clr   4.9 cm stops 0 at [34.3] ends [] | mouth 2.87m/s 0.65s chan 2.26m/s 0.60s exit 1.86m/s 0.85s hp 1.82m/s 2.87s
+S_r8@L6.0      C2 n done 2/2 lap 11.12 clr   3.6 cm stops 0 at [9.2] ends [] | mouth 2.81m/s 0.68s chan 2.17m/s 0.62s exit 1.78m/s 0.88s hp 1.81m/s 2.85s
+S_r8@L6.0      C3 d done 2/2 lap 11.27 clr   1.4 cm stops 0 at [9.2] ends [] | mouth 2.77m/s 0.67s chan 2.20m/s 0.62s exit 1.83m/s 0.85s hp 1.83m/s 2.88s
+S_r8@L6.0      C3 e done 2/2 lap 11.22 clr   6.3 cm stops 0 at [8.5, 8.6] ends [] | mouth 2.83m/s 0.67s chan 2.20m/s 0.62s exit 1.83m/s 0.83s hp 1.80m/s 2.88s
+S_r8@L6.0      C3 n done 2/2 lap 11.40 clr   2.1 cm stops 0 at [9.2] ends [] | mouth 2.70m/s 0.70s chan 2.17m/s 0.63s exit 1.79m/s 0.87s hp 1.79m/s 2.89s
+S_r8@L6.0      C4 d done 2/2 lap 10.97 clr   1.7 cm stops 0 at [9.2] ends [] | mouth 2.89m/s 0.65s chan 2.25m/s 0.60s exit 1.85m/s 0.85s hp 1.83m/s 2.81s
+S_r8@L6.0      C4 e done 2/2 lap 10.95 clr   6.7 cm stops 0 at [8.5, 8.6] ends [] | mouth 2.85m/s 0.65s chan 2.25m/s 0.60s exit 1.85m/s 0.83s hp 1.81m/s 2.81s
+S_r8@L6.0      C4 n done 2/2 lap 11.06 clr   1.7 cm stops 0 at [9.2] ends [] | mouth 2.83m/s 0.66s chan 2.23m/s 0.60s exit 1.81m/s 0.85s hp 1.83m/s 2.83s
+S_r8@L8.0      C1 d done 2/2 lap 11.15 clr   3.7 cm stops 0 at [9.2] ends [] | mouth 2.81m/s 0.68s chan 2.17m/s 0.62s exit 1.82m/s 0.89s hp 1.83m/s 2.90s
+S_r8@L8.0      C1 e done 2/2 lap 11.07 clr   5.2 cm stops 0 at [34.3, 34.8] ends [] | mouth 2.82m/s 0.67s chan 2.21m/s 0.62s exit 1.83m/s 0.86s hp 1.81m/s 2.89s
+S_r8@L8.0      C1 n done 2/2 lap 11.17 clr   3.4 cm stops 0 at [9.2] ends [] | mouth 2.76m/s 0.68s chan 2.10m/s 0.65s exit 1.75m/s 0.89s hp 1.81m/s 2.89s
+S_r8@L8.0      C2 d done 2/2 lap 10.90 clr   3.2 cm stops 0 at [3.3, 9.2] ends [] | mouth 2.87m/s 0.66s chan 2.21m/s 0.61s exit 1.83m/s 0.88s hp 1.83m/s 2.87s
+S_r8@L8.0      C2 e done 2/2 lap 10.87 clr   4.2 cm stops 0 at [34.3] ends [] | mouth 2.88m/s 0.66s chan 2.24m/s 0.60s exit 1.86m/s 0.85s hp 1.83m/s 2.87s
+S_r8@L8.0      C2 n done 2/2 lap 10.93 clr   3.9 cm stops 0 at [9.2] ends [] | mouth 2.83m/s 0.67s chan 2.19m/s 0.61s exit 1.78m/s 0.88s hp 1.83m/s 2.85s
+S_r8@L8.0      C3 d done 2/2 lap 10.97 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.81m/s 0.67s chan 2.17m/s 0.63s exit 1.83m/s 0.85s hp 1.83m/s 2.84s
+S_r8@L8.0      C3 e done 2/2 lap 10.98 clr   6.0 cm stops 0 at [8.6] ends [] | mouth 2.85m/s 0.65s chan 2.20m/s 0.62s exit 1.84m/s 0.84s hp 1.80m/s 2.85s
+S_r8@L8.0      C3 n done 2/2 lap 11.12 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.75m/s 0.68s chan 2.16m/s 0.65s exit 1.79m/s 0.88s hp 1.82m/s 2.88s
+S_r8@L8.0      C4 d done 2/2 lap 10.67 clr   1.5 cm stops 0 at [9.2] ends [] | mouth 2.91m/s 0.63s chan 2.27m/s 0.60s exit 1.85m/s 0.85s hp 1.83m/s 2.79s
+S_r8@L8.0      C4 e done 2/2 lap 10.67 clr   6.0 cm stops 0 at [8.5, 8.6] ends [] | mouth 2.91m/s 0.63s chan 2.26m/s 0.60s exit 1.87m/s 0.83s hp 1.81m/s 2.80s
+S_r8@L8.0      C4 n done 2/2 lap 10.77 clr   1.2 cm stops 0 at [9.2] ends [] | mouth 2.86m/s 0.65s chan 2.22m/s 0.61s exit 1.81m/s 0.85s hp 1.83m/s 2.80s
