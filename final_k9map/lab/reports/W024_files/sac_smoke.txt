@@ -1,0 +1,5 @@
+VPROF 340 points s 0.0-50.8 of 50.9 v 1.63-7.00
+SAC_CFG base_vmax 8 cap 10 hours 0.035 workers 3 reward {"c_dst": 0.5, "c_dd": 2.0, "w_wall": 0.5, "wall": 0.1, "near": 0.045, "pen": 10.0}
+/home/jiwonmoon/projects/final_k9map_runs/W024/out/w024/sac/smoke.ts
+rc 0 episodes 86
+{"t": 120, "n_tr": 13804, "n_up": 8400, "ver": -1, "wver": -1.0, "eps": 71, "R": 37.584, "v": 4.953, "lap": 9.799, "crash": 0.761, "reasons": {"trunc": 17, "collision": 26, "near": 28}, "lc": 57.0531, "la": -0.8835, "q": 5.6877, "alpha": 0.0004, "ent": -2.531, "amu0": 0.172, "amu1": -0.004, "gpu_mb": 87, "bc_w": 0.0, "disc": 13, "l2": 0.02}

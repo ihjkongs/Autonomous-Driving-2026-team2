@@ -1,0 +1,5 @@
+T refR21    pass score 11.62 | amp lap 11.60 complete 3/3 clearance 15.0 cm (FCr 1/1 11.61 15.0cm FEr 1/1 11.57 15.6cm FNr 1/1 11.61 15.7cm) | car lap 11.64 complete 3/3 clearance 15.1 cm (FCr 1/1 11.61 15.1cm FEr 1/1 11.65 15.5cm FNr 1/1 11.66 16.0cm)
+T Tb11      fail score 99.00 | amp lap 99.00 complete 2/3 clearance  0.0 cm (FCr 0/1 - 0.0cm FEr 1/1 9.67 14.7cm FNr 1/1 9.75 6.3cm) | car lap 99.00 complete 2/3 clearance  5.7 cm (FCr 0/1 - 6.4cm FEr 1/1 9.91 16.4cm FNr 1/1 9.97 5.7cm)
+TBEST_amp none
+TBEST_car none
+TCHOICE none

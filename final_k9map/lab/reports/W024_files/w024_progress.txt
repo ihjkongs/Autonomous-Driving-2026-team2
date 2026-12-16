@@ -1,0 +1,4 @@
+2026-12-17 02:16:32 W024 start wk 4 rounds 8 episodes 80 sac hours 0.75 budget 12600 s gpu_frac 0.279
+2026-12-17 02:16:36 CHECK W024_CHECK map FinalIsland_20261216_out cap 10 ramp 12/9 act car | guards left 0 | FN {"k": 1.09, "b": -0.0097, "Ku": 0.096, "s": 0.9588, "steer_delay
+2026-12-17 02:17:10 SMOKE drive T refR21    pass score 11.62 | amp lap 11.60 complete 3/3 clearance 15.0 cm (FCr 1/1 11.61 15.0cm FEr 1/1 11.57 15.6cm FNr 1/1 11.61 15.7cm) | car lap 11.64 complete 3/3 clearance 15.1 cm (FCr 1/1 11.61 15.1cm FEr 1/1 11.65 15.5cm FNr 1/1 11.66 16.0cm);T Tb11      fail score 99.00 | amp lap 99.00 complete 2/3 clearance  0.0 cm (FCr 0/1 - 0.0cm FEr 1/1 9.67 14.7cm FNr 1/1 9.75 6.3cm) | car lap 99.00 complete 2/3 clear
+2026-12-17 02:20:08 SMOKE sac ok 1 (VPROF 340 points s 0.0-50.8 of 50.9 v 1.63-7.00 SAC_CFG base_vmax 8 cap 10 hours 0.035 workers 3 reward {"c_dst": 0.5, "c_dd": 2.0, "w_wall": 0.5, "wall": 0.1, "near": 0.045, "pen": 10.0} )
