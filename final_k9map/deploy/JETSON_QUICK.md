@@ -36,7 +36,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
 ```
 
-다시 5초 뒤 키보드(창3). L 출발, S 정지:
+다시 5초 뒤 키보드(창3). L 출발, S 정지. **S는 직선에서 누른다**(S는 속도 0, 조향 0이다. 12/17 02:21에 굽이 입구에서 눌러 차가 곧장 바깥 벽에 닿았다):
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
@@ -195,7 +195,7 @@ cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
 ```
 
-5. 다시 5초 뒤 키보드(창3). L 출발, S 정지:
+5. 다시 5초 뒤 키보드(창3). L 출발, S 정지. **S는 직선에서 누른다**(S는 속도 0, 조향 0이다. 12/17 02:21에 굽이 입구에서 눌러 차가 곧장 바깥 벽에 닿았다):
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
