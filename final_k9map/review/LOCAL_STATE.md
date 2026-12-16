@@ -1898,3 +1898,5 @@
 - 도는 중이거나 띄워진 지시서(W028b, W031)는 바꾸지 않았다.
 - 새 파일: `tools/w032.sh`, `orders/W032_sac_low_limits.md`. 고친 파일: `review/MORNING_BRIEF.md`. 미변경: `deploy/`, 등록부(기본 B), 다른 지시서와 도구, `k9_trial/`, `src/`, Jetson.
 - 모르는 점: W028b의 평가 결과(06:56쯤부터), W031·W032 결과.
+
+- **2026-12-17 06:41 KST (노트북 Claude, 반복 점검):** 새 연구실 커밋 없음(마지막 06:15 `6ce2259`). W028b는 둘째 SAC 학습(`R`, `B2` 위) 차례이고 결과 파일은 아직 `Q`뿐이다. W031은 대기 중, W032(06:26 push)를 연구실이 띄웠는지는 아직 보고가 없다. 남은 노트북 작업으로, 저장소 밖 사본(`A8`을 `R24a`로 미리 등록해 본 사본)에서 Jetson의 `final.sh check|start`가 쓰는 단계 중 ROS가 필요 없는 부분을 확인했다(주행 시뮬 아님): 모델 찾기, 상한 5·6·8 허용, 파일 해시 검사, 기동 명령의 모델 경로·상한·가감속, 사전 검사 상한 5·6 `passed True`(CPU p95 10.9·11.0ms), 녹화 폴더 이름 `drive_final_R24a_cson_limit5_a4_d7_cpu_…`, 상한 8.9는 코드가 거절. 확인 못 한 것: ROS 설치 경로 검사와 실제 기동(Jetson에서만). 변경: `review/R24_TEST_PLAN.md`(모르는 점), `review/MORNING_BRIEF.md`. 미변경: `deploy/`, 등록부(기본 B), 지시서·도구, Jetson. 등록은 하지 않았다(승인 대기).
