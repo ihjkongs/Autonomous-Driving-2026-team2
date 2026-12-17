@@ -1,6 +1,6 @@
 # Jetson 빠른 명령 (본선 외곽)
 
-노트북 Claude, 마지막 개정 2026-12-17 12:00 KST. **R21 상한 6은 오늘 10:52에 S 구간에서 벽에 닿았다. R19s 상한 7도 박았다. 경기 1순위는 R19s 상한 6이다. 경기 당일 순서는 000절이다. 000000000절(새 모델 시험)은 끝난 시험의 기록이다.** 나머지 절은 12/16에 이미 한 시험의 기록이다. 모든 창은 Jetson SSH에서 연다.
+노트북 Claude, 마지막 개정 2026-12-17 12:06 KST. **R21 상한 6은 오늘 10:52에 S 구간에서 벽에 닿았다. R19s 상한 7도 박았다. 경기 1순위는 R19s 상한 6이다. 경기 당일 순서는 000절이다. 000000000절(새 모델 시험)은 끝난 시험의 기록이다.** 나머지 절은 12/16에 이미 한 시험의 기록이다. 모든 창은 Jetson SSH에서 연다.
 
 **새 모델 시험 결과(12-17 10:00–10:08 주행, 10:14 분석): 경기에는 쓰지 않는다. 경기 1순위는 R19s 상한 6이다.** `R24a` 상한 6과 `R24q` 상한 6은 첫 직선 끝 굽이에서 바깥 벽에 닿았다. `R24a` 상한 5는 접촉이 없었지만 R21 상한 6보다 한 바퀴 0.2초쯤 느리고 벽 여유도 작다. 분석: `review/field_20261216/R24_FIELD_1000.md`. 두 모델은 등록부에 남아 있다(기본 모델은 B).
 
@@ -279,6 +279,12 @@ cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-
 
 ```bash
 cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 6
+```
+
+**가속 3·감속 9(다음 시험, 12:00 제안). 두 번째 헤어핀 벽에 닿지 않으면 경기에도 이 명령을 쓴다:**
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R19s --speed 6 --accel 3 --decel 9
 ```
 
 `R24a` 상한 5로 바꿀 때:
