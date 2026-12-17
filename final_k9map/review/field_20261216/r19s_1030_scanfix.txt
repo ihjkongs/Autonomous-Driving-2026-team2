@@ -1,0 +1,10 @@
+R19s_cson_limit8_a4_d7_cpu_20261217_102943: scans 7403 (185 s) | with rays below range_min: 194 (rays per scan 1-6) -> within the repair limit 60: 194, over it: 0
+   node log: "Scan repaired" lines 8, node count of repaired scans 194 | scan rejected lines 0 | enabled by l 1, stopped 1
+   repaired  t   14.36  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 1)
+   repaired  t   60.35  Scan repaired: 6 rays below range_min replaced by neighbours (repaired scans so far 12)
+   repaired  t   61.38  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 41)
+   repaired  t   62.40  Scan repaired: 3 rays below range_min replaced by neighbours (repaired scans so far 77)
+   repaired  t   63.40  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 114)
+   repaired  t   64.45  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 147)
+   repaired  t   65.45  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 171)
+   repaired  t  109.58  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 194)

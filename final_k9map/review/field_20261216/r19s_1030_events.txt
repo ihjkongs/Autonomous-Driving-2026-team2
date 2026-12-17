@@ -1,0 +1,22 @@
+R19s_cson_limit8_a4_d7_cpu_20261217_102943: 185.2 s, scans 7403 (40.0 Hz), odom 90 Hz
+  segment 1:    1.26 -  142.77 s (141.5 s), ended by: Autonomous drive stopped by s
+    14.36  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 1)
+    14.67  Close-range stop engaged: v_prev=1.91 m/s steer=0.440 rad beams=325
+    27.04  Close-range stop engaged: v_prev=1.88 m/s steer=0.188 rad beams=10
+    40.26  Close-range stop engaged: v_prev=1.98 m/s steer=0.336 rad beams=390
+    45.59  Close-range stop engaged: v_prev=1.12 m/s steer=0.339 rad beams=86
+    60.35  Scan repaired: 6 rays below range_min replaced by neighbours (repaired scans so far 12)
+    60.76  Close-range stop engaged: v_prev=1.93 m/s steer=0.422 rad beams=336
+    61.38  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 41)
+    62.40  Scan repaired: 3 rays below range_min replaced by neighbours (repaired scans so far 77)
+    63.40  Scan repaired: 1 rays below range_min replaced by neighbours (repaired scans so far 114)
+    64.45  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 147)
+    65.45  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 171)
+    71.70  Close-range stop engaged: v_prev=1.47 m/s steer=0.226 rad beams=134
+    87.19  Close-range stop engaged: v_prev=1.89 m/s steer=-0.413 rad beams=0
+   103.21  Close-range stop engaged: v_prev=1.85 m/s steer=0.239 rad beams=160
+   109.58  Scan repaired: 2 rays below range_min replaced by neighbours (repaired scans so far 194)
+   109.77  Close-range stop engaged: v_prev=1.99 m/s steer=0.408 rad beams=389
+   140.58  Close-range stop engaged: v_prev=1.33 m/s steer=-0.117 rad beams=38
+   141.01  Close-range stop engaged: v_prev=0.68 m/s steer=-0.236 rad beams=103
+LAST 1.26 142.77

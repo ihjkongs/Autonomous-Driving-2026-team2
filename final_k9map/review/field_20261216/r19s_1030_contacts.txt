@@ -1,0 +1,33 @@
+== /home/jiwon/projects/drive_final_R19s_cson_limit8_a4_d7_cpu_20261217_102943/drive_final_R19s_cson_limit8_a4_d7_cpu_20261217_102943_0.db3  185.2 s, cmd max 8.00, wheel max 8.08 m/s (wheel = ERPM/3350, not ground)
+contact events (body box, < 3 cm): 11   moving clearance p1 0.0 cm, min 0.0 cm (sim minclr), frames < 3 cm 2468
+  t   13.91 dur 0.90 clr  0.0 cm side R x +0.07 | wheel 4.63 m/s steer(1s) [-0.03, 0.48] | |steer|>0.40 for 0.39 s
+  t   26.90 dur 0.13 clr  0.0 cm side L x +0.11 | wheel 1.09 m/s steer(1s) [0.21, 0.47] | |steer|>0.40 for None s
+  t   39.42 dur 0.98 clr  0.0 cm side R x -0.01 | wheel 4.75 m/s steer(1s) [-0.01, 0.48] | |steer|>0.40 for 0.29 s
+  t   44.93 dur 0.75 clr  0.0 cm side R x -0.03 | wheel 0.37 m/s steer(1s) [0.33, 0.48] | |steer|>0.40 for 0.47 s
+  t   54.56 dur 0.46 clr  0.0 cm side L x +0.22 | wheel 2.21 m/s steer(1s) [-0.48, 0.31] | |steer|>0.40 for 0.91 s
+  t   60.02 dur 8.04 clr  0.0 cm side R x +0.21 | wheel 4.71 m/s steer(1s) [-0.03, 0.48] | |steer|>0.40 for 0.41 s
+  t   71.79 dur 9.11 clr  0.0 cm side R x +0.22 | wheel 2.36 m/s steer(1s) [-0.24, 0.47] | |steer|>0.40 for None s
+  t   87.31 dur 10.46 clr  0.0 cm side L x +0.22 | wheel 3.77 m/s steer(1s) [-0.48, 0.46] | |steer|>0.40 for None s
+  t  100.82 dur 3.01 clr  0.0 cm side R x +0.12 | wheel 7.41 m/s steer(1s) [-0.32, 0.48] | |steer|>0.40 for None s
+  t  108.51 dur 0.38 clr  0.0 cm side R x +0.01 | wheel 4.83 m/s steer(1s) [0.01, 0.48] | |steer|>0.40 for 0.29 s
+  t  109.31 dur 31.82 clr  0.0 cm side R x +0.06 | wheel 4.65 m/s steer(1s) [0.46, 0.48] | |steer|>0.40 for 1.09 s
+  assist 14.67 blocked_close
+  assist 26.15 idle
+  assist 27.04 blocked_close
+  assist 27.24 idle
+  assist 40.26 blocked_close
+  assist 44.72 idle
+  assist 45.59 blocked_close
+  assist 46.83 idle
+  assist 60.76 blocked_close
+  assist 68.26 idle
+  assist 71.70 blocked_close
+  assist 81.11 idle
+  assist 87.19 blocked_close
+  assist 97.95 idle
+  assist 103.21 blocked_close
+  assist 104.01 idle
+  assist 109.77 blocked_close
+  assist 130.82 idle
+  assist 140.58 blocked_close
+  assist 140.81 idle
