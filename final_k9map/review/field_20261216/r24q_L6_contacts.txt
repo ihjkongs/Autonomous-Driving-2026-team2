@@ -1,0 +1,10 @@
+== /home/jiwon/projects/drive_final_R24q_cson_limit6_a4_d7_cpu_20261217_100700/drive_final_R24q_cson_limit6_a4_d7_cpu_20261217_100700_0.db3  96.5 s, cmd max 6.00, wheel max 6.07 m/s (wheel = ERPM/3350, not ground)
+contact events (body box, < 3 cm): 4   moving clearance p1 0.0 cm, min 0.0 cm (sim minclr), frames < 3 cm 62
+  t   12.30 dur 0.23 clr  0.0 cm side R x -0.15 | wheel 4.55 m/s steer(1s) [-0.03, 0.48] | |steer|>0.40 for 0.51 s
+  t   23.42 dur 0.87 clr  0.0 cm side R x +0.13 | wheel 5.29 m/s steer(1s) [0.06, 0.48] | |steer|>0.40 for 0.39 s
+  t   85.35 dur 0.07 clr  2.6 cm side R x -0.18 | wheel 5.52 m/s steer(1s) [0.06, 0.48] | |steer|>0.40 for None s
+  t   87.57 dur 0.35 clr  0.0 cm side L x +0.22 | wheel 3.46 m/s steer(1s) [-0.48, 0.48] | |steer|>0.40 for 0.19 s
+  assist 24.20 blocked_close
+  assist 25.19 idle
+  assist 87.68 blocked_close
+  assist 91.15 idle

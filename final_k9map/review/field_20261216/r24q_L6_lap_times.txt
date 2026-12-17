@@ -1,0 +1,5 @@
+r24q_L6
+  segment 1 (l 7.7 - s 25.2) gate s=20.0: crossings [14.39] | laps []
+  segment 1 (l 7.7 - s 25.2) gate s= 0.0: crossings [10.87, 21.18] | laps [10.32] | start lap (l key to s=0 a full lap later) 13.51
+  segment 2 (l 60.2 - s 91.2) gate s=20.0: crossings [63.37] | laps []
+  segment 2 (l 60.2 - s 91.2) gate s= 0.0: crossings [83.89] | laps [] | start lap (l key to s=0 a full lap later) 23.67
