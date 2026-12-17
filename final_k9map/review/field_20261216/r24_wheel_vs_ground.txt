@@ -1,0 +1,96 @@
+67:def icp_rates(d, K=2):
+68-    from scipy.spatial import cKDTree
+69-    from scipy.ndimage import median_filter
+70-    S = d['scan']; th = d['amin'] + d['inc'] * np.arange(S.shape[1])
+71-
+72-    def pts(r):
+73-        m = (r > 0.12) & (r < 12) & np.isfinite(r); return np.c_[r[m] * np.cos(th[m]), r[m] * np.sin(th[m])][::2]
+74-
+75-    def icp(A, B, x0):
+76-        tree = cKDTree(A); a, tx, ty = x0
+77-        for _ in range(25):
+78-            c, s = np.cos(a), np.sin(a); Bt = B @ np.array([[c, s], [-s, c]]) + [tx, ty]
+79-            dist, idx = tree.query(Bt, distance_upper_bound=0.3); m = np.isfinite(dist)
+== r24q_L6 72.0 73.8
+  t  72.00 wheel  5.04 ground fwd  5.40 (diff -0.36) yaw rate +2.61 rad/s
+  t  72.10 wheel  4.25 ground fwd  5.15 (diff -0.90) yaw rate +2.81 rad/s
+  t  72.20 wheel  4.60 ground fwd  4.31 (diff +0.28) yaw rate +2.22 rad/s
+  t  72.30 wheel  4.87 ground fwd  3.27 (diff +1.60) yaw rate +1.50 rad/s
+  t  72.40 wheel  5.04 ground fwd  3.19 (diff +1.81) yaw rate +2.01 rad/s
+  t  72.50 wheel  5.20 ground fwd  4.18 (diff +1.06) yaw rate +2.03 rad/s
+  t  72.60 wheel  5.43 ground fwd  4.06 (diff +1.36) yaw rate +2.19 rad/s
+  t  72.70 wheel  5.84 ground fwd  3.14 (diff +2.70) yaw rate +0.60 rad/s
+  t  72.80 wheel  6.04 ground fwd  2.80 (diff +3.23) yaw rate -0.13 rad/s
+  t  72.90 wheel  6.00 ground fwd  2.69 (diff +3.31) yaw rate +0.22 rad/s
+  t  73.00 wheel  5.84 ground fwd  1.54 (diff +4.29) yaw rate +0.19 rad/s
+  t  73.10 wheel  5.62 ground fwd -0.73 (diff +6.31) yaw rate -1.06 rad/s
+  t  73.20 wheel  5.73 ground fwd -0.77 (diff +6.50) yaw rate -0.94 rad/s
+  t  73.30 wheel  5.57 ground fwd  0.24 (diff +5.33) yaw rate +0.41 rad/s
+  t  73.40 wheel  3.64 ground fwd  1.83 (diff +1.81) yaw rate +1.75 rad/s
+  t  73.50 wheel  2.81 ground fwd  2.54 (diff +0.27) yaw rate +0.30 rad/s
+  t  73.60 wheel  2.64 ground fwd  2.70 (diff -0.06) yaw rate -1.14 rad/s
+  t  73.70 wheel  2.75 ground fwd  3.28 (diff -0.51) yaw rate -1.88 rad/s
+== r24q_L6 11.7 12.7
+  t  11.70 wheel  4.85 ground fwd  5.64 (diff -0.76) yaw rate +2.69 rad/s
+  t  11.80 wheel  4.76 ground fwd  5.17 (diff -0.40) yaw rate +2.29 rad/s
+  t  11.90 wheel  4.89 ground fwd  4.41 (diff +0.46) yaw rate +1.62 rad/s
+  t  12.00 wheel  4.80 ground fwd  4.59 (diff +0.21) yaw rate +1.30 rad/s
+  t  12.10 wheel  4.71 ground fwd  4.58 (diff +0.13) yaw rate +1.31 rad/s
+  t  12.20 wheel  4.64 ground fwd  3.87 (diff +0.76) yaw rate +0.42 rad/s
+  t  12.30 wheel  4.58 ground fwd  3.99 (diff +0.58) yaw rate +0.95 rad/s
+  t  12.40 wheel  4.83 ground fwd  4.04 (diff +0.79) yaw rate +1.42 rad/s
+  t  12.50 wheel  4.98 ground fwd  4.03 (diff +0.96) yaw rate +1.58 rad/s
+  t  12.60 wheel  4.99 ground fwd  4.72 (diff +0.28) yaw rate +1.98 rad/s
+== r24q_L6 84.7 85.7
+  t  84.70 wheel  4.33 ground fwd  4.73 (diff -0.39) yaw rate +1.25 rad/s
+  t  84.80 wheel  4.30 ground fwd  4.84 (diff -0.54) yaw rate +0.97 rad/s
+  t  84.90 wheel  4.34 ground fwd  4.70 (diff -0.36) yaw rate +1.33 rad/s
+  t  85.00 wheel  4.52 ground fwd  4.52 (diff +0.00) yaw rate +1.84 rad/s
+  t  85.10 wheel  4.68 ground fwd  4.17 (diff +0.50) yaw rate +1.95 rad/s
+  t  85.20 wheel  5.21 ground fwd  3.79 (diff +1.42) yaw rate +1.64 rad/s
+  t  85.30 wheel  5.51 ground fwd  4.05 (diff +1.45) yaw rate +1.54 rad/s
+  t  85.40 wheel  5.48 ground fwd  4.12 (diff +1.35) yaw rate +1.37 rad/s
+  t  85.50 wheel  4.83 ground fwd  3.66 (diff +1.18) yaw rate +0.56 rad/s
+  t  85.60 wheel  4.40 ground fwd  4.04 (diff +0.36) yaw rate +0.32 rad/s
+== r24a_L6 11.7 12.8
+  t  11.70 wheel  4.42 ground fwd  5.06 (diff -0.64) yaw rate +1.77 rad/s
+  t  11.80 wheel  4.32 ground fwd  4.54 (diff -0.24) yaw rate +1.43 rad/s
+  t  11.90 wheel  4.34 ground fwd  4.34 (diff +0.00) yaw rate +0.99 rad/s
+  t  12.00 wheel  4.26 ground fwd  4.55 (diff -0.27) yaw rate +1.11 rad/s
+  t  12.10 wheel  4.25 ground fwd  4.39 (diff -0.17) yaw rate +1.54 rad/s
+  t  12.20 wheel  4.37 ground fwd  4.34 (diff +0.03) yaw rate +1.93 rad/s
+  t  12.30 wheel  4.79 ground fwd  3.54 (diff +1.26) yaw rate +1.73 rad/s
+  t  12.40 wheel  5.17 ground fwd  3.94 (diff +1.24) yaw rate +1.70 rad/s
+  t  12.50 wheel  5.10 ground fwd  4.00 (diff +1.10) yaw rate +1.48 rad/s
+  t  12.60 wheel  4.61 ground fwd  3.79 (diff +0.82) yaw rate +0.14 rad/s
+  t  12.70 wheel  4.29 ground fwd  4.21 (diff +0.08) yaw rate -0.13 rad/s
+  t  12.80 wheel  4.24 ground fwd  4.43 (diff -0.19) yaw rate +0.99 rad/s
+== r24a_L6 23.0 24.0
+  t  23.00 wheel  4.43 ground fwd  5.33 (diff -0.90) yaw rate +2.41 rad/s
+  t  23.10 wheel  4.52 ground fwd  4.62 (diff -0.09) yaw rate +1.63 rad/s
+  t  23.20 wheel  4.60 ground fwd  4.58 (diff +0.02) yaw rate +1.37 rad/s
+  t  23.30 wheel  4.64 ground fwd  4.73 (diff -0.09) yaw rate +1.23 rad/s
+  t  23.40 wheel  4.64 ground fwd  4.71 (diff -0.07) yaw rate +1.22 rad/s
+  t  23.50 wheel  4.89 ground fwd  4.38 (diff +0.52) yaw rate +1.34 rad/s
+  t  23.60 wheel  5.14 ground fwd  4.01 (diff +1.15) yaw rate +1.26 rad/s
+  t  23.70 wheel  5.30 ground fwd  4.06 (diff +1.30) yaw rate +1.25 rad/s
+  t  23.80 wheel  5.25 ground fwd  3.95 (diff +1.30) yaw rate +0.61 rad/s
+  t  23.90 wheel  4.59 ground fwd  4.29 (diff +0.30) yaw rate +1.94 rad/s
+== r21_2331 70.5 71.9
+  t  70.50 wheel  5.29 ground fwd  5.71 (diff -0.48) yaw rate +0.77 rad/s
+  t  70.60 wheel  4.74 ground fwd  5.33 (diff -0.58) yaw rate +1.92 rad/s
+  t  70.70 wheel  4.09 ground fwd  4.86 (diff -0.77) yaw rate +2.47 rad/s
+  t  70.80 wheel  4.10 ground fwd  4.34 (diff -0.26) yaw rate +2.20 rad/s
+  t  70.90 wheel  4.22 ground fwd  4.24 (diff +0.01) yaw rate +1.29 rad/s
+  t  71.00 wheel  4.27 ground fwd  4.49 (diff -0.22) yaw rate +1.02 rad/s
+  t  71.10 wheel  4.21 ground fwd  4.42 (diff -0.20) yaw rate +1.15 rad/s
+  t  71.20 wheel  4.13 ground fwd  3.86 (diff +0.30) yaw rate +1.92 rad/s
+  t  71.30 wheel  4.19 ground fwd  3.67 (diff +0.52) yaw rate +1.62 rad/s
+  t  71.40 wheel  4.28 ground fwd  3.68 (diff +0.59) yaw rate +1.17 rad/s
+  t  71.50 wheel  4.34 ground fwd  4.17 (diff +0.17) yaw rate +1.19 rad/s
+  t  71.60 wheel  4.20 ground fwd  4.31 (diff -0.11) yaw rate +0.15 rad/s
+  t  71.70 wheel  4.04 ground fwd  4.16 (diff -0.09) yaw rate -0.89 rad/s
+  t  71.80 wheel  3.93 ground fwd  4.23 (diff -0.30) yaw rate +0.97 rad/s
+  t  71.90 wheel  3.81 ground fwd  4.23 (diff -0.45) yaw rate +2.08 rad/s
+
+[exited with code 0]

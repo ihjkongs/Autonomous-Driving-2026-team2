@@ -1,0 +1,14 @@
+wheel fit: gain 0.988 lag 0.26 s accel max 2.6 brake max 9.6 steer loss 0.29 delay 0.00 s | rms L6 0.21, L5 0.15 m/s
+recorded limit 6 lap 11.32 s, bend command max 6.00 wheel max 5.36
+check, limit 5 recording: recorded 3 laps 35.72 s, replayed 35.86 s
+limit 6 accel 4 (as driven)  lap 11.25 (+0.00 s) | bend: command max 6.00 wheel max 5.04
+accel 3                      lap 11.46 (+0.21 s) | bend: command max 6.00 wheel max 4.99
+accel 2.5                    lap 11.65 (+0.40 s) | bend: command max 6.00 wheel max 4.89
+accel 2                      lap 11.97 (+0.72 s) | bend: command max 5.79 wheel max 4.73
+accel 1.5                    lap 12.45 (+1.20 s) | bend: command max 5.41 wheel max 4.50
+limit 5.5 accel 4            lap 11.61 (+0.36 s) | bend: command max 5.50 wheel max 4.73
+limit 5.5 accel 2.5          lap 11.95 (+0.70 s) | bend: command max 5.50 wheel max 4.69
+limit 5.5 accel 2            lap 12.20 (+0.95 s) | bend: command max 5.50 wheel max 4.64
+limit 5 accel 4              lap 12.13 (+0.88 s) | bend: command max 5.00 wheel max 4.35
+steer > 0.25 -> max 5.0      lap 11.61 (+0.36 s) | bend: command max 5.00 wheel max 4.36
+steer > 0.25 -> max 4.8      lap 11.76 (+0.51 s) | bend: command max 4.80 wheel max 4.26

@@ -1,0 +1,16 @@
+wheel fit: gain 0.988 lag 0.26 s accel max 2.6 brake max 9.6 steer loss 0.29 delay 0.00 s | rms L6 0.21, L5 0.15 m/s
+recorded (limit 6): wheel max 5.75, bend entry (s 6.5) 5.49, model target max 9.85
+limit 6.0 accel 4.0 | lap 11.25 (+0.00) | wheel max 5.76, command max 6.00 | bend entry 5.27, wheel max in the bend 5.06
+limit 6.5 accel 4.0 | lap 11.04 (-0.21) | wheel max 6.18, command max 6.50 | bend entry 5.46, wheel max in the bend 5.18
+limit 7.0 accel 4.0 | lap 10.96 (-0.29) | wheel max 6.58, command max 7.00 | bend entry 5.71, wheel max in the bend 5.16
+limit 8.0 accel 4.0 | lap 10.83 (-0.42) | wheel max 7.21, command max 8.00 | bend entry 6.09, wheel max in the bend 5.18
+limit 8.9 accel 4.0 | lap 10.80 (-0.45) | wheel max 7.38, command max 8.90 | bend entry 6.22, wheel max in the bend 5.20
+limit 8.9 accel 2.5 | lap 11.39 (+0.14) | wheel max 6.72, command max 7.34 | bend entry 5.74, wheel max in the bend 4.91
+limit 8.9 accel 2.0 | lap 11.85 (+0.60) | wheel max 6.26, command max 6.78 | bend entry 5.54, wheel max in the bend 4.70
+steering-linked maximum (|steer| above U -> speed at most V)
+limit 6.0 steer>0.25 max 5.0 | lap 11.61 (+0.36) | bend entry 5.06, wheel max in the bend 4.36
+limit 7.0 steer>0.25 max 5.0 | lap 11.41 (+0.16) | bend entry 5.62, wheel max in the bend 4.42
+limit 8.0 steer>0.25 max 5.0 | lap 11.29 (+0.04) | bend entry 6.11, wheel max in the bend 4.51
+limit 8.9 steer>0.25 max 5.0 | lap 11.28 (+0.03) | bend entry 6.14, wheel max in the bend 4.54
+limit 8.9 steer>0.25 max 4.8 | lap 11.41 (+0.16) | bend entry 6.20, wheel max in the bend 4.49
+limit 8.9 steer>0.15 max 5.0 | lap 11.44 (+0.19) | bend entry 5.57, wheel max in the bend 4.39
