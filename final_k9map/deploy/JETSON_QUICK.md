@@ -1,8 +1,73 @@
 # Jetson 빠른 명령 (본선 외곽)
 
-노트북 Claude, 마지막 개정 2026-12-17 07:42 KST. **지금 볼 것은 맨 위 00000000절(다음 시험)과 000절(경기 당일)이다.** 나머지 절은 12/16에 이미 한 시험의 기록이다. 모든 창은 Jetson SSH에서 연다.
+노트북 Claude, 마지막 개정 2026-12-17 09:56 KST. **지금 볼 것은 맨 위 000000000절(새 모델 시험), 00000000절(R21 상한 6), 000절(경기 당일)이다.** 나머지 절은 12/16에 이미 한 시험의 기록이다. 모든 창은 Jetson SSH에서 연다.
 
-**새 모델 시험(12-17 06:52 추가, 07:42 개정, 아직 쓸 수 없다):** 밤사이 시뮬에서 고른 새 모델 `A8`을 `R24a`라는 이름으로(상한 5 → 6), 그것이 깨끗하면 `Q20`을 `R24q`라는 이름으로(상한 6) 시험하자는 제안이 있다(`review/R24_TEST_PLAN.md`). **아직 등록하지 않았다(사용자 승인 대기).** 등록 전에는 `--model R24a`·`--model R24q`가 `등록된 모델이 아닙니다`로 거부된다. 승인·등록·push 뒤에 그 문서의 명령을 쓴다. 경기 후보는 그때까지 아래 R21 상한 6 그대로다.
+**새 모델 `R24a`(= `A8`)와 `R24q`(= `Q20`)를 12-17 09:55에 실차 시험용으로 등록했다(사용자 승인, 기본 모델은 B 그대로).** 둘 다 시뮬 결과만 있고 실차에서는 달려 보지 않았다. 순서와 명령은 바로 아래 000000000절이다. 시험할 시간이 없거나 새 모델이 한 번이라도 벽에 닿으면 경기 후보는 R21 상한 6 그대로다.
+
+## 000000000. 새 모델 시험: R24a 상한 5 → 6, 그다음 R24q 상한 6 (12-17 09:55 등록)
+
+**둘 다 처음 달리는 모델이다.** 첫 바퀴는 첫 직선 끝 굽이와 헤어핀에서 차를 보고, 벽에 닿으면 직선에서 S로 멈춘다.
+
+- 설정은 지금 그대로다: 가속 4, 감속 7(옵션을 주지 않는다), 근접 정지 켬, ERPM 게인 3350.
+- `start` 화면의 모델 설명에 "시뮬 전용 결과, 실차 미주행"이 나온다. 등록 때 적은 문구다.
+- 상한 8은 오늘 하지 않는 것을 권한다. 상한 8.9는 코드가 받지 않는다.
+- 자세한 기준과 볼 구간: `review/R24_TEST_PLAN.md`.
+
+| 단계 | 모델·상한 | 바퀴 | 다음 단계로 가는 조건 |
+|---|---|---|---|
+| 1 | `R24a` 상한 5 | 3 | 벽 접촉 0, 첫 직선 끝 굽이와 헤어핀 출구의 여유 10cm 이상(녹화로 확인) |
+| 2 | `R24a` 상한 6 | 5 | 같은 조건. 랩이 R21 상한 6(11.75–11.80초)보다 빠르면 경기 후보 |
+| 3(선택) | `R24q` 상한 6 | 5 | 단계 2에서 굽이 여유가 모든 통과에서 15cm 이상일 때만 한다. 한 번이라도 닿으면 `R24a` 상한 6으로 돌아간다 |
+
+단계 1. 받기와 검사(창1, 한 번. `[OK] 검사 결과:`가 나와야 한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && git pull --ff-only origin research/final-k9map-20261215 && bash final_k9map/deploy/final.sh check --model R24a --speed 5
+```
+
+주행 준비(창1. `[READY] … 모델 R24a … 상한5`를 확인한다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24a --speed 5
+```
+
+`[READY]` 5초 뒤 녹화(창2):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh record
+```
+
+다시 5초 뒤 키보드(창3). L 출발, S 정지. **S는 직선에서 누른다:**
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh key
+```
+
+단계 2. 창1을 Ctrl+C로 끝내고 상한 6으로 다시 한다(녹화와 키보드 창도 다시 연다):
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R24a --speed 6
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24a --speed 6
+```
+
+단계 3(선택). 단계 2의 녹화를 노트북이 확인한 뒤에만 한다:
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh check --model R24q --speed 6
+```
+
+```bash
+cd ~/Autonomous-Driving-final-k9map && bash final_k9map/deploy/final.sh start --model R24q --speed 6
+```
+
+녹화 가져오기(노트북 터미널, 단계가 끝날 때마다):
+
+```bash
+scp -r "team2@10.106.0.206:drive_final_R24*_20261217_*" ~/projects/
+```
 
 ## 00000000. 다음 시험: R21 상한 6 (12-17 00:37 개정)
 
