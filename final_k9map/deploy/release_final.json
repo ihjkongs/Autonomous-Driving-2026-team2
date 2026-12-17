@@ -110,6 +110,26 @@
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). R19s에서 이어 학습한 W021 Oc5: 외곽 최단 랩. 시뮬 랩 10.79초(R19s 11.31초), 벽 최소 여유 8.9cm, 움직이는 앞차 36회 접촉 0(추월하지 않음). 첫 직선 끝 굽이 시뮬 여유 20cm로 R19s(29cm)보다 작다: 혼자 상한 6부터 올린다. 실차 미주행(12/16 22:5x 등록)",
    "cap_max": 8.0
+  },
+  "R24a": {
+   "file": "final_k9map/deploy/models/final_out_R24a_w024l_out_30A_A8_sim_only.ts",
+   "sha256": "c20313727372f25384b56bfb3069ec1243aef15e947ebfe1fb7e33902be7e7fd",
+   "source": "final_k9map/lab/reports/W024L_files/models/w024l_out_30A_A8_sim_only.ts",
+   "max_speed": 10.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). 시뮬 전용 결과, 실차 미주행",
+   "cap_max": 8.0
+  },
+  "R24q": {
+   "file": "final_k9map/deploy/models/final_out_R24q_w032_ramp4-7_Q20_sim_only.ts",
+   "sha256": "828142195706c8d7908683b0b4f1c99be26e3c2a9807228aeb2a179fe6ffbbce",
+   "source": "final_k9map/lab/reports/W032_files/models/w032_ramp4-7_Q20_sim_only.ts",
+   "max_speed": 10.0,
+   "min_speed": 1.0,
+   "max_steer": 0.48,
+   "status": "실차 시험용(기본 아님). 시뮬 전용 결과, 실차 미주행. R24a가 상한 6을 깨끗하게 돈 뒤에만 시험",
+   "cap_max": 8.0
   }
  },
  "default_model": "B",
