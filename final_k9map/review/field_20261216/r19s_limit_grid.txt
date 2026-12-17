@@ -1,0 +1,82 @@
+== R19s 02:21 bend entry times [22.2 34.2 46.5 58.5 70.5 82.5]
+ lap 18.2-30.2 recorded 12.07 s | wheel max 6.31 entry 5.15 in-bend max wheel 5.15
+   8.0/4/7 lap 11.97 | straight max 6.45 | entry 5.05 | in-bend max 5.00
+   8.0/4/8 lap 12.08 | straight max 6.43 | entry 4.97 | in-bend max 4.92
+   8.0/4/9 lap 12.14 | straight max 6.40 | entry 4.83 | in-bend max 4.79
+   8.0/3/9 lap 12.39 | straight max 6.38 | entry 4.72 | in-bend max 4.68
+   8.0/2/8 lap 12.95 | straight max 6.07 | entry 4.70 | in-bend max 4.66
+   8.0/2/9 lap 13.04 | straight max 6.09 | entry 4.64 | in-bend max 4.61
+   7.0/4/7 lap 11.96 | straight max 6.42 | entry 5.10 | in-bend max 5.06
+   7.0/4/9 lap 12.15 | straight max 6.39 | entry 4.85 | in-bend max 4.80
+   6.0/4/7 lap 12.16 | straight max 5.79 | entry 5.02 | in-bend max 4.98
+   6.0/4/9 lap 12.32 | straight max 5.79 | entry 4.81 | in-bend max 4.76
+   5.5/4/7 lap 12.44 | straight max 5.33 | entry 4.68 | in-bend max 4.64
+ lap 30.2-42.5 recorded 12.22 s | wheel max 6.31 entry 5.41 in-bend max wheel 5.41
+   8.0/4/7 lap 12.21 | straight max 6.44 | entry 5.25 | in-bend max 5.20
+   8.0/4/8 lap 12.29 | straight max 6.42 | entry 5.13 | in-bend max 5.08
+   8.0/4/9 lap 12.35 | straight max 6.41 | entry 5.09 | in-bend max 5.04
+   8.0/3/9 lap 12.57 | straight max 6.33 | entry 5.09 | in-bend max 5.04
+   8.0/2/8 lap 13.08 | straight max 6.15 | entry 5.03 | in-bend max 4.98
+   8.0/2/9 lap 13.16 | straight max 6.14 | entry 5.01 | in-bend max 4.96
+   7.0/4/7 lap 12.20 | straight max 6.40 | entry 5.25 | in-bend max 5.21
+   7.0/4/9 lap 12.35 | straight max 6.37 | entry 5.07 | in-bend max 5.02
+   6.0/4/7 lap 12.39 | straight max 5.82 | entry 5.15 | in-bend max 5.11
+   6.0/4/9 lap 12.53 | straight max 5.82 | entry 5.01 | in-bend max 4.96
+   5.5/4/7 lap 12.64 | straight max 5.35 | entry 4.75 | in-bend max 4.71
+ lap 42.5-54.5 recorded 12.02 s | wheel max 6.36 entry 5.45 in-bend max wheel 5.45
+   8.0/4/7 lap 12.11 | straight max 6.45 | entry 5.22 | in-bend max 5.18
+   8.0/4/8 lap 12.20 | straight max 6.44 | entry 5.13 | in-bend max 5.09
+   8.0/4/9 lap 12.25 | straight max 6.42 | entry 5.06 | in-bend max 5.02
+   8.0/3/9 lap 12.46 | straight max 6.37 | entry 4.98 | in-bend max 4.94
+   8.0/2/8 lap 12.99 | straight max 6.12 | entry 4.92 | in-bend max 4.88
+   8.0/2/9 lap 13.07 | straight max 6.11 | entry 4.85 | in-bend max 4.82
+   7.0/4/7 lap 12.12 | straight max 6.42 | entry 5.22 | in-bend max 5.18
+   7.0/4/9 lap 12.25 | straight max 6.40 | entry 5.05 | in-bend max 5.02
+   6.0/4/7 lap 12.30 | straight max 5.83 | entry 4.95 | in-bend max 4.92
+   6.0/4/9 lap 12.43 | straight max 5.83 | entry 4.80 | in-bend max 4.77
+   5.5/4/7 lap 12.55 | straight max 5.36 | entry 4.58 | in-bend max 4.56
+ lap 54.5-66.5 recorded 12.06 s | wheel max 6.44 entry 5.30 in-bend max wheel 5.30
+   8.0/4/7 lap 12.24 | straight max 6.52 | entry 4.97 | in-bend max 4.94
+   8.0/4/8 lap 12.35 | straight max 6.52 | entry 4.94 | in-bend max 4.91
+   8.0/4/9 lap 12.44 | straight max 6.51 | entry 4.87 | in-bend max 4.84
+   8.0/3/9 lap 12.64 | straight max 6.49 | entry 4.82 | in-bend max 4.80
+   8.0/2/8 lap 13.17 | straight max 6.16 | entry 4.76 | in-bend max 4.74
+   8.0/2/9 lap 13.27 | straight max 6.17 | entry 4.74 | in-bend max 4.72
+   7.0/4/7 lap 12.24 | straight max 6.51 | entry 4.98 | in-bend max 4.95
+   7.0/4/9 lap 12.44 | straight max 6.50 | entry 4.87 | in-bend max 4.84
+   6.0/4/7 lap 12.41 | straight max 5.85 | entry 4.89 | in-bend max 4.86
+   6.0/4/9 lap 12.62 | straight max 5.85 | entry 4.81 | in-bend max 4.79
+   5.5/4/7 lap 12.66 | straight max 5.37 | entry 4.69 | in-bend max 4.68
+ lap 66.5-78.5 recorded 11.97 s | wheel max 6.62 entry 5.39 in-bend max wheel 5.39
+   8.0/4/7 lap 12.27 | straight max 6.60 | entry 5.31 | in-bend max 5.26
+   8.0/4/8 lap 12.36 | straight max 6.59 | entry 5.25 | in-bend max 5.20
+   8.0/4/9 lap 12.44 | straight max 6.58 | entry 5.20 | in-bend max 5.15
+   8.0/3/9 lap 12.70 | straight max 6.56 | entry 5.19 | in-bend max 5.14
+   8.0/2/8 lap 13.19 | straight max 6.20 | entry 5.17 | in-bend max 5.12
+   8.0/2/9 lap 13.31 | straight max 6.20 | entry 5.13 | in-bend max 5.09
+   7.0/4/7 lap 12.27 | straight max 6.57 | entry 5.34 | in-bend max 5.29
+   7.0/4/9 lap 12.43 | straight max 6.55 | entry 5.20 | in-bend max 5.16
+   6.0/4/7 lap 12.44 | straight max 5.83 | entry 5.19 | in-bend max 5.15
+   6.0/4/9 lap 12.60 | straight max 5.83 | entry 5.13 | in-bend max 5.08
+   5.5/4/7 lap 12.70 | straight max 5.37 | entry 4.89 | in-bend max 4.85
+== R19s 10:29 bend entry times [13.3 38.7]
+ pass 13.3 | start wheel 2.01 | recorded straight max 7.05 entry 5.93 wheel 0.5 s later 4.43 | target max 7.79
+   8.0/4/7 time +0.00 | straight max 7.12 | entry 5.83
+   8.0/4/9 time +0.04 | straight max 7.09 | entry 5.66
+   8.0/2/8 time +0.45 | straight max 6.77 | entry 5.56
+   7.0/4/9 time +0.09 | straight max 6.73 | entry 5.57
+   6.5/4/7 time +0.14 | straight max 6.28 | entry 5.35
+   6.5/4/9 time +0.19 | straight max 6.28 | entry 5.17
+   6.0/4/7 time +0.30 | straight max 5.82 | entry 4.88
+   6.0/4/9 time +0.33 | straight max 5.82 | entry 4.67
+   5.5/4/7 time +0.48 | straight max 5.37 | entry 4.45
+ pass 38.7 | start wheel 1.96 | recorded straight max 6.89 entry 5.71 wheel 0.5 s later 4.49 | target max 7.83
+   8.0/4/7 time +0.00 | straight max 6.88 | entry 5.78
+   8.0/4/9 time +0.11 | straight max 6.85 | entry 5.56
+   8.0/2/8 time +0.53 | straight max 6.64 | entry 5.61
+   7.0/4/9 time +0.13 | straight max 6.69 | entry 5.56
+   6.5/4/7 time +0.17 | straight max 6.26 | entry 5.39
+   6.5/4/9 time +0.22 | straight max 6.26 | entry 5.21
+   6.0/4/7 time +0.32 | straight max 5.80 | entry 4.95
+   6.0/4/9 time +0.36 | straight max 5.80 | entry 4.80
+   5.5/4/7 time +0.53 | straight max 5.36 | entry 4.48

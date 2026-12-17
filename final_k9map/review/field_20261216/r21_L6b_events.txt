@@ -1,0 +1,5 @@
+R21_cson_limit6_a4_d7_cpu_20261217_105203: 139.4 s, scans 5571 (40.0 Hz), odom 43 Hz
+  segment 1:   27.15 -   32.00 s (4.8 s), ended by: Autonomous drive stopped by s
+  segment 2:   39.76 -   76.45 s (36.7 s), ended by: Autonomous drive stopped by s
+    76.03  Close-range stop engaged: v_prev=1.87 m/s steer=0.021 rad beams=395
+LAST 39.76 76.45

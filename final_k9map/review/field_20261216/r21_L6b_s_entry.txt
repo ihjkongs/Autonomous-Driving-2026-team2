@@ -1,0 +1,79 @@
+== R21 12/16 23:31
+ t 48.4
+   s13   v3.7 cmd3.5 st+0.33 lat-0.02 yaw 126 c 50R
+   s14.5 v3.6 cmd4.4 st+0.06 lat-0.18 yaw 169 c 54R
+   s16   v4.4 cmd5.6 st+0.26 lat-0.13 yaw 191 c 34R
+   s17   v5.2 cmd5.9 st+0.39 lat+0.01 yaw 212 c 45L
+   s18   v4.9 cmd5.2 st+0.15 lat-0.03 yaw 226 c 73L
+   s19   v4.7 cmd5.3 st-0.27 lat-0.06 yaw 224 c 61L
+   s20   v4.7 cmd4.6 st-0.37 lat-0.14 yaw 214 c 49R
+   s21   v4.7 cmd5.4 st-0.32 lat-0.09 yaw 191 c 57R
+   s22   v4.9 cmd6.0 st-0.44 lat+0.01 yaw 183 c 63R
+   s23   v5.2 cmd6.0 st-0.36 lat+0.01 yaw 169 c 75R
+ t 60.2
+   s13   v3.9 cmd3.9 st+0.40 lat+0.08 yaw 131 c 62R
+   s14.5 v3.7 cmd4.7 st+0.11 lat-0.19 yaw 173 c 38R
+   s16   v4.4 cmd5.9 st+0.37 lat-0.09 yaw 194 c 35R
+   s17   v5.3 cmd5.7 st+0.16 lat+0.03 yaw 216 c 43L
+   s18   v4.9 cmd5.2 st+0.14 lat-0.01 yaw 227 c 64L
+   s19   v4.6 cmd4.9 st-0.32 lat-0.05 yaw 225 c 56L
+   s20   v4.4 cmd4.4 st+0.02 lat-0.17 yaw 207 c 48R
+   s21   v4.5 cmd5.3 st-0.41 lat+0.06 yaw 198 c 57R
+   s22   v4.9 cmd5.9 st-0.25 lat+0.13 yaw 184 c 72R
+   s23   v5.4 cmd5.6 st-0.23 lat+0.10 yaw 164 c 74L
+ t 72.0
+   s13   v3.7 cmd3.2 st+0.41 lat-0.13 yaw 119 c 45R
+   s14.5 v3.8 cmd5.0 st+0.20 lat-0.20 yaw 169 c 49R
+   s16   v5.1 cmd5.8 st+0.17 lat-0.00 yaw 200 c 33R
+   s17   v5.0 cmd5.9 st+0.28 lat+0.05 yaw 210 c 47L
+   s18   v5.0 cmd5.5 st-0.30 lat-0.02 yaw 227 c 74L
+   s19   v4.9 cmd4.6 st-0.12 lat-0.12 yaw 230 c 66R
+   s20   v4.8 cmd4.8 st-0.33 lat-0.18 yaw 210 c 47R
+   s21   v4.9 cmd5.7 st-0.12 lat-0.02 yaw 186 c 63R
+   s22   v5.2 cmd6.0 st-0.30 lat+0.05 yaw 176 c 67R
+   s23   v5.3 cmd6.0 st-0.14 lat-0.06 yaw 164 c 84R
+== R21 12/17 10:52
+ t 29.2
+   s13   v3.5 cmd4.0 st+0.27 lat+0.19 yaw 120 c 65R
+   s14.5 v4.0 cmd4.8 st+0.48 lat-0.40 yaw 153 c 13R
+   s16   v5.0 cmd5.8 st+0.39 lat-0.53 yaw 194 c  0R
+   s17   v4.4 cmd6.0 st+0.34 lat-0.24 yaw 204 c 40R
+   s18   v4.9 cmd5.4 st+0.36 lat-0.30 yaw 222 c 67R
+   s19   v4.3 cmd4.0 st+0.46 lat-0.27 yaw 245 c 51R
+   s20   v3.9 cmd4.1 st-0.48 lat+0.20 yaw 243 c 58L
+   s21   v3.6 cmd4.0 st-0.48 lat+0.75 yaw 206 c  9L
+   s22   v3.6 cmd5.0 st-0.48 lat+0.93 yaw 187 c  0L
+   s23   v3.9 cmd4.6 st-0.39 lat+0.96 yaw 160 c  5L
+ t 50.4
+   s13   v3.8 cmd3.9 st+0.30 lat+0.10 yaw 122 c 72R
+   s14.5 v4.0 cmd4.8 st+0.48 lat-0.30 yaw 160 c 38R
+   s16   v4.9 cmd5.7 st-0.04 lat-0.31 yaw 201 c 21R
+   s17   v4.8 cmd6.0 st+0.47 lat-0.18 yaw 203 c 52R
+   s18   v4.8 cmd4.6 st+0.30 lat-0.20 yaw 232 c 77R
+   s19   v4.0 cmd3.6 st-0.04 lat-0.15 yaw 244 c 70R
+   s20   v3.4 cmd3.5 st-0.48 lat+0.34 yaw 244 c 56L
+   s21   v3.1 cmd3.9 st-0.40 lat+0.79 yaw 192 c  8L
+   s22   v3.6 cmd5.1 st-0.23 lat+0.58 yaw 162 c 19L
+   s23   v4.3 cmd5.5 st-0.16 lat+0.28 yaw 154 c 64L
+ t 62.3
+   s13   v3.9 cmd3.8 st+0.40 lat+0.06 yaw 127 c 70R
+   s14.5 v3.9 cmd4.7 st+0.32 lat-0.20 yaw 162 c 51R
+   s16   v4.7 cmd5.9 st+0.42 lat-0.05 yaw 192 c 37R
+   s17   v5.1 cmd6.0 st+0.34 lat+0.05 yaw 206 c 55L
+   s18   v5.0 cmd5.2 st-0.16 lat-0.12 yaw 231 c 87R
+   s19   v4.4 cmd4.1 st-0.45 lat-0.09 yaw 235 c 71R
+   s20   v4.3 cmd4.7 st-0.29 lat-0.15 yaw 214 c 58R
+   s21   v4.5 cmd5.5 st-0.19 lat-0.06 yaw 191 c 69R
+   s22   v4.8 cmd6.0 st-0.27 lat+0.06 yaw 181 c 74R
+   s23   v5.2 cmd6.0 st-0.25 lat+0.08 yaw 168 c 82R
+ t 73.9
+   s13   v4.2 cmd4.1 st+0.46 lat+0.04 yaw 122 c 67R
+   s14.5 v4.3 cmd4.8 st+0.48 lat-0.40 yaw 157 c 29R
+   s16   v5.2 cmd5.8 st+0.05 lat-0.29 yaw 203 c  9R
+   s17   v4.4 cmd5.7 st+0.42 lat-0.08 yaw 196 c 42R
+   s18   v5.5 cmd5.4 st+0.36 lat-0.31 yaw 230 c 65R
+   s19   v4.4 cmd3.9 st+0.48 lat-0.21 yaw 248 c 55R
+   s20   v3.1 cmd2.5 st-0.34 lat+0.48 yaw 263 c 30L
+   s21   v2.4 cmd2.8 st-0.41 lat+1.06 yaw 243 c  0R
+     -  
+     -  
