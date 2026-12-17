@@ -99,6 +99,14 @@ cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && bash review/field_20
 ```
 
   - 마지막에 나오는 구간별 표(`bend`, `hairpins`, `hairpin_exit`의 `clearance min`)를 위 기준과 견준다. 랩은 `r24a_L5_lap_times.txt`다.
+- 단계 조건 판정(노트북, 읽기만, 1초. 위 분석이 끝난 뒤. 10:07 추가):
+
+```bash
+cd ~/projects/Autonomous-Driving-final-k9map/final_k9map && /home/jiwon/venv/torch210/bin/python3 review/field_20261216/scripts/r24_gate.py r24a_L5
+```
+
+  - 구간별 여유를 R21 상한 6 기준과 나란히 보여 주고 두 줄로 판정한다. `GATE10 YES`: 벽 접촉 0이고 첫 굽이와 헤어핀 출구의 모든 통과가 10cm 이상(다음 단계로 간다). `GATE15 YES`: 거기에 더해 첫 굽이의 모든 통과가 15cm 이상(단계 3 `R24q`를 해도 된다).
+  - 기존 녹화로 확인했다: R21 상한 6은 `GATE10 YES`·`GATE15 NO`(굽이 최소 11.8cm), R21 상한 8(접촉 2회)과 R19s 02:21(접촉 2회)은 `GATE10 NO`.
 
 ## 모르는 점
 
