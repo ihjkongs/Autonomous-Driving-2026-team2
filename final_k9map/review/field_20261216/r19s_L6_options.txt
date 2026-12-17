@@ -1,0 +1,18 @@
+recorded peak wheel (bend, s 14-16.5, hairpin 2) per lap:
+  135.2: 4.67 4.60 2.40
+  146.9: 4.54 4.77 2.39
+  158.7: 4.64 4.92 2.43
+  170.6: 4.88 4.94 2.46
+  182.6: 4.97 5.21 2.59
+  194.4: nan nan 2.85
+6.0/4.0/7 lap 11.87 (+0.00) | bend +0.00 | s14-16.5 +0.00 | hairpin 2 mean +0.00, last two laps 2.61 2.81 (now 2.61 2.81)
+6.0/3.0/7 lap 12.06 (+0.19) | bend -0.07 | s14-16.5 -0.12 | hairpin 2 mean -0.05, last two laps 2.56 2.75 (now 2.61 2.81)
+6.0/3.0/8 lap 12.14 (+0.27) | bend -0.09 | s14-16.5 -0.13 | hairpin 2 mean -0.08, last two laps 2.51 2.72 (now 2.61 2.81)
+6.0/2.5/7 lap 12.22 (+0.35) | bend -0.12 | s14-16.5 -0.21 | hairpin 2 mean -0.11, last two laps 2.49 2.70 (now 2.61 2.81)
+6.0/2.0/8 lap 12.56 (+0.69) | bend -0.24 | s14-16.5 -0.34 | hairpin 2 mean -0.20, last two laps 2.35 2.66 (now 2.61 2.81)
+6.0/4.0/9 lap 12.01 (+0.14) | bend -0.02 | s14-16.5 -0.03 | hairpin 2 mean -0.05, last two laps 2.55 2.76 (now 2.61 2.81)
+5.5/4.0/7 lap 12.10 (+0.23) | bend -0.00 | s14-16.5 -0.03 | hairpin 2 mean +0.00, last two laps 2.62 2.81 (now 2.61 2.81)
+5.5/3.0/7 lap 12.27 (+0.40) | bend -0.07 | s14-16.5 -0.13 | hairpin 2 mean -0.05, last two laps 2.56 2.76 (now 2.61 2.81)
+5.0/4.0/7 lap 12.48 (+0.61) | bend -0.14 | s14-16.5 -0.22 | hairpin 2 mean +0.00, last two laps 2.63 2.81 (now 2.61 2.81)
+limit6_a4_d7_cpu_20261217_110809 odom msgs/s per 10 s: 44 42 42 42 44 42 41 41 42 42 40 38 40 40 39 41 41 40 39 38 42 22 | longest gap 0.18 s at 37.6
+limit7_a4_d7_cpu_20261217_111228 odom msgs/s per 10 s: 39 35 38 33 33 30 30 28 26 28 1 | longest gap 0.36 s at 2.1
