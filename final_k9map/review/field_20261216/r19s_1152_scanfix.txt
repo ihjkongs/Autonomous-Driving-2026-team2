@@ -1,0 +1,2 @@
+R19s_cson_limit6_a4_d7_cpu_20261217_115218: scans 3700 (93 s) | with rays below range_min: 0 (rays per scan -) -> within the repair limit 60: 0, over it: 0
+   node log: "Scan repaired" lines 0, node count of repaired scans 0 | scan rejected lines 0 | enabled by l 1, stopped 1

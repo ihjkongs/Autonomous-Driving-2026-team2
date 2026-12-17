@@ -1,0 +1,31 @@
+recorded peak wheel (bend, s 14-16.5, hairpin 2) per lap:
+  6.3: 4.71 4.24 2.65
+  18.2: 5.13 4.57 2.72
+  30.0: 5.17 4.30 2.79
+  41.8: 5.35 4.62 2.68
+  53.8: 4.92 4.74 2.76
+  65.7: nan 4.43 2.72
+6.0/4.0/7 lap 11.94 (+0.00) | bend +0.00 | s14-16.5 +0.00 | hairpin 2 mean +0.00, last two laps 2.83 2.76 (now 2.83 2.76)
+6.0/3.0/7 lap 12.14 (+0.20) | bend -0.08 | s14-16.5 -0.13 | hairpin 2 mean -0.04, last two laps 2.79 2.70 (now 2.83 2.76)
+6.0/2.5/7 lap 12.30 (+0.36) | bend -0.15 | s14-16.5 -0.24 | hairpin 2 mean -0.07, last two laps 2.77 2.68 (now 2.83 2.76)
+6.0/2.5/8 lap 12.41 (+0.47) | bend -0.17 | s14-16.5 -0.26 | hairpin 2 mean -0.08, last two laps 2.77 2.66 (now 2.83 2.76)
+6.0/2.0/7 lap 12.59 (+0.65) | bend -0.27 | s14-16.5 -0.39 | hairpin 2 mean -0.10, last two laps 2.74 2.64 (now 2.83 2.76)
+6.0/2.0/8 lap 12.70 (+0.76) | bend -0.29 | s14-16.5 -0.43 | hairpin 2 mean -0.12, last two laps 2.73 2.61 (now 2.83 2.76)
+6.0/2.0/9 lap 12.80 (+0.86) | bend -0.32 | s14-16.5 -0.46 | hairpin 2 mean -0.13, last two laps 2.73 2.60 (now 2.83 2.76)
+6.0/1.5/8 lap 13.20 (+1.26) | bend -0.43 | s14-16.5 -0.63 | hairpin 2 mean -0.22, last two laps 2.65 2.50 (now 2.83 2.76)
+8.0/2.0/8 lap 12.52 (+0.58) | bend -0.29 | s14-16.5 -0.42 | hairpin 2 mean -0.12, last two laps 2.73 2.63 (now 2.83 2.76)
+5.0/2.0/8 lap 13.26 (+1.32) | bend -0.37 | s14-16.5 -0.44 | hairpin 2 mean -0.12, last two laps 2.73 2.63 (now 2.83 2.76)
+recorded peak wheel (bend, s 14-16.5, hairpin 2) per lap:
+  6.3: 4.71 4.24 2.50
+  18.2: 5.13 4.57 2.62
+  30.0: 5.17 4.30 2.66
+  41.8: 5.35 4.62 2.50
+  53.8: 4.92 4.74 2.60
+  65.7: nan 4.43 2.59
+6.0/4.0/7 lap 11.94 (+0.00) | bend +0.00 | s14-16.5 +0.00 | hairpin 2 mean +0.00, last two laps 2.52 2.57 (now 2.52 2.57)
+6.0/4.0/8 lap 12.03 (+0.09) | bend -0.03 | s14-16.5 -0.01 | hairpin 2 mean -0.04, last two laps 2.46 2.54 (now 2.52 2.57)
+6.0/4.0/9 lap 12.11 (+0.17) | bend -0.05 | s14-16.5 -0.02 | hairpin 2 mean -0.09, last two laps 2.43 2.46 (now 2.52 2.57)
+6.0/4.0/12 lap 12.28 (+0.34) | bend -0.07 | s14-16.5 -0.05 | hairpin 2 mean -0.18, last two laps 2.31 2.40 (now 2.52 2.57)
+6.0/3.0/9 lap 12.32 (+0.38) | bend -0.11 | s14-16.5 -0.16 | hairpin 2 mean -0.13, last two laps 2.39 2.44 (now 2.52 2.57)
+6.0/3.0/12 lap 12.50 (+0.56) | bend -0.14 | s14-16.5 -0.20 | hairpin 2 mean -0.22, last two laps 2.26 2.34 (now 2.52 2.57)
+6.0/2.0/12 lap 13.01 (+1.07) | bend -0.35 | s14-16.5 -0.52 | hairpin 2 mean -0.28, last two laps 2.21 2.26 (now 2.52 2.57)

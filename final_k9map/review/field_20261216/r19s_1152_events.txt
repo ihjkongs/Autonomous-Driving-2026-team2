@@ -1,0 +1,3 @@
+R19s_cson_limit6_a4_d7_cpu_20261217_115218: 92.6 s, scans 3700 (40.0 Hz), odom 44 Hz
+  segment 1:    2.92 -   88.38 s (85.5 s), ended by: Autonomous drive stopped by s
+LAST 2.92 88.38

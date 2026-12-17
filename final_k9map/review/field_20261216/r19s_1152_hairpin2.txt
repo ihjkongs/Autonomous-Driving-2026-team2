@@ -1,0 +1,32 @@
+== r24a_L5
+ t  39.4 | s34.0 model 2.3 cmd 1.9 wheel 2.0 | s34.7 model 3.7 cmd 3.2 wheel 2.1 | s35.3 model 3.6 cmd 3.6 wheel 2.5 | s36.3 model 2.3 cmd 2.4 wheel 2.7 | s37.1 model 2.0 cmd 1.9 wheel 2.2 | min clearance s 35-40 26 cm | facing wall x -13.99
+ t  51.6 | s34.0 model 1.8 cmd 1.8 wheel 2.0 | s34.7 model 3.6 cmd 3.2 wheel 2.2 | s35.3 model 2.7 cmd 2.8 wheel 2.5 | s36.3 model 2.0 cmd 2.0 wheel 2.4 | s37.1 model 2.5 cmd 1.9 wheel 1.9 | min clearance s 35-40 30 cm | facing wall x -13.98
+ t  63.6 | s34.0 model 2.6 cmd 2.1 wheel 2.0 | s34.7 model 3.6 cmd 3.2 wheel 2.2 | s35.3 model 3.2 cmd 3.2 wheel 2.6 | s36.3 model 2.1 cmd 2.2 wheel 2.6 | s37.1 model 1.7 cmd 1.7 wheel 2.3 | min clearance s 35-40 29 cm | facing wall x -13.87
+ t  75.5 | s34.0 model 3.0 cmd 2.3 wheel 2.2 | s34.7 model 3.5 cmd 3.5 wheel 2.5 | s35.3 model 3.6 cmd 3.7 wheel 2.7 | s36.3 model 2.1 cmd 2.2 wheel 2.7 | s37.1 model 1.9 cmd 1.9 wheel 2.4 | min clearance s 35-40 25 cm | facing wall x -13.89
+ t  87.4 | s34.0 model 1.5 cmd 1.5 wheel 1.6 | s34.7 model 3.5 cmd 3.3 wheel 2.4 | s35.3 model 3.5 cmd 3.5 wheel 2.7 | s36.3 model 2.7 cmd 2.6 wheel 2.8 | s37.1 model 1.8 cmd 1.8 wheel 2.3 | min clearance s 35-40 18 cm | facing wall x -13.93
+== r21_L6b
+ t  42.4 | s34.0 model 3.1 cmd 2.6 wheel 2.0 | s34.7 model 3.5 cmd 3.2 wheel 2.2 | s35.3 model 3.3 cmd 3.3 wheel 2.6 | s36.3 model 2.6 cmd 2.3 wheel 2.5 | s37.1 model 2.3 cmd 2.2 wheel 2.2 | min clearance s 35-40 19 cm | facing wall x -13.89
+ t  54.4 | s34.0 model 3.4 cmd 2.6 wheel 2.0 | s34.7 model 3.5 cmd 3.2 wheel 2.1 | s35.3 model 3.3 cmd 3.4 wheel 2.6 | s36.3 model 2.4 cmd 2.3 wheel 2.6 | s37.1 model 1.8 cmd 1.9 wheel 2.2 | min clearance s 35-40 21 cm | facing wall x -13.88
+ t  66.0 | s34.0 model 3.3 cmd 2.2 wheel 1.9 | s34.7 model 3.6 cmd 3.0 wheel 2.1 | s35.3 model 3.0 cmd 3.2 wheel 2.5 | s36.3 model 2.1 cmd 2.1 wheel 2.5 | s37.1 model 2.3 cmd 2.0 wheel 2.2 | min clearance s 35-40 29 cm | facing wall x -13.88
+ t  75.4 | - | - | - | - | - | min clearance s 35-40 -1 cm | facing wall x nan
+== r19s_L6
+ t  13.0 | s34.0 model 2.3 cmd 2.1 wheel 1.8 | s34.7 model 3.2 cmd 2.5 wheel 1.9 | s35.3 model 2.2 cmd 2.4 wheel 2.3 | s36.3 model 1.6 cmd 1.6 wheel 2.1 | s37.1 model 2.2 cmd 1.5 wheel 1.7 | min clearance s 35-40 27 cm | facing wall x -14.06
+ t  25.1 | s34.0 model 2.3 cmd 2.0 wheel 1.8 | s34.7 model 3.5 cmd 2.7 wheel 1.9 | s35.3 model 2.7 cmd 2.8 wheel 2.3 | s36.3 model 1.5 cmd 1.5 wheel 2.1 | s37.1 model 1.9 cmd 1.5 wheel 1.9 | min clearance s 35-40 22 cm | facing wall x -14.06
+ t  37.3 | s34.0 model 2.3 cmd 2.0 wheel 1.7 | s34.7 model 3.1 cmd 2.8 wheel 1.9 | s35.3 model 1.9 cmd 2.7 wheel 2.3 | s36.3 model 1.6 cmd 1.7 wheel 2.2 | s37.1 model 2.5 cmd 1.7 wheel 1.7 | min clearance s 35-40 33 cm | facing wall x -13.96
+ t 137.3 | s34.0 model 2.4 cmd 2.2 wheel 1.8 | s34.7 model 3.4 cmd 2.6 wheel 2.0 | s35.3 model 3.0 cmd 3.0 wheel 2.3 | s36.3 model 1.5 cmd 1.5 wheel 2.1 | s37.1 model 2.4 cmd 1.6 wheel 1.8 | min clearance s 35-40 24 cm | facing wall x -14.04
+ t 149.1 | s34.0 model 2.8 cmd 2.1 wheel 1.8 | s34.7 model 3.3 cmd 2.9 wheel 2.0 | s35.3 model 2.1 cmd 2.5 wheel 2.4 | s36.3 model 1.5 cmd 1.5 wheel 2.1 | s37.1 model 2.2 cmd 1.5 wheel 1.7 | min clearance s 35-40 28 cm | facing wall x -14.05
+ t 161.2 | s34.0 model 2.3 cmd 2.1 wheel 1.8 | s34.7 model 3.1 cmd 3.1 wheel 2.0 | s35.3 model 2.1 cmd 2.8 wheel 2.4 | s36.3 model 1.7 cmd 1.9 wheel 2.3 | s37.1 model 2.5 cmd 1.7 wheel 1.8 | min clearance s 35-40 30 cm | facing wall x -14.02
+ t 172.8 | s34.0 model 1.9 cmd 1.9 wheel 1.8 | s34.7 model 3.2 cmd 2.8 wheel 1.9 | s35.3 model 2.1 cmd 2.8 wheel 2.4 | s36.3 model 2.2 cmd 2.3 wheel 2.4 | s37.1 model 2.6 cmd 1.5 wheel 1.8 | min clearance s 35-40 32 cm | facing wall x -13.99
+ t 184.7 | s34.0 model 2.4 cmd 2.4 wheel 2.0 | s34.7 model 3.7 cmd 2.6 wheel 2.1 | s35.3 model 2.9 cmd 3.2 wheel 2.5 | s36.3 model 1.4 cmd 2.1 wheel 2.5 | s37.1 model 2.1 cmd 2.1 wheel 2.4 | min clearance s 35-40 16 cm | facing wall x -14.05
+ t 196.8 | s34.0 model 2.2 cmd 2.3 wheel 1.9 | s34.7 model 3.8 cmd 3.0 wheel 2.2 | s35.3 model 4.0 cmd 3.5 wheel 2.6 | s36.3 model 1.8 cmd 2.3 wheel 2.8 | s37.1 model 1.9 cmd 2.0 wheel 2.6 | min clearance s 35-40 0 cm | facing wall x -14.04
+== r19s_L7
+ t  74.4 | s34.0 model 1.8 cmd 1.8 wheel 1.7 | s34.7 model 3.1 cmd 3.0 wheel 1.9 | s35.3 model 1.7 cmd 2.5 wheel 2.3 | s36.3 model 2.0 cmd 2.0 wheel 2.3 | s37.1 model 1.6 cmd 1.4 wheel 1.8 | min clearance s 35-40 34 cm | facing wall x -14.00
+ t  86.1 | s34.0 model 2.4 cmd 2.5 wheel 1.9 | s34.7 model 3.5 cmd 2.6 wheel 2.0 | s35.3 model 3.0 cmd 3.0 wheel 2.4 | s36.3 model 1.6 cmd 2.1 wheel 2.3 | s37.1 model 2.1 cmd 1.8 wheel 2.1 | min clearance s 35-40 20 cm | facing wall x -13.98
+== r19s_1152
+ t   8.3 | s34.0 model 2.4 cmd 2.4 wheel 2.0 | s34.7 model 3.8 cmd 3.0 wheel 2.1 | s35.3 model 3.5 cmd 3.2 wheel 2.4 | s36.3 model 1.7 cmd 2.5 wheel 2.6 | s37.1 model 1.9 cmd 1.9 wheel 2.3 | min clearance s 35-40 17 cm | facing wall x -13.92
+ t  20.3 | s34.0 model 2.3 cmd 2.3 wheel 2.0 | s34.7 model 3.9 cmd 3.1 wheel 2.2 | s35.3 model 3.6 cmd 3.4 wheel 2.5 | s36.3 model 1.8 cmd 2.7 wheel 2.7 | s37.1 model 2.0 cmd 2.1 wheel 2.5 | min clearance s 35-40 10 cm | facing wall x -13.89
+ t  32.2 | s34.0 model 2.5 cmd 2.4 wheel 2.0 | s34.7 model 3.5 cmd 2.9 wheel 2.2 | s35.3 model 3.8 cmd 3.5 wheel 2.6 | s36.3 model 1.7 cmd 2.6 wheel 2.8 | s37.1 model 2.0 cmd 2.2 wheel 2.6 | min clearance s 35-40 2 cm | facing wall x -13.91
+ t  44.1 | s34.0 model 2.5 cmd 2.4 wheel 1.9 | s34.7 model 3.6 cmd 2.9 wheel 2.1 | s35.3 model 3.3 cmd 3.2 wheel 2.5 | s36.3 model 1.9 cmd 2.6 wheel 2.7 | s37.1 model 1.5 cmd 1.9 wheel 2.5 | min clearance s 35-40 14 cm | facing wall x -13.88
+ t  56.0 | s34.0 model 2.6 cmd 2.4 wheel 2.1 | s34.7 model 3.5 cmd 3.2 wheel 2.3 | s35.3 model 3.6 cmd 3.3 wheel 2.5 | s36.3 model 1.9 cmd 2.8 wheel 2.8 | s37.1 model 1.5 cmd 2.0 wheel 2.6 | min clearance s 35-40 0 cm | facing wall x -13.90
+ t  67.9 | s34.0 model 2.5 cmd 2.5 wheel 2.0 | s34.7 model 3.4 cmd 2.8 wheel 2.2 | s35.3 model 3.7 cmd 3.2 wheel 2.6 | s36.3 model 1.6 cmd 2.6 wheel 2.7 | s37.1 model 2.0 cmd 1.9 wheel 2.5 | min clearance s 35-40 5 cm | facing wall x -13.91
+ t  75.7 | - | - | - | - | - | min clearance s 35-40 -1 cm | facing wall x nan
