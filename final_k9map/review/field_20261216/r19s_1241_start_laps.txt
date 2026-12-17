@@ -1,0 +1,13 @@
+== R19s 12:41 | centre line 50.90 m
+  start 1: l 5.2 - s 71.7 (66.5 s, 5.41 laps) | start s 23.3 | moving after 0.21 s | 0.5 lap 8.35 s 1.0 lap 13.33 s 1.5 lap 20.21 s 2.0 lap 25.37 s 2.5 lap 32.25 s 3.0 lap 37.22 s | laps 13.33 12.04 11.85 11.81 11.74 | frames used 94%, centre line per wheel metre 1.13, longest gap 12.3 m
+      halves (first half / second half of each lap from the start place): 8.35/4.98 6.88/5.16 6.88/4.97 6.85/4.96 6.76/4.98 | any 1.5 laps at speed, starting there: 18.92 18.70 18.57
+  start 2: l 90.6 - s 162.9 (72.3 s, 5.98 laps) | start s 0.1 | moving after 0.22 s | 0.5 lap 6.62 s 1.0 lap 13.56 s 1.5 lap 18.45 s 2.0 lap 25.50 s 2.5 lap 30.59 s 3.0 lap 37.17 s | laps 13.56 11.94 11.67 12.22 11.77 | frames used 88%, centre line per wheel metre 1.12, longest gap 13.3 m
+      halves (first half / second half of each lap from the start place): 6.62/6.94 4.89/7.05 5.09/6.58 5.42/6.80 4.99/6.78 | any 1.5 laps at speed, starting there: 17.03 17.09 17.21 16.57
+== R19s 11:52 | centre line 50.90 m
+  start 1: l 2.9 - s 88.4 (85.5 s, 7.12 laps) | start s 9.7 | moving after 0.27 s | 0.5 lap 6.85 s 1.0 lap 12.87 s 1.5 lap 18.78 s 2.0 lap 24.81 s 2.5 lap 30.55 s 3.0 lap 36.62 s | laps 12.87 11.94 11.81 11.95 11.78 11.88 11.85 | frames used 95%, centre line per wheel metre 1.11, longest gap 12.4 m
+      halves (first half / second half of each lap from the start place): 6.85/6.02 5.91/6.03 5.74/6.07 6.05/5.90 5.84/5.94 5.95/5.93 5.87/5.98 | any 1.5 laps at speed, starting there: 17.68 17.86 17.79 17.73 17.75
+== R19s 11:08 | centre line 50.90 m
+  start 1: l 10.0 - s 41.1 (31.1 s, 2.36 laps) | start s 23.5 | moving after 0.25 s | 0.5 lap 8.49 s 1.0 lap 13.55 s 1.5 lap 20.51 s 2.0 lap 25.75 s 2.5 lap nan s 3.0 lap nan s | laps 13.55 12.20 | frames used 92%, centre line per wheel metre 1.15, longest gap 13.2 m
+      halves (first half / second half of each lap from the start place): 8.49/5.06 6.96/5.24 | any 1.5 laps at speed, starting there: 
+  start 2: l 128.5 - s 204.1 (75.6 s, 5.92 laps) | start s 43.1 | moving after 0.23 s | 0.5 lap 6.23 s 1.0 lap 13.10 s 1.5 lap 17.98 s 2.0 lap 24.82 s 2.5 lap 29.76 s 3.0 lap 36.63 s | laps 13.10 11.72 11.81 11.90 11.73 | frames used 92%, centre line per wheel metre 1.11, longest gap 12.1 m
+      halves (first half / second half of each lap from the start place): 6.23/6.87 4.88/6.84 4.94/6.87 4.98/6.92 5.04/6.69 | any 1.5 laps at speed, starting there: 16.66 16.79 16.94 16.90
