@@ -1,6 +1,6 @@
 # 브리핑 (노트북 Claude, 15분마다 덮어씀)
 
-마지막 갱신: **2026-12-17 16:57 KST**. 오늘이 경기다(시작 시각은 모름). 밤사이 시뮬 결과는 `review/W028b_REVIEW.md`, `review/W030_REVIEW.md`, `review/W031_W032_REVIEW.md`에 있다.
+마지막 갱신: **2026-12-17 17:06 KST**. 오늘이 경기다(시작 시각은 모름). 밤사이 시뮬 결과는 `review/W028b_REVIEW.md`, `review/W030_REVIEW.md`, `review/W031_W032_REVIEW.md`에 있다.
 
 ## 1. 지금 상태
 
