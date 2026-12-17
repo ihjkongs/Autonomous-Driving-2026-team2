@@ -1,0 +1,22 @@
+== R19s_cson_limit6_a4_d7_cpu_20261217_110809
+  driven   0- 15 s (t  10.7) | controller 0.0 C motor 0.0 C | V 15.3 | wheel/cmd flat 0.923 (n 14, 10 A)
+  driven  15- 30 s (t  25.6) | controller 0.0 C motor 0.0 C | V 15.3 | wheel/cmd flat 0.931 (n 16, 10 A)
+  driven  30- 45 s (t  40.7) | controller 0.0 C motor 0.0 C | V 15.3 | wheel/cmd flat 0.947 (n 76, 7 A)
+  driven  45- 60 s (t 143.6) | controller 0.0 C motor 0.0 C | V 15.3 | wheel/cmd flat 0.956 (n 40, 7 A)
+  driven  60- 75 s (t 158.6) | controller 0.0 C motor 0.0 C | V 15.3 | wheel/cmd flat 0.958 (n 44, 7 A)
+  driven  75- 90 s (t 173.6) | controller 0.0 C motor 0.0 C | V 15.2 | wheel/cmd flat 0.961 (n 46, 7 A)
+  driven  90-105 s (t 188.6) | controller 0.0 C motor 0.0 C | V 15.2 | wheel/cmd flat 0.962 (n 48, 8 A)
+== R24a_cson_limit5_a4_d7_cpu_20261217_100044
+  driven   0- 15 s (t  34.3) | controller 0.0 C motor 0.0 C | V 15.8 | wheel/cmd flat 0.941 (n 130, 7 A)
+  driven  15- 30 s (t  49.3) | controller 0.0 C motor 0.0 C | V 15.8 | wheel/cmd flat 0.952 (n 123, 7 A)
+  driven  30- 45 s (t  64.3) | controller 0.0 C motor 0.0 C | V 15.8 | wheel/cmd flat 0.957 (n 112, 6 A)
+  driven  45- 60 s (t  79.3) | controller 0.0 C motor 0.0 C | V 15.8 | wheel/cmd flat 0.965 (n 92, 6 A)
+== R21_cson_limit6_a4_d7_cpu_20261217_105203
+  driven   0- 15 s (t  27.8) | controller 0.0 C motor 0.0 C | V 15.4 | wheel/cmd flat 0.948 (n 48, 7 A)
+  driven  15- 30 s (t  50.8) | controller 0.0 C motor 0.0 C | V 15.4 | wheel/cmd flat 0.954 (n 45, 7 A)
+  driven  30- 45 s (t  65.9) | controller 0.0 C motor 0.0 C | V 15.4 | wheel/cmd flat 0.961 (n 50, 7 A)
+== R21_cson_limit6_a4_d7_cpu_20261216_233120
+  driven   0- 15 s (t  45.0) | controller 0.0 C motor 0.0 C | V 14.6 | wheel/cmd flat 0.947 (n 10, 8 A)
+  driven  15- 30 s (t  60.0) | controller 0.0 C motor 0.0 C | V 14.6 | wheel/cmd flat 0.959 (n 23, 7 A)
+  driven  30- 45 s (t  75.0) | controller 0.0 C motor 0.0 C | V 14.6 | wheel/cmd flat 0.961 (n 24, 7 A)
+  driven  45- 60 s (t  90.0) | controller 0.0 C motor 0.0 C | V 14.5 | wheel/cmd flat 0.963 (n 31, 7 A)
