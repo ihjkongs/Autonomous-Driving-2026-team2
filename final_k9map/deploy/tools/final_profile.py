@@ -21,8 +21,8 @@ CODE = ['final_k9map/deploy/closestop_assist.py', 'final_k9map/deploy/agent_clos
 
 def checked_cap(value):
     cap = float(value)
-    if not math.isfinite(cap) or not 1.1 <= cap <= 8.:
-        raise ValueError('speed cap must be in [1.1,8] m/s')
+    if not math.isfinite(cap) or not 1.1 <= cap <= 8.9:
+        raise ValueError('speed cap must be in [1.1,8.9] m/s')
     return cap
 
 

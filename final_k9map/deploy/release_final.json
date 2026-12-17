@@ -119,7 +119,7 @@
    "min_speed": 1.0,
    "max_steer": 0.48,
    "status": "실차 시험용(기본 아님). 시뮬 전용 결과, 실차 미주행",
-   "cap_max": 8.0
+   "cap_max": 8.9
   },
   "R24q": {
    "file": "final_k9map/deploy/models/final_out_R24q_w032_ramp4-7_Q20_sim_only.ts",
@@ -178,8 +178,8 @@
   "final_k9map/deploy/agent_closestop.sh": "a4a7686ca5fb8a2100d30e933e3d9d60633a9587fc283e49cd1135854e3e20bf",
   "final_k9map/overlay/files/src/f1tenth/mzK_closestop.py": "4496b648908471b0cefdcddc731980b681e3286c6f5ec3993ce0a965a70ad842",
   "final_k9map/deploy/final.sh": "e4daf9da9acc782e499f0e9ea2921f65e7dd477d217446c1744326d6b49d564f",
-  "final_k9map/deploy/tools/final_profile.py": "f3848e4f1ba0171db68b58c736df7d9fc5d9f201ddc44534adeded6f8cae53ef",
-  "final_k9map/deploy/tools/race_final.py": "6db175e7c961cb047f02d2eccd6b33c934d121c2c1514e59ec6d5899ada4a330",
+  "final_k9map/deploy/tools/final_profile.py": "c987ef80572e6a4f16ddc7730f48e45817868d3101573e0b407d68a70ece50b5",
+  "final_k9map/deploy/tools/race_final.py": "b5d029b6309906519ae11fea41c1fbf230c94210d7df7895423fc299ebbb6011",
   "final_k9map/deploy/tools/preflight_final.py": "348d4daf993364a3e31e1b0ab9acdf6f089d23595b3b6d4b7a81973313d2b733"
  }
 }

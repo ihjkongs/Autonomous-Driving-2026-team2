@@ -519,7 +519,7 @@ def parse_args(argv=None):
     p.add_argument('action', choices=['start', 'check', 'key', 'record', 'vesc', 'list'])
     p.add_argument('--model', default=None, help='release_final.json에 등록된 모델 이름 (기본: default_model)')
     p.add_argument('--no-closestop', action='store_true', help='근접 정지 끄기 (기본: 켬)')
-    p.add_argument('--speed', type=checked_cap, default=None, help='속도 상한 m/s (기본8, 범위1.1~8)')
+    p.add_argument('--speed', type=checked_cap, default=None, help='속도 상한 m/s (기본8, 범위1.1~8.9)')
     p.add_argument('--accel', type=checked_rate, default=None, help='가속 명령 제한 m/s² (기본4)')
     p.add_argument('--decel', type=checked_rate, default=None, help='감속 명령 제한 m/s² (기본7)')
     args = p.parse_args(argv)
