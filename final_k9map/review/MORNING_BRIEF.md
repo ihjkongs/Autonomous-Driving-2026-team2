@@ -1,6 +1,6 @@
 # 브리핑 (노트북 Claude, 15분마다 덮어씀)
 
-마지막 갱신: **2026-12-18 10:26 KST**. 경기는 12/17이었다. 결과는 아직 듣지 못했다. 밤사이 시뮬 결과는 `review/W028b_REVIEW.md`, `review/W030_REVIEW.md`, `review/W031_W032_REVIEW.md`에 있다.
+마지막 갱신: **2026-12-18 10:36 KST**. 경기는 12/17이었다. 결과는 아직 듣지 못했다. 밤사이 시뮬 결과는 `review/W028b_REVIEW.md`, `review/W030_REVIEW.md`, `review/W031_W032_REVIEW.md`에 있다.
 
 ## 1. 지금 상태
 
