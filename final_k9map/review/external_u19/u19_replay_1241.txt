@@ -1,0 +1,7 @@
+# U19-P6 open-loop replay on drive_final_R19s_cson_limit6_a4_d7_cpu_20261217_124122 (laptop, 2026-12-18 10:25 KST); package zip sha256 126a82c3c5b9e5ec…
+## no cap
+scan beams 1081 amin -2.3562 inc 0.004363 -> last 2.3562 rad
+frames 6958 moving 5505 | compute ms mean 1.01 p95 1.71 max 28.29
+U19 steer range -0.480..0.480, ours -0.480..0.480; corr 0.87; same sign when |ours|>0.15: 96%
+U19 real target m/s: p5 2.07 p50 6.17 p95 8.11 max 8.30 | command p50 5.44 max 7.30 | nonfinite 0
+before start (disabled): steer max |0.000|, command max 0.000
