@@ -2,6 +2,24 @@
 - Code for Autonomous Driving(M3621.000500) class
 - 별표(*) 표시된 폴더에 학생들이 채워야 할 코드가 있음.
 
+## Team2 결과와 브랜치 (2026-12 종료)
+
+수업 기본 코드 위에 Team2가 2026년 11–12월에 만든 LiDAR 주행 모델과 실차 도구를 담은 저장소다. main에는 수업 기본 코드와 초기 작업이 있고, 이후 작업은 아래 브랜치에 나뉘어 있다.
+
+| 브랜치 | 내용 |
+|---|---|
+| [`research/final-k9map-20261215`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/research/final-k9map-20261215/final_k9map) | 본선 지도 학습·배포(최종). 대회 설정은 R19s, 속도 상한 6, 가속 4, 감속 7(`final_k9map/deploy/RACE.md`). 실차 분석은 `final_k9map/review/field_20261216/` |
+| [`research/final-recovery-lab-20261214`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/research/final-recovery-lab-20261214/final_training) | 연구실 학습 기록(`final_training/`) |
+| [`trial/k9-20261213`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/trial/k9-20261213/k9_trial) | 예선 K9 모델 실차 실행 도구(`k9_trial/`) |
+| `trial/k9-smooth-20261213` | K9 smooth 변형 실험(채택 안 함) |
+| `trial/car-lidar-20261214` | 외부 car_lidar 정책 분리 시험 |
+| `trial/external-racing-20261211` | 외부 v10b(지도 위치추정 + 잔차 PPO) 분리 시험 |
+| `trial/model5-map-survey-20261214` | model5로 본선 트랙 지도 수집(`survey/`) |
+| `diagnostics/model24-ros-latency-20261211` | 12/11 LiDAR 제어 지연 진단 |
+| `archive/main-laptop-wip-20261221` | main 작업 폴더에만 있던 model5–26 시기 코드·문서·그림 보관 |
+
+주행 녹화(rosbag), 학습 가중치, 대용량 결과 파일은 용량 때문에 저장소에 넣지 않았다.
+
 ## 실시간 지도 모니터
 
 지도 위 차량 추정 위치·라이다·궤적을 브라우저 또는 RViz2로 확인할 수 있다.
