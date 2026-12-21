@@ -1,0 +1,227 @@
+{
+  "protocol": {
+    "model_number": 24,
+    "started_at": "2026-12-05T01:37:59.951021+09:00",
+    "selected_policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+    "selection_json_sha256": "a94a2f13bc58c03bc16193dfac1115a57e79dea5ced73b1af15476f1fef0b9e7",
+    "model_sha256": {
+      "candidate": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "model13": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd"
+    },
+    "source_sha256": {
+      "validate_fast_response_candidate.py": "b756f92ddb4b9d027ba7c6f24761287241e32de0d20ed846c17b6aad91cbab72",
+      "evaluate_clearance_speed_caps.py": "6e2945c01c91276bb1257be587644a3a84102d192238322e55fce616139c9d07",
+      "utils/clearance_rl.py": "b621a1abe841861a560bf9e5e8738868730fa9c164f27afc99fc55ba26ec94d8",
+      "utils/body_clearance.py": "622819e4bda3c19b32eba23041de477dbd8068f76d1787a418b8598db6661b11",
+      "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+      "../f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "9cb3771b9fb88401533a11079867976f8fc3d60a167518392a8503cf3972f229"
+    },
+    "map_yaml_sha256": "687136b94a90b65a7c49604ad8e7ff4007db2391e5530b79e806a7feb9d5b9a9",
+    "map_image_sha256": "210b2ca67c34fb943730e8e5553fea7805438480c058daea49d5b192f97ceafa",
+    "simulator": "identified-response ResponseSim, not the original vehicle model",
+    "test_seeds": [
+      244000,
+      244001,
+      244002,
+      244003,
+      244004,
+      244005,
+      244006,
+      244007,
+      244008,
+      244009,
+      244010,
+      244011,
+      244012,
+      244013,
+      244014,
+      244015,
+      244016,
+      244017,
+      244018,
+      244019,
+      244020,
+      244021,
+      244022,
+      244023
+    ],
+    "used_for_training_or_selection": false,
+    "laps": 12,
+    "command_speed_caps_mps": [
+      6.0,
+      8.0
+    ],
+    "family_names": [
+      "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+      "reports/model9_response_identification_20261204.json",
+      "reports/data/model9_independent_raw8_response_20261204/plant.json"
+    ],
+    "stress_strength": 1.25,
+    "collision_rule": "Native collision OR full0.57x0.29m body touching occupied5cm raster, at40Hz",
+    "target_primary_cap8_mean_lap_s": 15.5,
+    "required_successful_trials_per_case": 24,
+    "previous_command_feedback_after_cap": true,
+    "external_assistance": false,
+    "physical_vehicle_validated": false
+  },
+  "results": {
+    "primary/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.165625,
+      "mean_progress_laps": 12.000893521703418,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 5.632687665406333,
+      "mean_speed_mps": 3.638755741567931,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.071197265479103,
+      "max_command_speed_mps": 6.0
+    },
+    "primary/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.993836805555555,
+      "mean_progress_laps": 12.00081633058806,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 6.603835188322022,
+      "mean_speed_mps": 3.6803937315141204,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.897311237555067,
+      "max_command_speed_mps": 7.385934829711914
+    },
+    "primary/model13/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.74513888888889,
+      "mean_progress_laps": 12.000696311457808,
+      "minimum_body_clearance_40hz_m": 0.07691777986236731,
+      "max_speed_mps": 5.604457647831408,
+      "mean_speed_mps": 2.9634525935285425,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 18.659197853639377,
+      "max_command_speed_mps": 6.0
+    },
+    "primary/model13/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.723437500000003,
+      "mean_progress_laps": 12.000741306608411,
+      "minimum_body_clearance_40hz_m": 0.07691777986236731,
+      "max_speed_mps": 5.850204473717316,
+      "mean_speed_mps": 2.9672027348316026,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 18.637388179603345,
+      "max_command_speed_mps": 6.446842193603516
+    },
+    "stress/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.097395833333332,
+      "mean_progress_laps": 12.000900625284741,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 6.5322790669375985,
+      "mean_speed_mps": 3.677221249805029,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.004927523251702,
+      "max_command_speed_mps": 6.0
+    },
+    "stress/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.932378472222224,
+      "mean_progress_laps": 12.000944900212355,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 7.471171438187764,
+      "mean_speed_mps": 3.7176823179885563,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.837226901228263,
+      "max_command_speed_mps": 7.450899124145508
+    },
+    "stress/model13/cap6": {
+      "episodes": 24,
+      "completed": 14,
+      "collisions": 10,
+      "mean_lap_s": 18.881696428571427,
+      "mean_progress_laps": 7.485201208175752,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.38201362509277,
+      "mean_speed_mps": 2.957122107301321,
+      "required_continuous_laps": 12,
+      "all_trials_complete": false,
+      "total_whole_laps": 174,
+      "flying_lap_mean_s": 18.806121923580672,
+      "max_command_speed_mps": 6.0
+    },
+    "stress/model13/cap8": {
+      "episodes": 24,
+      "completed": 14,
+      "collisions": 10,
+      "mean_lap_s": 18.85223214285714,
+      "mean_progress_laps": 7.400972347983559,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.687668465522889,
+      "mean_speed_mps": 2.9618928479085356,
+      "required_continuous_laps": 12,
+      "all_trials_complete": false,
+      "total_whole_laps": 172,
+      "flying_lap_mean_s": 18.776927154856754,
+      "max_command_speed_mps": 6.530008316040039
+    }
+  },
+  "paired_completed_comparison": {
+    "primary/cap6": {
+      "common_completed": 24,
+      "model13_lap_s": 18.74513888888889,
+      "candidate_lap_s": 15.165625,
+      "reduction_percent": 19.095691475567733
+    },
+    "primary/cap8": {
+      "common_completed": 24,
+      "model13_lap_s": 18.723437500000003,
+      "candidate_lap_s": 14.993836805555555,
+      "reduction_percent": 19.919422886125737
+    },
+    "stress/cap6": {
+      "common_completed": 14,
+      "model13_lap_s": 18.881696428571427,
+      "candidate_lap_s": 15.23497023809524,
+      "reduction_percent": 19.313551641249937
+    },
+    "stress/cap8": {
+      "common_completed": 14,
+      "model13_lap_s": 18.85223214285714,
+      "candidate_lap_s": 15.05907738095238,
+      "reduction_percent": 20.1204543481178
+    }
+  },
+  "all_12lap_completion_conditions_passed": true,
+  "primary_cap8_speed_target_passed": true,
+  "simulation_target_passed": true,
+  "physical_vehicle_validated": false,
+  "deploy_to_physical_vehicle_automatically": false,
+  "finished_at": "2026-12-05T01:45:56.580967+09:00",
+  "episode_directory": "src/f1tenth/results/fast_response_blind_model24_seed244000_20261205/episodes",
+  "limitations": [
+    "Known fitted response families, fresh starts and randomized parameters; not a full physical digital twin.",
+    "No identified tyre saturation, motor fault/current, battery or temperature model.",
+    "Different survivor sets must not be compared as a paired lap-time gain."
+  ]
+}

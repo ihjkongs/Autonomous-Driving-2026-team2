@@ -1,0 +1,19 @@
+{
+  "model": 24,
+  "created_at": "2026-12-05T01:49:55.299349+09:00",
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "reference_episode": "src/f1tenth/results/fast_response_blind_model24_seed244000_20261205/episodes/primary/candidate/cap8/244009.json",
+  "reference_episode_sha256": "adea6fff38c3267703498371d24fb1673ecffe6adde6b66122ff9b3c2f0ec87f",
+  "reference_report_sha256": "538b1ed010831992483b308950f737048bdbb5b6ac842497913948abdf4e3bd0",
+  "selection_for_display": "Median elapsed time among completed primary cap8 trials; never used to select weights",
+  "seed": 244009,
+  "required_laps": 12,
+  "mean_lap_s": 14.989583333333334,
+  "outcome": "complete",
+  "visualization_hz": 10.0,
+  "physical_collision_scoring_hz": 40.0,
+  "video": "src/f1tenth/video/model24_response_sim_12laps_20261205/response_sim_12laps.mp4",
+  "video_sha256": "67b10fa573bb5cdf416d735a63815a99f1ea99394dcc49665ea4f18c9b30b84a",
+  "source_sha256": "e11c87e1ad18a22d637a8ff4a8488618458ef729d6a251b8d62604d1d1e6a759",
+  "physical_vehicle_recording": false
+}

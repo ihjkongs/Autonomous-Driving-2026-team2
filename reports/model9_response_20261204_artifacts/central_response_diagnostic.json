@@ -1,0 +1,25 @@
+{
+  "model9": {
+    "episodes": 12,
+    "counts": {
+      "complete": 12
+    },
+    "completed": 12,
+    "mean_lap_s": 22.01375,
+    "mean_speed_mps": 2.6605341753565406,
+    "max_speed_mps": 5.452272226979376,
+    "mean_steering_variation_radps": 0.5059819997515383
+  },
+  "model8_corrected": {
+    "episodes": 12,
+    "counts": {
+      "complete": 12
+    },
+    "completed": 12,
+    "mean_lap_s": 18.937083333333337,
+    "mean_speed_mps": 2.9379111469598445,
+    "max_speed_mps": 5.3572456664837675,
+    "mean_steering_variation_radps": 0.6888750707632245
+  },
+  "scope": "Central fitted effective response only; independent starts, no checkpoint selection or parameter fit. Randomized-response failures remain valid and must also be reported."
+}

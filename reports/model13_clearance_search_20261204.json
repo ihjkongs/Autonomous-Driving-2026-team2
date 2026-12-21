@@ -1,0 +1,347 @@
+{
+  "model_number": 13,
+  "name": "13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames",
+  "artifact": "src/f1tenth/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "sha256": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd",
+  "protocol": {
+    "started_at": "2026-12-04T23:04:52.177232+09:00",
+    "model_number": 13,
+    "method": "Cross-entropy evolutionary episodic policy search of9 structured correction coefficients",
+    "pretrained_deep_encoder": "Model8, frozen",
+    "new_full_deep_encoder_trained": false,
+    "actor_inputs": "4LiDAR frames + internally stored previous selected command only",
+    "map_or_pose_at_inference": false,
+    "oracle_response_at_inference": false,
+    "clearance_reward": "Full-body40Hz raster distances; native collision or body contact terminates episode",
+    "coefficient_names": [
+      "steer_gain_delta",
+      "steer_bias_rad",
+      "steer_lead",
+      "wall_balance_gain_rad",
+      "speed_gain_delta",
+      "corner_speed_gain",
+      "frontal_speed_gain",
+      "speed_lead",
+      "frontal_preview_gain"
+    ],
+    "bounds": [
+      [
+        -0.1,
+        -0.06,
+        0.0,
+        -0.12,
+        -0.15,
+        -0.9,
+        -0.7,
+        0.0,
+        -0.18
+      ],
+      [
+        0.4,
+        0.08,
+        3.0,
+        0.12,
+        0.9,
+        0.15,
+        0.2,
+        3.0,
+        0.18
+      ]
+    ],
+    "population": 24,
+    "generations": 20,
+    "training_seed_schedule": "620000+generation*3+family, rotating starts, one lap per response family",
+    "training_families": [
+      "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+      "reports/model9_response_identification_20261204.json",
+      "reports/data/model9_independent_raw8_response_20261204/plant.json"
+    ],
+    "selection_seeds": [
+      63000,
+      63001,
+      63002,
+      63003,
+      63004,
+      63005,
+      63006,
+      63007,
+      63008,
+      63009,
+      63010,
+      63011
+    ],
+    "final_seeds": [
+      66000,
+      66001,
+      66002,
+      66003,
+      66004,
+      66005,
+      66006,
+      66007,
+      66008,
+      66009,
+      66010,
+      66011,
+      66012,
+      66013,
+      66014,
+      66015,
+      66016,
+      66017,
+      66018,
+      66019,
+      66020,
+      66021,
+      66022,
+      66023
+    ],
+    "final_scores_used_for_selection": false,
+    "selection_rule": "Most complete3lap development trials, then lowest completed-trial lap time, then partial progress.",
+    "source_sha256": {
+      "search_clearance_policy.py": "eb14da75ef863466994fe605d66e48d749f034d6e4cf0616f44385ced681940b",
+      "algorithm/imitation/adaptive_clearance_policy.py": "33a5b4cb5e9ee1e5b7430f0c1835563df9b56619139331beb06b8f2cd1ed7bc1",
+      "algorithm/imitation/clearance_policy.py": "b2c48380910ef16c7899fc8c928c47d7d35c81296052be8ac33f7c386cc72812",
+      "utils/clearance_rl.py": "116922fb67a6ce6d84fb07f87f983da5c53a1fa55389c8b09bde419e07abdf16",
+      "train_clearance_rl.py": "266c973380f4f12854b5b04dcc41e90421628e058b20ce634ac7cd5459cccace",
+      "utils/body_clearance.py": "622819e4bda3c19b32eba23041de477dbd8068f76d1787a418b8598db6661b11",
+      "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+    },
+    "original_sha256": {
+      "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+      "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+      "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+      "src/f1tenth/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "4cc8a772aeddb8fae9b1814b33c19d02bc4a798c3ead9b3502cdf2bd524da93c"
+    },
+    "initial_prior": [
+      0.1,
+      0.02,
+      0.8,
+      0.0,
+      0.35,
+      -0.2,
+      -0.2,
+      0.4,
+      0.0
+    ],
+    "elite_count": 6,
+    "training_ranking": "Completed one-lap trials first, then partial progress if incomplete, then faster mean lap, then minimum gap.",
+    "physical_vehicle_validated": false,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "cpu_thread_environment": {
+      "KMP_AFFINITY": "disabled",
+      "OMP_PROC_BIND": "false",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "selection": {
+    "generation": 16,
+    "parameters": [
+      0.1963538337563658,
+      0.01184962547909185,
+      0.7368135331006934,
+      0.0003171425054009627,
+      0.23040111498156868,
+      -0.2975798127941659,
+      -0.1954587612976953,
+      0.5019746267522103,
+      0.08827447236413283
+    ],
+    "development": {
+      "episodes": 12,
+      "completed": 8,
+      "collisions": 4,
+      "mean_lap_s": 19.525,
+      "mean_progress_laps": 2.0926488337375795,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 5.997591536886262,
+      "mean_speed_mps": 2.851143965767544
+    },
+    "policy_sha256": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd",
+    "frozen_at": "2026-12-04T23:14:02.328418+09:00",
+    "final_scores_used_for_selection": false
+  },
+  "results": {
+    "primary_erpm/initial": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 19.972708333333333,
+      "mean_progress_laps": 5.000582677362242,
+      "minimum_body_clearance_40hz_m": 0.0026169210167245787,
+      "max_speed_mps": 5.3067088505403115,
+      "mean_speed_mps": 2.8821580453610713
+    },
+    "primary_erpm/model13": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.842291666666668,
+      "mean_progress_laps": 5.000881715382682,
+      "minimum_body_clearance_40hz_m": 0.07745607576795635,
+      "max_speed_mps": 5.836009496481481,
+      "mean_speed_mps": 2.9487635736354307
+    },
+    "primary_erpm/expert": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.960625000000002,
+      "mean_progress_laps": 5.001010702753612,
+      "minimum_body_clearance_40hz_m": 0.04166870189371885,
+      "max_speed_mps": 6.861217781997921,
+      "mean_speed_mps": 3.5737428272350695
+    },
+    "response_family_stress/initial": {
+      "episodes": 24,
+      "completed": 9,
+      "collisions": 15,
+      "mean_lap_s": 19.329444444444448,
+      "mean_progress_laps": 2.086879655759145,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 5.75779261090735,
+      "mean_speed_mps": 2.9895560676314643
+    },
+    "response_family_stress/model13": {
+      "episodes": 24,
+      "completed": 9,
+      "collisions": 15,
+      "mean_lap_s": 19.41166666666667,
+      "mean_progress_laps": 2.1808614626492386,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.652762588065655,
+      "mean_speed_mps": 2.8831433624937985
+    },
+    "response_family_stress/expert": {
+      "episodes": 24,
+      "completed": 21,
+      "collisions": 2,
+      "mean_lap_s": 16.155238095238094,
+      "mean_progress_laps": 4.573794503081126,
+      "minimum_body_clearance_40hz_m": 0.004003672462538077,
+      "max_speed_mps": 6.941281140059527,
+      "mean_speed_mps": 3.536662618069214
+    }
+  },
+  "paired_completed_comparison": {
+    "primary_erpm": {
+      "common_completed": 24,
+      "initial_lap_s": 19.972708333333333,
+      "learned_lap_s": 18.842291666666668,
+      "reduction_percent": 5.6598066111047345
+    },
+    "response_family_stress": {
+      "common_completed": 4,
+      "initial_lap_s": 19.44875,
+      "learned_lap_s": 18.78375,
+      "reduction_percent": 3.419242881933282
+    }
+  },
+  "simulation_passed": false,
+  "deployment_ready": false,
+  "physical_vehicle_validated": false,
+  "finished_at": "2026-12-04T23:17:40.723632+09:00",
+  "limitations": [
+    "Known response families with fresh final starts and wider variation, not an unseen physical vehicle.",
+    "Deep Model8 encoder is frozen.9 correction coefficients are optimized by evolutionary episodic search.",
+    "No identified tyre saturation, motor faults, current or battery limits. High speed is extrapolation.",
+    "Full-body raster checks40Hz are not a formal continuous physical collision guarantee."
+  ],
+  "software_checks": {
+    "metadata": {
+      "format": "f1tenth-recurrent-lidar-v2",
+      "lidar_frames": 4,
+      "obs_dim": 4320,
+      "rays_per_frame": 1080,
+      "fov_rad": 4.7,
+      "max_range_m": 30.0,
+      "timestep_s": 0.025,
+      "max_steer": 0.48,
+      "min_speed": 0.0,
+      "max_speed": 8.0,
+      "hidden_size": 2,
+      "frame_order": "oldest_to_newest",
+      "initial_history": "repeat_first_scan",
+      "input": "raw_lidar_metres",
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "internal_state": "Previous selected command and previous BASE steering/speed. No GRU.",
+      "runtime_expert": false,
+      "runtime_track_configuration": false,
+      "external_response_compensation": false,
+      "external_clearance_guard": false,
+      "learned_observation_dependent_correction": true,
+      "internal_command_rates": {
+        "steering_radps": 3.5,
+        "acceleration_mps2": 3.0,
+        "deceleration_mps2": 4.0
+      },
+      "physical_vehicle_validated": false,
+      "optimization": "CEM evolutionary episodic policy search, not full-network PPO",
+      "structured_correction_coefficients": [
+        0.19635383784770966,
+        0.011849625036120415,
+        0.7368135452270508,
+        0.000317142519634217,
+        0.23040111362934113,
+        -0.297579824924469,
+        -0.19545875489711761,
+        0.5019746422767639,
+        0.08827447146177292
+      ],
+      "correction_features": [
+        "base_steer",
+        "constant",
+        "base_minus_previous_steer",
+        "left_right_clearance_balance",
+        "base_speed",
+        "base_speed_times_abs_steer",
+        "base_speed_times_frontal_approach",
+        "base_speed_derivative",
+        "frontal_left_right_preview"
+      ]
+    },
+    "finite_bounded_output": true,
+    "command_rate_checks": true,
+    "exact_reset": true,
+    "cpu_cuda_max_error": [
+      0.00016894936561584473,
+      0.00031447410583496094
+    ],
+    "cpu_latency_median_ms": 0.5284484999492634,
+    "cpu_latency_p95_ms": 0.7829510500641844,
+    "latency_device": "Laptop CPU, not Jetson",
+    "cuda_checked": true,
+    "cuda_skip_reason": null
+  },
+  "comparison_figure": "reports/figures/model13_clearance_rl_20261204.png",
+  "primary_simulation_passed": true,
+  "stress_validation_passed": false,
+  "validation_status": "nominal_passed_stress_failed"
+}

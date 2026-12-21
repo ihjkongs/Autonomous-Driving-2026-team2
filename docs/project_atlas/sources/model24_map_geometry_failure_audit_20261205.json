@@ -1,0 +1,2002 @@
+{
+  "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+  "failures_audited": 59,
+  "all_replays_exact": true,
+  "confirmed_body_contact_at_termination": 20,
+  "native_ttc_only_at_termination": 39,
+  "original_collision_rule_preserved": true,
+  "policy_or_map_changed": false,
+  "caveat": "Native TTC is a predicted imminent-contact event, not proof of overlap. Continued driving after a TTC-only stop was not evaluated.",
+  "results": [
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266000.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5151508527826139,
+      "native_ttc_events": [
+        {
+          "step": 361,
+          "pre_ttc_state": [
+            16.769511554044456,
+            -1.612666502186273,
+            -0.015696323478105043,
+            2.574715854303898,
+            0.19880883973121782,
+            -0.11547683485533639,
+            -0.00012311510475243592
+          ],
+          "body_gap_before_native_state_reset_m": 0.002520436887737674,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04266650218627399,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "6b148cb28363a1b917ec3590ffdbd2b4bb29b3d1078ba1382e9e30586a70f13d"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266001.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5438235150648038,
+      "native_ttc_events": [
+        {
+          "step": 383,
+          "pre_ttc_state": [
+            16.78123602679761,
+            -1.6078883844077552,
+            -0.012053390387020638,
+            2.554534908349222,
+            0.20251060225606066,
+            -0.08797799352485595,
+            0.0009926187330165162
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.03788838440775621,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "b0eb296382cf6477234e2ba2ce0a102b8922abe6a274590d7561d58232341405"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266002.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8603717189799938,
+      "native_ttc_events": [
+        {
+          "step": 582,
+          "pre_ttc_state": [
+            16.769298094195616,
+            -1.6119602551374215,
+            -0.02182157329914907,
+            2.576085491040007,
+            0.1859098551688546,
+            -0.16063760796006996,
+            -0.0019991167548658335
+          ],
+          "body_gap_before_native_state_reset_m": 0.0008536537462937792,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04196025513742252,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "faf72221ff9cbd5c6ce461227e05723699d29f369bdfcc61a5f7821db87803f9"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266003.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8098766992893838,
+      "native_ttc_events": [
+        {
+          "step": 561,
+          "pre_ttc_state": [
+            16.81005377226155,
+            -1.6041142381368982,
+            -0.005475808134222861,
+            2.5592653170440602,
+            0.19150016899611416,
+            -0.04004053117233916,
+            0.0030071578164039747
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.03411423813689929,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "3b8abd1d1134055c8edea6236f50a7e678acc519038b1c3f103956fc359d85f4"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266004.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.1836868822648772,
+      "native_ttc_events": [
+        {
+          "step": 167,
+          "pre_ttc_state": [
+            16.773352603402728,
+            -1.6130560628322388,
+            -0.01552417655091503,
+            2.596736973834253,
+            0.21113954018574427,
+            -0.11518697704211246,
+            -7.039106427968785e-05
+          ],
+          "body_gap_before_native_state_reset_m": 0.0004707072982266095,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04305606283223983,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "3f8911eab71d4d4c6bfd44df505f0c8be7263293e6217da726e958909c6aef7d"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap6/266005.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4564216820209938,
+      "native_ttc_events": [
+        {
+          "step": 316,
+          "pre_ttc_state": [
+            16.777117772429538,
+            -1.6096213804660646,
+            -0.01167887068702934,
+            2.558722475611511,
+            0.2064736043228386,
+            -0.08538385037442373,
+            0.0011073241892364054
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.03962138046606567,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "5a4eb8b590a423de11cde10946884e279774b2c2ca77bc1451dd1d1459a6db22"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266000.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5156143728318578,
+      "native_ttc_events": [
+        {
+          "step": 361,
+          "pre_ttc_state": [
+            16.790182803069538,
+            -1.6037707185275996,
+            -0.008455770680643883,
+            2.56363331384583,
+            0.1977721137431872,
+            -0.06193717735230768,
+            0.0020944742822311445
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.03377071852760061,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "236393bd810f5df12a31ed14f885af07443fb26d75f5cc68ade5f950b2c901d2"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266001.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5439878934829468,
+      "native_ttc_events": [
+        {
+          "step": 382,
+          "pre_ttc_state": [
+            16.785625293483815,
+            -1.6095731423037019,
+            -0.009299933224346016,
+            2.5585515806585004,
+            0.2102546198338565,
+            -0.06798584244690385,
+            0.0018359296724246507
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.039573142303702895,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "c61eac07e77915f71c50f58b7bc92c62909abb4b617fe46337c53913804e9b5c"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266002.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8602299460596792,
+      "native_ttc_events": [
+        {
+          "step": 581,
+          "pre_ttc_state": [
+            16.760880800298093,
+            -1.6100839980986696,
+            -0.0006706614916883041,
+            2.5656783185412984,
+            0.20435358992607777,
+            -0.004916291160823649,
+            0.004478846856655266
+          ],
+          "body_gap_before_native_state_reset_m": 0.01118338550374262,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.040083998098670685,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "f0bd72227eba84bb0bc7ec939b09e1af80fe5bfbe5e5671332c08ec1e6cad602"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266003.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8095414593455375,
+      "native_ttc_events": [
+        {
+          "step": 559,
+          "pre_ttc_state": [
+            16.790953470175406,
+            -1.6080444062421924,
+            -0.00981212660946669,
+            2.583361953837386,
+            0.1969251075089565,
+            -0.0724259659792557,
+            0.001679058415947511
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.038044406242193414,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "c250832f6b3fc76c57f7550ed77026a6f2a8ea9e407aac2c30d22abf6b46120e"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266004.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.1836868822648772,
+      "native_ttc_events": [
+        {
+          "step": 167,
+          "pre_ttc_state": [
+            16.773352603402728,
+            -1.6130560628322388,
+            -0.01552417655091503,
+            2.596736973834253,
+            0.21113954018574427,
+            -0.11518697704211246,
+            -7.039106427968785e-05
+          ],
+          "body_gap_before_native_state_reset_m": 0.0004707072982266095,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04305606283223983,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "5eed0da72415b3e06128e9df7a7706bb9428689f49917a2e88e695e65e9fe886"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/primary/cap8/266005.json",
+      "case": "05cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4564037954045298,
+      "native_ttc_events": [
+        {
+          "step": 315,
+          "pre_ttc_state": [
+            16.776360398447213,
+            -1.6128885458207622,
+            0.007960256290669456,
+            2.588189937375147,
+            0.2082133784013684,
+            0.058865972595873346,
+            0.0071222681822749965
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.042888545820763284,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "1ec22b83fcea8b744efed1b21465fc7e8345ad42ca083a2c6eb4db1d848aafc0"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266000.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.05033053023517936,
+      "native_ttc_events": [
+        {
+          "step": 74,
+          "pre_ttc_state": [
+            1.1963277979034534,
+            -2.2998596015206076,
+            -0.010813586895233486,
+            2.8629140320359143,
+            3.142456911248782,
+            -0.08845593259224946,
+            0.001372337677445237
+          ],
+          "body_gap_before_native_state_reset_m": 0.030094033313925305,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.029859601520608514,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "8963f186a9856a3032f55a6e4304c9e63e830d50364b68cfc59893951a456624"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266001.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5432724742098506,
+      "native_ttc_events": [
+        {
+          "step": 391,
+          "pre_ttc_state": [
+            16.750549591127974,
+            -1.6239459493035038,
+            -0.042099067048893005,
+            2.556700678302751,
+            0.12690231585873793,
+            -0.3077095614882831,
+            -0.00481453624673547
+          ],
+          "body_gap_before_native_state_reset_m": 0.021551594499620373,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.053945949303504825,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "8b9eedf0afcc7e844550e67923e1b0fdb3ae34c1cb358f999d336e83ee8cb532"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266002.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.27523322446942844,
+      "native_ttc_events": [
+        {
+          "step": 222,
+          "pre_ttc_state": [
+            3.4237074144337742,
+            -0.00991549471014944,
+            -0.05269411546327361,
+            3.5973916351169715,
+            6.2747654436955,
+            -0.5421057572877914,
+            -0.012486503275382737
+          ],
+          "body_gap_before_native_state_reset_m": 0.0416037761050017,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.03991549471015104,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "ac02c821dd40ca3e312b2c4b3c602c051d0ed89e1e179568680089a9177b9cb0"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266003.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8100388155040321,
+      "native_ttc_events": [
+        {
+          "step": 558,
+          "pre_ttc_state": [
+            16.82393494536626,
+            -1.6385350434245123,
+            -0.004051662864070341,
+            2.749048124014071,
+            0.14648323046085862,
+            -0.031823648983500555,
+            0.0034433357609554563
+          ],
+          "body_gap_before_native_state_reset_m": 0.0296027511011164,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.06853504342451334,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "5d1f9b343a4ba07246cecabf58237bdc1ce5189f2225133ae7a33d2a32e478cb"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266004.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.18560813175109558,
+      "native_ttc_events": [
+        {
+          "step": 158,
+          "pre_ttc_state": [
+            16.88493380044298,
+            -1.6482498554680827,
+            0.16605833828059235,
+            2.8852637595667843,
+            0.26352638726123084,
+            1.3816434869837855,
+            0.059531754855968205
+          ],
+          "body_gap_before_native_state_reset_m": 0.021032952950107146,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.20615528128088303
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07824985546808373,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "d2ae4c980e133b7e2e8d436046fce31f1cbc99d8fcfc49648b851280d47e18b3"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap6/266005.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4570859050556978,
+      "native_ttc_events": [
+        {
+          "step": 303,
+          "pre_ttc_state": [
+            16.809704482716953,
+            -1.6028372035685077,
+            0.04780967499526632,
+            2.7239325009457085,
+            0.11539490855685608,
+            0.3723704105566053,
+            0.016262967171028077
+          ],
+          "body_gap_before_native_state_reset_m": 0.0011086229761684504,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.03283720356850873,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "02c825dc8c94d1e73f836aefa15d1f9aa529d56c38d46bb36c4d9bc1d8dd02ec"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266000.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.05033053023517936,
+      "native_ttc_events": [
+        {
+          "step": 74,
+          "pre_ttc_state": [
+            1.1963277979034534,
+            -2.2998596015206076,
+            -0.010813586895233486,
+            2.8629140320359143,
+            3.142456911248782,
+            -0.08845593259224946,
+            0.001372337677445237
+          ],
+          "body_gap_before_native_state_reset_m": 0.030094033313925305,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.029859601520608514,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "895f65517b0a72d3f39cbc20bea14a207d24cee634f44eaa9c8253de315522e1"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266001.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5437160011670501,
+      "native_ttc_events": [
+        {
+          "step": 392,
+          "pre_ttc_state": [
+            16.776503965397485,
+            -1.6254608258883825,
+            -0.007711057621452522,
+            2.561766472252587,
+            0.11541321478169293,
+            -0.056440915471785515,
+            0.00581559656817991
+          ],
+          "body_gap_before_native_state_reset_m": 0.023605677900540467,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.055460825888383525,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "92244a706d51dbbed75ea6a1607ddb6d5c497af893fac980f3070a6c494454c3"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266002.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.2740679506704615,
+      "native_ttc_events": [
+        {
+          "step": 220,
+          "pre_ttc_state": [
+            3.3555484860999796,
+            -0.008340993619372657,
+            -0.0309160954540214,
+            3.5997829783443533,
+            0.005655458425617519,
+            -0.31807630087100025,
+            -0.006256822386922887
+          ],
+          "body_gap_before_native_state_reset_m": 0.036731515409159345,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.03834099361937427,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "b40903777a223544423b22b7b87734af15b9888c179d01189802bca01ea2a4be"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266003.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 6.809039921932082,
+      "native_ttc_events": [
+        {
+          "step": 4253,
+          "pre_ttc_state": [
+            16.76972047931491,
+            -1.6379650588138044,
+            -0.09535864438447314,
+            2.733892533722213,
+            0.1286683880706865,
+            -0.7471239339188972,
+            -0.02452157228420783
+          ],
+          "body_gap_before_native_state_reset_m": 0.032594290517586666,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.06796505881380543,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "a0fb8dba6eed3d4a7bb7734cf89aa06f0f73cd9d32d02dab0574ce275b099f40"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266004.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.18560813175109558,
+      "native_ttc_events": [
+        {
+          "step": 158,
+          "pre_ttc_state": [
+            16.88493380044298,
+            -1.6482498554680827,
+            0.16605833828059235,
+            2.8852637595667843,
+            0.26352638726123084,
+            1.3816434869837855,
+            0.059531754855968205
+          ],
+          "body_gap_before_native_state_reset_m": 0.021032952950107146,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.20615528128088303
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07824985546808373,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "70673877b53590c1e84060daafbcb63c7af48638758f75695e956ca4eb6461b5"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/05cm_inward_walls/stress/cap8/266005.json",
+      "case": "05cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4579620032233824,
+      "native_ttc_events": [],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "d5e0fceb92f2fe632d6c21a00515e7986db7ee62d9f8190ea2437b5f55d663db"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266000.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.0495784123425385,
+      "native_ttc_events": [
+        {
+          "step": 75,
+          "pre_ttc_state": [
+            1.2424095511978017,
+            -2.3120115542180772,
+            -0.02671966200328885,
+            2.8259069945833524,
+            3.1695033985283945,
+            -0.21578644031998456,
+            -0.0034992714848490454
+          ],
+          "body_gap_before_native_state_reset_m": 0.028474028445548347,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.03240955119780153,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "b99b39c11063138375435a83d7abb58b63d313867f3c47fbf4899e68f1026031"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266001.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5435425124587719,
+      "native_ttc_events": [
+        {
+          "step": 415,
+          "pre_ttc_state": [
+            16.763621892240536,
+            -1.5934647316636958,
+            -0.036013936001244085,
+            2.575741685605252,
+            0.19897420075191202,
+            -0.265150632890387,
+            -0.006345861234848521
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "26e1915cd044eff26173fe1774838114b43fbdca84e85f75a943ae98f09a58a9"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266002.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.27417213242869015,
+      "native_ttc_events": [
+        {
+          "step": 225,
+          "pre_ttc_state": [
+            3.361733904817604,
+            -0.00794474577295877,
+            -0.01682188795133789,
+            3.5764039702131245,
+            6.245755743007412,
+            -0.17190726366992953,
+            -0.0004678456660822481
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "1fddaa7fde27adada5b79fc9b34b1afe69fd432ba81db8896a9f668e4e3a07d8"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266003.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.22301508924377644,
+      "native_ttc_events": [
+        {
+          "step": 205,
+          "pre_ttc_state": [
+            3.3710078070343252,
+            -0.002621383334411751,
+            -0.045943902857088964,
+            3.5747030360092293,
+            6.251903916650868,
+            -0.46957561516917257,
+            -0.009387146856070932
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "1e18bf98e9f0cafd6a7dc7b15ca04346e239e0777b3d4e5b5f86c705a346f272"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266004.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.1831670840907477,
+      "native_ttc_events": [
+        {
+          "step": 170,
+          "pre_ttc_state": [
+            16.741966648660355,
+            -1.6001411819245424,
+            -0.03345003688898482,
+            2.586711694471529,
+            0.22300577954532116,
+            -0.2473082495991131,
+            -0.00556060690141746
+          ],
+          "body_gap_before_native_state_reset_m": 0.0187010921684303,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "a4c2cbdfc997fd32bacd07f9bffc9b12e94e81f285d62f40e987b30c011162b6"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap6/266005.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4561998460578599,
+      "native_ttc_events": [
+        {
+          "step": 339,
+          "pre_ttc_state": [
+            16.76319326673721,
+            -1.598014708474421,
+            -0.021814098599174155,
+            2.593412212949743,
+            0.2078808381723301,
+            -0.16166264267148303,
+            -0.001996827452405243
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "77655d4423565f77a9a6682329b0a621ef1e260e09a6f262df8093b4d50c1af1"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266000.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.0495784123425385,
+      "native_ttc_events": [
+        {
+          "step": 75,
+          "pre_ttc_state": [
+            1.2424095511978017,
+            -2.3120115542180772,
+            -0.02671966200328885,
+            2.8259069945833524,
+            3.1695033985283945,
+            -0.21578644031998456,
+            -0.0034992714848490454
+          ],
+          "body_gap_before_native_state_reset_m": 0.028474028445548347,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.03240955119780153,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "3a7d81145fc79bd702c3618c2bcd6269ea6c4f06741d2439a51dddefd4f88e89"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266001.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5435425124587719,
+      "native_ttc_events": [
+        {
+          "step": 415,
+          "pre_ttc_state": [
+            16.763621892240536,
+            -1.5934647316636958,
+            -0.036013936001244085,
+            2.575741685605252,
+            0.19897420075191202,
+            -0.265150632890387,
+            -0.006345861234848521
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "1fced3d6683f474c3de3e46c3d2b3df06947d3edbbaf1d1ea028557f63286f67"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266002.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.27417213242869015,
+      "native_ttc_events": [
+        {
+          "step": 225,
+          "pre_ttc_state": [
+            3.361733904817604,
+            -0.00794474577295877,
+            -0.01682188795133789,
+            3.5764039702131245,
+            6.245755743007412,
+            -0.17190726366992953,
+            -0.0004678456660822481
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "fd5c7c2c8c3e6e0896f09df1652ec58250e420e7b769b603da723a53e5836124"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266003.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.22301508924377644,
+      "native_ttc_events": [
+        {
+          "step": 205,
+          "pre_ttc_state": [
+            3.3710078070343252,
+            -0.002621383334411751,
+            -0.045943902857088964,
+            3.5747030360092293,
+            6.251903916650868,
+            -0.46957561516917257,
+            -0.009387146856070932
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "04dd3ecaa252607ec5ce3299ca34ad1f05350f90fe8e6921b37c80cff9f43c83"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266004.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.1831670840907477,
+      "native_ttc_events": [
+        {
+          "step": 170,
+          "pre_ttc_state": [
+            16.741966648660355,
+            -1.6001411819245424,
+            -0.03345003688898482,
+            2.586711694471529,
+            0.22300577954532116,
+            -0.2473082495991131,
+            -0.00556060690141746
+          ],
+          "body_gap_before_native_state_reset_m": 0.0187010921684303,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "2aa9fe80b39c6483b2b299ef8c5ae6e295e7049d992c581a1c1c1f9984c293d8"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/primary/cap8/266005.json",
+      "case": "10cm_inward_walls",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.4561998460578599,
+      "native_ttc_events": [
+        {
+          "step": 339,
+          "pre_ttc_state": [
+            16.76319326673721,
+            -1.598014708474421,
+            -0.021814098599174155,
+            2.593412212949743,
+            0.2078808381723301,
+            -0.16166264267148303,
+            -0.001996827452405243
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "4f46a36ac33f33e4bf3939d100ac865b20daad3a8876dbe15c39745e95700ae1"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266000.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5159462909456983,
+      "native_ttc_events": [
+        {
+          "step": 392,
+          "pre_ttc_state": [
+            16.81134343063976,
+            -1.617471555234129,
+            0.040567507390946084,
+            2.7363658574564225,
+            0.21648682462784313,
+            0.3173385089605765,
+            0.017109004830896196
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "e83a6d690b26d79cca5b4743d58ec3362a8cd8f7eedd08f2706f28b78e50c8e8"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266001.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.10825737306700402,
+      "native_ttc_events": [
+        {
+          "step": 142,
+          "pre_ttc_state": [
+            -0.770174399167716,
+            -3.0271326451778124,
+            0.4163279222923444,
+            1.3785104832849098,
+            4.178658403271227,
+            1.741552436075988,
+            0.13689589898277646
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.019825600832283685,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "03957bd2ac6cbeb507ced9187c17723894d2643782837f0bbfe83a49fe77f29b"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266002.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.2737722753256339,
+      "native_ttc_events": [
+        {
+          "step": 224,
+          "pre_ttc_state": [
+            3.3381179644648378,
+            -0.008698089687157368,
+            0.038939731298365345,
+            3.6079077243866755,
+            0.009255758601358188,
+            0.4016057410567289,
+            0.01372568790014746
+          ],
+          "body_gap_before_native_state_reset_m": 0.0031072067394505593,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0018820355351625293,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "2f29500990dc7b127b620af172729f46fe9bbdef8cb365ebdd35d72ca419a5a9"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266003.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.22305784819499117,
+      "native_ttc_events": [
+        {
+          "step": 197,
+          "pre_ttc_state": [
+            3.3717609565154194,
+            -0.013198239318310302,
+            -0.0921416679655109,
+            3.5925217635299815,
+            6.208010597517063,
+            -0.9484598249841617,
+            -0.02353629768371482
+          ],
+          "body_gap_before_native_state_reset_m": 0.011827173722765932,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "00d89a25a7bdbe7956ee0dff68b27d3273720214508ee4575c9b3ee7657e10dd"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266004.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.18310176565286782,
+      "native_ttc_events": [
+        {
+          "step": 162,
+          "pre_ttc_state": [
+            16.741813003498706,
+            -1.6421217853789212,
+            0.036436738142234255,
+            2.7656767764332995,
+            0.18095471225123985,
+            0.2880481727591,
+            0.01946270613536718
+          ],
+          "body_gap_before_native_state_reset_m": 0.023639914322685904,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.022121785378922395,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "35b4a90decd0171fd0de7b22ca4a622c1e3bb73986629cdb35b52a68a58ae4c6"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap6/266005.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.04102566603305158,
+      "native_ttc_events": [
+        {
+          "step": 75,
+          "pre_ttc_state": [
+            0.4128956474488479,
+            -4.183659256370657,
+            0.3619409564925435,
+            2.460344763728141,
+            5.916747149522503,
+            2.6615336505010245,
+            0.10612134915339382
+          ],
+          "body_gap_before_native_state_reset_m": 0.004322632698510127,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.2
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04634074362934193,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "015b9caba018cea03951182f6db17ef2ceecc76a4911b5139b247cfab17a8e15"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266000.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5159462909456983,
+      "native_ttc_events": [
+        {
+          "step": 392,
+          "pre_ttc_state": [
+            16.81134343063976,
+            -1.617471555234129,
+            0.040567507390946084,
+            2.7363658574564225,
+            0.21648682462784313,
+            0.3173385089605765,
+            0.017109004830896196
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "3c3e9468414e9ef136beba6d7bb4ad9ded7f64e4fe5f798f2501bf1817bb23b5"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266001.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.10825737306700402,
+      "native_ttc_events": [
+        {
+          "step": 142,
+          "pre_ttc_state": [
+            -0.770174399167716,
+            -3.0271326451778124,
+            0.4163279222923444,
+            1.3785104832849098,
+            4.178658403271227,
+            1.741552436075988,
+            0.13689589898277646
+          ],
+          "body_gap_before_native_state_reset_m": 0.0,
+          "actual_body_contact": true,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.18027756377319948
+        }
+      ],
+      "confirmed_body_contact_at_termination": true,
+      "native_ttc_only_at_termination": false,
+      "reported_post_ttc_body_gap_m": 0.019825600832283685,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "ad313a5d2a1272fd5d98965c41bd5b42e804a20c8f1eaf37aa3037c5b585e935"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266002.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.2737722753256339,
+      "native_ttc_events": [
+        {
+          "step": 224,
+          "pre_ttc_state": [
+            3.3381179644648378,
+            -0.008698089687157368,
+            0.038939731298365345,
+            3.6079077243866755,
+            0.009255758601358188,
+            0.4016057410567289,
+            0.01372568790014746
+          ],
+          "body_gap_before_native_state_reset_m": 0.0031072067394505593,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0018820355351625293,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "760f6f1545ebdb310209919b623e4e098bc719597bd994d93a4f7260fc518638"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266003.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.22305784819499117,
+      "native_ttc_events": [
+        {
+          "step": 197,
+          "pre_ttc_state": [
+            3.3717609565154194,
+            -0.013198239318310302,
+            -0.0921416679655109,
+            3.5925217635299815,
+            6.208010597517063,
+            -0.9484598249841617,
+            -0.02353629768371482
+          ],
+          "body_gap_before_native_state_reset_m": 0.011827173722765932,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.21213203435596426
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "4f85dcaed51a3dbcb7f160e9c70905dad48061bcc95a7ffc318f0bfa147e895e"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266004.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.18310176565286782,
+      "native_ttc_events": [
+        {
+          "step": 162,
+          "pre_ttc_state": [
+            16.741813003498706,
+            -1.6421217853789212,
+            0.036436738142234255,
+            2.7656767764332995,
+            0.18095471225123985,
+            0.2880481727591,
+            0.01946270613536718
+          ],
+          "body_gap_before_native_state_reset_m": 0.023639914322685904,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.022121785378922395,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "3dd0ac64a1025873c05f0f3c603f61a19c123121483bec843557815fafd05a95"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_inward_walls/stress/cap8/266005.json",
+      "case": "10cm_inward_walls",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.04102566603305158,
+      "native_ttc_events": [
+        {
+          "step": 75,
+          "pre_ttc_state": [
+            0.4128956474488479,
+            -4.183659256370657,
+            0.3619409564925435,
+            2.460344763728141,
+            5.916747149522503,
+            2.6615336505010245,
+            0.10612134915339382
+          ],
+          "body_gap_before_native_state_reset_m": 0.004322632698510127,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.2
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.04634074362934193,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "c3ef7200b14b0fe09be128cad39922f6a8b95705c536cca032e8974028318258"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap6/266000.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5155256349268457,
+      "native_ttc_events": [
+        {
+          "step": 348,
+          "pre_ttc_state": [
+            16.78353442354806,
+            -1.5923571962571577,
+            -0.06681776425621574,
+            2.6939421177824467,
+            0.13760746839636717,
+            -0.5150615719161067,
+            -0.01578025727165976
+          ],
+          "body_gap_before_native_state_reset_m": 0.034633403487787984,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07235719625715942,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "380bba7e4f26e3ca02c7caccd97aba9fd327e254086eb6ebdfa7d3cf5a41ad51"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap6/266001.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 1.5437446764564082,
+      "native_ttc_events": [
+        {
+          "step": 974,
+          "pre_ttc_state": [
+            16.775368463669,
+            -1.5931924675506965,
+            -0.05116126655686466,
+            2.6953317116717956,
+            0.14700675850459327,
+            -0.3943343539723503,
+            -0.010985087053774191
+          ],
+          "body_gap_before_native_state_reset_m": 0.03301026097890003,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0731924675506983,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "9f55b970118bf4b4f1c3a9e812f658bb786c512c8a205d35ed2d0846d81b2f74"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap6/266002.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.8603943524017955,
+      "native_ttc_events": [
+        {
+          "step": 565,
+          "pre_ttc_state": [
+            16.769012082051027,
+            -1.5935109126266096,
+            -0.06214423859861637,
+            2.674665835692768,
+            0.1440200786172275,
+            -0.47551249122791234,
+            -0.01434888025004314
+          ],
+          "body_gap_before_native_state_reset_m": 0.03410811852715612,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07351091262661136,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "1d651283d460e74918b42a531a0c7f30fb7de47d2c85fccd5754fe9b521ae09d"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap6/266003.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266003,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 1.8091321924915125,
+      "native_ttc_events": [
+        {
+          "step": 1149,
+          "pre_ttc_state": [
+            16.771248945575795,
+            -1.5937485172786305,
+            -0.05638387501772811,
+            2.6804680597891974,
+            0.14611422868108223,
+            -0.43227297152277067,
+            -0.012584633582768831
+          ],
+          "body_gap_before_native_state_reset_m": 0.03379905508035086,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0737485172786323,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "cf0b16417be63ca46b9e31bc11344e8e79a1d66049307574321de93b037c3911"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap6/266005.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 6.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 9.456852101774635,
+      "native_ttc_events": [
+        {
+          "step": 5740,
+          "pre_ttc_state": [
+            16.794473620755902,
+            -1.5906423954762636,
+            -0.03930545549574152,
+            2.6626280256689663,
+            0.13461557598111987,
+            -0.29917067314287193,
+            -0.007353966403366386
+          ],
+          "body_gap_before_native_state_reset_m": 0.03370453898708336,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07064239547626538,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "b05619ab6e3c1519bc24abb3cce2d6a54f934cd4a138f9315142464c2f3c25d6"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap8/266000.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266000,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 6.516409911215676,
+      "native_ttc_events": [
+        {
+          "step": 3931,
+          "pre_ttc_state": [
+            16.834621725783165,
+            -1.5875086576801531,
+            -0.04677178237013141,
+            2.7305116617303837,
+            0.1404282623757444,
+            -0.36515458723924454,
+            -0.009640704405222123
+          ],
+          "body_gap_before_native_state_reset_m": 0.03177168537311908,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.0675086576801549,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "bf481c2f11615dbe36484bf535b687ce5b37ea8d9a2c1f4435ad32954fc0825a"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap8/266001.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266001,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 0.5436210325485253,
+      "native_ttc_events": [
+        {
+          "step": 370,
+          "pre_ttc_state": [
+            16.768213724553604,
+            -1.5936982050155046,
+            -0.06280800702357334,
+            2.6650078290538706,
+            0.14471102715305045,
+            -0.4788693698201287,
+            -0.014552174923222722
+          ],
+          "body_gap_before_native_state_reset_m": 0.03411495251560481,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07369820501550638,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "ab3107ef17a7e6760edac99a06ca370f33aef8378fe0c9d8de4ec7b28f2fc5f9"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap8/266004.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266004,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 2.184129089347001,
+      "native_ttc_events": [
+        {
+          "step": 1358,
+          "pre_ttc_state": [
+            16.791234459406105,
+            -1.591838683928764,
+            -0.05223378571453377,
+            2.6687522199509615,
+            0.13605230802756388,
+            -0.39864556398858264,
+            -0.011313571241088942
+          ],
+          "body_gap_before_native_state_reset_m": 0.03452321049982121,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.07183868392876569,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "a5e95db29eab738b100b2b29afc885a337a9120ce63b705e5bb4e9d97f1a5f40"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/primary/cap8/266005.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "primary",
+      "cap": 8.0,
+      "seed": 266005,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 5.45735151454582,
+      "native_ttc_events": [
+        {
+          "step": 3294,
+          "pre_ttc_state": [
+            16.823082433423323,
+            -1.5859978042569263,
+            -0.043835145513414456,
+            2.7127286590027544,
+            0.14016023051869822,
+            -0.3399687959085256,
+            -0.008741290381314472
+          ],
+          "body_gap_before_native_state_reset_m": 0.02873534917068391,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.223606797749979
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.06599780425692803,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "a24a725d75b2b3150bdbe7cbef249c3267f7e5fd5b1dc5b2a24f0bc3fdab80aa"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/stress/cap6/266002.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "stress",
+      "cap": 6.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 4.860499162793027,
+      "native_ttc_events": [
+        {
+          "step": 3015,
+          "pre_ttc_state": [
+            16.773905469123342,
+            -1.579605050951251,
+            -0.03843581863426755,
+            2.5153760066143804,
+            0.10341448091673805,
+            -0.2763662092792875,
+            -0.008407866226656072
+          ],
+          "body_gap_before_native_state_reset_m": 0.030959093935608358,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.059605050951252674,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "75546466fe2ae17028b3b3f03778fb1cb3f2bdd4006c3cc5e6942bf2ad9a80f8"
+    },
+    {
+      "episode_file": "src/f1tenth/results/model24_map_geometry_20261205/episodes/10cm_right_corner_y_plus/stress/cap8/266002.json",
+      "case": "10cm_right_corner_y_plus",
+      "world": "stress",
+      "cap": 8.0,
+      "seed": 266002,
+      "exact_original_trajectory_and_outcome_reproduced": true,
+      "outcome": "collision",
+      "progress_laps": 2.8608070969225494,
+      "native_ttc_events": [
+        {
+          "step": 1771,
+          "pre_ttc_state": [
+            16.785334739595463,
+            -1.579921280699039,
+            -0.006575820817048401,
+            2.533123376814753,
+            0.10029198795735111,
+            -0.04759315866744287,
+            0.0007058006459054011
+          ],
+          "body_gap_before_native_state_reset_m": 0.032114586294542884,
+          "actual_body_contact": false,
+          "native_ttc_threshold_s": 0.025,
+          "min_lidar_range_m": 0.25
+        }
+      ],
+      "confirmed_body_contact_at_termination": false,
+      "native_ttc_only_at_termination": true,
+      "reported_post_ttc_body_gap_m": 0.05992128069904079,
+      "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "observer_source_sha256": "62deb13c938d659a411db890319ca29722e88a3a894fbc5899583fedfab4e43b",
+      "episode_sha256": "bb6eaed5f69461fffdbe007bcdf84fa19ecd6053ca069c41b4a131f428d31886"
+    }
+  ],
+  "finished_at": "2026-12-05T02:34:35.470105+09:00"
+}

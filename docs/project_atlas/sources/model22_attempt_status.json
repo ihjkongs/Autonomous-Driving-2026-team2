@@ -1,0 +1,7 @@
+{
+  "status": "stopped_after_negative_startup_screen",
+  "finished_at": "2026-12-05T01:22:35.069232+09:00",
+  "screen_trials": 10,
+  "screen_completed": 0,
+  "reason": "All reset-ramp candidates still collided in the same development start; reducing launch acceleration alone does not fix the trajectory. No final validation claimed."
+}

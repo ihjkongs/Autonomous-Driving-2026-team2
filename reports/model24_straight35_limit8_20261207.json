@@ -1,0 +1,1148 @@
+{
+  "date": "2026-12-07",
+  "primary": {
+    "source": "drive_model24_decel6_straight35_limit8_20261207_135705",
+    "summary": {
+      "source": "drive_model24_decel6_straight35_limit8_20261207_135705",
+      "start_kst": "2026-12-07T13:57:33.714427+09:00",
+      "duration_s": 227.500996675,
+      "active_prediction_windows_bag_s": [
+        [
+          69.826116009,
+          225.135383998
+        ]
+      ],
+      "active_prediction_duration_s": 155.309267989,
+      "sample_counts": {
+        "scans": 9062,
+        "predictions": 6203,
+        "core": 7819
+      },
+      "exact_header_matches": {
+        "candidate_vs_drive": {
+          "samples": 6202,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        },
+        "drive_vs_mux": {
+          "samples": 6202,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        }
+      },
+      "conversion_fits": {
+        "_commands_motor_speed": {
+          "gain": 3349.97935943197,
+          "offset": -0.05811705051326174,
+          "absolute_residual_p95": 0.16683150711105554
+        },
+        "_commands_servo_position": {
+          "gain": 0.9999564908809001,
+          "offset": 0.5120185604176527,
+          "absolute_residual_p95": 3.944479435386006e-05
+        }
+      },
+      "statistics": {
+        "original_model_speed": {
+          "count": 6203,
+          "mean": 2.9324384767759737,
+          "min": 0.07500000298023224,
+          "p05": 1.2794323205947875,
+          "median": 2.7104620933532715,
+          "p95": 5.243280792236327,
+          "max": 6.464466571807861
+        },
+        "nominal_speed": {
+          "count": 6202,
+          "mean": 2.932899205327053,
+          "min": 0.14943480491638184,
+          "p05": 1.2801653861999511,
+          "median": 2.71077823638916,
+          "p95": 5.243458461761474,
+          "max": 6.464466571807861
+        },
+        "final_speed": {
+          "count": 6202,
+          "mean": 2.932899205327053,
+          "min": 0.14943480491638184,
+          "p05": 1.2801653861999511,
+          "median": 2.71077823638916,
+          "p95": 5.243458461761474,
+          "max": 6.464466571807861
+        },
+        "erpm3350_speed": {
+          "count": 4681,
+          "mean": 2.7565592248116393,
+          "min": -0.06477611940298507,
+          "p05": 1.1734328358208954,
+          "median": 2.5265671641791045,
+          "p95": 4.905074626865671,
+          "max": 5.840597014925373
+        },
+        "motor_current_a": {
+          "count": 4681,
+          "mean": 6.58951719718009,
+          "min": -14.3,
+          "p05": -8.84,
+          "median": 6.68,
+          "p95": 20.31,
+          "max": 31.49
+        },
+        "battery_current_a": {
+          "count": 4681,
+          "mean": 0.9335441145054476,
+          "min": -1.41,
+          "p05": -0.66,
+          "median": 0.6,
+          "p95": 3.69,
+          "max": 6.26
+        },
+        "front_p10_m": {
+          "count": 6201,
+          "mean": 2.131641085630193,
+          "min": 0.240812286734581,
+          "p05": 0.7988154649734497,
+          "median": 1.687999963760376,
+          "p95": 4.419509983062744,
+          "max": 5.643456172943115
+        }
+      },
+      "faults_all": {
+        "0": 7819
+      },
+      "moving_front_below_0p3m_samples": 9,
+      "control_events": [
+        [
+          0.606797978,
+          "stop"
+        ],
+        [
+          69.787651182,
+          "start"
+        ],
+        [
+          225.132537214,
+          "stop"
+        ]
+      ],
+      "relevant_logs": [
+        {
+          "t": 69.799063313,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive enabled by l"
+        },
+        {
+          "t": 225.14285333,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive stopped by s"
+        }
+      ],
+      "limits": [
+        "ERPM/3350 is a calibrated wheel-speed proxy, not independent ground speed.",
+        "No uncorrected drive of the same trajectory; causal before/after improvement cannot be measured from duration alone."
+      ]
+    },
+    "longest_straight_entry_region": {
+      "reference_map_x_m": [
+        10.0,
+        16.0
+      ],
+      "reference_heading": "west",
+      "note": "Corridor/phase identified using offline temporal alignment, not independent ground truth."
+    },
+    "straight_entry_windows": [
+      {
+        "bag_s": [
+          79.037703341,
+          80.647717396
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.27629077434539795,
+          "max_rad": 0.4682481586933136,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.8250700918167326
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.30944567918777466,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.9878001271906114
+        },
+        "published": {
+          "min_rad": -0.27807506918907166,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.4905312112062736
+        },
+        "gate_off_fraction": 0.515625,
+        "mean_gate": 0.3292791447018918,
+        "raw_abs_over_0p22_fraction": 0.296875,
+        "speed_command_minmax_mps": [
+          1.8201550245285034,
+          4.254145622253418
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.551324609879456,
+          2.730412130905733
+        ]
+      },
+      {
+        "bag_s": [
+          97.567640417,
+          99.377649225
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.45418214797973633,
+          "max_rad": 0.4634675085544586,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.0163868702788017
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.1538197354970854
+        },
+        "published": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 1.806805930300947
+        },
+        "gate_off_fraction": 0.5555555555555556,
+        "mean_gate": 0.22301385310240157,
+        "raw_abs_over_0p22_fraction": 0.4027777777777778,
+        "speed_command_minmax_mps": [
+          1.8101168870925903,
+          4.160135746002197
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.2690133353266821,
+          1.5337374303155922
+        ]
+      },
+      {
+        "bag_s": [
+          117.597901262,
+          119.107726901
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.43637925386428833,
+          "max_rad": 0.2842170000076294,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.389028974470477
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.3183230459690094,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.6639116901762567
+        },
+        "published": {
+          "min_rad": -0.25210878252983093,
+          "max_rad": 0.3183230757713318,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.5069754189282656
+        },
+        "gate_off_fraction": 0.2833333333333333,
+        "mean_gate": 0.4559376122481064,
+        "raw_abs_over_0p22_fraction": 0.16666666666666666,
+        "speed_command_minmax_mps": [
+          2.3656105995178223,
+          4.223038196563721
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.2790584082816858,
+          1.4212498564695966
+        ]
+      },
+      {
+        "bag_s": [
+          136.327729033,
+          138.127751246
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.4766578674316406,
+          "max_rad": 0.47408294677734375,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.517017121409102
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.6810083604897423
+        },
+        "published": {
+          "min_rad": -0.4687034487724304,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.3096868750604944
+        },
+        "gate_off_fraction": 0.6666666666666666,
+        "mean_gate": 0.09092805919620944,
+        "raw_abs_over_0p22_fraction": 0.4305555555555556,
+        "speed_command_minmax_mps": [
+          1.9493799209594727,
+          3.8605706691741943
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -2.1401925400059243,
+          2.3589063370693846
+        ]
+      },
+      {
+        "bag_s": [
+          156.157756891,
+          158.057851962
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.39804044365882874,
+          "max_rad": 0.406922310590744,
+          "reversals_over_0p02rad": 10,
+          "variation_radps": 2.2367886744717427
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.44580531120300293,
+          "max_rad": 0.45575299859046936,
+          "reversals_over_0p02rad": 10,
+          "variation_radps": 2.505202879620826
+        },
+        "published": {
+          "min_rad": -0.2262558937072754,
+          "max_rad": 0.4557528495788574,
+          "reversals_over_0p02rad": 6,
+          "variation_radps": 1.616206149607476
+        },
+        "gate_off_fraction": 0.27631578947368424,
+        "mean_gate": 0.40757903806014,
+        "raw_abs_over_0p22_fraction": 0.17105263157894737,
+        "speed_command_minmax_mps": [
+          2.386929512023926,
+          4.1292500495910645
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.1467982613789476,
+          0.7308275945468862
+        ]
+      },
+      {
+        "bag_s": [
+          174.787761587,
+          176.787702346
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.3236454129219055,
+          "max_rad": 0.34497857093811035,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.7086916384012674
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.36248287558555603,
+          "max_rad": 0.3863759934902191,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.9137346398253714
+        },
+        "published": {
+          "min_rad": -0.36248278617858887,
+          "max_rad": 0.38637596368789673,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.801910625887615
+        },
+        "gate_off_fraction": 0.675,
+        "mean_gate": 0.10222777556014692,
+        "raw_abs_over_0p22_fraction": 0.325,
+        "speed_command_minmax_mps": [
+          1.983925461769104,
+          4.016375541687012
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.754195772974161,
+          1.9815906233895313
+        ]
+      },
+      {
+        "bag_s": [
+          194.647807632,
+          196.247810787
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.46507498621940613,
+          "max_rad": 0.3796878755092621,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.6971509942957164
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.42525041103363037,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.8490685933057778
+        },
+        "published": {
+          "min_rad": -0.43243828415870667,
+          "max_rad": 0.425250381231308,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.4519685753883962
+        },
+        "gate_off_fraction": 0.3125,
+        "mean_gate": 0.4749217301690884,
+        "raw_abs_over_0p22_fraction": 0.15625,
+        "speed_command_minmax_mps": [
+          1.9813238382339478,
+          4.502389907836914
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.8910968967339754,
+          1.8340183714015004
+        ]
+      },
+      {
+        "bag_s": [
+          213.477835228,
+          214.977792989
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.27037113904953003,
+          "max_rad": 0.5051091909408569,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.7570574276416198
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.30281567573547363,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.8520828434223002
+        },
+        "published": {
+          "min_rad": -0.3028159439563751,
+          "max_rad": 0.42099815607070923,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.5479300378681997
+        },
+        "gate_off_fraction": 0.48333333333333334,
+        "mean_gate": 0.18564402547893966,
+        "raw_abs_over_0p22_fraction": 0.23333333333333334,
+        "speed_command_minmax_mps": [
+          2.141364574432373,
+          4.301167964935303
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.439585350120824,
+          1.9012316510217784
+        ]
+      }
+    ],
+    "jturn_proximity_candidates": [
+      {
+        "bag_s": 116.397875802,
+        "forward_120deg_range_p02_m": 0.12700000405311584,
+        "map_estimate": [
+          17.02557513825917,
+          0.7424582807443648
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 1.9339399337768555,
+        "steering_rad": 0.47999998927116394,
+        "erpm3350_mps": 1.7826865671641792,
+        "motor_current_a": 2.61,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 193.747761385,
+        "forward_120deg_range_p02_m": 0.1550000011920929,
+        "map_estimate": [
+          16.552636559237794,
+          0.7780678378133443
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 3.4849741458892822,
+        "steering_rad": 0.3849184215068817,
+        "erpm3350_mps": 2.7107462686567163,
+        "motor_current_a": 14.74,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 78.237686784,
+        "forward_120deg_range_p02_m": 0.1940000057220459,
+        "map_estimate": [
+          17.004770209330864,
+          0.6752114565601658
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 1.8725789785385132,
+        "steering_rad": 0.47999998927116394,
+        "erpm3350_mps": 1.7471641791044776,
+        "motor_current_a": 7.33,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 155.257874628,
+        "forward_120deg_range_p02_m": 0.21452000260353088,
+        "map_estimate": [
+          16.80637671158748,
+          0.682340228611042
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 2.3242647647857666,
+        "steering_rad": 0.4768149256706238,
+        "erpm3350_mps": 1.94955223880597,
+        "motor_current_a": 8.67,
+        "label": "proximity candidate, not an impact timestamp"
+      }
+    ],
+    "inferred_reference_gate_crossings_bag_s": [
+      83.247872678,
+      102.47772407,
+      121.407603993,
+      141.13770263,
+      160.267767413,
+      179.297790675,
+      198.647780169,
+      218.288127683
+    ],
+    "inferred_reference_gate_intervals_s": [
+      19.229851392,
+      18.929879923,
+      19.73009863700001,
+      19.130064782999995,
+      19.030023261999986,
+      19.349989494,
+      19.640347514000013
+    ],
+    "inferred_reference_gate_mean_s": 19.291465000714286,
+    "longest_identical_active_core_state_repeats": 2,
+    "prediction_gap_max_s": 0.05222779200002492,
+    "mean_command_mps": 2.932899205327053,
+    "localization": {
+      "method": "offline_periodic_scan_descriptor_alignment_then_robust_scan_to_map",
+      "bag": "drive_model24_decel6_straight35_limit8_20261207_135705",
+      "database_sha256": "db6b9affdef08ecca0e13519b983561d3e3a8e74056d671cc6d8a2161088b935",
+      "reference_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+      "reference_analysis": "/home/jiwon/projects/qualifying_mapping_model5_leftassist_20261201_214851_analysis",
+      "reference_trajectory_sha256": "9da89b606be37cf6c46f439a1d07af378be3fa5ab170aab42a529971a018a363",
+      "map_yaml_sha256": "105c44c99fc5ba5135bdd427ae4cb80fe4a7186b05f1b8fc81dcc785772ef04f",
+      "map_image_sha256": "d41ad1f070ad36a7930f5033b3e6f11cde0359c3f12a392d78e1281ddfb5ecb9",
+      "frames": 1578,
+      "stride": 4,
+      "accepted_fraction": 0.8979721166032953,
+      "median_endpoint_error_m": 0.0578548028236444,
+      "p95_map_correction_m": 0.8212978506511804,
+      "limits": [
+        "OFFLINE estimated poses with periodic mapping-route prior and future scans; not online AMCL or ground truth.",
+        "Reference poses initialize registration; each displayed pose is fitted to this new recording.",
+        "Assumes the same track topology and driving direction; not valid for arbitrary new maps.",
+        "Longitudinal position on parallel straight walls can be weakly observable.",
+        "Map changes, contacts, rolling-scan distortion and symmetry can bias poses even at high endpoint agreement.",
+        "Do not use frame-to-frame fitted pose changes as independent yaw/speed measurements; use local ICP for those.",
+        "A fit threshold is a display quality label, not a measured centimetre accuracy bound."
+      ]
+    },
+    "policy_reconstruction": {
+      "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+      "samples": 6203,
+      "replay_mean_abs_error": [
+        0.00013330813626093445,
+        0.0009723382694099246
+      ],
+      "replay_p95_abs_error": [
+        0.0007031262643672971,
+        0.0035988744240602103
+      ],
+      "note": "CNN targets reconstructed from accepted scan histories; header dt approximates unrecorded monotonic inference clock. Fixed recorded inputs cannot show changed vehicle trajectories."
+    },
+    "exploratory_response_fit": {
+      "best": {
+        "delay_s": 0.125,
+        "gain": 0.577364558704537,
+        "yaw_rmse_radps": 0.2580889098213589,
+        "samples": 629
+      },
+      "zero_delay_fit": {
+        "delay_s": 0.0,
+        "gain": 0.24185339318125382,
+        "yaw_rmse_radps": 0.5040148188658449,
+        "samples": 629
+      },
+      "note": "Exploratory closed-loop fit to undeskewed local LiDAR ICP at scan midpoint, using identical samples for every delay. Not a servo latency measurement or calibrated steering ratio; omitted dynamics and scan distortion confound interpretation."
+    }
+  },
+  "comparison": {
+    "source": "drive_model24_decel6_straight35_limit6_20261207_134354",
+    "summary": {
+      "source": "drive_model24_decel6_straight35_limit6_20261207_134354",
+      "start_kst": "2026-12-07T13:44:22.390382+09:00",
+      "duration_s": 433.722727601,
+      "active_prediction_windows_bag_s": [
+        [
+          275.923660833,
+          430.206280699
+        ]
+      ],
+      "active_prediction_duration_s": 154.282619866,
+      "sample_counts": {
+        "scans": 17315,
+        "predictions": 6162,
+        "core": 16713
+      },
+      "exact_header_matches": {
+        "candidate_vs_drive": {
+          "samples": 6161,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        },
+        "drive_vs_mux": {
+          "samples": 6162,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        }
+      },
+      "conversion_fits": {
+        "_commands_motor_speed": {
+          "gain": 3349.9475756727584,
+          "offset": 0.31067736745249086,
+          "absolute_residual_p95": 0.23768626993478392
+        },
+        "_commands_servo_position": {
+          "gain": 1.0000055652557744,
+          "offset": 0.5119896966468032,
+          "absolute_residual_p95": 1.2920083731493559e-05
+        }
+      },
+      "statistics": {
+        "original_model_speed": {
+          "count": 6162,
+          "mean": 2.914708083012455,
+          "min": 0.07500000298023224,
+          "p05": 1.4157917201519012,
+          "median": 2.7103500366210938,
+          "p95": 5.110981082916259,
+          "max": 6.090798377990723
+        },
+        "nominal_speed": {
+          "count": 6161,
+          "mean": 2.9150776006565566,
+          "min": 0.16014772653579712,
+          "p05": 1.418160319328308,
+          "median": 2.7105236053466797,
+          "p95": 5.1110334396362305,
+          "max": 6.0
+        },
+        "final_speed": {
+          "count": 6162,
+          "mean": 2.914616698741971,
+          "min": 0.07500000298023224,
+          "p05": 1.4157917201519012,
+          "median": 2.7103500366210938,
+          "p95": 5.110981082916259,
+          "max": 6.0
+        },
+        "erpm3350_speed": {
+          "count": 4843,
+          "mean": 2.7258824399579638,
+          "min": -0.06865671641791045,
+          "p05": 1.2976119402985076,
+          "median": 2.5167164179104478,
+          "p95": 4.717194029850744,
+          "max": 5.459402985074627
+        },
+        "motor_current_a": {
+          "count": 4843,
+          "mean": 6.309514763576296,
+          "min": -15.22,
+          "p05": -9.436999999999996,
+          "median": 6.36,
+          "p95": 20.04,
+          "max": 30.73
+        },
+        "battery_current_a": {
+          "count": 4843,
+          "mean": 0.8753768325418129,
+          "min": -1.32,
+          "p05": -0.6689999999999998,
+          "median": 0.57,
+          "p95": 3.4289999999999967,
+          "max": 4.95
+        },
+        "front_p10_m": {
+          "count": 6161,
+          "mean": 2.1476895483355496,
+          "min": 0.20422156900167465,
+          "p05": 0.783443832397461,
+          "median": 1.7405008792877197,
+          "p95": 4.423548746109009,
+          "max": 5.514698505401611
+        }
+      },
+      "faults_all": {
+        "0": 16713
+      },
+      "moving_front_below_0p3m_samples": 9,
+      "control_events": [
+        [
+          0.03137015,
+          "stop"
+        ],
+        [
+          275.88343242,
+          "start"
+        ],
+        [
+          430.214119167,
+          "stop"
+        ]
+      ],
+      "relevant_logs": [
+        {
+          "t": 275.895272163,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive enabled by l"
+        },
+        {
+          "t": 430.222755917,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive stopped by s"
+        }
+      ],
+      "limits": [
+        "ERPM/3350 is a calibrated wheel-speed proxy, not independent ground speed.",
+        "No uncorrected drive of the same trajectory; causal before/after improvement cannot be measured from duration alone."
+      ]
+    },
+    "longest_straight_entry_region": {
+      "reference_map_x_m": [
+        10.0,
+        16.0
+      ],
+      "reference_heading": "west",
+      "note": "Corridor/phase identified using offline temporal alignment, not independent ground truth."
+    },
+    "straight_entry_windows": [
+      {
+        "bag_s": [
+          286.35176931,
+          288.15228467
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.5223678350448608,
+          "max_rad": 0.4913012683391571,
+          "reversals_over_0p02rad": 8,
+          "variation_radps": 2.5303228140422407
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 8,
+          "variation_radps": 2.4670740245456755
+        },
+        "published": {
+          "min_rad": -0.4157833158969879,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 1.8945431598478828
+        },
+        "gate_off_fraction": 0.5833333333333334,
+        "mean_gate": 0.1963297672254464,
+        "raw_abs_over_0p22_fraction": 0.375,
+        "speed_command_minmax_mps": [
+          1.809087872505188,
+          3.5168604850769043
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.9798967463363417,
+          2.5504816294825097
+        ]
+      },
+      {
+        "bag_s": [
+          305.381980268,
+          307.481844831
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.3107656240463257,
+          "max_rad": 0.482822060585022,
+          "reversals_over_0p02rad": 7,
+          "variation_radps": 2.1483936833654345
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.34805750846862793,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 7,
+          "variation_radps": 2.3460741185324436
+        },
+        "published": {
+          "min_rad": -0.3028133511543274,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 6,
+          "variation_radps": 1.7438850941094584
+        },
+        "gate_off_fraction": 0.6666666666666666,
+        "mean_gate": 0.20512527138581987,
+        "raw_abs_over_0p22_fraction": 0.32142857142857145,
+        "speed_command_minmax_mps": [
+          1.8348941802978516,
+          4.130598545074463
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.820990348694003,
+          2.2914764345308014
+        ]
+      },
+      {
+        "bag_s": [
+          324.411856954,
+          326.511811039
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.3206542432308197,
+          "max_rad": 0.4751049876213074,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.255884006809293
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.3591327667236328,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.4762665684256615
+        },
+        "published": {
+          "min_rad": -0.3504909873008728,
+          "max_rad": 0.4770311415195465,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 2.0443274577140014
+        },
+        "gate_off_fraction": 0.6904761904761905,
+        "mean_gate": 0.12860809268718754,
+        "raw_abs_over_0p22_fraction": 0.35714285714285715,
+        "speed_command_minmax_mps": [
+          1.849174976348877,
+          3.765108108520508
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.6607897257358792,
+          1.1238485557187494
+        ]
+      },
+      {
+        "bag_s": [
+          343.441872309,
+          344.941939967
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.38713300228118896,
+          "max_rad": 0.3695511817932129,
+          "reversals_over_0p02rad": 6,
+          "variation_radps": 1.6397504522954194
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.4335889518260956,
+          "max_rad": 0.4138973355293274,
+          "reversals_over_0p02rad": 6,
+          "variation_radps": 1.8365204352030562
+        },
+        "published": {
+          "min_rad": -0.42708611488342285,
+          "max_rad": 0.41389739513397217,
+          "reversals_over_0p02rad": 2,
+          "variation_radps": 1.299975810866856
+        },
+        "gate_off_fraction": 0.4,
+        "mean_gate": 0.47115490355437684,
+        "raw_abs_over_0p22_fraction": 0.26666666666666666,
+        "speed_command_minmax_mps": [
+          2.3662612438201904,
+          4.508846759796143
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -0.8859653970248942,
+          -0.051206865624576804
+        ]
+      },
+      {
+        "bag_s": [
+          362.463283117,
+          364.471976136
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.4407626986503601,
+          "max_rad": 0.48665159940719604,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.46540854941644
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.47999998927116394,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 5,
+          "variation_radps": 2.6495989467741894
+        },
+        "published": {
+          "min_rad": -0.4094575345516205,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.9030681209310358
+        },
+        "gate_off_fraction": 0.625,
+        "mean_gate": 0.2238692728938391,
+        "raw_abs_over_0p22_fraction": 0.425,
+        "speed_command_minmax_mps": [
+          1.6269811391830444,
+          3.769331455230713
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -2.2388476999270623,
+          2.16490979345665
+        ]
+      },
+      {
+        "bag_s": [
+          382.391947238,
+          383.801931666
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.3365696966648102,
+          "max_rad": 0.321863055229187,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 2.1290131937737056
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.37695807218551636,
+          "max_rad": 0.36048662662506104,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 2.3844945421153083
+        },
+        "published": {
+          "min_rad": -0.19806471467018127,
+          "max_rad": 0.36048662662506104,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.5098780521622892
+        },
+        "gate_off_fraction": 0.30357142857142855,
+        "mean_gate": 0.4281634356335064,
+        "raw_abs_over_0p22_fraction": 0.23214285714285715,
+        "speed_command_minmax_mps": [
+          2.2736682891845703,
+          4.24201774597168
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -0.9455414370132696,
+          1.8840020381462936
+        ]
+      },
+      {
+        "bag_s": [
+          400.522097052,
+          402.03216953
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.2613373100757599,
+          "max_rad": 0.4763806462287903,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 1.9087632595023503
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.2926977872848511,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.065755198834585
+        },
+        "published": {
+          "min_rad": -0.2926977276802063,
+          "max_rad": 0.45432066917419434,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 1.6349165243100872
+        },
+        "gate_off_fraction": 0.5,
+        "mean_gate": 0.27975477759147993,
+        "raw_abs_over_0p22_fraction": 0.26666666666666666,
+        "speed_command_minmax_mps": [
+          2.4770612716674805,
+          4.067372798919678
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -1.2478512607800065,
+          2.3319467795342166
+        ]
+      },
+      {
+        "bag_s": [
+          419.452078095,
+          421.152107593
+        ],
+        "cnn_raw_steering": {
+          "min_rad": -0.3496144115924835,
+          "max_rad": 0.5367021560668945,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 2.018708318050205
+        },
+        "desired_before_bounds": {
+          "min_rad": -0.3915681540966034,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 4,
+          "variation_radps": 1.969578613749051
+        },
+        "published": {
+          "min_rad": -0.39156782627105713,
+          "max_rad": 0.47999998927116394,
+          "reversals_over_0p02rad": 3,
+          "variation_radps": 1.6244741322435554
+        },
+        "gate_off_fraction": 0.7205882352941176,
+        "mean_gate": 0.11542337039912098,
+        "raw_abs_over_0p22_fraction": 0.5441176470588235,
+        "speed_command_minmax_mps": [
+          1.7802236080169678,
+          4.286930561065674
+        ],
+        "local_icp_yaw_minmax_radps": [
+          -0.47084495028561013,
+          2.315645367638263
+        ]
+      }
+    ],
+    "jturn_proximity_candidates": [
+      {
+        "bag_s": 342.93187631,
+        "forward_120deg_range_p02_m": 0.17076000332832336,
+        "map_estimate": [
+          16.848118052456847,
+          0.7291353111412749
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 2.112424373626709,
+        "steering_rad": 0.4161718189716339,
+        "erpm3350_mps": 1.775820895522388,
+        "motor_current_a": 7.55,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 381.391896231,
+        "forward_120deg_range_p02_m": 0.174779996573925,
+        "map_estimate": [
+          16.570369699636338,
+          0.7327288359192459
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 2.6814990043640137,
+        "steering_rad": 0.47999998927116394,
+        "erpm3350_mps": 2.861492537313433,
+        "motor_current_a": -3.15,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 304.581962872,
+        "forward_120deg_range_p02_m": 0.17599999904632568,
+        "map_estimate": [
+          16.864494897621853,
+          0.714390794025503
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 2.055044412612915,
+        "steering_rad": 0.4133528172969818,
+        "erpm3350_mps": 1.7555223880597015,
+        "motor_current_a": 5.86,
+        "label": "proximity candidate, not an impact timestamp"
+      },
+      {
+        "bag_s": 361.561956951,
+        "forward_120deg_range_p02_m": 0.1787800046801567,
+        "map_estimate": [
+          16.835346062999783,
+          0.7120712681607805
+        ],
+        "accepted_fit": true,
+        "command_speed_mps": 2.085545539855957,
+        "steering_rad": 0.4235653579235077,
+        "erpm3350_mps": 1.8259701492537312,
+        "motor_current_a": 6.55,
+        "label": "proximity candidate, not an impact timestamp"
+      }
+    ],
+    "inferred_reference_gate_crossings_bag_s": [
+      290.951828134,
+      309.991779583,
+      329.011868999,
+      348.041926958,
+      366.871938604,
+      386.102038007,
+      405.032007508,
+      424.262132041
+    ],
+    "inferred_reference_gate_intervals_s": [
+      19.039951449,
+      19.02008941600002,
+      19.030057958999976,
+      18.830011646000003,
+      19.230099402999997,
+      18.929969501000016,
+      19.23012453299998
+    ],
+    "inferred_reference_gate_mean_s": 19.044329129571427,
+    "longest_identical_active_core_state_repeats": 2,
+    "prediction_gap_max_s": 0.04967308300001605,
+    "mean_command_mps": 2.914616698741971,
+    "localization": {
+      "method": "offline_periodic_scan_descriptor_alignment_then_robust_scan_to_map",
+      "bag": "drive_model24_decel6_straight35_limit6_20261207_134354",
+      "database_sha256": "45b129060a679de19defa73eb9fc9ba6ba4f4d12bd9cc3d8e02419ccf62a167c",
+      "reference_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+      "reference_analysis": "/home/jiwon/projects/qualifying_mapping_model5_leftassist_20261201_214851_analysis",
+      "reference_trajectory_sha256": "9da89b606be37cf6c46f439a1d07af378be3fa5ab170aab42a529971a018a363",
+      "map_yaml_sha256": "105c44c99fc5ba5135bdd427ae4cb80fe4a7186b05f1b8fc81dcc785772ef04f",
+      "map_image_sha256": "d41ad1f070ad36a7930f5033b3e6f11cde0359c3f12a392d78e1281ddfb5ecb9",
+      "frames": 1579,
+      "stride": 4,
+      "accepted_fraction": 0.8929702343255225,
+      "median_endpoint_error_m": 0.055985306603042496,
+      "p95_map_correction_m": 0.8331123129070472,
+      "limits": [
+        "OFFLINE estimated poses with periodic mapping-route prior and future scans; not online AMCL or ground truth.",
+        "Reference poses initialize registration; each displayed pose is fitted to this new recording.",
+        "Assumes the same track topology and driving direction; not valid for arbitrary new maps.",
+        "Longitudinal position on parallel straight walls can be weakly observable.",
+        "Map changes, contacts, rolling-scan distortion and symmetry can bias poses even at high endpoint agreement.",
+        "Do not use frame-to-frame fitted pose changes as independent yaw/speed measurements; use local ICP for those.",
+        "A fit threshold is a display quality label, not a measured centimetre accuracy bound."
+      ]
+    },
+    "policy_reconstruction": {
+      "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+      "samples": 6162,
+      "replay_mean_abs_error": [
+        0.00014011372370215095,
+        0.0009849113938255115
+      ],
+      "replay_p95_abs_error": [
+        0.0006697556350461378,
+        0.003639966866006416
+      ],
+      "note": "CNN targets reconstructed from accepted scan histories; header dt approximates unrecorded monotonic inference clock. Fixed recorded inputs cannot show changed vehicle trajectories."
+    }
+  },
+  "plotted_target_transformation": {
+    "steering": "clip(1.12 * raw CNN steering, -0.48, +0.48)",
+    "speed": "clip(0.97 * raw CNN speed, 0, 8)",
+    "note": "Existing Model24 base multipliers are included. Red curves precede straight35 damping and command rate bounds, not raw layer outputs."
+  },
+  "user_observations": {
+    "limit8": "One reported contact in J-turn before longest straight; continued driving.",
+    "limit6": "Normal start, unchanged straight wobble, one contact in wobble section."
+  },
+  "interpretation": [
+    "Command chain matches; no recorded VESC fault codes or runtime inference timeouts in either active run.",
+    "CNN desired steering already alternates and can exceed 0.22rad in straight entry; straight-only correction then gates off.",
+    "35 percent is the maximum gated attenuation, not constant steering reduction.",
+    "Delayed/continued physical yaw during steering reversal is compatible with feedback overcorrection; exact mechanical cause is not identifiable.",
+    "Increasing speed cap from6 to8 was rarely binding; the policy mainly selected lower targets.",
+    "J-turn contact timestamp cannot be proven from range minima alone; proximity candidates are bookmarked."
+  ],
+  "limitations": [
+    "No measured wheel angle, IMU yaw or independent ground truth trajectory.",
+    "No-contact success cannot be claimed: user reported contacts in both runs.",
+    "Offline map localization uses mapping-route topology and future samples; approximately90 percent fit acceptance is not90 percent absolute position accuracy.",
+    "Observed command/ERPM comparison is not a controlled proof of speed-cap causality.",
+    "Reference-gate timing is inferred from offline localization, not an official lap timer."
+  ]
+}

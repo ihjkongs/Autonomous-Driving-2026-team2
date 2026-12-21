@@ -1,0 +1,9 @@
+{
+  "seed": 9404,
+  "updates": 6000,
+  "initial_weights_sha256": "75027e524996f5a2178ca6345a90e741d1274e7db0356cb4cc98fd9564127bca",
+  "sampling": "20% startup;35% sharp-turn-centered;45% uniform; never cross episodes",
+  "loss": "Steering weight6 times(1+2*abs(target normalized steering)); speed and temporal losses retained",
+  "source_sha256": "75f567faf4451878908352e77fa20f96354b105039f10fc78791b569ee0625bd",
+  "selection_data_used_for_gradient": false
+}

@@ -1,0 +1,1360 @@
+{
+  "date_kst": "2026-11-26",
+  "purpose": "Root-cause investigation of model 6 and model 7 real corner collisions",
+  "replay": {
+    "method": "Join scans and recorded raw predictions by original ROS header timestamp; recreate chronological 4 processed scans; compare local frozen TorchScript outputs. Receipt-time scheduling not replayed.",
+    "models": {
+      "6": {
+        "path": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+        "sha256": "56de4baca9d44bd5606cab5c5d3221b2cfc7924c0cbd5ece817b9fde83c87303"
+      },
+      "7": {
+        "path": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+        "sha256": "06b348976d6b073951d172c031793035dc3ecf8ab36d82c88795ee138c25f849"
+      }
+    },
+    "runs": {
+      "6": {
+        "processed_predictions": 1932,
+        "missing_header_matches": 0,
+        "replay_max_absolute_error": [
+          3.0666589736938477e-05,
+          8.058547973632812e-05
+        ],
+        "replay_fraction_within_1e-4": 1.0,
+        "header_interval_s": {
+          "mean": 0.025054594446870714,
+          "p50": 0.026807069778442383,
+          "p95": 0.03010404109954834,
+          "max": 0.05002951622009277
+        },
+        "noise_sensitivity_precontact": {
+          "0.005": {
+            "abs_steer_change_rad": {
+              "mean": 0.00043432277743704617,
+              "p50": 0.00032629072666168213,
+              "p95": 0.0011895939707756034,
+              "max": 0.0035633742809295654
+            },
+            "abs_speed_change_mps": {
+              "mean": 0.0028296213131397963,
+              "p50": 0.0018559694290161133,
+              "p95": 0.008659291267394996,
+              "max": 0.04058265686035156
+            }
+          },
+          "0.02": {
+            "abs_steer_change_rad": {
+              "mean": 0.0017075514188036323,
+              "p50": 0.0012979954481124878,
+              "p95": 0.00458997758105397,
+              "max": 0.015978526324033737
+            },
+            "abs_speed_change_mps": {
+              "mean": 0.011659772135317326,
+              "p50": 0.007424712181091309,
+              "p95": 0.036641168594360334,
+              "max": 0.1484670639038086
+            }
+          }
+        },
+        "repeat_current_frame_counterfactual": {
+          "note": "Ablation only, changes velocity information; not a proposed fix or proof of temporal-channel cause.",
+          "steer_change_rad": {
+            "mean": 0.11062737554311752,
+            "p50": 0.08480581641197205,
+            "p95": 0.28902574181556695,
+            "max": 0.7114330530166626
+          },
+          "speed_change_mps": {
+            "mean": 0.6811723709106445,
+            "p50": 0.4909008741378784,
+            "p95": 1.9992591857910122,
+            "max": 3.768059730529785
+          }
+        },
+        "precontact_motion_features": {
+          "abs_temporal_channel": {
+            "mean": 0.11606722325086594,
+            "p50": 0.03592401742935181,
+            "p95": 0.293462872505188,
+            "max": 7.1248250007629395
+          },
+          "saturation_fraction": 0.02234918133263287,
+          "scan_range_m": {
+            "mean": 2.949767589569092,
+            "p50": 1.7157083749771118,
+            "p95": 6.712424850463858,
+            "max": 30.0
+          }
+        },
+        "precontact_output_frame_jump": {
+          "steer_rad": {
+            "mean": 0.03522990643978119,
+            "p50": 0.02342754602432251,
+            "p95": 0.10593446716666222,
+            "max": 0.47316521406173706
+          },
+          "speed_mps": {
+            "mean": 0.2397223562002182,
+            "p50": 0.13435375690460205,
+            "p95": 0.8102010488510132,
+            "max": 3.9356563091278076
+          },
+          "speed_jump_over2_count": 16
+        },
+        "corner_replay": [
+          {
+            "t": 55.51609728,
+            "recorded": [
+              -0.05875052139163017,
+              2.575331687927246
+            ],
+            "model6_same_inputs": [
+              -0.05875049903988838,
+              2.575331926345825
+            ],
+            "model7_same_inputs": [
+              -0.16563507914543152,
+              3.2579259872436523
+            ]
+          },
+          {
+            "t": 55.62719321,
+            "recorded": [
+              -0.16650526225566864,
+              2.888864517211914
+            ],
+            "model6_same_inputs": [
+              -0.16650529205799103,
+              2.888864517211914
+            ],
+            "model7_same_inputs": [
+              -0.09052033722400665,
+              3.0147922039031982
+            ]
+          },
+          {
+            "t": 55.715285824,
+            "recorded": [
+              -0.05502942577004433,
+              3.2272918224334717
+            ],
+            "model6_same_inputs": [
+              -0.055029433220624924,
+              3.227292060852051
+            ],
+            "model7_same_inputs": [
+              -0.018175285309553146,
+              3.126464605331421
+            ]
+          },
+          {
+            "t": 55.826288088,
+            "recorded": [
+              -0.12563060224056244,
+              3.1021080017089844
+            ],
+            "model6_same_inputs": [
+              -0.1256306767463684,
+              3.1021077632904053
+            ],
+            "model7_same_inputs": [
+              -0.06968887150287628,
+              3.3142311573028564
+            ]
+          },
+          {
+            "t": 55.91703897,
+            "recorded": [
+              0.051100339740514755,
+              2.8952102661132812
+            ],
+            "model6_same_inputs": [
+              0.05110037699341774,
+              2.8952102661132812
+            ],
+            "model7_same_inputs": [
+              0.3277631998062134,
+              3.904812812805176
+            ]
+          },
+          {
+            "t": 56.026267423,
+            "recorded": [
+              0.03932366147637367,
+              3.532651424407959
+            ],
+            "model6_same_inputs": [
+              0.03932369127869606,
+              3.532651424407959
+            ],
+            "model7_same_inputs": [
+              -0.2419213205575943,
+              3.3010647296905518
+            ]
+          },
+          {
+            "t": 56.117879498,
+            "recorded": [
+              0.27954819798469543,
+              3.3937551975250244
+            ],
+            "model6_same_inputs": [
+              0.279548317193985,
+              3.3937551975250244
+            ],
+            "model7_same_inputs": [
+              0.1777770072221756,
+              2.6659340858459473
+            ]
+          },
+          {
+            "t": 56.228056826,
+            "recorded": [
+              0.3449871242046356,
+              2.7052881717681885
+            ],
+            "model6_same_inputs": [
+              0.34498709440231323,
+              2.7052879333496094
+            ],
+            "model7_same_inputs": [
+              0.14412809908390045,
+              2.0720322132110596
+            ]
+          },
+          {
+            "t": 56.326813393,
+            "recorded": [
+              0.3854108452796936,
+              2.2133426666259766
+            ],
+            "model6_same_inputs": [
+              0.38541075587272644,
+              2.2133426666259766
+            ],
+            "model7_same_inputs": [
+              0.24897104501724243,
+              1.5398106575012207
+            ]
+          },
+          {
+            "t": 56.426376752,
+            "recorded": [
+              0.3120998442173004,
+              1.4981746673583984
+            ],
+            "model6_same_inputs": [
+              0.31209972500801086,
+              1.4981745481491089
+            ],
+            "model7_same_inputs": [
+              0.45012763142585754,
+              1.2950551509857178
+            ]
+          },
+          {
+            "t": 56.526195602,
+            "recorded": [
+              0.18989868462085724,
+              1.5806785821914673
+            ],
+            "model6_same_inputs": [
+              0.18989868462085724,
+              1.5806782245635986
+            ],
+            "model7_same_inputs": [
+              0.4456598460674286,
+              1.5057013034820557
+            ]
+          },
+          {
+            "t": 56.625366125,
+            "recorded": [
+              0.16021880507469177,
+              2.091243267059326
+            ],
+            "model6_same_inputs": [
+              0.16021880507469177,
+              2.0912437438964844
+            ],
+            "model7_same_inputs": [
+              0.23571793735027313,
+              1.6106728315353394
+            ]
+          },
+          {
+            "t": 56.726756832,
+            "recorded": [
+              0.02491716481745243,
+              2.6661880016326904
+            ],
+            "model6_same_inputs": [
+              0.024917222559452057,
+              2.6661880016326904
+            ],
+            "model7_same_inputs": [
+              0.45552682876586914,
+              2.912482738494873
+            ]
+          },
+          {
+            "t": 56.825928027,
+            "recorded": [
+              0.05515819042921066,
+              2.6315789222717285
+            ],
+            "model6_same_inputs": [
+              0.05515829101204872,
+              2.6315789222717285
+            ],
+            "model7_same_inputs": [
+              0.21362057328224182,
+              2.037957191467285
+            ]
+          }
+        ],
+        "training_motion_feature_reference": {
+          "base": {
+            "abs_temporal_channel": {
+              "mean": 0.05233905464410782,
+              "p50": 0.027783066034317017,
+              "p95": 0.12413263320922852,
+              "max": 7.142127990722656
+            },
+            "saturation_fraction": 0.005722469135802469,
+            "scan_range_m": {
+              "mean": 1.6156500577926636,
+              "p50": 1.156604528427124,
+              "p95": 4.369766044616698,
+              "max": 20.689043045043945
+            }
+          },
+          "recovery1": {
+            "abs_temporal_channel": {
+              "mean": 0.05216439440846443,
+              "p50": 0.02843514084815979,
+              "p95": 0.12469470500946045,
+              "max": 7.360114097595215
+            },
+            "saturation_fraction": 0.005234074074074074,
+            "scan_range_m": {
+              "mean": 1.7489196062088013,
+              "p50": 1.2404565811157227,
+              "p95": 4.7708973407745345,
+              "max": 20.625242233276367
+            }
+          },
+          "recovery2": {
+            "abs_temporal_channel": {
+              "mean": 0.05408603325486183,
+              "p50": 0.029081106185913086,
+              "p95": 0.13128311187028882,
+              "max": 7.16384220123291
+            },
+            "saturation_fraction": 0.005684444444444444,
+            "scan_range_m": {
+              "mean": 1.7429696321487427,
+              "p50": 1.2258189916610718,
+              "p95": 4.699276995658872,
+              "max": 20.526119232177734
+            }
+          },
+          "recovery3": {
+            "abs_temporal_channel": {
+              "mean": 0.052310023456811905,
+              "p50": 0.028136074542999268,
+              "p95": 0.12558104097843165,
+              "max": 7.298882007598877
+            },
+            "saturation_fraction": 0.0054745679012345675,
+            "scan_range_m": {
+              "mean": 1.7421653270721436,
+              "p50": 1.2243356704711914,
+              "p95": 4.775000095367432,
+              "max": 18.97154426574707
+            }
+          }
+        }
+      },
+      "7": {
+        "processed_predictions": 2281,
+        "missing_header_matches": 0,
+        "replay_max_absolute_error": [
+          3.8929283618927e-07,
+          7.152557373046875e-06
+        ],
+        "replay_fraction_within_1e-4": 1.0,
+        "header_interval_s": {
+          "mean": 0.025052670951475176,
+          "p50": 0.025866031646728516,
+          "p95": 0.030149471759796143,
+          "max": 0.049883127212524414
+        },
+        "noise_sensitivity_precontact": {
+          "0.005": {
+            "abs_steer_change_rad": {
+              "mean": 0.00042559916619211435,
+              "p50": 0.0003103730268776417,
+              "p95": 0.0011909483931958672,
+              "max": 0.0051335617899894714
+            },
+            "abs_speed_change_mps": {
+              "mean": 0.0029891212470829487,
+              "p50": 0.0019936561584472656,
+              "p95": 0.009249258041381832,
+              "max": 0.04703330993652344
+            }
+          },
+          "0.02": {
+            "abs_steer_change_rad": {
+              "mean": 0.0016855924623087049,
+              "p50": 0.0011841654777526855,
+              "p95": 0.0048772230744361855,
+              "max": 0.015892133116722107
+            },
+            "abs_speed_change_mps": {
+              "mean": 0.012558942660689354,
+              "p50": 0.008873224258422852,
+              "p95": 0.03640782833099362,
+              "max": 0.25383639335632324
+            }
+          }
+        },
+        "repeat_current_frame_counterfactual": {
+          "note": "Ablation only, changes velocity information; not a proposed fix or proof of temporal-channel cause.",
+          "steer_change_rad": {
+            "mean": 0.11883547902107239,
+            "p50": 0.08633258938789368,
+            "p95": 0.3378356426954269,
+            "max": 0.8867747783660889
+          },
+          "speed_change_mps": {
+            "mean": 0.6804324984550476,
+            "p50": 0.4928090572357178,
+            "p95": 1.8660767555236815,
+            "max": 4.871243000030518
+          }
+        },
+        "precontact_motion_features": {
+          "abs_temporal_channel": {
+            "mean": 0.12900176644325256,
+            "p50": 0.03872334957122803,
+            "p95": 0.32556772232055664,
+            "max": 8.111995697021484
+          },
+          "saturation_fraction": 0.025484188708205676,
+          "scan_range_m": {
+            "mean": 2.976212501525879,
+            "p50": 1.757648229598999,
+            "p95": 7.091928482055664,
+            "max": 30.0
+          }
+        },
+        "precontact_output_frame_jump": {
+          "steer_rad": {
+            "mean": 0.03770816698670387,
+            "p50": 0.02344554290175438,
+            "p95": 0.12503616437315937,
+            "max": 0.4615195393562317
+          },
+          "speed_mps": {
+            "mean": 0.25649702548980713,
+            "p50": 0.150873601436615,
+            "p95": 0.7758181810379018,
+            "max": 3.776515483856201
+          },
+          "speed_jump_over2_count": 21
+        },
+        "corner_replay": [
+          {
+            "t": 90.50655546,
+            "recorded": [
+              -0.0790402963757515,
+              3.838148593902588
+            ],
+            "model6_same_inputs": [
+              -0.03187921270728111,
+              3.966304302215576
+            ],
+            "model7_same_inputs": [
+              -0.0790402814745903,
+              3.838148593902588
+            ]
+          },
+          {
+            "t": 90.608376755,
+            "recorded": [
+              -0.07132598757743835,
+              3.9646806716918945
+            ],
+            "model6_same_inputs": [
+              -0.10930204391479492,
+              3.0901525020599365
+            ],
+            "model7_same_inputs": [
+              -0.07132592797279358,
+              3.9646811485290527
+            ]
+          },
+          {
+            "t": 90.710133892,
+            "recorded": [
+              -0.09928394109010696,
+              3.7609803676605225
+            ],
+            "model6_same_inputs": [
+              -0.04840181767940521,
+              3.219841718673706
+            ],
+            "model7_same_inputs": [
+              -0.09928392618894577,
+              3.7609803676605225
+            ]
+          },
+          {
+            "t": 90.804462144,
+            "recorded": [
+              0.058826744556427,
+              2.9658877849578857
+            ],
+            "model6_same_inputs": [
+              -0.07283976674079895,
+              2.9439544677734375
+            ],
+            "model7_same_inputs": [
+              0.05882672592997551,
+              2.9658875465393066
+            ]
+          },
+          {
+            "t": 90.901282499,
+            "recorded": [
+              0.013463291339576244,
+              3.7433180809020996
+            ],
+            "model6_same_inputs": [
+              0.009777648374438286,
+              3.3170573711395264
+            ],
+            "model7_same_inputs": [
+              0.013463322073221207,
+              3.7433180809020996
+            ]
+          },
+          {
+            "t": 91.004066838,
+            "recorded": [
+              0.22855177521705627,
+              3.801964044570923
+            ],
+            "model6_same_inputs": [
+              0.0911538377404213,
+              2.8874104022979736
+            ],
+            "model7_same_inputs": [
+              0.22855181992053986,
+              3.801964044570923
+            ]
+          },
+          {
+            "t": 91.105303685,
+            "recorded": [
+              0.3795960545539856,
+              3.004702091217041
+            ],
+            "model6_same_inputs": [
+              0.21687975525856018,
+              2.4492077827453613
+            ],
+            "model7_same_inputs": [
+              0.3795960545539856,
+              3.004701852798462
+            ]
+          },
+          {
+            "t": 91.205031152,
+            "recorded": [
+              0.17856213450431824,
+              2.7018117904663086
+            ],
+            "model6_same_inputs": [
+              0.3696119487285614,
+              2.513172149658203
+            ],
+            "model7_same_inputs": [
+              0.1785622090101242,
+              2.7018115520477295
+            ]
+          },
+          {
+            "t": 91.30428857,
+            "recorded": [
+              0.3206699788570404,
+              1.3655543327331543
+            ],
+            "model6_same_inputs": [
+              0.2745820879936218,
+              2.6003475189208984
+            ],
+            "model7_same_inputs": [
+              0.3206699788570404,
+              1.3655540943145752
+            ]
+          },
+          {
+            "t": 91.407708815,
+            "recorded": [
+              0.1494138389825821,
+              3.2670187950134277
+            ],
+            "model6_same_inputs": [
+              0.20809008181095123,
+              2.099339723587036
+            ],
+            "model7_same_inputs": [
+              0.14941391348838806,
+              3.2670183181762695
+            ]
+          },
+          {
+            "t": 91.505206292,
+            "recorded": [
+              -0.24491199851036072,
+              4.226073265075684
+            ],
+            "model6_same_inputs": [
+              0.3585571050643921,
+              1.943873405456543
+            ],
+            "model7_same_inputs": [
+              -0.24491190910339355,
+              4.226071357727051
+            ]
+          },
+          {
+            "t": 91.611847697,
+            "recorded": [
+              0.10154357552528381,
+              2.0594329833984375
+            ],
+            "model6_same_inputs": [
+              0.2865634858608246,
+              2.32350492477417
+            ],
+            "model7_same_inputs": [
+              0.10154382139444351,
+              2.0594334602355957
+            ]
+          },
+          {
+            "t": 91.717276814,
+            "recorded": [
+              0.47232159972190857,
+              1.4623435735702515
+            ],
+            "model6_same_inputs": [
+              0.3654814660549164,
+              1.992410659790039
+            ],
+            "model7_same_inputs": [
+              0.47232159972190857,
+              1.462343692779541
+            ]
+          },
+          {
+            "t": 91.805215899,
+            "recorded": [
+              0.466891348361969,
+              1.5400421619415283
+            ],
+            "model6_same_inputs": [
+              0.36982250213623047,
+              1.8425500392913818
+            ],
+            "model7_same_inputs": [
+              0.4668913781642914,
+              1.5400424003601074
+            ]
+          }
+        ],
+        "training_motion_feature_reference": {
+          "base": {
+            "abs_temporal_channel": {
+              "mean": 0.058647144585847855,
+              "p50": 0.030376538634300232,
+              "p95": 0.13845483958721122,
+              "max": 7.5958147048950195
+            },
+            "saturation_fraction": 0.007306666666666667,
+            "scan_range_m": {
+              "mean": 1.6059622764587402,
+              "p50": 1.149999976158142,
+              "p95": 4.2959082365035925,
+              "max": 20.685409545898438
+            }
+          },
+          "recovery1": {
+            "abs_temporal_channel": {
+              "mean": 0.05936231091618538,
+              "p50": 0.03114551305770874,
+              "p95": 0.14306329935789078,
+              "max": 7.094336032867432
+            },
+            "saturation_fraction": 0.006828641975308642,
+            "scan_range_m": {
+              "mean": 1.7541340589523315,
+              "p50": 1.222015380859375,
+              "p95": 4.829936528205872,
+              "max": 20.76357650756836
+            }
+          },
+          "recovery2": {
+            "abs_temporal_channel": {
+              "mean": 0.05840687081217766,
+              "p50": 0.03100663423538208,
+              "p95": 0.14551408588886233,
+              "max": 7.207772254943848
+            },
+            "saturation_fraction": 0.006379259259259259,
+            "scan_range_m": {
+              "mean": 1.7420779466629028,
+              "p50": 1.2204694747924805,
+              "p95": 4.794484663009642,
+              "max": 20.771648406982422
+            }
+          },
+          "recovery3": {
+            "abs_temporal_channel": {
+              "mean": 0.05859311670064926,
+              "p50": 0.03025844693183899,
+              "p95": 0.1450896859169004,
+              "max": 7.241430759429932
+            },
+            "saturation_fraction": 0.006750617283950617,
+            "scan_range_m": {
+              "mean": 1.7427185773849487,
+              "p50": 1.222468614578247,
+              "p95": 4.777682447433471,
+              "max": 20.727861404418945
+            }
+          }
+        }
+      }
+    }
+  },
+  "sensor_distribution_comparison": {
+    "6": {
+      "real_motion_mean": 0.11606722325086594,
+      "train_motion_mean_range": [
+        0.05216439440846443,
+        0.05408603325486183
+      ],
+      "real_saturation_fraction": 0.02234918133263287,
+      "train_saturation_fraction_range": [
+        0.005234074074074074,
+        0.005722469135802469
+      ],
+      "reference_note": "2500 random unweighted examples per base/recovery dataset, not map/speed/pose matched. Real window excludes first 2s and ends 0.5s before inferred contact. Differences support distribution mismatch, not isolated sensor-noise causality."
+    },
+    "7": {
+      "real_motion_mean": 0.12900176644325256,
+      "train_motion_mean_range": [
+        0.05840687081217766,
+        0.05936231091618538
+      ],
+      "real_saturation_fraction": 0.025484188708205676,
+      "train_saturation_fraction_range": [
+        0.006379259259259259,
+        0.007306666666666667
+      ],
+      "reference_note": "2500 random unweighted examples per base/recovery dataset, not map/speed/pose matched. Real window excludes first 2s and ends 0.5s before inferred contact. Differences support distribution mismatch, not isolated sensor-noise causality."
+    }
+  },
+  "established": [
+    "Local exported models reproduce all recorded raw predictions from header-matched scans with maximum output error below 0.0001. ROS scan conversion, chronological frame ordering and export are consistent with recordings.",
+    "Both bags contain no recorded VESC fault or command dropout that explains impact. Drive->mux->motor conversion matches gain3350/offset0; servo command matches gain1/offset.512. Actual ground-speed/steering calibration is not proven by command equality.",
+    "During collision approach the raw target fell below limited command and motor speed estimate. Command slew limiting and drivetrain response introduce separate delays. Their causal shares cannot be inferred from one closed-loop trace.",
+    "Recorded raw outputs include sharp acceleration requests and steering reversals near the corner. Model 7 exhibits these changes before inferred contact; model 6 also relaxes steering and raises target very near contact, where cause/consequence is less certain.",
+    "Simulator already includes acceleration/deceleration limits, randomized delay/time constant, command slew limiting and steering delay/rate bounds. Missing inertia entirely is not an accurate diagnosis.",
+    "Temporal encoder combines pooled distance and amplified interframe difference channels. Real temporal feature distribution differs from sampled training states.",
+    "Deployment output range is target speed 1..6m/s. Model cannot request a zero-speed stop, and no scan-distance emergency stop exists in agent_node."
+  ],
+  "inferences_and_limits": [
+    "Most supported failure chain: learned corner handling generalizes poorly -> inconsistent steering/late or interrupted slowdown -> command and physical response lag -> insufficient clearance and collision. Geometry/pose and actual steering response are not measured, so sole cause remains unresolved.",
+    "Small independent Gaussian input noise of 0.005m or 0.02m caused much smaller action differences than observed multi-m/s jumps; this does not exclude rolling scan distortion, occlusion discontinuities, missing returns, sensor placement or structural map mismatch.",
+    "Lateral acceleration 4/5.3 is an expert planning parameter, not a deployed action feasibility constraint. Increasing it alone does not remedy learned corner handling.",
+    "A zero-limiter counterfactual on fixed recorded scans cannot establish collision avoidance because changed commands would change future scans and poses.",
+    "Expert has privileged map/pose information; student only receives short LiDAR history. High expert completion does not imply successful imitation on real or ambiguous observations. This is an architectural/labeling limitation to test, not proof of contradictory labels in these exact cases."
+  ],
+  "recommended_order": [
+    "Use these bags as fixed replay regression cases and keep successful model5 baseline intact.",
+    "Audit steering calibration and response plus LiDAR mounting/FOV/time ordering; existing bags allow exploratory scan-based motion estimates, but commanded servo position and odom do not independently measure wheel angle.",
+    "Improve simulator sensor/actuator fidelity and scenario coverage with rolling scans, timestamp jitter, structured returns/occlusions and broader off-line recovery. Evaluate each change separately; current data only confirms mismatch, not the best perturbation values.",
+    "Rebuild verified expert recovery data under revised response conditions and retrain; do not use the recorded unsafe actions as expert targets.",
+    "Validate learned policy, not just expert: both original 580 maps and adversarial corner/recovery cases, raw output jumps, target tracking and obstacle clearance. Evaluate against a physically matched closed-loop model before claiming benefit from limiter changes."
+  ],
+  "changes_made": "Analysis artifacts only; no model, controller or configuration changes.",
+  "figure": "figures/model6_model7_real_collision_replay_20261126.png",
+  "analysis_directory": "/home/jiwon/projects/model6_model7_collision_diagnosis_20261126",
+  "exploratory_steering_fit": {
+    "6": {
+      "samples": 345,
+      "best_exploratory_fit": {
+        "lag": 0.13,
+        "tan_gain": 0.8766621698953697,
+        "tan_offset": -0.025101608805577262,
+        "median_abs_residual": 0.015526763630137903,
+        "robust_cost": 0.12623326782669061
+      },
+      "zero_lag_fit": {
+        "lag": 0.0,
+        "tan_gain": 0.6519222907986636,
+        "tan_offset": -0.01599148825243877,
+        "median_abs_residual": 0.04826007933983717,
+        "robust_cost": 0.6654552101604666
+      },
+      "fit_note": "L=.35m kinematic tan(delta) relation, windowed commands, robust regression on filtered scan registration. Delay, steering gain, tire slip and scan motion distortion are confounded; this cannot establish actual servo calibration or a causal hardware fault.",
+      "grid": [
+        {
+          "lag": 0.0,
+          "tan_gain": 0.6519222907986636,
+          "tan_offset": -0.01599148825243877,
+          "median_abs_residual": 0.04826007933983717,
+          "robust_cost": 0.6654552101604666
+        },
+        {
+          "lag": 0.01,
+          "tan_gain": 0.672062036775798,
+          "tan_offset": -0.016795975716449876,
+          "median_abs_residual": 0.04490070620204942,
+          "robust_cost": 0.6240973525556731
+        },
+        {
+          "lag": 0.02,
+          "tan_gain": 0.6943525624597581,
+          "tan_offset": -0.01780726401187602,
+          "median_abs_residual": 0.04312329483882543,
+          "robust_cost": 0.5790741536917865
+        },
+        {
+          "lag": 0.03,
+          "tan_gain": 0.7181113926005632,
+          "tan_offset": -0.019005565041897748,
+          "median_abs_residual": 0.04017850781486802,
+          "robust_cost": 0.5315783411823777
+        },
+        {
+          "lag": 0.04,
+          "tan_gain": 0.743340021866703,
+          "tan_offset": -0.020507629730949183,
+          "median_abs_residual": 0.03864939593226091,
+          "robust_cost": 0.4812847577568532
+        },
+        {
+          "lag": 0.05,
+          "tan_gain": 0.7658816813531203,
+          "tan_offset": -0.021866905890464767,
+          "median_abs_residual": 0.03595751445512875,
+          "robust_cost": 0.4306141272580694
+        },
+        {
+          "lag": 0.06,
+          "tan_gain": 0.7858861619489462,
+          "tan_offset": -0.023104279615741203,
+          "median_abs_residual": 0.03315405022276785,
+          "robust_cost": 0.37992952540869884
+        },
+        {
+          "lag": 0.07,
+          "tan_gain": 0.8044259126804209,
+          "tan_offset": -0.024117001972493474,
+          "median_abs_residual": 0.030016265903249566,
+          "robust_cost": 0.32939412572575727
+        },
+        {
+          "lag": 0.08,
+          "tan_gain": 0.8219132686592115,
+          "tan_offset": -0.024827008830114305,
+          "median_abs_residual": 0.027661247262285207,
+          "robust_cost": 0.2806259436191953
+        },
+        {
+          "lag": 0.09,
+          "tan_gain": 0.8387475997100264,
+          "tan_offset": -0.02525902138631765,
+          "median_abs_residual": 0.024807550625930194,
+          "robust_cost": 0.23250011934466336
+        },
+        {
+          "lag": 0.1,
+          "tan_gain": 0.8533300431581408,
+          "tan_offset": -0.02559260003937832,
+          "median_abs_residual": 0.021762240955534425,
+          "robust_cost": 0.18872351483383998
+        },
+        {
+          "lag": 0.11,
+          "tan_gain": 0.8658447540470995,
+          "tan_offset": -0.02564553588104787,
+          "median_abs_residual": 0.018383858522817154,
+          "robust_cost": 0.15303434324655654
+        },
+        {
+          "lag": 0.12,
+          "tan_gain": 0.8741261893037402,
+          "tan_offset": -0.025412202184921365,
+          "median_abs_residual": 0.015635054085472305,
+          "robust_cost": 0.13125973797135498
+        },
+        {
+          "lag": 0.13,
+          "tan_gain": 0.8766621698953697,
+          "tan_offset": -0.025101608805577262,
+          "median_abs_residual": 0.015526763630137903,
+          "robust_cost": 0.12623326782669061
+        },
+        {
+          "lag": 0.14,
+          "tan_gain": 0.875936630999228,
+          "tan_offset": -0.024692319440482367,
+          "median_abs_residual": 0.016592536522063592,
+          "robust_cost": 0.13801417385426543
+        },
+        {
+          "lag": 0.15,
+          "tan_gain": 0.8719594437962926,
+          "tan_offset": -0.023608437104926806,
+          "median_abs_residual": 0.01901209628645907,
+          "robust_cost": 0.16379732518747375
+        },
+        {
+          "lag": 0.16,
+          "tan_gain": 0.8647590160058866,
+          "tan_offset": -0.02216541404714663,
+          "median_abs_residual": 0.020168878592401282,
+          "robust_cost": 0.1999966541636206
+        },
+        {
+          "lag": 0.17,
+          "tan_gain": 0.8530543653635372,
+          "tan_offset": -0.0204003355707017,
+          "median_abs_residual": 0.02355142630831082,
+          "robust_cost": 0.2445420951446768
+        },
+        {
+          "lag": 0.18,
+          "tan_gain": 0.8390462411533095,
+          "tan_offset": -0.01875631715612934,
+          "median_abs_residual": 0.024955635133490632,
+          "robust_cost": 0.2933643218695569
+        },
+        {
+          "lag": 0.19,
+          "tan_gain": 0.8266907367479538,
+          "tan_offset": -0.017550235637811686,
+          "median_abs_residual": 0.028382024173816002,
+          "robust_cost": 0.34303196134561664
+        },
+        {
+          "lag": 0.2,
+          "tan_gain": 0.8142361118229671,
+          "tan_offset": -0.016689406600753274,
+          "median_abs_residual": 0.031991914533063937,
+          "robust_cost": 0.3926998187727107
+        },
+        {
+          "lag": 0.21,
+          "tan_gain": 0.8005707196712171,
+          "tan_offset": -0.015982814359124065,
+          "median_abs_residual": 0.034871270289264816,
+          "robust_cost": 0.44343204472287456
+        },
+        {
+          "lag": 0.22,
+          "tan_gain": 0.7837825560169707,
+          "tan_offset": -0.015179511124672371,
+          "median_abs_residual": 0.03890095908147556,
+          "robust_cost": 0.4971917275895684
+        },
+        {
+          "lag": 0.23,
+          "tan_gain": 0.7600545895322597,
+          "tan_offset": -0.013738527931654214,
+          "median_abs_residual": 0.04407736751531047,
+          "robust_cost": 0.5512504026601958
+        },
+        {
+          "lag": 0.24,
+          "tan_gain": 0.7320918206400974,
+          "tan_offset": -0.011761142093189013,
+          "median_abs_residual": 0.04669437627078997,
+          "robust_cost": 0.603509394361091
+        },
+        {
+          "lag": 0.25,
+          "tan_gain": 0.7042458236039694,
+          "tan_offset": -0.009531652353417403,
+          "median_abs_residual": 0.04830036542077213,
+          "robust_cost": 0.6521122275058657
+        },
+        {
+          "lag": 0.26,
+          "tan_gain": 0.6792383074229128,
+          "tan_offset": -0.007573119022306917,
+          "median_abs_residual": 0.04987105678177832,
+          "robust_cost": 0.6978510577525451
+        },
+        {
+          "lag": 0.27,
+          "tan_gain": 0.6540463767210334,
+          "tan_offset": -0.0058646268145411224,
+          "median_abs_residual": 0.05141588870501993,
+          "robust_cost": 0.7452233851811608
+        },
+        {
+          "lag": 0.28,
+          "tan_gain": 0.6221672993309335,
+          "tan_offset": -0.003819849619827809,
+          "median_abs_residual": 0.05885258227245431,
+          "robust_cost": 0.7944337106070576
+        },
+        {
+          "lag": 0.29,
+          "tan_gain": 0.5896929550158453,
+          "tan_offset": -0.001843629610414686,
+          "median_abs_residual": 0.05882307131674385,
+          "robust_cost": 0.840950575584916
+        },
+        {
+          "lag": 0.3,
+          "tan_gain": 0.5572238301641774,
+          "tan_offset": 1.8970961854949637e-05,
+          "median_abs_residual": 0.06286325775744116,
+          "robust_cost": 0.8826334409081752
+        },
+        {
+          "lag": 0.31,
+          "tan_gain": 0.5238528268447622,
+          "tan_offset": 0.0017813646290758432,
+          "median_abs_residual": 0.06552365796838436,
+          "robust_cost": 0.9201011335966779
+        },
+        {
+          "lag": 0.32,
+          "tan_gain": 0.4891792206542227,
+          "tan_offset": 0.0034446332854765073,
+          "median_abs_residual": 0.06834362803051942,
+          "robust_cost": 0.9550465701026555
+        },
+        {
+          "lag": 0.33,
+          "tan_gain": 0.4559484569662006,
+          "tan_offset": 0.0049998041421124234,
+          "median_abs_residual": 0.06781207069974711,
+          "robust_cost": 0.9866512442312699
+        },
+        {
+          "lag": 0.34,
+          "tan_gain": 0.4246409720144139,
+          "tan_offset": 0.006495015850889099,
+          "median_abs_residual": 0.07158107208469205,
+          "robust_cost": 1.0156469406031392
+        },
+        {
+          "lag": 0.35000000000000003,
+          "tan_gain": 0.3961319633025069,
+          "tan_offset": 0.007976168541223317,
+          "median_abs_residual": 0.06995857209830181,
+          "robust_cost": 1.0417662672002226
+        }
+      ]
+    },
+    "7": {
+      "samples": 387,
+      "best_exploratory_fit": {
+        "lag": 0.13,
+        "tan_gain": 0.8117774620701098,
+        "tan_offset": -0.02202133279353188,
+        "median_abs_residual": 0.015236025448155235,
+        "robust_cost": 0.14730233871206547
+      },
+      "zero_lag_fit": {
+        "lag": 0.0,
+        "tan_gain": 0.5727584616345982,
+        "tan_offset": -0.01579112245106799,
+        "median_abs_residual": 0.04739340695944501,
+        "robust_cost": 0.7546135286929508
+      },
+      "fit_note": "L=.35m kinematic tan(delta) relation, windowed commands, robust regression on filtered scan registration. Delay, steering gain, tire slip and scan motion distortion are confounded; this cannot establish actual servo calibration or a causal hardware fault.",
+      "grid": [
+        {
+          "lag": 0.0,
+          "tan_gain": 0.5727584616345982,
+          "tan_offset": -0.01579112245106799,
+          "median_abs_residual": 0.04739340695944501,
+          "robust_cost": 0.7546135286929508
+        },
+        {
+          "lag": 0.01,
+          "tan_gain": 0.5933031029211818,
+          "tan_offset": -0.01675434062402084,
+          "median_abs_residual": 0.043496889571497555,
+          "robust_cost": 0.7124901268290728
+        },
+        {
+          "lag": 0.02,
+          "tan_gain": 0.6137494612688289,
+          "tan_offset": -0.017444684339924882,
+          "median_abs_residual": 0.040229530719353604,
+          "robust_cost": 0.6674928989964083
+        },
+        {
+          "lag": 0.03,
+          "tan_gain": 0.6350366798319024,
+          "tan_offset": -0.017966183813294907,
+          "median_abs_residual": 0.03924396587392605,
+          "robust_cost": 0.6190863834864953
+        },
+        {
+          "lag": 0.04,
+          "tan_gain": 0.6566495164558713,
+          "tan_offset": -0.018562813744334942,
+          "median_abs_residual": 0.03768992569086953,
+          "robust_cost": 0.5665574732921966
+        },
+        {
+          "lag": 0.05,
+          "tan_gain": 0.6786420570662162,
+          "tan_offset": -0.019188222870287226,
+          "median_abs_residual": 0.034911139899689456,
+          "robust_cost": 0.5094353599231733
+        },
+        {
+          "lag": 0.06,
+          "tan_gain": 0.7018408023607903,
+          "tan_offset": -0.019842308071899975,
+          "median_abs_residual": 0.03269016542542649,
+          "robust_cost": 0.4483139720686973
+        },
+        {
+          "lag": 0.07,
+          "tan_gain": 0.7246543024433834,
+          "tan_offset": -0.02053254819816964,
+          "median_abs_residual": 0.03037351008777109,
+          "robust_cost": 0.3848278224389196
+        },
+        {
+          "lag": 0.08,
+          "tan_gain": 0.7445472718575399,
+          "tan_offset": -0.021166883617375808,
+          "median_abs_residual": 0.026619688698765034,
+          "robust_cost": 0.32396964160432273
+        },
+        {
+          "lag": 0.09,
+          "tan_gain": 0.7623526345426167,
+          "tan_offset": -0.021700579032898033,
+          "median_abs_residual": 0.024037522795151617,
+          "robust_cost": 0.2663175813254305
+        },
+        {
+          "lag": 0.1,
+          "tan_gain": 0.7778428430650335,
+          "tan_offset": -0.022063372042098635,
+          "median_abs_residual": 0.018785028403482673,
+          "robust_cost": 0.21594738034892214
+        },
+        {
+          "lag": 0.11,
+          "tan_gain": 0.7920452345746568,
+          "tan_offset": -0.02231319003239145,
+          "median_abs_residual": 0.0163263833220139,
+          "robust_cost": 0.1767972872672998
+        },
+        {
+          "lag": 0.12,
+          "tan_gain": 0.8035608058673714,
+          "tan_offset": -0.022278143852787348,
+          "median_abs_residual": 0.015145094962857536,
+          "robust_cost": 0.15334048719859666
+        },
+        {
+          "lag": 0.13,
+          "tan_gain": 0.8117774620701098,
+          "tan_offset": -0.02202133279353188,
+          "median_abs_residual": 0.015236025448155235,
+          "robust_cost": 0.14730233871206547
+        },
+        {
+          "lag": 0.14,
+          "tan_gain": 0.8166070598434078,
+          "tan_offset": -0.021515663205554213,
+          "median_abs_residual": 0.01589933245658165,
+          "robust_cost": 0.15748051791701048
+        },
+        {
+          "lag": 0.15,
+          "tan_gain": 0.8169696216274757,
+          "tan_offset": -0.02066937251415351,
+          "median_abs_residual": 0.018424440370649997,
+          "robust_cost": 0.1828440572955511
+        },
+        {
+          "lag": 0.16,
+          "tan_gain": 0.814320649538268,
+          "tan_offset": -0.019909972424074746,
+          "median_abs_residual": 0.02022913183575109,
+          "robust_cost": 0.21985329868459164
+        },
+        {
+          "lag": 0.17,
+          "tan_gain": 0.8082962157684637,
+          "tan_offset": -0.019310506663611216,
+          "median_abs_residual": 0.02150724341815491,
+          "robust_cost": 0.2652226478836494
+        },
+        {
+          "lag": 0.18,
+          "tan_gain": 0.7997207806835639,
+          "tan_offset": -0.018579527746887904,
+          "median_abs_residual": 0.024450673680212472,
+          "robust_cost": 0.31264014711649535
+        },
+        {
+          "lag": 0.19,
+          "tan_gain": 0.7903562865337452,
+          "tan_offset": -0.01799185259734057,
+          "median_abs_residual": 0.027955142461933577,
+          "robust_cost": 0.36204967399424126
+        },
+        {
+          "lag": 0.2,
+          "tan_gain": 0.7786621261565264,
+          "tan_offset": -0.017592997632067627,
+          "median_abs_residual": 0.03141739939491184,
+          "robust_cost": 0.4164014619070594
+        },
+        {
+          "lag": 0.21,
+          "tan_gain": 0.7661562976088698,
+          "tan_offset": -0.01723665514862314,
+          "median_abs_residual": 0.034769249790553236,
+          "robust_cost": 0.47408053374581705
+        },
+        {
+          "lag": 0.22,
+          "tan_gain": 0.7511596965582873,
+          "tan_offset": -0.016715882104292496,
+          "median_abs_residual": 0.03843195923343444,
+          "robust_cost": 0.5351650403024983
+        },
+        {
+          "lag": 0.23,
+          "tan_gain": 0.7317445609245252,
+          "tan_offset": -0.015963198846694254,
+          "median_abs_residual": 0.04230494520958425,
+          "robust_cost": 0.5965019336984904
+        },
+        {
+          "lag": 0.24,
+          "tan_gain": 0.7098061809428255,
+          "tan_offset": -0.015159022786788533,
+          "median_abs_residual": 0.044929055559285225,
+          "robust_cost": 0.6544517618094106
+        },
+        {
+          "lag": 0.25,
+          "tan_gain": 0.6868664387473087,
+          "tan_offset": -0.014267453152509768,
+          "median_abs_residual": 0.04728782890117056,
+          "robust_cost": 0.7096128655913584
+        },
+        {
+          "lag": 0.26,
+          "tan_gain": 0.6642407640413178,
+          "tan_offset": -0.01326753854769288,
+          "median_abs_residual": 0.05210183854185009,
+          "robust_cost": 0.7610005206144581
+        },
+        {
+          "lag": 0.27,
+          "tan_gain": 0.6416428992849562,
+          "tan_offset": -0.012134012077959427,
+          "median_abs_residual": 0.05502821210402942,
+          "robust_cost": 0.8097686622883249
+        },
+        {
+          "lag": 0.28,
+          "tan_gain": 0.619649159531611,
+          "tan_offset": -0.01101921271945262,
+          "median_abs_residual": 0.058372793201285744,
+          "robust_cost": 0.8546766516348498
+        },
+        {
+          "lag": 0.29,
+          "tan_gain": 0.5987729060344199,
+          "tan_offset": -0.00991427314883296,
+          "median_abs_residual": 0.06036501110186507,
+          "robust_cost": 0.8976623923721387
+        },
+        {
+          "lag": 0.3,
+          "tan_gain": 0.5768797769412285,
+          "tan_offset": -0.008777004771977535,
+          "median_abs_residual": 0.061017752722296745,
+          "robust_cost": 0.9397879154250823
+        },
+        {
+          "lag": 0.31,
+          "tan_gain": 0.5546274895843921,
+          "tan_offset": -0.007582175891424966,
+          "median_abs_residual": 0.06330442033122148,
+          "robust_cost": 0.9800962249571104
+        },
+        {
+          "lag": 0.32,
+          "tan_gain": 0.5289721178583521,
+          "tan_offset": -0.006152933526295146,
+          "median_abs_residual": 0.06753775751647388,
+          "robust_cost": 1.0198503845057831
+        },
+        {
+          "lag": 0.33,
+          "tan_gain": 0.4997425081145125,
+          "tan_offset": -0.004595254373986046,
+          "median_abs_residual": 0.0687973992820702,
+          "robust_cost": 1.0586353882265072
+        },
+        {
+          "lag": 0.34,
+          "tan_gain": 0.4716094162326474,
+          "tan_offset": -0.0032773258233095887,
+          "median_abs_residual": 0.07231322979810557,
+          "robust_cost": 1.0940750167136064
+        },
+        {
+          "lag": 0.35000000000000003,
+          "tan_gain": 0.44256125666800866,
+          "tan_offset": -0.002043288156064197,
+          "median_abs_residual": 0.07443779312669246,
+          "robust_cost": 1.1286915130711326
+        }
+      ]
+    }
+  },
+  "exploratory_steering_fit_interpretation": "Both runs best fit a ~0.13s command-to-scan-yaw alignment lag under this simplified model. This is NOT servo latency identification or proof that simulated steering is faster: simulator also has a 2-step buffer plus finite steering rate, and tire dynamics and rolling scan distortion confound the fit. No controller calibration recommendation is made from these fits.",
+  "sensor_timing_audit": {
+    "simulation_frame_interval_s": 0.025,
+    "simulation_scan": "All rays computed at same pose",
+    "real_frame_interval_mean_s": {
+      "6": 0.025054594446870714,
+      "7": 0.025052670951475176
+    },
+    "real_scan_time_increment_s": 1.736111516947858e-05,
+    "real_1081_ray_sweep_span_s": 0.018750004383036867,
+    "note": "About 18.75ms of within-scan acquisition time is represented in real metadata; actual scan-time convention and motion compensation by sensor are not independently verified. No de-skew is applied by current ROS conversion. Simulator uses instantaneous ray cast."
+  },
+  "next_action_priority": "Before changing teacher lateral acceleration again, make corner approach and sensor/steering response validation the target. Current evidence is insufficient to choose a single hardware/software parameter as the sole fix."
+}

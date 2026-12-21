@@ -1,0 +1,83 @@
+{
+  "model_number": 17,
+  "started_at": "2026-12-05T00:26:17.484827+09:00",
+  "teacher": {
+    "tlad": 0.8,
+    "lateral_acceleration": 8.0,
+    "horizon_scale": 1.0,
+    "steering_slew": 3.5,
+    "mpc": true,
+    "planning_acceleration": 3.0,
+    "braking_deceleration": 3.0,
+    "command_acceleration": 3.0,
+    "command_deceleration": 4.0,
+    "raceline_directory": "results/robust_teacher_20261205/routes/k1.15_lat8_look0.8",
+    "offset_width": 0.15,
+    "prediction_steps": 40
+  },
+  "teacher_sha256": "0101d4ac057859844c16241b82dd35460caa0b910f038f4a4283c840ba1fddad",
+  "teacher_development": {
+    "episodes": 6,
+    "completed": 6,
+    "collisions": 0,
+    "mean_lap_s": 14.857500000000002,
+    "mean_progress_laps": 10.001194137380077,
+    "minimum_body_clearance_40hz_m": 0.03228984450620656,
+    "max_speed_mps": 6.971988295548282,
+    "mean_speed_mps": 3.7870029360220663
+  },
+  "warm_start_model14_sha256": "b4ffbb9e2d0ab9274387c595f7b0abe6edd6b231f730cd9ccdd3247ffc3f5013",
+  "lidar_spatial_branches": [
+    1080,
+    270
+  ],
+  "frames": 4,
+  "runtime_inputs": "raw LiDAR plus internal previous selected command only",
+  "runtime_map_or_true_state": false,
+  "development_seeds": [
+    79000,
+    79001,
+    79002,
+    79003,
+    79004,
+    79005
+  ],
+  "development_laps": 10,
+  "final_seeds_reserved": [
+    158000,
+    158001,
+    158002,
+    158003,
+    158004,
+    158005,
+    158006,
+    158007,
+    158008,
+    158009,
+    158010,
+    158011,
+    158012,
+    158013,
+    158014,
+    158015,
+    158016,
+    158017,
+    158018,
+    158019,
+    158020,
+    158021,
+    158022,
+    158023
+  ],
+  "target_primary_lap_s": 15.5,
+  "required_development_completions": 12,
+  "stages": 4,
+  "updates": 6000,
+  "physical_vehicle_validated": false,
+  "source_sha256": {
+    "train_robust_trajectory_policy.py": "67594098bdb29b50ee2f024aa3af21d14fc733f247f109a869923a2efcaedd35",
+    "algorithm/imitation/multiscale_trajectory_policy.py": "f75565223fae91db9f5ef6302a54103dc83a2d883724966e3428c99e4c790e19",
+    "utils/robust_trajectory_collection.py": "05c0f8bee9b9407bf2f9e7e1cc8a24aea10a66a5b3feca8a036491ca0e5fe013",
+    "utils/robust_predictive_teacher.py": "3801c24103920d8b70d9dce14486238bc0b0d22a70cc9044d6b5551b386b2bc4"
+  }
+}

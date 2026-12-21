@@ -1,0 +1,55 @@
+{
+  "format": "f1tenth-recurrent-lidar-v2",
+  "lidar_frames": 4,
+  "obs_dim": 4320,
+  "rays_per_frame": 1080,
+  "fov_rad": 4.7,
+  "max_range_m": 30.0,
+  "timestep_s": 0.025,
+  "max_steer": 0.48,
+  "min_speed": 0.0,
+  "max_speed": 8.0,
+  "hidden_size": 2,
+  "frame_order": "oldest_to_newest",
+  "initial_history": "repeat_first_scan",
+  "input": "raw_lidar_metres",
+  "output": [
+    "steering_angle_rad",
+    "target_speed_mps"
+  ],
+  "internal_state": "Previous selected command and previous BASE steering/speed. No GRU.",
+  "runtime_expert": false,
+  "runtime_track_configuration": false,
+  "external_response_compensation": false,
+  "external_clearance_guard": false,
+  "learned_observation_dependent_correction": true,
+  "internal_command_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 4.0
+  },
+  "physical_vehicle_validated": false,
+  "optimization": "CEM evolutionary episodic policy search, not full-network PPO",
+  "structured_correction_coefficients": [
+    0.19635383784770966,
+    0.011849625036120415,
+    0.7368135452270508,
+    0.000317142519634217,
+    0.23040111362934113,
+    -0.297579824924469,
+    -0.19545875489711761,
+    0.5019746422767639,
+    0.08827447146177292
+  ],
+  "correction_features": [
+    "base_steer",
+    "constant",
+    "base_minus_previous_steer",
+    "left_right_clearance_balance",
+    "base_speed",
+    "base_speed_times_abs_steer",
+    "base_speed_times_frontal_approach",
+    "base_speed_derivative",
+    "frontal_left_right_preview"
+  ]
+}

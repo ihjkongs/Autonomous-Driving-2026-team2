@@ -1,0 +1,16 @@
+# Model9 emits learned final commands. The normal agent.yaml is unchanged.
+# Relative file requires repository-root cwd; examples override with an absolute
+# path. A missing model fails instead of falling back to a legacy policy.
+agent_node:
+  ros__parameters:
+    policy_file: src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+    dry_run: true
+    speed_limit: 3.0
+    enable_speed_limiter: false
+    response_compensation_file: ''
+    response_compensation_mode: shadow
+    response_compensation_experimental_max_speed: 0.0
+    left_turn_assist: false
+    keyboard_control: true
+    keyboard_timeout: 0.5
+    scan_timeout: 0.2

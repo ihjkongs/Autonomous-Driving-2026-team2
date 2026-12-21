@@ -1,0 +1,438 @@
+{
+  "source": "drive_model8_response_active_limit6_20261203_171510",
+  "start_kst": "2026-12-03T17:15:12.481186+09:00",
+  "duration_s": 246.590846144,
+  "active_prediction_windows_bag_s": [
+    [
+      56.492953172,
+      240.892388288
+    ]
+  ],
+  "active_prediction_duration_s": 184.399435116,
+  "sample_counts": {
+    "scans": 9768,
+    "predictions": 7360,
+    "core": 9387
+  },
+  "exact_header_matches": {
+    "candidate_vs_drive": {
+      "samples": 7358,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    },
+    "drive_vs_mux": {
+      "samples": 7360,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    }
+  },
+  "conversion_fits": {
+    "_commands_motor_speed": {
+      "gain": 3349.967946528952,
+      "offset": 0.20623936300572676,
+      "absolute_residual_p95": 0.15487830877718806
+    },
+    "_commands_servo_position": {
+      "gain": 1.000013818557322,
+      "offset": 0.5119374931047445,
+      "absolute_residual_p95": 6.843305152937074e-05
+    }
+  },
+  "statistics": {
+    "original_model_speed": {
+      "count": 7360,
+      "mean": 3.098016247768765,
+      "min": 1.0309185981750488,
+      "p05": 1.5953662812709808,
+      "median": 2.94328236579895,
+      "p95": 5.120151305198657,
+      "max": 5.999828815460205
+    },
+    "nominal_speed": {
+      "count": 7358,
+      "mean": 2.9408498129377825,
+      "min": 0.03894634544849396,
+      "p05": 1.6433213949203491,
+      "median": 2.8990410566329956,
+      "p95": 4.4977679491043085,
+      "max": 5.462490081787109
+    },
+    "final_speed": {
+      "count": 7358,
+      "mean": 2.823883083237618,
+      "min": 0.049760859459638596,
+      "p05": 1.6237272858619691,
+      "median": 2.7852500677108765,
+      "p95": 4.26607847213745,
+      "max": 5.159656524658203
+    },
+    "erpm3350_speed": {
+      "count": 6740,
+      "mean": 2.6923715842154214,
+      "min": -0.06388059701492538,
+      "p05": 1.577313432835821,
+      "median": 2.6352238805970147,
+      "p95": 4.005701492537313,
+      "max": 4.70179104477612
+    },
+    "motor_current_a": {
+      "count": 6740,
+      "mean": 5.020486646884273,
+      "min": -8.75,
+      "p05": -6.18,
+      "median": 5.515,
+      "p95": 14.450499999999993,
+      "max": 25.39
+    },
+    "battery_current_a": {
+      "count": 6740,
+      "mean": 0.6637344213649852,
+      "min": -0.87,
+      "p05": -0.56,
+      "median": 0.55,
+      "p95": 2.17,
+      "max": 3.22
+    },
+    "front_p10_m": {
+      "count": 7359,
+      "mean": 2.4823152245597555,
+      "min": 0.6153960585594177,
+      "p05": 0.9292935711145403,
+      "median": 2.2169037103652953,
+      "p95": 4.496062498092651,
+      "max": 5.198977136611939
+    }
+  },
+  "faults_all": {
+    "0": 9387
+  },
+  "moving_front_below_0p3m_samples": 0,
+  "control_events": [
+    [
+      15.395831544,
+      "stop"
+    ],
+    [
+      56.460901272,
+      "start"
+    ],
+    [
+      240.879781625,
+      "stop"
+    ]
+  ],
+  "relevant_logs": [
+    {
+      "t": 0.003392485,
+      "level": 20,
+      "node": "agent_node",
+      "message": "Model loaded on cpu; dry_run=False; waiting for /scan. Predictions: /agent/prediction; speed_limit=6.00 m/s, acceleration=2.00, deceleration=3.00 m/s^2, enable_speed_limiter=True"
+    },
+    {
+      "t": 0.009999949,
+      "level": 20,
+      "node": "agent_node",
+      "message": "Response compensation profile: src/f1tenth_ros/f1tenth_stack/config/response_compensation_model8_20261203.json; mode=active"
+    },
+    {
+      "t": 0.019151697,
+      "level": 40,
+      "node": "agent_node",
+      "message": "Experimental active profile failed surrogate closed-loop tests. Use shadow mode for comparison; collision avoidance is not established."
+    },
+    {
+      "t": 56.469633655,
+      "level": 20,
+      "node": "agent_node",
+      "message": "Autonomous drive enabled by l"
+    },
+    {
+      "t": 240.902304298,
+      "level": 20,
+      "node": "agent_node",
+      "message": "Autonomous drive stopped by s"
+    }
+  ],
+  "limits": [
+    "ERPM/3350 is a calibrated wheel-speed proxy, not independent ground speed.",
+    "No uncorrected drive of the same trajectory; causal before/after improvement cannot be measured from duration alone."
+  ],
+  "user_observation": {
+    "approximately_laps": 10,
+    "collision": false,
+    "stop": "See recorded control events; vehicle lifting/moving not separately confirmed."
+  },
+  "requested_speed_limit_mps": 6.0,
+  "active_start_kst": "2026-12-03T17:16:08.974139+09:00",
+  "active_end_kst": "2026-12-03T17:19:13.373574+09:00",
+  "stop_command_latency_s": 0.01831142800000407,
+  "execution_device": "cpu",
+  "error_log_explanation": "Known experimental-profile closed-loop failure messages describe the earlier offline surrogate tests. Inspect relevant_logs for other errors; these messages alone are not VESC faults or runtime exceptions.",
+  "prediction_intervals_s": {
+    "count": 7359,
+    "mean": 0.025057675651039543,
+    "min": 0.001607152999980599,
+    "p05": 0.01706871510000525,
+    "median": 0.024580681000003324,
+    "p95": 0.0336779157999942,
+    "max": 0.058960924999993836
+  },
+  "recording_diagnostics": {
+    "core_message_interval_s": {
+      "count": 6739,
+      "mean": 0.02735997763674135,
+      "min": 0.0006026620000056937,
+      "p05": 0.010794072000015831,
+      "median": 0.020574463000002652,
+      "p95": 0.06319114289999561,
+      "max": 0.4392452160000033
+    },
+    "core_gaps_over_200ms": 42,
+    "erpm_speed_time_weighted_mps": 2.6860447112716037,
+    "erpm_speed_time_weighted_excluding_gaps_mps": 2.6898262595517988,
+    "coverage_fraction_excluding_gaps": 0.9407033068560018,
+    "model_speed_above_5p5_fraction": 0.04551630434782609,
+    "longest_model_speed_above_5p5_episode_s": 0.6702110680000004,
+    "note": "200ms gaps are in recorded telemetry, not proof of USB disconnect, motor stopping or VESC faults. Peaks may be missed. High-target episodes use unfiltered model output, not actual speed."
+  },
+  "startup_experiment_logs": [
+    {
+      "t": 0.013540564,
+      "level": 20,
+      "node": "agent_node",
+      "message": "EXPERIMENTAL response extrapolation: data range <=3.00 m/s; requested cap=6.00 m/s; explicit experimental maximum=6.00 m/s. Coefficients are unchanged; high-speed performance is unverified."
+    }
+  ],
+  "lidar_registration": {
+    "accepted_pairs": 1820,
+    "quality_samples": 1705,
+    "quality_thresholds": {
+      "rmse_below_m": 0.04,
+      "condition_below": 40,
+      "speed_range_mps": [
+        0.2,
+        9.0
+      ]
+    },
+    "speed_mps": {
+      "count": 1705,
+      "mean": 3.1167614374709225,
+      "min": 0.2878247086686961,
+      "p05": 1.8028556822044148,
+      "median": 3.048075092509229,
+      "p95": 4.717959814997836,
+      "max": 5.69597329328754
+    },
+    "yaw_rate_radps": {
+      "count": 1705,
+      "mean": 0.17110395200029696,
+      "min": -3.042716645253283,
+      "p05": -2.3920354344475867,
+      "median": 0.033901556093361464,
+      "p95": 2.645472338749761,
+      "max": 3.5152091929521445
+    },
+    "data_note": "No /odom heading used. Undeskewed scan-pair ICP, weak ERPM forward prior, 0.13m laser offset and 0.35m wheelbase assumed. Errors remain; this is not measured wheel angle.",
+    "erpm3350_speed_rmse_mps": 0.4392629454932824
+  },
+  "steering_diagnostic": {
+    "desired_before_compensation": {
+      "samples": 1699,
+      "delay_s": 0.085,
+      "gain": 0.9198668399782556,
+      "bias_rad": 0.0025236627064729343,
+      "residual_rmse_rad": 0.02530932735730128
+    },
+    "actual_applied_command": {
+      "samples": 1699,
+      "delay_s": 0.13,
+      "gain": 0.8402165741991559,
+      "bias_rad": -0.014559239428024237,
+      "residual_rmse_rad": 0.03320750224010703
+    },
+    "interpretation": "Two regressions of the same corrected-drive measurements against different signals. Gain near1/shorter lag relative to the desired command is consistent with compensation; this is not an independent before/after vehicle test or a completed calibration."
+  },
+  "model8_replay": {
+    "sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+    "samples": 300,
+    "max_steering_error_rad": 1.341104507446289e-07,
+    "max_speed_error_mps": 2.6226043701171875e-06
+  },
+  "repetition_diagnostic": {
+    "lidar_pattern_period_s": 19.00041648000098,
+    "search_range_s": [
+      15,
+      40
+    ],
+    "certified_lap_count": null,
+    "certified_lap_time_s": null,
+    "note": "Whole-record scan-signature recurrence. Aliasing, speed variation and map symmetry can affect it. No surveyed timing gate or accepted loop closures, so do not divide driving duration by the user estimate or call this a measured lap time."
+  },
+  "response_vs_nominal_simulation": {
+    "desired_before_compensation": {
+      "speed_rmse_mps": 0.2915379131681893,
+      "yaw_rate_rmse_radps": 0.3130932190410428,
+      "erpm3350_vs_sim_speed_rmse_mps": 0.26732848869526804,
+      "local_trajectory": {
+        "windows": 458,
+        "window_duration_s": {
+          "count": 458,
+          "mean": 1.002188610216157,
+          "min": 0.9870576240000162,
+          "p05": 0.9985989084500027,
+          "median": 1.0000746384999957,
+          "p95": 1.0104104031500227,
+          "max": 1.0350019720000034
+        },
+        "endpoint_rmse_m": 0.29890765628767235,
+        "endpoint_error_m": {
+          "count": 458,
+          "mean": 0.2563657742169391,
+          "min": 0.0087333484991731,
+          "p05": 0.055657542115534815,
+          "median": 0.22546165724222417,
+          "p95": 0.5174401184627552,
+          "max": 0.9734192379321027
+        },
+        "note": "Locally reset translations only, without registration gaps. Not a global track trajectory or a corrected-vs-uncorrected experiment."
+      }
+    },
+    "actual_applied_command": {
+      "speed_rmse_mps": 0.3745633269419838,
+      "yaw_rate_rmse_radps": 0.42640373130367315,
+      "erpm3350_vs_sim_speed_rmse_mps": 0.1598616731826068,
+      "local_trajectory": {
+        "windows": 458,
+        "window_duration_s": {
+          "count": 458,
+          "mean": 1.002188610216157,
+          "min": 0.9870576240000162,
+          "p05": 0.9985989084500027,
+          "median": 1.0000746384999957,
+          "p95": 1.0104104031500227,
+          "max": 1.0350019720000034
+        },
+        "endpoint_rmse_m": 0.5238884554482796,
+        "endpoint_error_m": {
+          "count": 458,
+          "mean": 0.4680297115129032,
+          "min": 0.025812604558370505,
+          "p05": 0.13383744116265858,
+          "median": 0.41991020818818015,
+          "p95": 0.9337007156357471,
+          "max": 1.1057986764044796
+        },
+        "note": "Locally reset translations only, without registration gaps. Not a global track trajectory or a corrected-vs-uncorrected experiment."
+      }
+    },
+    "note": "Open-loop ST reproduction of the recorded commands, no map collision termination. Desired-before is what the simulator expects without actuator compensation; applied is the corrected signal. Neither is a counterfactual real uncorrected drive. Different corner distributions prevent causal cross-run RMSE comparisons."
+  },
+  "conclusions": [
+    "Active candidate commands exactly match /drive and mux output for matched headers.",
+    "User reports repeated collision-free running. Recorded front-sector samples below0.30m during active predictions: 0.",
+    "The speed correction reduces the nominal cap; speed reduction and steering correction both changed, so success cannot be assigned solely to steering.",
+    "This trial provides evidence for this track and the requested cap only. It does not invalidate the earlier surrogate failures or establish arbitrary-track stability.",
+    "LiDAR-motion and ERPM speed disagree; turning-radius and dynamic response calibration are still incomplete."
+  ],
+  "profile_updated": false,
+  "source_database_sha256": "2fdd9026d81251a64396532379fc7812f0729cb0d4d48ea13e646b58248781c3",
+  "figure": "reports/figures/model8_response_active_limit6_20261203.png",
+  "comparison_to_reference": {
+    "reference_report": "reports/model8_response_active_limit3_20261203.json",
+    "reference_bag": "drive_model8_response_active_limit3_20261203_165314",
+    "metrics": [
+      {
+        "metric": "final_speed",
+        "statistic": "mean",
+        "units": "m/s",
+        "reference": 2.5565748541221267,
+        "current": 2.823883083237618,
+        "change": 0.26730822911549135,
+        "change_percent": 10.455716901247513
+      },
+      {
+        "metric": "final_speed",
+        "statistic": "max",
+        "units": "m/s",
+        "reference": 2.8787639141082764,
+        "current": 5.159656524658203,
+        "change": 2.2808926105499268,
+        "change_percent": 79.2316660415154
+      },
+      {
+        "metric": "erpm3350_speed",
+        "statistic": "mean",
+        "units": "m/s",
+        "reference": 2.4373765701958274,
+        "current": 2.6923715842154214,
+        "change": 0.254995014019594,
+        "change_percent": 10.461863674971926
+      },
+      {
+        "metric": "erpm3350_speed",
+        "statistic": "max",
+        "units": "m/s",
+        "reference": 2.877910447761194,
+        "current": 4.70179104477612,
+        "change": 1.8238805970149259,
+        "change_percent": 63.37516855098022
+      },
+      {
+        "metric": "motor_current_a",
+        "statistic": "mean",
+        "units": "A",
+        "reference": 4.751914924933765,
+        "current": 5.020486646884273,
+        "change": 0.26857172195050794,
+        "change_percent": 5.651863010873481
+      },
+      {
+        "metric": "motor_current_a",
+        "statistic": "min",
+        "units": "A",
+        "reference": -6.15,
+        "current": -8.75,
+        "change": -2.5999999999999996,
+        "change_percent": 42.276422764227625
+      },
+      {
+        "metric": "motor_current_a",
+        "statistic": "max",
+        "units": "A",
+        "reference": 26.39,
+        "current": 25.39,
+        "change": -1.0,
+        "change_percent": -3.789314134141719
+      },
+      {
+        "metric": "front_p10_m",
+        "statistic": "min",
+        "units": "m",
+        "reference": 0.6684538781642914,
+        "current": 0.6153960585594177,
+        "change": -0.05305781960487366,
+        "change_percent": -7.937394237367745
+      }
+    ],
+    "reference_steering_diagnostic": {
+      "desired_before_compensation": {
+        "samples": 1552,
+        "delay_s": 0.09,
+        "gain": 0.9317280153759366,
+        "bias_rad": 0.0029744550135545104,
+        "residual_rmse_rad": 0.02320591347811699
+      },
+      "actual_applied_command": {
+        "samples": 1552,
+        "delay_s": 0.13,
+        "gain": 0.8567891050850357,
+        "bias_rad": -0.014477449178891797,
+        "residual_rmse_rad": 0.03044513593023375
+      },
+      "interpretation": "Two regressions of the same corrected-drive measurements against different signals. Gain near1/shorter lag relative to the desired command is consistent with compensation; this is not an independent before/after vehicle test or a completed calibration."
+    },
+    "reference_local_1s_endpoint_rmse_m": 0.2141298023516065,
+    "reference_lidar_pattern_period_s": 20.8004375279977,
+    "note": "Same model8 and response profile, different speed cap and recorded trajectories. Sample means, maxima and diagnostic fits are observational, not paired causal calibration tests."
+  }
+}

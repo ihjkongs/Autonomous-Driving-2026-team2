@@ -1,0 +1,348 @@
+{
+  "protocol": {
+    "started_at": "2026-12-04T20:56:12.914551+09:00",
+    "physical_vehicle_validated": false,
+    "plant_parameters": [
+      0.9488304978819199,
+      -0.01885636064273357,
+      0.06164872597596295,
+      0.08579121158480785,
+      4.634864364699617,
+      0.9936930582543085,
+      -0.09999999999984494,
+      0.23764167152843318,
+      0.07495455375676913,
+      3.0,
+      3.0,
+      0.30912323777697026,
+      0.008199263666808097
+    ],
+    "plant_sha256": "e57f96c8e8373c78d169e0afda847b0b3faa8b01b506e311e1899f1426b9f11e",
+    "source_sha256": {
+      "search_response_speed.py": "2104ca739a7507093450b0bc3b86dfc77176e499c357530cbb9f40dcd4c793f7",
+      "utils/response_learning.py": "826404f21f86f79b0febcf1627ad032626a2beae363444162f9e25bbab208a53",
+      "utils/response_rollouts.py": "dd806b4f66b29fb94fa4ccc7d0c17b4b17bbfd42a3eb6abfe50f4a01167f3d9c",
+      "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+      "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+    },
+    "search_seeds": [
+      24000,
+      24001,
+      24002,
+      24003,
+      24004,
+      24005
+    ],
+    "final_seeds": [
+      25000,
+      25001,
+      25002,
+      25003,
+      25004,
+      25005,
+      25006,
+      25007,
+      25008,
+      25009,
+      25010,
+      25011
+    ],
+    "speed_cap_mps": 8.0,
+    "search_laps": 2,
+    "final_laps": 5,
+    "candidates": {
+      "center_lat4": {
+        "tlad": 0.8,
+        "lateral_acceleration": 4.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true
+      },
+      "center_lat5": {
+        "tlad": 0.8,
+        "lateral_acceleration": 5.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true
+      },
+      "center_lat6": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true
+      },
+      "center_plan_acc3": {
+        "tlad": 0.8,
+        "lateral_acceleration": 4.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "planning_acceleration": 3.0
+      },
+      "center_lat6_plan3": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "planning_acceleration": 3.0,
+        "braking_deceleration": 3.0
+      },
+      "center_lat6_rates3": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "planning_acceleration": 3.0,
+        "braking_deceleration": 3.0,
+        "command_acceleration": 3.0,
+        "command_deceleration": 4.0
+      },
+      "race_lat4": {
+        "tlad": 0.8,
+        "lateral_acceleration": 4.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "raceline_directory": "map_datasets/qualifying_20261201/racelines/base"
+      },
+      "race_lat6": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "raceline_directory": "map_datasets/qualifying_20261201/racelines/base"
+      },
+      "race_lat6_rates3": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "raceline_directory": "map_datasets/qualifying_20261201/racelines/base",
+        "planning_acceleration": 3.0,
+        "braking_deceleration": 3.0,
+        "command_acceleration": 3.0,
+        "command_deceleration": 4.0
+      }
+    },
+    "selection": "Require all screening starts to finish, then shortest mean lap. No final scores used for selection.",
+    "note": "Only teacher planning/command/route options vary; physical response coefficients remain identical per seed. No learned policy trained yet."
+  },
+  "screen": {
+    "center_lat4": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 21.618750000000006,
+      "mean_speed_mps": 2.6609579171110376,
+      "max_speed_mps": 5.687691576006441,
+      "mean_steering_variation_radps": 0.35794392753099497
+    },
+    "center_lat5": {
+      "episodes": 6,
+      "counts": {
+        "complete": 5,
+        "collision": 1
+      },
+      "completed": 5,
+      "mean_lap_s": 19.8575,
+      "mean_speed_mps": 2.8831927781941604,
+      "max_speed_mps": 5.764791997392473,
+      "mean_steering_variation_radps": 0.4167983493897422
+    },
+    "center_lat6": {
+      "episodes": 6,
+      "counts": {
+        "complete": 5,
+        "collision": 1
+      },
+      "completed": 5,
+      "mean_lap_s": 18.665,
+      "mean_speed_mps": 3.0565041001191005,
+      "max_speed_mps": 5.834509273205561,
+      "mean_steering_variation_radps": 0.4152632929518582
+    },
+    "center_plan_acc3": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 21.458333333333332,
+      "mean_speed_mps": 2.6803911410319117,
+      "max_speed_mps": 5.855430332093891,
+      "mean_steering_variation_radps": 0.3583358293277647
+    },
+    "center_lat6_plan3": {
+      "episodes": 6,
+      "counts": {
+        "complete": 5,
+        "collision": 1
+      },
+      "completed": 5,
+      "mean_lap_s": 17.932499999999997,
+      "mean_speed_mps": 3.17366768382874,
+      "max_speed_mps": 6.512357772200851,
+      "mean_steering_variation_radps": 0.42978578652055616
+    },
+    "center_lat6_rates3": {
+      "episodes": 6,
+      "counts": {
+        "complete": 5,
+        "collision": 1
+      },
+      "completed": 5,
+      "mean_lap_s": 17.5225,
+      "mean_speed_mps": 3.250575450988285,
+      "max_speed_mps": 6.854532911335863,
+      "mean_steering_variation_radps": 0.4488056857740151
+    },
+    "race_lat4": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 19.929166666666667,
+      "mean_speed_mps": 2.883374558788088,
+      "max_speed_mps": 5.7553250086096055,
+      "mean_steering_variation_radps": 0.3267650849482075
+    },
+    "race_lat6": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 19.8,
+      "mean_speed_mps": 2.902452508012954,
+      "max_speed_mps": 5.75933498815068,
+      "mean_steering_variation_radps": 0.3253912880101155
+    },
+    "race_lat6_rates3": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 19.637500000000003,
+      "mean_speed_mps": 2.9259696689748362,
+      "max_speed_mps": 5.760214274283725,
+      "mean_steering_variation_radps": 0.3267604670408162
+    }
+  },
+  "frozen": {
+    "selected": "race_lat6_rates3",
+    "teacher": {
+      "tlad": 0.8,
+      "lateral_acceleration": 6.0,
+      "horizon_scale": 1.0,
+      "steering_slew": 3.5,
+      "mpc": true,
+      "raceline_directory": "map_datasets/qualifying_20261201/racelines/base",
+      "planning_acceleration": 3.0,
+      "braking_deceleration": 3.0,
+      "command_acceleration": 3.0,
+      "command_deceleration": 4.0
+    },
+    "summary": {
+      "episodes": 6,
+      "counts": {
+        "complete": 6
+      },
+      "completed": 6,
+      "mean_lap_s": 19.637500000000003,
+      "mean_speed_mps": 2.9259696689748362,
+      "max_speed_mps": 5.760214274283725,
+      "mean_steering_variation_radps": 0.3267604670408162
+    },
+    "selected_at": "2026-12-04T20:59:14.238501+09:00"
+  },
+  "final": {
+    "training/center_lat4": {
+      "episodes": 12,
+      "counts": {
+        "collision": 4,
+        "complete": 8
+      },
+      "completed": 8,
+      "mean_lap_s": 21.270000000000003,
+      "mean_speed_mps": 2.7004205544705315,
+      "max_speed_mps": 5.702209372793002,
+      "mean_steering_variation_radps": 0.34003083394152184
+    },
+    "training/race_lat6_rates3": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 19.435416666666665,
+      "mean_speed_mps": 2.952156090525119,
+      "max_speed_mps": 5.7788749550647545,
+      "mean_steering_variation_radps": 0.3164561893390832
+    },
+    "raw8_erpm/center_lat4": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 21.19125,
+      "mean_speed_mps": 2.710433926468434,
+      "max_speed_mps": 5.626076728775383,
+      "mean_steering_variation_radps": 0.36063438360092537
+    },
+    "raw8_erpm/race_lat6_rates3": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 19.351666666666663,
+      "mean_speed_mps": 2.9628086431033487,
+      "max_speed_mps": 5.702231318879,
+      "mean_steering_variation_radps": 0.31970933846387345
+    },
+    "raw8_lidar/center_lat4": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 5.60992389931838,
+      "mean_steering_variation_radps": 0.3130413586392676
+    },
+    "raw8_lidar/race_lat6_rates3": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 19.150833333333335,
+      "mean_speed_mps": 2.9766823171704684,
+      "max_speed_mps": 5.67861003317324,
+      "mean_steering_variation_radps": 0.3245209527533528
+    }
+  },
+  "physical_vehicle_validated": false,
+  "learned_model_trained": false,
+  "computation_audit": {
+    "scenarios": 16,
+    "exact_commands": true,
+    "max_command_error": 0.0,
+    "median_original_ms": 8.695164000528166,
+    "median_optimized_ms": 4.124851500819204,
+    "archive_sha256": "826404f21f86f79b0febcf1627ad032626a2beae363444162f9e25bbab208a53",
+    "optimized_sha256": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+  },
+  "full_rollout_equivalence_audit": "src/f1tenth/results/response_speed_search_20261204/projection_full_rollout_audit.json"
+}

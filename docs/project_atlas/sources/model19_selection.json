@@ -1,0 +1,27 @@
+{
+  "model_number": 19,
+  "selected_generation": 12,
+  "coefficients": [
+    -0.005997959227288271,
+    0.0020407597163851136,
+    0.03243136066872022,
+    -0.005252259700304544,
+    -0.01236429027301367,
+    -0.02042952593770727,
+    -0.0052988366428819485,
+    0.03241049208030798,
+    0.03614758102246702,
+    -0.01226792735266948
+  ],
+  "development_key": [
+    1,
+    5,
+    11,
+    -15.265
+  ],
+  "policy_sha256": "8d2b04e3e14189e50b7988f37215d63dddd9fa58e8b6bcc0eda29f2a8aa64169",
+  "final_validation_complete": false,
+  "deployment_ready": false,
+  "physical_vehicle_validated": false,
+  "finished_at": "2026-12-05T01:20:15.739688+09:00"
+}

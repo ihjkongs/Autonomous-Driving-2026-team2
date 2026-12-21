@@ -1,0 +1,21 @@
+{
+  "format": "f1tenth-physical-lidar-v1",
+  "lidar_frames": 4,
+  "obs_dim": 4320,
+  "rays_per_frame": 1080,
+  "fov_rad": 4.7,
+  "max_range_m": 30.0,
+  "timestep_s": 0.025,
+  "max_steer": 0.48,
+  "min_speed": 1.0,
+  "max_speed": 6.0,
+  "frame_order": "oldest_to_newest",
+  "initial_history": "repeat_first_scan",
+  "input": "raw_lidar_metres",
+  "output": [
+    "steering_angle_rad",
+    "target_speed_mps"
+  ],
+  "runtime_expert": false,
+  "runtime_track_configuration": false
+}

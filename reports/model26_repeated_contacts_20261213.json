@@ -1,0 +1,814 @@
+{
+  "created_at": "2026-12-13T17:33:39.601378+09:00",
+  "source_bag": "drive_model26_reference_limit6_20261213_170519",
+  "source_database_sha256": "c002e6347220f3951c6a694cc1af7e46c46149a628c44273f379b4b722d2b909",
+  "start_kst": "2026-12-13T17:05:38.889802+09:00",
+  "duration_s": 419.402742029,
+  "user_observation": {
+    "first_two_contacts": "right front corner before longest straight",
+    "manual_repositioning_between_attempts": true,
+    "third_attempt": "barely passed, later light contact, then manual S stop"
+  },
+  "policy_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+  "git_commit": "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+  "agent_parameters": {
+    "algo_idx": 2,
+    "command_preview_topic": "/agent/command_preview",
+    "compensated_candidate_topic": "/agent/compensated_candidate",
+    "control_topic": "/agent/control",
+    "device": "auto",
+    "drive_topic": "/drive",
+    "dry_run": false,
+    "enable_speed_limiter": false,
+    "keyboard_control": true,
+    "keyboard_timeout": 0.5,
+    "laser_yaw_offset": 0.0,
+    "left_assist_front_distance": 2.6,
+    "left_assist_front_min_distance": 1.5,
+    "left_assist_left_distance": 3.0,
+    "left_assist_model_steer_max": 0.35,
+    "left_assist_speed": 0.8,
+    "left_assist_steer": 0.45,
+    "left_turn_assist": false,
+    "max_acceleration": 6.0,
+    "max_deceleration": 6.0,
+    "name": "imitation",
+    "nominal_command_topic": "/agent/nominal_command",
+    "policy_backend": "torchscript",
+    "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208/sim2real/driving_policy.ts",
+    "prediction_topic": "/agent/prediction",
+    "project_root": "/home/team2/Autonomous-Driving-2026-team2",
+    "response_compensation_experimental_max_speed": 0.0,
+    "response_compensation_file": "",
+    "response_compensation_mode": "shadow",
+    "scan_timeout": 0.2,
+    "scan_topic": "/scan",
+    "speed_limit": 6.0,
+    "use_sim_time": false
+  },
+  "calibration": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_gain": 1.0,
+    "steering_angle_to_servo_offset": 0.512,
+    "use_sim_time": false
+  },
+  "power_snapshot_file": "model26_state_20261213_171824.txt",
+  "power_snapshot_is_after_driving": true,
+  "scan_contract": [
+    {
+      "frame": "laser",
+      "values": [
+        -2.356194496154785,
+        2.356194496154785,
+        0.004363323096185923,
+        1.736111516947858e-05,
+        0.02500000037252903,
+        0.019999999552965164,
+        30.0
+      ],
+      "rays": 1081,
+      "count": 16692
+    }
+  ],
+  "scan_header_interval_ms": {
+    "n": 16691,
+    "minimum": 6.206733,
+    "median": 26.244745,
+    "p95": 30.073884999999997,
+    "maximum": 49.987079
+  },
+  "raw_overrange_values": [
+    65.53299713134766
+  ],
+  "raw_nonfinite_values": 0,
+  "faults_all": {
+    "0": 17369
+  },
+  "command_chain": {
+    "candidate_vs_drive": {
+      "samples": 4267,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    },
+    "drive_vs_mux": {
+      "samples": 4267,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    }
+  },
+  "conversion_fits": {
+    "_commands_motor_speed": {
+      "gain": 3350.071040688099,
+      "offset": -0.17326919747835037,
+      "absolute_residual_p95": 0.25294832581530496
+    },
+    "_commands_servo_position": {
+      "gain": 0.999999999999997,
+      "offset": 0.5120000000000003,
+      "absolute_residual_p95": 1.7763568394002505e-15
+    }
+  },
+  "controls": [
+    [
+      1.096979463,
+      "stop"
+    ],
+    [
+      177.199476377,
+      "start"
+    ],
+    [
+      197.585288626,
+      "stop"
+    ],
+    [
+      262.594195128,
+      "start"
+    ],
+    [
+      287.600639521,
+      "stop"
+    ],
+    [
+      325.448422607,
+      "start"
+    ],
+    [
+      386.998539485,
+      "stop"
+    ]
+  ],
+  "warnings_and_errors": [],
+  "attempts": [
+    {
+      "attempt": 1,
+      "start_bag_s": 177.233209953,
+      "end_bag_s": 197.57048243,
+      "start_kst": "2026-12-13T17:08:36.123011+09:00",
+      "duration_s": 20.337272477,
+      "scan_to_prediction": {
+        "matched": 814,
+        "receive_difference_ms": {
+          "n": 814,
+          "minimum": 4.25564299999337,
+          "median": 12.965575999999146,
+          "p95": 16.61204484999388,
+          "maximum": 31.847730000009733
+        },
+        "over_50ms": 0,
+        "over_100ms": 0,
+        "negative_receive_differences": 0,
+        "newer_scans": {
+          "n": 814,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "scan_to_mux": {
+        "matched": 813,
+        "receive_difference_ms": {
+          "n": 813,
+          "minimum": 5.043333999992683,
+          "median": 13.913503999987142,
+          "p95": 18.01626340001121,
+          "maximum": 33.12979500000779
+        },
+        "over_50ms": 0,
+        "over_100ms": 0,
+        "negative_receive_differences": 0,
+        "newer_scans": {
+          "n": 813,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "severe_front_proximity_intervals": [
+        [
+          192.576631436,
+          197.556617272
+        ]
+      ],
+      "wheel_speed_proxy_mps": {
+        "n": 680,
+        "minimum": -0.06835820895522388,
+        "median": 1.7122388059701492,
+        "p95": 4.710716417910446,
+        "maximum": 5.172537313432835
+      },
+      "motor_current_a": {
+        "n": 680,
+        "minimum": -14.37,
+        "median": 13.41,
+        "p95": 30.261,
+        "maximum": 30.68
+      },
+      "invalid_front90_fraction": {
+        "n": 812,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.07069444444444425,
+        "maximum": 0.10277777777777777
+      },
+      "after_sustained_front_proximity": {
+        "marker_bag_s": 192.576631436,
+        "note": "Proximity marker; not an instrumented impact instant.",
+        "motor_current_a": {
+          "n": 140,
+          "minimum": 29.11,
+          "median": 29.99,
+          "p95": 30.52,
+          "maximum": 30.65
+        },
+        "wheel_speed_proxy_mps": {
+          "n": 140,
+          "minimum": 1.0904477611940298,
+          "median": 1.1156716417910446,
+          "p95": 1.1287164179104476,
+          "maximum": 1.18
+        },
+        "selected_speed_command_mps": {
+          "n": 175,
+          "minimum": 3.5615241527557373,
+          "median": 4.1391401290893555,
+          "p95": 4.265496063232422,
+          "maximum": 4.314377307891846
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "start_bag_s": 262.629574867,
+      "end_bag_s": 287.61132741,
+      "start_kst": "2026-12-13T17:10:01.519376+09:00",
+      "duration_s": 24.981752543000027,
+      "scan_to_prediction": {
+        "matched": 999,
+        "receive_difference_ms": {
+          "n": 999,
+          "minimum": -0.4818639999939478,
+          "median": 12.431817999981831,
+          "p95": 14.708857399949686,
+          "maximum": 27.800835999983065
+        },
+        "over_50ms": 0,
+        "over_100ms": 0,
+        "negative_receive_differences": 3,
+        "newer_scans": {
+          "n": 999,
+          "minimum": -1.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 0.0
+        }
+      },
+      "scan_to_mux": {
+        "matched": 998,
+        "receive_difference_ms": {
+          "n": 998,
+          "minimum": 0.44442299997626833,
+          "median": 13.390538999999535,
+          "p95": 16.05019265001033,
+          "maximum": 36.893507000002046
+        },
+        "over_50ms": 0,
+        "over_100ms": 0,
+        "negative_receive_differences": 0,
+        "newer_scans": {
+          "n": 998,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 1.0
+        }
+      },
+      "severe_front_proximity_intervals": [
+        [
+          282.567109532,
+          287.597303497
+        ]
+      ],
+      "wheel_speed_proxy_mps": {
+        "n": 814,
+        "minimum": -0.07134328358208955,
+        "median": 2.0059701492537316,
+        "p95": 4.965074626865672,
+        "maximum": 5.751641791044776
+      },
+      "motor_current_a": {
+        "n": 814,
+        "minimum": -14.01,
+        "median": 10.684999999999999,
+        "p95": 30.37,
+        "maximum": 32.98
+      },
+      "invalid_front90_fraction": {
+        "n": 998,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.10277777777777777,
+        "maximum": 0.12222222222222222
+      },
+      "after_sustained_front_proximity": {
+        "marker_bag_s": 282.567109532,
+        "note": "Proximity marker; not an instrumented impact instant.",
+        "motor_current_a": {
+          "n": 150,
+          "minimum": 28.42,
+          "median": 30.055,
+          "p95": 30.81,
+          "maximum": 31.35
+        },
+        "wheel_speed_proxy_mps": {
+          "n": 150,
+          "minimum": 1.0877611940298508,
+          "median": 1.1110447761194029,
+          "p95": 1.134820895522388,
+          "maximum": 1.2068656716417911
+        },
+        "selected_speed_command_mps": {
+          "n": 177,
+          "minimum": 2.7613890171051025,
+          "median": 3.9726202487945557,
+          "p95": 4.0481822967529295,
+          "maximum": 4.069604873657227
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "start_bag_s": 325.496556106,
+      "end_bag_s": 386.990114311,
+      "start_kst": "2026-12-13T17:11:04.386358+09:00",
+      "duration_s": 61.493558205,
+      "scan_to_prediction": {
+        "matched": 2457,
+        "receive_difference_ms": {
+          "n": 2457,
+          "minimum": -0.5639139999971121,
+          "median": 12.371676999975989,
+          "p95": 14.490025600002808,
+          "maximum": 71.31456099995148
+        },
+        "over_50ms": 4,
+        "over_100ms": 0,
+        "negative_receive_differences": 3,
+        "newer_scans": {
+          "n": 2457,
+          "minimum": -1.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 3.0
+        }
+      },
+      "scan_to_mux": {
+        "matched": 2456,
+        "receive_difference_ms": {
+          "n": 2456,
+          "minimum": 0.48778399997218,
+          "median": 13.368842499971834,
+          "p95": 15.729657499989003,
+          "maximum": 72.29390599997032
+        },
+        "over_50ms": 4,
+        "over_100ms": 0,
+        "negative_receive_differences": 0,
+        "newer_scans": {
+          "n": 2456,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "maximum": 3.0
+        }
+      },
+      "severe_front_proximity_intervals": [
+        [
+          364.412820375,
+          364.687423489
+        ],
+        [
+          383.567771674,
+          383.767555071
+        ]
+      ],
+      "wheel_speed_proxy_mps": {
+        "n": 2020,
+        "minimum": -0.07074626865671642,
+        "median": 2.5241791044776116,
+        "p95": 5.574641791044776,
+        "maximum": 5.782686567164179
+      },
+      "motor_current_a": {
+        "n": 2020,
+        "minimum": -14.12,
+        "median": 7.210000000000001,
+        "p95": 24.7605,
+        "maximum": 30.34
+      },
+      "invalid_front90_fraction": {
+        "n": 2456,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.10555555555555556,
+        "maximum": 0.1638888888888889
+      }
+    }
+  ],
+  "target_corner_visits": [
+    {
+      "attempt": 3,
+      "start_bag_s": 343.527369613,
+      "end_bag_s": 346.027322007,
+      "closest_front_bag_s": 345.62738297,
+      "min_front_p10_m": 0.5247999787330627,
+      "min_right_front_body_gap_proxy_m": 0.12258462072476059,
+      "median_scan_map_error_m": 0.06592729075161721
+    },
+    {
+      "attempt": 3,
+      "start_bag_s": 362.457508961,
+      "end_bag_s": 365.268095617,
+      "closest_front_bag_s": 364.567438366,
+      "min_front_p10_m": 0.21199999749660492,
+      "min_right_front_body_gap_proxy_m": -0.06725570153278577,
+      "median_scan_map_error_m": 0.06863104810438543
+    },
+    {
+      "attempt": 3,
+      "start_bag_s": 381.587665593,
+      "end_bag_s": 384.397735828,
+      "closest_front_bag_s": 383.697671747,
+      "min_front_p10_m": 0.2408999964594841,
+      "min_right_front_body_gap_proxy_m": -0.04694630518737747,
+      "median_scan_map_error_m": 0.07175340240689161
+    }
+  ],
+  "replay": {
+    "uses": "recorded scans and actual selected-command feedback; source header delta approximates unrecorded monotonic callback delta",
+    "steering_abs_error_rad": {
+      "n": 4270,
+      "minimum": 0.0,
+      "median": 7.078051567077637e-08,
+      "p95": 0.0004658190533518782,
+      "maximum": 0.03467667102813721
+    },
+    "speed_abs_error_mps": {
+      "n": 4270,
+      "minimum": 0.0,
+      "median": 0.00042134523391723633,
+      "p95": 0.003976887464523316,
+      "maximum": 0.10798704624176025
+    }
+  },
+  "limitations": [
+    "Impact times are not instrumented; proximity times are diagnostic markers, not independently verified impacts.",
+    "Bag receive differences include recorder/DDS scheduling and are not GPU-only or sensor-to-wheel delay.",
+    "Map localization is offline, reference-constrained and approximate; walls have moved since map creation.",
+    "Each L/S episode is localized separately. Manual movement between episodes is excluded.",
+    "ERPM/3350 is a calibrated wheel-speed proxy; slip and post-contact spinning can invalidate ground-speed interpretation.",
+    "LiDAR motion and equivalent steering use short-time ICP, assumed .35m wheelbase and no measured wheel angle.",
+    "Right-front body gap assumes .57x.29m rectangle and .13m laser offset; zero/negative values do not prove contact.",
+    "Replayed controller gates are estimates; there was no live gate telemetry for this Model26 recording.",
+    "Frozen recorded-input replay cannot establish the physical result of a changed controller.",
+    "No model, live controller or calibration is changed by this diagnostic script."
+  ],
+  "corner_command_comparisons": [
+    {
+      "attempt": 1,
+      "label": "Attempt1: blocked",
+      "diagnostic_window_bag_s": [
+        190.9,
+        193.2
+      ],
+      "reverse_onset_bag_s": 191.919379855,
+      "reverse_end_bag_s": 192.189129706,
+      "reverse_duration_s": 0.2992861410000103,
+      "minimum_steering_rad": -0.47999998927116394,
+      "minimum_steering_bag_s": 192.069789974,
+      "neural_target_at_minimum_rad": -0.48,
+      "auxiliary_path_pursuit_equivalent_rad": [
+        0.33622029423713684,
+        0.25070497393608093,
+        0.21563339233398438
+      ],
+      "auxiliary_path_points_m": [
+        [
+          0.8289411664009094,
+          0.36172980070114136
+        ],
+        [
+          1.5333706140518188,
+          1.648455262184143
+        ],
+        [
+          1.738484501838684,
+          2.2437918186187744
+        ]
+      ],
+      "auxiliary_path_note": "Another learned output head, not measured correct path or an independent ground-truth expert.",
+      "corridor_blend_gate_maximum": 0.0,
+      "speed_boost_gate_maximum": 0.0,
+      "corridor_blend_gate_during_reverse_maximum": 0.0,
+      "speed_boost_gate_during_reverse_maximum": 0.0,
+      "reconstructed_acceleration_limit_min_max_mps2": [
+        3.0,
+        3.0
+      ],
+      "reverse_wheel_speed_proxy_mps": {
+        "n": 9,
+        "minimum": 1.3453731343283581,
+        "median": 1.4265671641791045,
+        "p95": 1.5101492537313432,
+        "maximum": 1.5101492537313432
+      },
+      "scan_receive_to_prediction_at_minimum_ms": 13.11935300000755,
+      "minimum_local_scan_yaw_rate_radps": -1.5224133531394042,
+      "nearest_front_bag_s": 193.126713287,
+      "nearest_front_kst": "2026-12-13T17:08:52.016515+09:00",
+      "minimum_front_range_p10_m": 0.1420000046491623,
+      "minimum_right_front_body_gap_proxy_m": -0.08867729412490544,
+      "minimum_front_scan_index": 7655
+    },
+    {
+      "attempt": 2,
+      "label": "Attempt2: blocked",
+      "diagnostic_window_bag_s": [
+        281.0,
+        283.3
+      ],
+      "reverse_onset_bag_s": 282.031471755,
+      "reverse_end_bag_s": 282.298506246,
+      "reverse_duration_s": 0.29773678999998765,
+      "minimum_steering_rad": -0.47999998927116394,
+      "minimum_steering_bag_s": 282.15014501,
+      "neural_target_at_minimum_rad": -0.48,
+      "auxiliary_path_pursuit_equivalent_rad": [
+        0.31077584624290466,
+        0.2346826046705246,
+        0.22579334676265717
+      ],
+      "auxiliary_path_points_m": [
+        [
+          0.9827659130096436,
+          0.49114173650741577
+        ],
+        [
+          1.6150486469268799,
+          1.3290399312973022
+        ],
+        [
+          1.696794033050537,
+          1.944040298461914
+        ]
+      ],
+      "auxiliary_path_note": "Another learned output head, not measured correct path or an independent ground-truth expert.",
+      "corridor_blend_gate_maximum": 0.0,
+      "speed_boost_gate_maximum": 0.0,
+      "corridor_blend_gate_during_reverse_maximum": 0.0,
+      "speed_boost_gate_during_reverse_maximum": 0.0,
+      "reconstructed_acceleration_limit_min_max_mps2": [
+        3.0,
+        3.0
+      ],
+      "reverse_wheel_speed_proxy_mps": {
+        "n": 8,
+        "minimum": 1.4964179104477613,
+        "median": 1.6119402985074627,
+        "p95": 1.6579104477611941,
+        "maximum": 1.6579104477611941
+      },
+      "scan_receive_to_prediction_at_minimum_ms": 12.70334600002343,
+      "minimum_local_scan_yaw_rate_radps": -1.476488093063983,
+      "nearest_front_bag_s": 282.767000227,
+      "nearest_front_kst": "2026-12-13T17:10:21.656802+09:00",
+      "minimum_front_range_p10_m": 0.08900000154972076,
+      "minimum_right_front_body_gap_proxy_m": -0.09584142381575111,
+      "minimum_front_scan_index": 11234
+    },
+    {
+      "attempt": 3,
+      "label": "Attempt3: pass1",
+      "diagnostic_window_bag_s": [
+        343.9,
+        346.2
+      ],
+      "reverse_onset_bag_s": 345.099660074,
+      "reverse_end_bag_s": 345.301005568,
+      "reverse_duration_s": 0.2193904810000049,
+      "minimum_steering_rad": -0.30636194348335266,
+      "minimum_steering_bag_s": 345.218951209,
+      "neural_target_at_minimum_rad": -0.3063618850708008,
+      "auxiliary_path_pursuit_equivalent_rad": [
+        0.21625104546546936,
+        0.16813361644744873,
+        0.1296522617340088
+      ],
+      "auxiliary_path_points_m": [
+        [
+          1.3095173835754395,
+          0.569587230682373
+        ],
+        [
+          1.9062707424163818,
+          1.002281665802002
+        ],
+        [
+          2.571488618850708,
+          1.4455783367156982
+        ]
+      ],
+      "auxiliary_path_note": "Another learned output head, not measured correct path or an independent ground-truth expert.",
+      "corridor_blend_gate_maximum": 0.5300575494766235,
+      "speed_boost_gate_maximum": 0.4941196143627167,
+      "corridor_blend_gate_during_reverse_maximum": 0.0,
+      "speed_boost_gate_during_reverse_maximum": 0.0,
+      "reconstructed_acceleration_limit_min_max_mps2": [
+        3.0,
+        4.482358932495117
+      ],
+      "reverse_wheel_speed_proxy_mps": {
+        "n": 2,
+        "minimum": 1.5477611940298508,
+        "median": 1.5477611940298508,
+        "p95": 1.5477611940298508,
+        "maximum": 1.5477611940298508
+      },
+      "scan_receive_to_prediction_at_minimum_ms": 11.62711400002081,
+      "minimum_local_scan_yaw_rate_radps": -0.8363118777301927,
+      "nearest_front_bag_s": 345.62738297,
+      "nearest_front_kst": "2026-12-13T17:11:24.517184+09:00",
+      "minimum_front_range_p10_m": 0.5247999787330627,
+      "minimum_right_front_body_gap_proxy_m": 0.11614155118781248,
+      "minimum_front_scan_index": 13745
+    },
+    {
+      "attempt": 3,
+      "label": "Attempt3: pass2",
+      "diagnostic_window_bag_s": [
+        362.9,
+        365.2
+      ],
+      "reverse_onset_bag_s": 363.849883316,
+      "reverse_end_bag_s": 364.049841336,
+      "reverse_duration_s": 0.2295498050000333,
+      "minimum_steering_rad": -0.41997191309928894,
+      "minimum_steering_bag_s": 363.949834613,
+      "neural_target_at_minimum_rad": -0.4788356590270997,
+      "auxiliary_path_pursuit_equivalent_rad": [
+        0.23762428760528564,
+        0.20601274073123932,
+        0.19164301455020905
+      ],
+      "auxiliary_path_points_m": [
+        [
+          1.1536600589752197,
+          0.48065051436424255
+        ],
+        [
+          1.7024197578430176,
+          1.080657720565796
+        ],
+        [
+          1.975554347038269,
+          1.5785847902297974
+        ]
+      ],
+      "auxiliary_path_note": "Another learned output head, not measured correct path or an independent ground-truth expert.",
+      "corridor_blend_gate_maximum": 0.0,
+      "speed_boost_gate_maximum": 0.0,
+      "corridor_blend_gate_during_reverse_maximum": 0.0,
+      "speed_boost_gate_during_reverse_maximum": 0.0,
+      "reconstructed_acceleration_limit_min_max_mps2": [
+        3.0,
+        3.0
+      ],
+      "reverse_wheel_speed_proxy_mps": {
+        "n": 1,
+        "minimum": 1.566865671641791,
+        "median": 1.566865671641791,
+        "p95": 1.566865671641791,
+        "maximum": 1.566865671641791
+      },
+      "scan_receive_to_prediction_at_minimum_ms": 12.372282000001178,
+      "minimum_local_scan_yaw_rate_radps": -1.4604628508921185,
+      "nearest_front_bag_s": 364.587439262,
+      "nearest_front_kst": "2026-12-13T17:11:43.477241+09:00",
+      "minimum_front_range_p10_m": 0.2069000020623207,
+      "minimum_right_front_body_gap_proxy_m": -0.07198194797277227,
+      "minimum_front_scan_index": 14502
+    },
+    {
+      "attempt": 3,
+      "label": "Attempt3: pass3",
+      "diagnostic_window_bag_s": [
+        382.0,
+        384.3
+      ],
+      "reverse_onset_bag_s": 382.960845511,
+      "reverse_end_bag_s": 383.209761365,
+      "reverse_duration_s": 0.2687529429999813,
+      "minimum_steering_rad": -0.4669191539287567,
+      "minimum_steering_bag_s": 383.080984193,
+      "neural_target_at_minimum_rad": -0.48,
+      "auxiliary_path_pursuit_equivalent_rad": [
+        0.25443804264068604,
+        0.21766501665115356,
+        0.2118942141532898
+      ],
+      "auxiliary_path_points_m": [
+        [
+          1.0680733919143677,
+          0.44093751907348633
+        ],
+        [
+          1.7322804927825928,
+          1.376697301864624
+        ],
+        [
+          1.826067566871643,
+          1.9086581468582153
+        ]
+      ],
+      "auxiliary_path_note": "Another learned output head, not measured correct path or an independent ground-truth expert.",
+      "corridor_blend_gate_maximum": 0.0,
+      "speed_boost_gate_maximum": 0.0,
+      "corridor_blend_gate_during_reverse_maximum": 0.0,
+      "speed_boost_gate_during_reverse_maximum": 0.0,
+      "reconstructed_acceleration_limit_min_max_mps2": [
+        3.0,
+        3.0
+      ],
+      "reverse_wheel_speed_proxy_mps": {
+        "n": 4,
+        "minimum": 1.4567164179104477,
+        "median": 1.5940298507462687,
+        "p95": 1.678776119402985,
+        "maximum": 1.693731343283582
+      },
+      "scan_receive_to_prediction_at_minimum_ms": 13.063561000024038,
+      "minimum_local_scan_yaw_rate_radps": -1.5428646800593886,
+      "nearest_front_bag_s": 383.697671747,
+      "nearest_front_kst": "2026-12-13T17:12:02.587473+09:00",
+      "minimum_front_range_p10_m": 0.2408999964594841,
+      "minimum_right_front_body_gap_proxy_m": -0.056133048664762764,
+      "minimum_front_scan_index": 15265
+    }
+  ],
+  "map_localization_quality": {
+    "note": "First two episodes align ambiguously to the lower-right bend in the old map. Their absolute poses are rejected for causal comparison. The repeated-corner comparison uses raw scans/commands and the user account. Only episode3 J-turn visits are recognizable in this offline map alignment.",
+    "episode_median_endpoint_error_m": {
+      "1": 0.10730605973649096,
+      "2": 0.08461850097897977,
+      "3": 0.061710278776625084
+    },
+    "absolute_trajectory_validated": false
+  },
+  "historical_prediction_latency_ms": {
+    "reference": {
+      "n": 6591,
+      "minimum": 2.4725199999977576,
+      "median": 21.149798999999803,
+      "p95": 26.51938449999136,
+      "p99": 35.31351550001322,
+      "maximum": 72.31624099998157
+    },
+    "failed": {
+      "n": 495,
+      "minimum": 39.04650099999962,
+      "median": 135.80047100000047,
+      "p95": 150.05708010000063,
+      "p99": 155.16515214000003,
+      "maximum": 159.04572000000084
+    },
+    "recovered": {
+      "n": 4609,
+      "minimum": -6.123631000000018,
+      "median": 20.185991999994712,
+      "p95": 24.90874699999921,
+      "p99": 31.294378040000137,
+      "maximum": 45.63995499999862
+    }
+  },
+  "findings": [
+    "All three attempts have median recorded scan-to-prediction delay around12-13ms; the old sustained136ms delay did not recur.",
+    "The first two blocked attempts reach rightward steering -0.48rad in the left-hand J-turn sequence. The first pass of attempt3 reaches about-0.31rad and leaves more room.",
+    "The negative target already exists in the frozen CNN action head. The reconstructed corridor blend and straight speed boost are both0 during all five reversals. The clear pass later activates corridor/acceleration control after the exit.",
+    "At the strongest negative commands, the same CNN's auxiliary path points remain left-bending: point-pursuit-equivalent angles are positive. This learned-head disagreement provides a candidate consistency check, not a ground-truth safe action.",
+    "Short-time scan registration shows rightward yaw following the reverse command, before rapid right-front closure. This supports premature/strong steering reversal plus actuator response as the leading mechanism, not a proven exact servo calibration fault.",
+    "VESC faults remain0 and the recorded output chain agrees. Near30A after the car is blocked is a consequence consistent with continuing forward torque, not evidence that an overcurrent trip caused the original contact.",
+    "Front clearance does not independently override the neural speed request in this policy. The computed safe_speed is used to increase speed with relu(safe_speed-speed), not as an upper bound. This explains continuing commands after entering an unfamiliar blocked state.",
+    "The recording does not identify whether changed walls, entry pose, tire/servo response or their combination initially pushed the policy beyond its corner clearance margin."
+  ],
+  "next_steps": [
+    "Retain Model26 unchanged as the reference; do not raise speed or acceleration as a response to this failure.",
+    "Use the five same-corner windows to evaluate a J-turn-only recovery rule that prevents premature strong rightward release while preserving necessary exit countersteer.",
+    "Gate the rule by local path/wall geometry, predicted swept footprint and approach direction; do not apply a global steering clamp or assume maximum left steering is always correct.",
+    "Pair any steering candidate with a near-wall speed ceiling or stop condition that can reduce speed, rather than only an acceleration boost.",
+    "Use fixed-record replay to check scope and command continuity, then response-simulator closed-loop forks with entry pose, wall displacement and actuator variations. Replays alone cannot establish collision-free behavior.",
+    "On Jetson, compare actual runtime throughput again before any new physical trial; do not weaken the timing check to accommodate an expensive safety correction."
+  ]
+}

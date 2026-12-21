@@ -1,0 +1,63 @@
+{
+  "best_stage": 2,
+  "selection": {
+    "episodes": 36,
+    "completed": 36,
+    "completion_rate": 1.0,
+    "mean_lap_s": 87.9618055555586,
+    "mean_progress": 0.9993400295677716,
+    "counts": {
+      "complete": 36,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "final": {
+    "episodes": 138,
+    "completed": 138,
+    "completion_rate": 1.0,
+    "mean_lap_s": 89.73369565217732,
+    "mean_progress": 0.9993434860280552,
+    "counts": {
+      "complete": 138,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "training_tracks_final": {
+    "episodes": 108,
+    "completed": 108,
+    "completion_rate": 1.0,
+    "mean_lap_s": 88.1173611111142,
+    "mean_progress": 0.9993243653868343,
+    "counts": {
+      "complete": 108,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "heldout_tracks_final": {
+    "episodes": 30,
+    "completed": 30,
+    "completion_rate": 1.0,
+    "mean_lap_s": 95.55250000000458,
+    "mean_progress": 0.9994123203364506,
+    "counts": {
+      "complete": 30,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "all_evaluation_episodes_passed": true,
+  "teacher_used_during_evaluation": false,
+  "physical_vehicle_validated": false,
+  "model_sha256": "65d06b639b377048b4617a7ddca60877b23534b17fd2aeac44cfe52b82f92bfb"
+}

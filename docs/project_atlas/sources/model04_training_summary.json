@@ -1,0 +1,56 @@
+{
+  "updates": 10000,
+  "examples": 164733,
+  "equivalent_dataset_passes": 60.704291186343966,
+  "first_100_mean_loss": 0.02111778246238828,
+  "last_100_mean_loss": 0.004668991351500154,
+  "best_update": 10000,
+  "selection": {
+    "episodes": 92,
+    "completed": 86,
+    "completion_rate": 0.9347826086956522,
+    "mean_lap_s": 90.1325581395384,
+    "mean_progress": 0.9789665059614372,
+    "counts": {
+      "complete": 86,
+      "collision": 5,
+      "timeout": 1,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "selection_rule": "Completion rate, then lower completed-lap time, then progress.",
+  "selection_seeds": [
+    17,
+    19
+  ],
+  "selection_modes": [
+    "cl_grid_static",
+    "cl_random_static"
+  ],
+  "input": "LiDAR only: 4 frames, 4320 ranges.",
+  "device": "cuda:0",
+  "elapsed_s": 631.8090886730024,
+  "dataset_signature": "722e8f1c966be6dcecefa35fe77762accd44a30b8cdb2daf39331917a2e58d5e",
+  "resumed_from": {
+    "run": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/3",
+    "source_best_update": 5000,
+    "selection": {
+      "episodes": 92,
+      "completed": 32,
+      "completion_rate": 0.34782608695652173,
+      "mean_lap_s": 98.32421875000523,
+      "mean_progress": 0.5873643097649649,
+      "counts": {
+        "complete": 32,
+        "collision": 59,
+        "timeout": 0,
+        "early_checkpoint": 1,
+        "error": 0
+      }
+    },
+    "checkpoint_sha256": "8abcff7b258cec78ecf9c84f9a465a6a746803233eece47181ee11d420ceade8"
+  },
+  "steering_loss_weight": 3.0,
+  "best_update_note": "Update is relative to this run; zero retains the source selected model."
+}

@@ -1,0 +1,122 @@
+{
+  "video": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/videos/model24_exit_limit8_20261208_controls.mp4",
+  "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+  "fps": 15,
+  "frames": 3004,
+  "width": 1920,
+  "height": 1080,
+  "duration_s": 200.26666666666668,
+  "playback_speed": 1.0,
+  "limits": {
+    "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+    "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+    "samples": 8001,
+    "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+    "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+    "external_ros_speed_limiter": false,
+    "internal_acceleration_mps2": {
+      "normal": 3.0,
+      "aligned_corridor_max": 6.0,
+      "formula": "3+3*speed_gate"
+    },
+    "internal_deceleration_mps2": 6.0,
+    "internal_steering_rate_radps": 3.5,
+    "replay_mean_absolute_error": {
+      "steering_rad": 0.0006637585794737597,
+      "speed_mps": 0.006315518382444573
+    },
+    "replay_p95_absolute_error": {
+      "steering_rad": 0.004553146660327911,
+      "speed_mps": 0.020461082458496094
+    },
+    "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+    "acceleration_limit_observed_range_mps2": [
+      3.0,
+      6.0
+    ],
+    "estimated_straight_blend_fraction": 0.2289713785776778,
+    "slope_definitions": {
+      "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+      "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+      "uses_future_samples": false
+    },
+    "limitations": [
+      "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+      "A model gate describes its own inferred straight corridor, not verified map position.",
+      "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+    ]
+  },
+  "stabilization": {
+    "method": "Offline robust SE(2) pose graph: consecutive LiDAR scan registration plus ERPM prior, map anchors rejected by fit and innovation; final positions checked against new raw scans. Not a moving-average cosmetic filter.",
+    "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+    "frames": 2000,
+    "lidar_motion_edge_accepted_fraction": 0.9714857428714357,
+    "first_pass_anchors": 1725,
+    "second_pass_anchors": 1490,
+    "old_fit_supported_fraction": 0.8625,
+    "final_fit_supported_fraction": 0.7305,
+    "display_fractions": {
+      "map_supported": 0.7305,
+      "motion_prediction": 0.2,
+      "hidden": 0.0695
+    },
+    "before": {
+      "max_step_m": 2.230859925544425,
+      "step_p95_m": 0.784681224207964,
+      "max_excess_over_erpm_distance_m": 1.8053351945691523,
+      "excess_over_erpm_plus_0p4_count": 88,
+      "max_heading_step_rad": 0.9896930708565232
+    },
+    "after": {
+      "max_step_m": 0.7411241426737308,
+      "step_p95_m": 0.628178432433082,
+      "max_excess_over_erpm_distance_m": 0.19308838743266954,
+      "excess_over_erpm_plus_0p4_count": 0,
+      "max_heading_step_rad": 0.4223609375644308
+    },
+    "optimization": [
+      {
+        "success": true,
+        "nfev": 51,
+        "cost": 1257.3656682327305,
+        "optimality": 0.003472985530218242,
+        "message": "`ftol` termination condition is satisfied."
+      },
+      {
+        "success": true,
+        "nfev": 5,
+        "cost": 617.4358992740251,
+        "optimality": 0.025509266652827822,
+        "message": "`ftol` termination condition is satisfied."
+      }
+    ],
+    "limits": [
+      "Offline batch reconstruction uses future scans. It is not a real-time localization qualification.",
+      "Smooth motion and small wall residuals do not prove absolute position accuracy. Longitudinal ambiguity and map wall changes remain.",
+      "Speed numbers come unchanged from recorded ERPM/3350, not from the reconstructed trajectory.",
+      "Poor map support is shown as motion prediction for up to1s and then the map vehicle is hidden; no old route is substituted as a measured trajectory."
+    ]
+  },
+  "overlay_notes": [
+    "Measured/recorded streams and reconstructed policy internal state are explicitly distinguished.",
+    "Three charts show the rolling last10seconds,0s at the right is current video time.",
+    "Map section label is approximate and is hidden when map position support is lost.",
+    "Command-rate and wheel-speed-slope displays are not interchangeable with a physical acceleration limit."
+  ],
+  "file_bytes": 33151922,
+  "validation": {
+    "decoded_frames": 3004,
+    "fps": 15.0,
+    "full_decode_without_errors": true,
+    "sampled_frames": [
+      0,
+      942,
+      1502,
+      3003
+    ],
+    "sha256": "9d2361676458d835d02ec2a0cb2734f541120679ec48281ca06cd99a0dd3242e",
+    "limiter_formula_verified": true,
+    "rate_uses_only_past_samples": true,
+    "recorded_and_reconstructed_sources_distinguished": true
+  }
+}

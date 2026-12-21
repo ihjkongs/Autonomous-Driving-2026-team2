@@ -1,0 +1,74 @@
+[
+  {
+    "name": "dagger",
+    "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+    "pdf_sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7",
+    "text_bytes": 68585
+  },
+  {
+    "name": "rma",
+    "url": "https://arxiv.org/pdf/2107.04034",
+    "pdf_sha256": "d8660da881851756287efab24d85f5c629ba97878f70297eb429a8e8a9a57846",
+    "text_bytes": 81199
+  },
+  {
+    "name": "tal",
+    "url": "https://arxiv.org/pdf/2306.07003",
+    "pdf_sha256": "86561030feab5b9283032a5e5e164237234516cac68098f3d108f66b9bb2c8e1",
+    "text_bytes": 64361
+  },
+  {
+    "name": "flight",
+    "url": "https://arxiv.org/pdf/2110.05113",
+    "pdf_sha256": "9f6c4e319a95ffcca6ec85fd7e2446f3a4f22ddc8b6921b033a16e5876a424a9",
+    "text_bytes": 157688
+  },
+  {
+    "name": "fastrlap",
+    "url": "https://proceedings.mlr.press/v229/stachowicz23a/stachowicz23a.pdf",
+    "pdf_sha256": "01ece6083f2162effb0a2105aca67743013f0fae7d88b76b039f3162cc53c55d",
+    "text_bytes": 46690
+  },
+  {
+    "name": "cheating",
+    "url": "https://proceedings.mlr.press/v100/chen20a/chen20a.pdf",
+    "pdf_sha256": "7389764555e9b56a6b6050b834f802bcb9395cbc4fa82d5e193214e73d8a4733",
+    "text_bytes": 41520
+  },
+  {
+    "name": "dart",
+    "url": "https://proceedings.mlr.press/v78/laskey17a/laskey17a.pdf",
+    "pdf_sha256": "b040bfe4c11ba7208e467016b8240ad94e771b15b1e74652d454a7f9ac1c4471",
+    "text_bytes": 56240
+  },
+  {
+    "name": "asymmetric",
+    "url": "https://www.roboticsproceedings.org/rss14/p08.pdf",
+    "pdf_sha256": "0b21e6d3646be11e03b2d2811ba184075938631c94bf20da79f815d2ae390dba",
+    "text_bytes": 63984
+  },
+  {
+    "name": "trad_rl",
+    "url": "https://arxiv.org/pdf/2603.05842",
+    "pdf_sha256": "7c1962e22550b1fad0e221f113fbc16c59a72c5961f3fe39583468fbb76ce4c9",
+    "text_bytes": 115039
+  },
+  {
+    "name": "drive_fast_learn_faster",
+    "url": "https://arxiv.org/pdf/2505.07321",
+    "pdf_sha256": "8443053211174dcf0df7ada7c3b19e8637329cdfd279836c56002e255d60a228",
+    "text_bytes": 113861
+  },
+  {
+    "name": "epopt",
+    "url": "https://arxiv.org/pdf/1610.01283",
+    "pdf_sha256": "bf4cccbc91b940bd90efca22f2c26bd59f9b3beb3d9b08cdbc4fd7ee0b7b7050",
+    "text_bytes": 62684
+  },
+  {
+    "name": "mega_dagger",
+    "url": "https://arxiv.org/pdf/2303.00638",
+    "pdf_sha256": "2c4682477c283ef5c4b807440b0fa7bf1dea2dd03acfc40aadb6235fe46c70e1",
+    "text_bytes": 55823
+  }
+]

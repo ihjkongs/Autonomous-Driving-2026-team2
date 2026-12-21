@@ -1,0 +1,73 @@
+{
+  "best_stage": 3,
+  "final": {
+    "episodes": 2320,
+    "completed": 2315,
+    "completion_rate": 0.9978448275862069,
+    "mean_episode_s": 45.28575593952336,
+    "mean_lap_s": 15.095251979841121,
+    "mean_progress": 0.9989597396912566,
+    "counts": {
+      "complete": 2315,
+      "collision": 5,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "training": {
+    "episodes": 1920,
+    "completed": 1915,
+    "completion_rate": 0.9973958333333334,
+    "mean_episode_s": 44.957062663183926,
+    "mean_lap_s": 14.985687554394643,
+    "mean_progress": 0.9987430187936018,
+    "counts": {
+      "complete": 1915,
+      "collision": 5,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "heldout": {
+    "episodes": 400,
+    "completed": 400,
+    "completion_rate": 1.0,
+    "mean_episode_s": 46.85937499999845,
+    "mean_lap_s": 15.619791666666153,
+    "mean_progress": 1.0,
+    "counts": {
+      "complete": 400,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "artifact": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "contract": {
+    "format": "f1tenth-physical-lidar-v1",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 1.0,
+    "max_speed": 6.0,
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "runtime_expert": false,
+    "runtime_track_configuration": false
+  },
+  "sha256": "06b348976d6b073951d172c031793035dc3ecf8ab36d82c88795ee138c25f849",
+  "physical_vehicle_validated": false,
+  "teacher_during_evaluation": false
+}

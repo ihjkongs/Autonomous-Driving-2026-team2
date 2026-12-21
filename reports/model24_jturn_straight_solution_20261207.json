@@ -1,0 +1,1314 @@
+{
+  "date": "2026-12-07",
+  "scope": "Analysis and proposed fix design only",
+  "conclusion": "A closed-loop corner-exit/straight recovery issue is the leading explanation. Full steering request alone is not established as the cause; increasing attenuation alone leaves the gating failure intact.",
+  "straight_entry_diagnostics": {
+    "6": {
+      "bag": "drive_model24_decel6_straight35_limit6_20261207_134354",
+      "database_sha256": "45b129060a679de19defa73eb9fc9ba6ba4f4d12bd9cc3d8e02419ccf62a167c",
+      "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+      "active_scan_arrival_to_prediction_s": {
+        "min": 0.0007948589999955402,
+        "median": 0.014092952499993316,
+        "p95": 0.017093832949998954,
+        "max": 0.048723536000011336
+      },
+      "actual_four_frame_span_s": {
+        "min": 0.064897957,
+        "median": 0.079060442,
+        "p95": 0.08005349590000001,
+        "max": 0.100045119
+      },
+      "gate_terms_on_straight_entries": {
+        "angle": {
+          "zero_fraction": 0.42730496453900707,
+          "mean": 0.47859934977922874
+        },
+        "front": {
+          "zero_fraction": 0.43439716312056736,
+          "mean": 0.38160499930381775
+        },
+        "side": {
+          "zero_fraction": 0.0851063829787234,
+          "mean": 0.7702825665473938
+        },
+        "speed": {
+          "zero_fraction": 0.0,
+          "mean": 0.9292308681822837
+        }
+      },
+      "mean_gate": 0.2428358335199289,
+      "mean_nominal_attenuation": 0.08499254173197511,
+      "out_of_range_beams": {
+        "active_fraction_scans": 0.4100941252839987,
+        "entry_fraction_scans": 0.6773049645390071,
+        "entry_counts": {
+          "min": 0.0,
+          "median": 26.0,
+          "p95": 40.0,
+          "max": 50.0
+        },
+        "entry_front90_counts": {
+          "min": 0.0,
+          "median": 26.0,
+          "p95": 40.0,
+          "max": 50.0
+        },
+        "entry_rear_side_counts": {
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 10.0
+        }
+      },
+      "diagnostic_interpolated_points": {
+        "missing_interp8": 1822,
+        "missing_interp64": 9991
+      },
+      "fixed_input_target_metrics": {
+        "recorded_input": {
+          "windows": [
+            {
+              "bag_s": [
+                286.35176931,
+                288.15228467
+              ],
+              "variation_radps": 2.4670740245456755,
+              "reversals": 8,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                305.381980268,
+                307.481844831
+              ],
+              "variation_radps": 2.3460741185324436,
+              "reversals": 7,
+              "min_rad": -0.34805750846862793,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                324.411856954,
+                326.511811039
+              ],
+              "variation_radps": 2.4762665684256615,
+              "reversals": 4,
+              "min_rad": -0.3591327667236328,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                343.441872309,
+                344.941939967
+              ],
+              "variation_radps": 1.8365204352030562,
+              "reversals": 6,
+              "min_rad": -0.4335889518260956,
+              "max_rad": 0.4138973355293274
+            },
+            {
+              "bag_s": [
+                362.463283117,
+                364.471976136
+              ],
+              "variation_radps": 2.6495989467741894,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                382.391947238,
+                383.801931666
+              ],
+              "variation_radps": 2.3844945421153083,
+              "reversals": 3,
+              "min_rad": -0.37695807218551636,
+              "max_rad": 0.36048662662506104
+            },
+            {
+              "bag_s": [
+                400.522097052,
+                402.03216953
+              ],
+              "variation_radps": 2.065755198834585,
+              "reversals": 4,
+              "min_rad": -0.2926977872848511,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                419.452078095,
+                421.152107593
+              ],
+              "variation_radps": 1.969578613749051,
+              "reversals": 4,
+              "min_rad": -0.3915681540966034,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.2744203060224963,
+          "mean_reversals": 5.125,
+          "mean_abs_target_change_rad": 0.0
+        },
+        "missing_interp8": {
+          "windows": [
+            {
+              "bag_s": [
+                286.35176931,
+                288.15228467
+              ],
+              "variation_radps": 2.4625371633510666,
+              "reversals": 8,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                305.381980268,
+                307.481844831
+              ],
+              "variation_radps": 2.420674574376418,
+              "reversals": 7,
+              "min_rad": -0.35197576880455017,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                324.411856954,
+                326.511811039
+              ],
+              "variation_radps": 2.4836777962485885,
+              "reversals": 4,
+              "min_rad": -0.3591327667236328,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                343.441872309,
+                344.941939967
+              ],
+              "variation_radps": 1.8233011697404553,
+              "reversals": 6,
+              "min_rad": -0.4335889518260956,
+              "max_rad": 0.4121437668800354
+            },
+            {
+              "bag_s": [
+                362.463283117,
+                364.471976136
+              ],
+              "variation_radps": 2.37399941804942,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                382.391947238,
+                383.801931666
+              ],
+              "variation_radps": 2.436380908108856,
+              "reversals": 3,
+              "min_rad": -0.37695807218551636,
+              "max_rad": 0.36048662662506104
+            },
+            {
+              "bag_s": [
+                400.522097052,
+                402.03216953
+              ],
+              "variation_radps": 2.058009173117312,
+              "reversals": 4,
+              "min_rad": -0.2926977872848511,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                419.452078095,
+                421.152107593
+              ],
+              "variation_radps": 1.9695783279409136,
+              "reversals": 4,
+              "min_rad": -0.3915681540966034,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.253519816366629,
+          "mean_reversals": 5.125,
+          "mean_abs_target_change_rad": 0.0018574785208329558
+        },
+        "missing_interp64": {
+          "windows": [
+            {
+              "bag_s": [
+                286.35176931,
+                288.15228467
+              ],
+              "variation_radps": 2.49743825431413,
+              "reversals": 8,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                305.381980268,
+                307.481844831
+              ],
+              "variation_radps": 2.3518788211586523,
+              "reversals": 7,
+              "min_rad": -0.35197576880455017,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                324.411856954,
+                326.511811039
+              ],
+              "variation_radps": 2.3490880296595402,
+              "reversals": 4,
+              "min_rad": -0.3591327667236328,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                343.441872309,
+                344.941939967
+              ],
+              "variation_radps": 2.134775935563902,
+              "reversals": 6,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4121437668800354
+            },
+            {
+              "bag_s": [
+                362.463283117,
+                364.471976136
+              ],
+              "variation_radps": 2.344044760117293,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                382.391947238,
+                383.801931666
+              ],
+              "variation_radps": 2.7157681026110523,
+              "reversals": 4,
+              "min_rad": -0.37915897369384766,
+              "max_rad": 0.44249427318573
+            },
+            {
+              "bag_s": [
+                400.522097052,
+                402.03216953
+              ],
+              "variation_radps": 2.064501948215263,
+              "reversals": 4,
+              "min_rad": -0.2926977872848511,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                419.452078095,
+                421.152107593
+              ],
+              "variation_radps": 1.9695783279409136,
+              "reversals": 4,
+              "min_rad": -0.3915681540966034,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.3033842724475933,
+          "mean_reversals": 5.25,
+          "mean_abs_target_change_rad": 0.009494335390627384
+        },
+        "spatial_median7": {
+          "windows": [
+            {
+              "bag_s": [
+                286.35176931,
+                288.15228467
+              ],
+              "variation_radps": 2.475573656929237,
+              "reversals": 8,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                305.381980268,
+                307.481844831
+              ],
+              "variation_radps": 2.4345750680833653,
+              "reversals": 7,
+              "min_rad": -0.3586353659629822,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                324.411856954,
+                326.511811039
+              ],
+              "variation_radps": 2.433430486561043,
+              "reversals": 4,
+              "min_rad": -0.3582530617713928,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                343.441872309,
+                344.941939967
+              ],
+              "variation_radps": 1.8977425030508264,
+              "reversals": 6,
+              "min_rad": -0.4370260238647461,
+              "max_rad": 0.41353803873062134
+            },
+            {
+              "bag_s": [
+                362.463283117,
+                364.471976136
+              ],
+              "variation_radps": 2.450251209111439,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                382.391947238,
+                383.801931666
+              ],
+              "variation_radps": 2.2911066143049683,
+              "reversals": 3,
+              "min_rad": -0.3613768517971039,
+              "max_rad": 0.35979077219963074
+            },
+            {
+              "bag_s": [
+                400.522097052,
+                402.03216953
+              ],
+              "variation_radps": 2.2285125402094708,
+              "reversals": 6,
+              "min_rad": -0.3320963978767395,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                419.452078095,
+                421.152107593
+              ],
+              "variation_radps": 2.0535344683063292,
+              "reversals": 4,
+              "min_rad": -0.3844797611236572,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.283090818319585,
+          "mean_reversals": 5.375,
+          "mean_abs_target_change_rad": 0.004953391849994659
+        },
+        "repeat_current_scan4": {
+          "windows": [
+            {
+              "bag_s": [
+                286.35176931,
+                288.15228467
+              ],
+              "variation_radps": 2.104651645416044,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                305.381980268,
+                307.481844831
+              ],
+              "variation_radps": 2.078896033344223,
+              "reversals": 2,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.3255738317966461
+            },
+            {
+              "bag_s": [
+                324.411856954,
+                326.511811039
+              ],
+              "variation_radps": 1.8770468251683532,
+              "reversals": 6,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4389597475528717
+            },
+            {
+              "bag_s": [
+                343.441872309,
+                344.941939967
+              ],
+              "variation_radps": 1.7721070906929957,
+              "reversals": 2,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.36494168639183044
+            },
+            {
+              "bag_s": [
+                362.463283117,
+                364.471976136
+              ],
+              "variation_radps": 1.9111829157803053,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4791138768196106
+            },
+            {
+              "bag_s": [
+                382.391947238,
+                383.801931666
+              ],
+              "variation_radps": 1.7497438119981161,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.2450965940952301
+            },
+            {
+              "bag_s": [
+                400.522097052,
+                402.03216953
+              ],
+              "variation_radps": 1.6748098285088389,
+              "reversals": 1,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.37578561902046204
+            },
+            {
+              "bag_s": [
+                419.452078095,
+                421.152107593
+              ],
+              "variation_radps": 1.4836411878343696,
+              "reversals": 2,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 1.8315099173429057,
+          "mean_reversals": 3.125,
+          "mean_abs_target_change_rad": 0.25083741545677185
+        }
+      },
+      "same_previous_state_command_mean_abs_change_rad": {
+        "recorded_input": 0.00025735667868873334,
+        "missing_interp8": 0.0010186527843273959,
+        "missing_interp64": 0.0041369488886177095,
+        "spatial_median7": 0.0026536982290254023,
+        "repeat_current_scan4": 0.06594073851908087
+      },
+      "limits": [
+        "No counterfactual input changes were deployed or simulated as a changed trajectory.",
+        "Smoother targets do not prove improved trajectories or collision avoidance.",
+        "Interpolation of unreturned beams can erase real openings; these variants are diagnostic only.",
+        "Repeated-current ablation removes trained temporal cues and is not a valid replacement policy.",
+        "Activation regions depend on offline map topology alignment and are estimates."
+      ],
+      "combined_gate_off_fraction": 0.5780141843971631
+    },
+    "8": {
+      "bag": "drive_model24_decel6_straight35_limit8_20261207_135705",
+      "database_sha256": "db6b9affdef08ecca0e13519b983561d3e3a8e74056d671cc6d8a2161088b935",
+      "policy_sha256": "69757f2fa5e59cd82e9984f7466634108fe99d8dd637e8b3b612df7773036d47",
+      "active_scan_arrival_to_prediction_s": {
+        "min": 0.0019250139999940075,
+        "median": 0.013820347999995874,
+        "p95": 0.01708492360000946,
+        "max": 0.03462788500000613
+      },
+      "actual_four_frame_span_s": {
+        "min": 0.063679475,
+        "median": 0.078499723,
+        "p95": 0.08005067695,
+        "max": 0.100075566
+      },
+      "gate_terms_on_straight_entries": {
+        "angle": {
+          "zero_fraction": 0.3375912408759124,
+          "mean": 0.5464527111799613
+        },
+        "front": {
+          "zero_fraction": 0.36496350364963503,
+          "mean": 0.42247989773750305
+        },
+        "side": {
+          "zero_fraction": 0.014598540145985401,
+          "mean": 0.8272193074226379
+        },
+        "speed": {
+          "zero_fraction": 0.0,
+          "mean": 0.94852807552275
+        }
+      },
+      "mean_gate": 0.27686460014278813,
+      "mean_nominal_attenuation": 0.09690261004997584,
+      "out_of_range_beams": {
+        "active_fraction_scans": 0.39722714815411897,
+        "entry_fraction_scans": 0.7463503649635036,
+        "entry_counts": {
+          "min": 0.0,
+          "median": 27.0,
+          "p95": 41.0,
+          "max": 46.0
+        },
+        "entry_front90_counts": {
+          "min": 0.0,
+          "median": 27.0,
+          "p95": 41.0,
+          "max": 46.0
+        },
+        "entry_rear_side_counts": {
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "diagnostic_interpolated_points": {
+        "missing_interp8": 1635,
+        "missing_interp64": 7202
+      },
+      "fixed_input_target_metrics": {
+        "recorded_input": {
+          "windows": [
+            {
+              "bag_s": [
+                79.037703341,
+                80.647717396
+              ],
+              "variation_radps": 1.9878001271906114,
+              "reversals": 3,
+              "min_rad": -0.30944567918777466,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                97.567640417,
+                99.377649225
+              ],
+              "variation_radps": 2.1538197354970854,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                117.597901262,
+                119.107726901
+              ],
+              "variation_radps": 2.6639116901762567,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.3183230459690094
+            },
+            {
+              "bag_s": [
+                136.327729033,
+                138.127751246
+              ],
+              "variation_radps": 2.6810083604897423,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                156.157756891,
+                158.057851962
+              ],
+              "variation_radps": 2.505202879620826,
+              "reversals": 10,
+              "min_rad": -0.44580531120300293,
+              "max_rad": 0.45575299859046936
+            },
+            {
+              "bag_s": [
+                174.787761587,
+                176.787702346
+              ],
+              "variation_radps": 1.9137346398253714,
+              "reversals": 3,
+              "min_rad": -0.36248287558555603,
+              "max_rad": 0.3863759934902191
+            },
+            {
+              "bag_s": [
+                194.647807632,
+                196.247810787
+              ],
+              "variation_radps": 1.8490685933057778,
+              "reversals": 3,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.42525041103363037
+            },
+            {
+              "bag_s": [
+                213.477835228,
+                214.977792989
+              ],
+              "variation_radps": 1.8520828434223002,
+              "reversals": 3,
+              "min_rad": -0.30281567573547363,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.2008286086909963,
+          "mean_reversals": 4.5,
+          "mean_abs_target_change_rad": 0.0
+        },
+        "missing_interp8": {
+          "windows": [
+            {
+              "bag_s": [
+                79.037703341,
+                80.647717396
+              ],
+              "variation_radps": 2.0322106638965973,
+              "reversals": 5,
+              "min_rad": -0.30944567918777466,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                97.567640417,
+                99.377649225
+              ],
+              "variation_radps": 2.15408249706183,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                117.597901262,
+                119.107726901
+              ],
+              "variation_radps": 2.702502580617252,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.3183230459690094
+            },
+            {
+              "bag_s": [
+                136.327729033,
+                138.127751246
+              ],
+              "variation_radps": 2.6853845477584155,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                156.157756891,
+                158.057851962
+              ],
+              "variation_radps": 2.5918374396746087,
+              "reversals": 10,
+              "min_rad": -0.44580531120300293,
+              "max_rad": 0.45575299859046936
+            },
+            {
+              "bag_s": [
+                174.787761587,
+                176.787702346
+              ],
+              "variation_radps": 1.918324121509383,
+              "reversals": 3,
+              "min_rad": -0.36248287558555603,
+              "max_rad": 0.3863759934902191
+            },
+            {
+              "bag_s": [
+                194.647807632,
+                196.247810787
+              ],
+              "variation_radps": 1.8829356767956416,
+              "reversals": 3,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.42525041103363037
+            },
+            {
+              "bag_s": [
+                213.477835228,
+                214.977792989
+              ],
+              "variation_radps": 1.8414606636296984,
+              "reversals": 3,
+              "min_rad": -0.30281567573547363,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.2260922738679283,
+          "mean_reversals": 4.75,
+          "mean_abs_target_change_rad": 0.0027562675531953573
+        },
+        "missing_interp64": {
+          "windows": [
+            {
+              "bag_s": [
+                79.037703341,
+                80.647717396
+              ],
+              "variation_radps": 2.0897679960870548,
+              "reversals": 5,
+              "min_rad": -0.30944567918777466,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                97.567640417,
+                99.377649225
+              ],
+              "variation_radps": 2.1196361023666452,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                117.597901262,
+                119.107726901
+              ],
+              "variation_radps": 2.6899332897697468,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.2815987765789032
+            },
+            {
+              "bag_s": [
+                136.327729033,
+                138.127751246
+              ],
+              "variation_radps": 2.841379221224887,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                156.157756891,
+                158.057851962
+              ],
+              "variation_radps": 2.64493004197232,
+              "reversals": 12,
+              "min_rad": -0.4756360352039337,
+              "max_rad": 0.45575299859046936
+            },
+            {
+              "bag_s": [
+                174.787761587,
+                176.787702346
+              ],
+              "variation_radps": 2.1821780817525984,
+              "reversals": 5,
+              "min_rad": -0.36248287558555603,
+              "max_rad": 0.3863759934902191
+            },
+            {
+              "bag_s": [
+                194.647807632,
+                196.247810787
+              ],
+              "variation_radps": 2.1503647331435,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.41944101452827454
+            },
+            {
+              "bag_s": [
+                213.477835228,
+                214.977792989
+              ],
+              "variation_radps": 1.818399150904642,
+              "reversals": 5,
+              "min_rad": -0.26711055636405945,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.3170735771526743,
+          "mean_reversals": 5.625,
+          "mean_abs_target_change_rad": 0.01157075073570013
+        },
+        "spatial_median7": {
+          "windows": [
+            {
+              "bag_s": [
+                79.037703341,
+                80.647717396
+              ],
+              "variation_radps": 2.072095210067002,
+              "reversals": 5,
+              "min_rad": -0.34206536412239075,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                97.567640417,
+                99.377649225
+              ],
+              "variation_radps": 2.1229904284241754,
+              "reversals": 4,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                117.597901262,
+                119.107726901
+              ],
+              "variation_radps": 2.610494174737369,
+              "reversals": 5,
+              "min_rad": -0.46836352348327637,
+              "max_rad": 0.31518206000328064
+            },
+            {
+              "bag_s": [
+                136.327729033,
+                138.127751246
+              ],
+              "variation_radps": 2.680684863549928,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.47999998927116394
+            },
+            {
+              "bag_s": [
+                156.157756891,
+                158.057851962
+              ],
+              "variation_radps": 2.3930676551143595,
+              "reversals": 10,
+              "min_rad": -0.395982563495636,
+              "max_rad": 0.4556169807910919
+            },
+            {
+              "bag_s": [
+                174.787761587,
+                176.787702346
+              ],
+              "variation_radps": 1.8742273402806175,
+              "reversals": 3,
+              "min_rad": -0.3574482798576355,
+              "max_rad": 0.38661685585975647
+            },
+            {
+              "bag_s": [
+                194.647807632,
+                196.247810787
+              ],
+              "variation_radps": 1.785535866095609,
+              "reversals": 3,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4244370758533478
+            },
+            {
+              "bag_s": [
+                213.477835228,
+                214.977792989
+              ],
+              "variation_radps": 1.872657488173653,
+              "reversals": 3,
+              "min_rad": -0.3026612401008606,
+              "max_rad": 0.47999998927116394
+            }
+          ],
+          "mean_variation_radps": 2.176469128305339,
+          "mean_reversals": 4.75,
+          "mean_abs_target_change_rad": 0.004628691356629133
+        },
+        "repeat_current_scan4": {
+          "windows": [
+            {
+              "bag_s": [
+                79.037703341,
+                80.647717396
+              ],
+              "variation_radps": 1.9986236140806644,
+              "reversals": 1,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4216040372848511
+            },
+            {
+              "bag_s": [
+                97.567640417,
+                99.377649225
+              ],
+              "variation_radps": 2.0417799712042837,
+              "reversals": 2,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.4710920453071594
+            },
+            {
+              "bag_s": [
+                117.597901262,
+                119.107726901
+              ],
+              "variation_radps": 2.7433855532257727,
+              "reversals": 6,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.3012482523918152
+            },
+            {
+              "bag_s": [
+                136.327729033,
+                138.127751246
+              ],
+              "variation_radps": 1.9952283502518802,
+              "reversals": 3,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.34296008944511414
+            },
+            {
+              "bag_s": [
+                156.157756891,
+                158.057851962
+              ],
+              "variation_radps": 2.454107298994843,
+              "reversals": 5,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.1839272379875183
+            },
+            {
+              "bag_s": [
+                174.787761587,
+                176.787702346
+              ],
+              "variation_radps": 2.297343623165915,
+              "reversals": 6,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.31868264079093933
+            },
+            {
+              "bag_s": [
+                194.647807632,
+                196.247810787
+              ],
+              "variation_radps": 2.4521027566066675,
+              "reversals": 7,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.18118520081043243
+            },
+            {
+              "bag_s": [
+                213.477835228,
+                214.977792989
+              ],
+              "variation_radps": 1.5111013530449835,
+              "reversals": 2,
+              "min_rad": -0.47999998927116394,
+              "max_rad": 0.3635845184326172
+            }
+          ],
+          "mean_variation_radps": 2.1867090650718763,
+          "mean_reversals": 4.0,
+          "mean_abs_target_change_rad": 0.2532506287097931
+        }
+      },
+      "same_previous_state_command_mean_abs_change_rad": {
+        "recorded_input": 0.00027897406269925863,
+        "missing_interp8": 0.0013028261088820147,
+        "missing_interp64": 0.005089480842512919,
+        "spatial_median7": 0.002125493521658996,
+        "repeat_current_scan4": 0.07015159393358446
+      },
+      "limits": [
+        "No counterfactual input changes were deployed or simulated as a changed trajectory.",
+        "Smoother targets do not prove improved trajectories or collision avoidance.",
+        "Interpolation of unreturned beams can erase real openings; these variants are diagnostic only.",
+        "Repeated-current ablation removes trained temporal cues and is not a valid replacement policy.",
+        "Activation regions depend on offline map topology alignment and are estimates."
+      ],
+      "combined_gate_off_fraction": 0.4781021897810219
+    }
+  },
+  "response_diagnostic": {
+    "schema": "effective-response-learning-v1",
+    "parameters": [
+      0.9035368998361847,
+      -0.020703350607290262,
+      0.06127801542670426,
+      0.08655424866967747,
+      5.771080961467874,
+      0.9762272333250728,
+      -0.09591338688498123,
+      0.2619905013127496,
+      0.037403933079966756,
+      3.4467583239900903,
+      4.999027240414862,
+      0.25079548391678486,
+      0.00011212710846174306
+    ],
+    "parameter_names": [
+      "steering_gain",
+      "steering_bias",
+      "steering_tau",
+      "steering_delay",
+      "steering_rate",
+      "speed_gain",
+      "speed_bias",
+      "speed_tau",
+      "speed_delay",
+      "acceleration",
+      "deceleration",
+      "effective_slip_gain",
+      "effective_slip_bias"
+    ],
+    "fit_success": true,
+    "metrics": {
+      "identification": {
+        "samples": 1401,
+        "speed_rmse_mps": 0.1180631238481378,
+        "yaw_rate_rmse_radps": 0.23250096980696044
+      },
+      "heldout": {
+        "samples": 1417,
+        "speed_rmse_mps": 0.1332622680780961,
+        "yaw_rate_rmse_radps": 0.24737805594837065
+      }
+    },
+    "training_source": "drive_model24_decel6_straight35_limit6_20261207_134354",
+    "heldout_source": "drive_model24_decel6_straight35_limit8_20261207_135705",
+    "training_database_sha256": "45b129060a679de19defa73eb9fc9ba6ba4f4d12bd9cc3d8e02419ccf62a167c",
+    "heldout_database_sha256": "db6b9affdef08ecca0e13519b983561d3e3a8e74056d671cc6d8a2161088b935",
+    "bounds": {
+      "steering_gain": [
+        0.65,
+        1.3
+      ],
+      "steering_bias": [
+        -0.05,
+        0.05
+      ],
+      "steering_tau": [
+        0.02,
+        0.2
+      ],
+      "steering_delay": [
+        0.0,
+        0.2
+      ],
+      "steering_rate": [
+        1.5,
+        6.0
+      ],
+      "speed_gain": [
+        0.85,
+        1.15
+      ],
+      "speed_bias": [
+        -0.1,
+        0.1
+      ],
+      "speed_tau": [
+        0.04,
+        0.5
+      ],
+      "speed_delay": [
+        0.0,
+        0.2
+      ],
+      "acceleration": [
+        1.5,
+        5.0
+      ],
+      "deceleration": [
+        1.5,
+        5.0
+      ]
+    },
+    "near_bounds": [
+      "speed_bias",
+      "deceleration"
+    ],
+    "physical_ground_truth": false,
+    "limitations": [
+      "ERPM/3350 speed proxy and local undeskewed LiDAR yaw; no wheel-angle or ground-speed sensor.",
+      "Acceleration/rate parameters may be unidentifiable; randomization is a hypothesis.",
+      "Heldout cap6 record is excluded from parameter fitting and policy action labels."
+    ],
+    "old_primary_parameters": [
+      0.9418759114713596,
+      -0.021078846560061582,
+      0.05694827112896708,
+      0.08225985178824903,
+      4.340116458230305,
+      0.9563871536578984,
+      -0.09999999999994633,
+      0.27659823974445463,
+      0.11834165187208193,
+      3.0,
+      3.0,
+      0.30627349168162404,
+      0.004684252693451049
+    ],
+    "old_vs_fit": {
+      "old_primary": {
+        "identification": {
+          "speed_rmse_mps": 0.20487673321968067,
+          "yaw_rmse_radps": 0.2851552179176192
+        },
+        "heldout": {
+          "speed_rmse_mps": 0.23631834197176874,
+          "yaw_rmse_radps": 0.32280864001602877
+        }
+      },
+      "fit_cap6": {
+        "identification": {
+          "speed_rmse_mps": 0.1180631238481378,
+          "yaw_rmse_radps": 0.23250096980696044
+        },
+        "heldout": {
+          "speed_rmse_mps": 0.1332622680780961,
+          "yaw_rmse_radps": 0.24737805594837062
+        }
+      }
+    },
+    "diagnostic_only": true,
+    "not_installed_in_simulator_or_vehicle": true,
+    "additional_limitations": [
+      "Both records include user-reported contact; robust loss does not prove complete contact exclusion.",
+      "Closed-loop excitation and effective slip can confound separately identified steering gain, time constant and delay.",
+      "A lower heldout error does not establish predictive collision/lap-time validity.",
+      "40Hz comparison uses the same EffectiveResponse update as ResponseSim, with identical replayed commands. It is an open-loop response check, not a closed-loop lap test."
+    ],
+    "old_vs_fit_40hz": {
+      "old_primary": {
+        "identification": {
+          "speed_rmse_mps": 0.22314261448070588,
+          "yaw_rmse_radps": 0.2843127929559516
+        },
+        "heldout": {
+          "speed_rmse_mps": 0.2560305605493869,
+          "yaw_rmse_radps": 0.32277276763637497
+        }
+      },
+      "fit_cap6": {
+        "identification": {
+          "speed_rmse_mps": 0.12035602081109724,
+          "yaw_rmse_radps": 0.2507688748293428
+        },
+        "heldout": {
+          "speed_rmse_mps": 0.13858253891093728,
+          "yaw_rmse_radps": 0.26401978056056585
+        }
+      }
+    }
+  },
+  "response_heldout_40hz_improvement_percent": {
+    "speed_rmse_mps": 45.87265730560885,
+    "yaw_rmse_radps": 18.202584903940313
+  },
+  "current_neural_contract": {
+    "frames": 4,
+    "typical_oldest_to_latest_s": 0.0785,
+    "neural_target_inputs": "LiDAR history only; selected command history is used by output bounds, not the frozen CNN target method.",
+    "hidden": "Export ABI has controller state; it is not a trained GRU/LSTM memory.",
+    "caveat": "History shorter than fitted response lag is a diagnostic design concern, not a mathematical proof of insufficiency."
+  },
+  "implementation_plan": [
+    {
+      "order": 1,
+      "task": "Validate a current-data ResponseSim before choosing corrections",
+      "completed_analysis": "Fit effective response on cap6 only; assess cap8 without parameter optimization; replay identical commands at40Hz.",
+      "remaining": "Reproduce the J-turn/straight oscillation under closed-loop rollouts, including nonzero exit yaw and command history. Test old and new response families."
+    },
+    {
+      "order": 2,
+      "task": "A bounded, state-aware corner-exit steering candidate",
+      "design": "Use LiDAR corridor/path direction and estimated motion, a recent-turn state, hysteresis and confidence. Do not disable damping solely because the CNN requests a large correction. Preserve large steering for genuine corners.",
+      "delay_handling": "Predict short-horizon response from the recent selected command queue and an approximate actuator model. Do not use command-derived odometry yaw as independent feedback.",
+      "execution": "Any live ICP/state estimator must be asynchronous and freshness/quality checked; do not block keyboard/watchdog callbacks.",
+      "status": "Design only; no deployed controller or safety guarantee."
+    },
+    {
+      "order": 3,
+      "task": "Exit-only acceleration coordination",
+      "design": "Only when a geometrically straight exit is confirmed but heading/yaw has not settled, temporarily limit positive acceleration. Release when aligned; keep the long-straight cap and braking authority.",
+      "isolation": "Compare steering-only, exit-acceleration-only and combined candidates against the current baseline, with ERPM gain3350 and offset0 fixed.",
+      "status": "A candidate to evaluate, not proof that acceleration alone caused the oscillation."
+    },
+    {
+      "order": 4,
+      "task": "Teach the stabilized behavior inside a new policy",
+      "design": "Use8/12frame or multi-rate history and recent selected commands/dt; generate delay-aware recovery expert data from perturbed J-turn exits; retain LiDAR plus internal history at inference.",
+      "training": "Existing DAgger was already used. Add the observed failure-state distribution and a better response/sensor model; do not relabel the crashing real commands as successful expert actions.",
+      "status": "No new model trained in this analysis."
+    }
+  ],
+  "acceptance": {
+    "required_continuous_laps": 10,
+    "command_caps_mps": [
+      6,
+      8
+    ],
+    "completion": "No contact as well as continuous completion; current contact-containing runs are not passes.",
+    "metrics": [
+      "J-turn minimum body clearance",
+      "straight-entry heading/yaw settling",
+      "significant steering reversals",
+      "straight speed recovery",
+      "all-case and paired lap times",
+      "inference/state-estimator timing",
+      "failure count including all seeds"
+    ],
+    "stress": [
+      "Paired seeds and starts; separate development and heldout conditions",
+      "Current response fit plus previous families and explicit speed-dependent uncertainty",
+      "Nonzero exit yaw, lateral/heading deviations, recent saturated command history",
+      "Rolling-scan time, structured missing-return patterns and timing jitter",
+      "5cm/10cm wall perturbations with vehicle-body collision checks"
+    ],
+    "suggested_development_goals": {
+      "straight_entry_reversals": "Reduce the current roughly3-6 significant command reversals, without weakening required turns.",
+      "initial_heading_settling_goal": "Settle in about0.5s where feasible; tune only in simulation and verify physical results.",
+      "lap_time": "Avoid buying smoothness with a slower whole run; no improvement claimed without paired results."
+    },
+    "warning": "These are proposed acceptance criteria, not completed validation or quantified physical safety bounds."
+  },
+  "sources": [
+    {
+      "url": "https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs/msg/LaserScan.msg",
+      "supports": "LaserScan timestamps/time_increment and exclusion of ranges outside metadata limits."
+    },
+    {
+      "url": "https://autowarefoundation.github.io/autoware_universe/main/control/autoware_mpc_lateral_controller/",
+      "supports": "Explicit steering input delay, actuator time constant and steering-rate treatment; vehicle-specific defaults must not be copied."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "supports": "Imitation learning changes the observation distribution through the learner actions; iterative learner-state data aggregation."
+    },
+    {
+      "url": "https://arxiv.org/abs/1710.06537",
+      "supports": "Dynamics randomization as a sim-to-real strategy; it does not validate the chosen uncertainty bounds for this car."
+    }
+  ],
+  "limitations": [
+    "Yaw is estimated by local LiDAR ICP, not an independent IMU/wheel-angle measurement.",
+    "Fits use closed-loop data with user-reported contacts and approximate speed; coefficients are not hardware calibration values.",
+    "New deceleration fit reaches the fitting bound; no physical braking limit is inferred.",
+    "Open-loop response improvement does not establish closed-loop lap validity.",
+    "Fixed-input target smoothness is not a counterfactual driving result.",
+    "The original free-space and wall topology are estimated, not surveyed ground truth."
+  ],
+  "source_sha256": {
+    "tools/export_model24_straight.py": "a8f46eb6c0cbfccdba51b293c65a78f3bb220235099964607ceefd4875a6d5d1",
+    "tools/diagnose_model24_exit.py": "634bb8751f25e07049ad6762741bc0dc49b058511e93c7eed616b3f2e50cf785",
+    "src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "f3fcfa106ea638fa532363ce32bd0f8ff07b6cb4fcdef8a8ef02fec98600ff26",
+    "src/f1tenth/utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+    "src/f1tenth/evaluate_independent_real_response.py": "ba8ba49b5306cc602932d1c45ec98ebb9244da28aac0bf740289b27f2c7496e8"
+  }
+}

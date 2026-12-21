@@ -1,0 +1,396 @@
+{
+  "source_bag": "drive_model8_response_active_limit6_20261203_171510",
+  "source_database_sha256": "2fdd9026d81251a64396532379fc7812f0729cb0d4d48ea13e646b58248781c3",
+  "extraction_sha256": "0743be1effe8423ed34f4288d9e2edf139607a9ddf7249de5100f5452f1448f5",
+  "policy_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+  "policy_forward_code": "def forward(self,\n    scans: Tensor) -> Tensor:\n  actor = self.actor\n  encoder = actor.encoder\n  scans0 = torch.clamp(torch.reshape(scans, [-1, 4, 1080]), 0., 30.)\n  scans1 = torch.avg_pool1d(scans0, [4], annotate(List[int], []), [0])\n  distance = torch.div(torch.log1p(scans1), CONSTANTS.c0)\n  _0 = torch.slice(distance, 0, 0, 9223372036854775807)\n  _1 = torch.slice(_0, 1, 1, 9223372036854775807)\n  _2 = torch.slice(distance, 0, 0, 9223372036854775807)\n  _3 = torch.sub(_1, torch.slice(_2, 1, 0, -1))\n  motion = torch.clamp(torch.mul(_3, CONSTANTS.c1), -1., 1.)\n  input = torch.cat([distance, motion], 1)\n  normalized = torch.tanh((encoder).forward(input, ))\n  steer = torch.mul(torch.select(normalized, 1, 0), CONSTANTS.c2)\n  _4 = torch.add(torch.select(normalized, 1, 1), CONSTANTS.c3)\n  _5 = torch.mul(torch.mul(_4, CONSTANTS.c4), CONSTANTS.c5)\n  speed = torch.add(_5, CONSTANTS.c3)\n  return torch.stack([steer, speed], -1)\n",
+  "policy_constants": {
+    "c0": 3.4339872044851463,
+    "c1": 10.0,
+    "c2": 0.48,
+    "c3": 1.0,
+    "c4": 0.5,
+    "c5": 5.0
+  },
+  "profile_sha256": "8bf2689b9bd2aba2abe2de2b5921209b67284dfb7bfb7e7ce5fa04f35a406e5d",
+  "aligned_predictions": 7360,
+  "diagnostic_windows": [
+    {
+      "label": "open-front oscillating interval",
+      "bag_seconds": [
+        65.24,
+        66.61
+      ],
+      "start_kst": "2026-12-03T17:16:17.721186+09:00",
+      "end_kst": "2026-12-03T17:16:19.091186+09:00",
+      "samples": 55,
+      "raw_steer_deg": {
+        "count": 55,
+        "mean": -0.01280911768675842,
+        "min": -3.936623924366454,
+        "max": 3.9538539303214577,
+        "p95": 3.051147827016198
+      },
+      "applied_steer_deg": {
+        "count": 55,
+        "mean": 1.150988418182157,
+        "min": -7.41786035374794,
+        "max": 8.36129645455523,
+        "p95": 6.208753458379791
+      },
+      "raw_steering_reversals_deadband_0p02rad": 7,
+      "raw_total_variation_rad_per_s": 0.5937190234481345,
+      "applied_total_variation_rad_per_s": 1.8064440132027844,
+      "total_variation_ratio": 3.042590757344311,
+      "raw_speed_mps": {
+        "count": 55,
+        "mean": 3.2946481704711914,
+        "min": 2.467749834060669,
+        "max": 5.992702484130859,
+        "p95": 4.263740706443783
+      },
+      "largest_adjacent_raw_speed_change_mps": 2.355856418609619,
+      "final_speed_mps": {
+        "count": 55,
+        "mean": 2.9545209451155228,
+        "min": 2.6663496494293213,
+        "max": 3.3043785095214844,
+        "p95": 3.2712931632995605
+      },
+      "erpm3350_speed_mps": {
+        "count": 55,
+        "mean": 2.801440282002106,
+        "min": 2.634570906219555,
+        "max": 2.9582519405194856,
+        "p95": 2.943014263702051
+      },
+      "front_sector_p10_m": {
+        "count": 55,
+        "mean": 4.41498525115628,
+        "min": 4.032302558827424,
+        "max": 4.764054660828998,
+        "p95": 4.646609561569354
+      },
+      "lidar_yaw_rate_radps": {
+        "count": 14,
+        "mean": -0.0032315823545766248,
+        "min": -0.49579132457270053,
+        "max": 0.46292796733286057,
+        "p95": 0.41919000587600636
+      }
+    },
+    {
+      "label": "wider straight-entry interval",
+      "bag_seconds": [
+        64.5,
+        67.0
+      ],
+      "start_kst": "2026-12-03T17:16:16.981186+09:00",
+      "end_kst": "2026-12-03T17:16:19.481186+09:00",
+      "samples": 99,
+      "raw_steer_deg": {
+        "count": 99,
+        "mean": 0.6404548889087267,
+        "min": -3.936623924366454,
+        "max": 5.020618914990259,
+        "p95": 3.9709168527738887
+      },
+      "applied_steer_deg": {
+        "count": 99,
+        "mean": 2.105125589731405,
+        "min": -7.41786035374794,
+        "max": 11.74177820216892,
+        "p95": 7.450424902785901
+      },
+      "raw_steering_reversals_deadband_0p02rad": 12,
+      "raw_total_variation_rad_per_s": 0.5738946946004874,
+      "applied_total_variation_rad_per_s": 1.704404712403239,
+      "total_variation_ratio": 2.969891041752439,
+      "raw_speed_mps": {
+        "count": 99,
+        "mean": 3.2750992293309684,
+        "min": 2.467749834060669,
+        "max": 5.999052047729492,
+        "p95": 4.02761576175689
+      },
+      "largest_adjacent_raw_speed_change_mps": 3.20443058013916,
+      "final_speed_mps": {
+        "count": 99,
+        "mean": 2.908937540921298,
+        "min": 2.4814465045928955,
+        "max": 3.3043785095214844,
+        "p95": 3.2537431955337524
+      },
+      "erpm3350_speed_mps": {
+        "count": 99,
+        "mean": 2.664670193089742,
+        "min": 1.9612258515737389,
+        "max": 2.9582519405194856,
+        "p95": 2.9346018393663904
+      },
+      "front_sector_p10_m": {
+        "count": 99,
+        "mean": 4.26257013351385,
+        "min": 3.6298744863963335,
+        "max": 4.838129264075391,
+        "p95": 4.720973974258903
+      },
+      "lidar_yaw_rate_radps": {
+        "count": 25,
+        "mean": 0.017832807534707527,
+        "min": -0.49579132457270053,
+        "max": 0.46292796733286057,
+        "p95": 0.44737805888319615
+      }
+    },
+    {
+      "label": "subsequent faster interval",
+      "bag_seconds": [
+        67.0,
+        68.3
+      ],
+      "start_kst": "2026-12-03T17:16:19.481186+09:00",
+      "end_kst": "2026-12-03T17:16:20.781186+09:00",
+      "samples": 52,
+      "raw_steer_deg": {
+        "count": 52,
+        "mean": 0.2799189256722739,
+        "min": -1.267240428318785,
+        "max": 4.034612806407219,
+        "p95": 1.8349069484703588
+      },
+      "applied_steer_deg": {
+        "count": 52,
+        "mean": 1.7751041276348583,
+        "min": -1.0653089804368259,
+        "max": 10.91010619429784,
+        "p95": 4.481521197834824
+      },
+      "raw_steering_reversals_deadband_0p02rad": 1,
+      "raw_total_variation_rad_per_s": 0.2641049156107449,
+      "applied_total_variation_rad_per_s": 0.8947272171231743,
+      "total_variation_ratio": 3.387771920314735,
+      "raw_speed_mps": {
+        "count": 52,
+        "mean": 5.394118657478919,
+        "min": 3.9017229080200195,
+        "max": 5.99966287612915,
+        "p95": 5.945742154121399
+      },
+      "largest_adjacent_raw_speed_change_mps": 1.9758005142211914,
+      "final_speed_mps": {
+        "count": 52,
+        "mean": 3.92055200613462,
+        "min": 2.790630340576172,
+        "max": 4.826598167419434,
+        "p95": 4.776368260383606
+      },
+      "erpm3350_speed_mps": {
+        "count": 52,
+        "mean": 3.328485739089881,
+        "min": 2.7217399338569694,
+        "max": 4.120089751648178,
+        "p95": 4.112168071501038
+      },
+      "front_sector_p10_m": {
+        "count": 52,
+        "mean": 4.250708772319445,
+        "min": 3.4955290598999498,
+        "max": 4.731392284613334,
+        "p95": 4.623160940550664
+      },
+      "lidar_yaw_rate_radps": {
+        "count": 13,
+        "mean": -0.05107073771768193,
+        "min": -0.3677470595751152,
+        "max": 0.15963561380296995,
+        "p95": 0.10381391508042703
+      }
+    },
+    {
+      "label": "later repeated open-front example",
+      "bag_seconds": [
+        122.9,
+        124.1
+      ],
+      "start_kst": "2026-12-03T17:17:15.381186+09:00",
+      "end_kst": "2026-12-03T17:17:16.581186+09:00",
+      "samples": 48,
+      "raw_steer_deg": {
+        "count": 48,
+        "mean": 0.6021057657268508,
+        "min": -4.35793859378999,
+        "max": 4.283664555434332,
+        "p95": 3.7910563927985446
+      },
+      "applied_steer_deg": {
+        "count": 48,
+        "mean": 1.7272409799619295,
+        "min": -6.160614626619,
+        "max": 10.69034741907362,
+        "p95": 7.931812323931489
+      },
+      "raw_steering_reversals_deadband_0p02rad": 3,
+      "raw_total_variation_rad_per_s": 0.5692315826728018,
+      "applied_total_variation_rad_per_s": 1.7149521332623756,
+      "total_variation_ratio": 3.012749442344526,
+      "raw_speed_mps": {
+        "count": 48,
+        "mean": 3.333392411470413,
+        "min": 2.5320136547088623,
+        "max": 5.996812343597412,
+        "p95": 4.90831205844879
+      },
+      "largest_adjacent_raw_speed_change_mps": 1.6936821937561035,
+      "final_speed_mps": {
+        "count": 48,
+        "mean": 2.9501290818055472,
+        "min": 2.6444144248962402,
+        "max": 3.373957633972168,
+        "p95": 3.3053846478462217
+      },
+      "erpm3350_speed_mps": {
+        "count": 48,
+        "mean": 2.8698928031234368,
+        "min": 2.7620979032499915,
+        "max": 2.957592045880123,
+        "p95": 2.9427670627033233
+      },
+      "front_sector_p10_m": {
+        "count": 48,
+        "mean": 4.382248264167374,
+        "min": 3.590724542180858,
+        "max": 4.786792472879722,
+        "p95": 4.723638903138319
+      },
+      "lidar_yaw_rate_radps": {
+        "count": 12,
+        "mean": 0.015204839135707396,
+        "min": -0.6212720257914035,
+        "max": 0.5001131475130276,
+        "p95": 0.4343471373715869
+      }
+    }
+  ],
+  "active_run": {
+    "raw_speed_mps": {
+      "count": 7360,
+      "mean": 3.098016247768765,
+      "min": 1.0309185981750488,
+      "max": 5.999828815460205,
+      "p95": 5.120151305198657
+    },
+    "final_command_mps": {
+      "count": 7360,
+      "mean": 2.8231157237041296,
+      "min": 0.0,
+      "max": 5.159656524658203,
+      "p95": 4.2659544944763175
+    },
+    "erpm3350_speed_mps": {
+      "count": 6740,
+      "mean": 2.6923715842154214,
+      "min": -0.06388059701492538,
+      "max": 4.70179104477612,
+      "p95": 4.005701492537313
+    },
+    "duty_fraction": {
+      "count": 6740,
+      "mean": 0.12521097922848665,
+      "min": 0.0,
+      "max": 0.246,
+      "p95": 0.194
+    },
+    "battery_voltage": {
+      "count": 6740,
+      "mean": 13.764970326409497,
+      "min": 13.5,
+      "max": 14.0,
+      "p95": 13.9
+    },
+    "motor_current_a": {
+      "count": 6740,
+      "mean": 5.020486646884273,
+      "min": -8.75,
+      "max": 25.39,
+      "p95": 14.450499999999993
+    },
+    "fault_codes": [
+      0
+    ],
+    "raw_speed_above_5p5_fraction": 0.04551630434782609,
+    "longest_raw_speed_above_5p5_s": 0.6702110680000004
+  },
+  "fixed_input_speed_replay": [
+    {
+      "acceleration_mps2": 2.0,
+      "deceleration_mps2": 3.0,
+      "final_command_mps": {
+        "count": 7360,
+        "mean": 2.823306343199829,
+        "min": 0.0,
+        "max": 5.151857044675383,
+        "p95": 4.265933050780396
+      },
+      "recorded_command_speed_rmse_mps": 0.004604550560448092
+    },
+    {
+      "acceleration_mps2": 3.0,
+      "deceleration_mps2": 3.0,
+      "final_command_mps": {
+        "count": 7360,
+        "mean": 2.9000102755008688,
+        "min": 0.0,
+        "max": 5.483154507087362,
+        "p95": 4.460840019895357
+      }
+    },
+    {
+      "acceleration_mps2": 4.0,
+      "deceleration_mps2": 3.0,
+      "final_command_mps": {
+        "count": 7360,
+        "mean": 2.9374107890297876,
+        "min": 0.0,
+        "max": 5.561739550122731,
+        "p95": 4.542082230684528
+      }
+    }
+  ],
+  "speed_8_feasibility": {
+    "model_embedded_max_speed_mps": 6.0,
+    "response_experimental_code_max_mps": 6.0,
+    "response_identification_data_max_mps": 3.0,
+    "assumed_calibration_gain": 3350.0,
+    "assumed_calibration_offset": 0.0,
+    "target8_corresponds_to_erpm": 26800.0,
+    "local_yaml_erpm_ceiling": 30000.0,
+    "local_yaml_ceiling_speed_equivalent_mps": 8.955223880597014,
+    "hardware_top_speed_mps": null,
+    "theoretical_example": {
+      "entry_exit_speed_mps": 3.0,
+      "target_mps": 8.0,
+      "assumed_acceleration_mps2": 2.0,
+      "assumed_braking_mps2": 3.0,
+      "accelerate_distance_m": 13.75,
+      "decelerate_distance_m": 9.166666666666666,
+      "note": "Hypothetical constant ground acceleration; command slew is not a physical deceleration measurement. Excludes latency, cruise and margin."
+    }
+  },
+  "findings": [
+    "Raw model output already alternates before response compensation.",
+    "Recorded applied steering increases raw steering variation; local LiDAR yaw also alternates.",
+    "Measured speed-target fluctuations and slew limits inhibit acceleration; they do not prove all loss is caused by wobble.",
+    "Both training and real scan cadence are approximately 40Hz, not an established factor-of-two history mismatch.",
+    "Motor speed saturation was not established; no recorded faults and peak duty is low. Configured firmware duty/current/ramp limits are unknown."
+  ],
+  "limitations": [
+    "Windows chosen after inspecting this record; not unbiased track-wide straight detection.",
+    "No accepted global map pose for this drive. Open-front distance alone does not establish a safe route or usable straight length.",
+    "Steering degrees are commands, not measured wheel angles. Local undeskewed ICP yaw has registration error.",
+    "No independent ground-speed measurement. Telemetry gaps can hide peaks and transients.",
+    "Fixed-input replay cannot establish stable higher-speed closed-loop performance.",
+    "No vehicle, profile, learned model or launch configuration changed."
+  ],
+  "figure": "reports/model8_straight_wobble_20261204.png"
+}

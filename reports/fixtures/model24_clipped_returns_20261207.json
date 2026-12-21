@@ -1,0 +1,24 @@
+[
+  {
+    "cap": 6,
+    "recording": "drive_model24_decel6_straight35_limit6_20261207_134354_analysis",
+    "mask_shape": [
+      17315,
+      1080
+    ],
+    "path": "reports/fixtures/model24_clipped_returns_cap6_20261207.npz",
+    "sha256": "7aa1ead451a73637adaa168e8c8e018f713def401a7b2f84e37bb551d2c3040f",
+    "scope": "Locations of clipped max-range returns; not confirmed sensor fault codes."
+  },
+  {
+    "cap": 8,
+    "recording": "drive_model24_decel6_straight35_limit8_20261207_135705_analysis",
+    "mask_shape": [
+      9062,
+      1080
+    ],
+    "path": "reports/fixtures/model24_clipped_returns_cap8_20261207.npz",
+    "sha256": "b5358afe3c07b4b93ecefd4ff5f13e8838ece10badd9e5f8512016d3ce55b7a4",
+    "scope": "Locations of clipped max-range returns; not confirmed sensor fault codes."
+  }
+]

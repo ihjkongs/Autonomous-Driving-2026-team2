@@ -1,0 +1,91 @@
+{
+  "model_number": 23,
+  "selected_overestimate_weight": 2.0,
+  "history": [
+    {
+      "stage": 2.0,
+      "results": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.160416666666665,
+          "mean_progress_laps": 10.001100808045468,
+          "minimum_body_clearance_40hz_m": 0.03567452066784611,
+          "max_speed_mps": 6.7164345902630505,
+          "mean_speed_mps": 3.6804161074645183
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.588500000000002,
+          "mean_progress_laps": 8.340967666714787,
+          "minimum_body_clearance_40hz_m": 0.012549389135882669,
+          "max_speed_mps": 7.368718634923096,
+          "mean_speed_mps": 3.6200975917669274
+        }
+      }
+    },
+    {
+      "stage": 4.0,
+      "results": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.499583333333335,
+          "mean_progress_laps": 10.001585374278877,
+          "minimum_body_clearance_40hz_m": 0.0350894857406924,
+          "max_speed_mps": 6.580163077142199,
+          "mean_speed_mps": 3.6004872969760253
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.963500000000002,
+          "mean_progress_laps": 8.340641094655135,
+          "minimum_body_clearance_40hz_m": 0.011744666136263019,
+          "max_speed_mps": 7.248707182596094,
+          "mean_speed_mps": 3.5364853837562586
+        }
+      }
+    },
+    {
+      "stage": 8.0,
+      "results": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.875416666666668,
+          "mean_progress_laps": 10.001362368989891,
+          "minimum_body_clearance_40hz_m": 0.035962540486314164,
+          "max_speed_mps": 6.43508187512515,
+          "mean_speed_mps": 3.5156400464353936
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 16.369000000000003,
+          "mean_progress_laps": 8.340740850508444,
+          "minimum_body_clearance_40hz_m": 0.01484420217268526,
+          "max_speed_mps": 7.077044962303338,
+          "mean_speed_mps": 3.4505165717143584
+        }
+      }
+    }
+  ],
+  "development_key": [
+    5,
+    11,
+    -15.160416666666665
+  ],
+  "policy_sha256": "14c4c244c42968482352cc020677665acd15c0ab43033a39f3a46b15db46adc5",
+  "final_validation_complete": false,
+  "deployment_ready": false,
+  "physical_vehicle_validated": false,
+  "finished_at": "2026-12-05T01:33:17.584653+09:00"
+}

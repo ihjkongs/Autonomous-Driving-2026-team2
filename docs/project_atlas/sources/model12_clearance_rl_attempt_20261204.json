@@ -1,0 +1,33 @@
+{
+  "status": "interrupted_gpu_driver_wait",
+  "last_update": {
+    "update": 114,
+    "environment_steps": 233472,
+    "elapsed_s": 343.8173262400014,
+    "episodes": 267,
+    "recent_complete": 21,
+    "recent_total": 40,
+    "mean_rollout_reward": 0.1259776839799046,
+    "policy_loss": -0.004552989519045998,
+    "approx_kl": 0.002563378215806248,
+    "latent_std": [
+      0.08158594369888306,
+      0.1375400722026825
+    ]
+  },
+  "reason": "Training process blocked in NVIDIA os_acquire_rwlock_read; nvidia-smi also blocked. SIGTERM requested. No reboot or GPU reset performed.",
+  "completed_training": false,
+  "final_evaluation_completed": false,
+  "source_backups_preserved": true,
+  "checkpoints_preserved": true,
+  "initial_development": {
+    "episodes": 12,
+    "completed": 8,
+    "collisions": 4,
+    "mean_lap_s": 20.446875,
+    "mean_progress_laps": 2.0924488270397945,
+    "minimum_body_clearance_40hz_m": 0.0,
+    "max_speed_mps": 5.641896703047599,
+    "mean_speed_mps": 2.8177427677766347
+  }
+}

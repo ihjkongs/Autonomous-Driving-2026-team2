@@ -1,0 +1,47 @@
+{
+  "format": "f1tenth-recurrent-lidar-v2",
+  "lidar_frames": 4,
+  "obs_dim": 4320,
+  "rays_per_frame": 1080,
+  "fov_rad": 4.7,
+  "max_range_m": 30.0,
+  "timestep_s": 0.025,
+  "max_steer": 0.48,
+  "min_speed": 0.0,
+  "max_speed": 8.0,
+  "hidden_size": 2,
+  "internal_state": "previous raw base targets and selected command",
+  "frame_order": "oldest_to_newest",
+  "initial_history": "repeat_first_scan",
+  "input": "raw_lidar_metres",
+  "output": [
+    "steering_angle_rad",
+    "target_speed_mps"
+  ],
+  "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+  "auxiliary_ground_truth_at_runtime": false,
+  "runtime_map": false,
+  "runtime_expert": false,
+  "external_response_compensation": false,
+  "physical_vehicle_validated": false,
+  "internal_command_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 4.0
+  },
+  "base_network": "Model14, frozen",
+  "optimization": "CEM episodic search of10 observation-dependent correction coefficients",
+  "coefficients": [
+    -0.020301351323723793,
+    0.002136648865416646,
+    0.041606355458498,
+    -0.015179900452494621,
+    0.02819388173520565,
+    -0.04672284051775932,
+    0.013557481579482555,
+    0.017423095181584358,
+    -0.024547366425395012,
+    0.02504533715546131
+  ],
+  "deep_network_trained_in_this_refinement": false
+}

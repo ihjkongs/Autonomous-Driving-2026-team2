@@ -1,0 +1,80 @@
+{
+  "started_at": "2026-12-05T00:09:35.574981+09:00",
+  "model_number": 14,
+  "method": "raw-target BC + trajectory/motion auxiliary supervision + DAgger",
+  "actor_inputs": "four raw LiDAR frames only; previous selected command used only by explicit rate bounds",
+  "runtime_map": false,
+  "runtime_privileged_state": false,
+  "teacher": {
+    "tlad": 0.8,
+    "lateral_acceleration": 8.0,
+    "horizon_scale": 1.0,
+    "steering_slew": 3.5,
+    "mpc": true,
+    "planning_acceleration": 3.0,
+    "braking_deceleration": 3.0,
+    "command_acceleration": 3.0,
+    "command_deceleration": 4.0,
+    "raceline_directory": "results/trajectory_teacher_20261205/routes/lat8"
+  },
+  "teacher_json_sha256": "a00edfac122d80d2e4304799af1448ba0138f069de4610243027139ffb95afdd",
+  "response_families": [
+    "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+    "reports/model9_response_identification_20261204.json",
+    "reports/data/model9_independent_raw8_response_20261204/plant.json"
+  ],
+  "development_seeds": [
+    76000,
+    76001,
+    76002,
+    76003,
+    76004,
+    76005
+  ],
+  "development_laps": 10,
+  "final_seeds_reserved": [
+    152000,
+    152001,
+    152002,
+    152003,
+    152004,
+    152005,
+    152006,
+    152007,
+    152008,
+    152009,
+    152010,
+    152011,
+    152012,
+    152013,
+    152014,
+    152015,
+    152016,
+    152017,
+    152018,
+    152019,
+    152020,
+    152021,
+    152022,
+    152023
+  ],
+  "final_scores_used_for_selection": false,
+  "physical_vehicle_validated": false,
+  "stages": 3,
+  "updates": 4000,
+  "source_sha256": {
+    "train_trajectory_policy.py": "1f0ec88fabf02ad20fad6bd8c945c0f01b032a40c5acd824bced5c91139536c5",
+    "algorithm/imitation/trajectory_policy.py": "c762951cc0308f586ea87ad1ab03510fc2bbf9f23dfb87904af70079fba2850c",
+    "utils/trajectory_learning.py": "c477c328865f207704ef989a14aa48c80f0ddc2f0d15acea4a6b3176ac3a45a8",
+    "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+    "utils/clearance_rl.py": "b621a1abe841861a560bf9e5e8738868730fa9c164f27afc99fc55ba26ec94d8",
+    "evaluate_clearance_speed_caps.py": "6e2945c01c91276bb1257be587644a3a84102d192238322e55fce616139c9d07"
+  },
+  "old_model_sha256": {
+    "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+    "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+    "src/f1tenth/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "4cc8a772aeddb8fae9b1814b33c19d02bc4a798c3ead9b3502cdf2bd524da93c",
+    "src/f1tenth/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd"
+  }
+}

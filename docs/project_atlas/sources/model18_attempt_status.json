@@ -1,0 +1,10 @@
+{
+  "status": "stopped_after_complete_hard_screen",
+  "stopped_at": "2026-12-05T00:47:31.284076+09:00",
+  "reason": "All480 candidates screened on both known hard10lap development cases; none passed both. No candidate could pass all12 development trials. Resources moved to frozen Model17 blind validation.",
+  "hard_screen_complete": true,
+  "hard_episodes": 960,
+  "passing_candidates": 0,
+  "full_development_complete": false,
+  "final_policy_created": false
+}

@@ -18,7 +18,7 @@ SHA='197a5bb0f080ea4675d0137d3b8d4e7a936cfaf56be92df29a6ebaf69f146b56'
 
 class ExitPolicy(nn.Module):
     def __init__(self, source, blend: float, preview: float, boost: float, auxiliary_blend: float,
-                 motion_feedback: float=0., persistence: float=.035, envelope:float=0.,straight_acceleration:float=3.,braking_preview:float=0.,release_fast:bool=False,path_consensus:bool=False):
+                 motion_feedback: float=0., persistence: float=.035, envelope:float=0.,straight_acceleration:float=3.,braking_preview:float=0.,release_fast:bool=False,path_consensus:bool=False,normal_acceleration:float=3.):
         super().__init__()
         self.base=source.base
         self.blend=blend;self.preview=preview;self.boost=boost
@@ -26,6 +26,7 @@ class ExitPolicy(nn.Module):
         self.motion_feedback=motion_feedback;self.persistence=persistence
         self.envelope=envelope
         self.straight_acceleration=straight_acceleration
+        self.normal_acceleration=normal_acceleration
         self.braking_preview=braking_preview
         self.release_fast=release_fast
         self.path_consensus=path_consensus
@@ -198,8 +199,8 @@ class ExitPolicy(nn.Module):
             at=2.7*self.braking_preview
             bound=((at*at+2.8*2.8+5.4*(front-1.4).clamp_min(0.)).sqrt()-at).clamp(0.,8.)
             speed=speed-torch.relu(speed-bound)*gate
-        acceleration=3.+self.boost*gate*((self.straight_acceleration-3.)*settled-2.5*(1.-settled))
-        if self.release_fast:acceleration=3.+self.boost*gate*(self.straight_acceleration-3.)*settled
+        acceleration=self.normal_acceleration+self.boost*gate*((self.straight_acceleration-self.normal_acceleration)*settled-2.5*(1.-settled))
+        if self.release_fast:acceleration=self.normal_acceleration+self.boost*gate*(self.straight_acceleration-self.normal_acceleration)*settled
         speed=torch.maximum(old_v-6.*seconds,torch.minimum(old_v+acceleration*seconds,speed))
         new_h=torch.cat([sh,vh,ages,effective[:,None],velocity[:,None],memory[:,None],
             gate[:,None],heading[:,None],geometric[:,None],speed_gate[:,None],width[:,None],
@@ -211,7 +212,7 @@ def front_guard(scan:torch.Tensor):
     return scan[:,520:560].amin(-1)
 
 
-def export(output,blend=0.,preview=0.,boost=0.,auxiliary_blend=0.,motion_feedback=0.,persistence=.035,envelope=0.,cnn_file=None,straight_acceleration=3.,braking_preview=0.,release_fast=False,path_consensus=False):
+def export(output,blend=0.,preview=0.,boost=0.,auxiliary_blend=0.,motion_feedback=0.,persistence=.035,envelope=0.,cnn_file=None,straight_acceleration=3.,braking_preview=0.,release_fast=False,path_consensus=False,normal_acceleration=3.):
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SHA
     extra={'metadata.json':''}
     source=torch.jit.load(str(SOURCE),map_location='cpu',_extra_files=extra).eval()
@@ -224,9 +225,9 @@ def export(output,blend=0.,preview=0.,boost=0.,auxiliary_blend=0.,motion_feedbac
         experiment_parameters=dict(blend=blend,preview_s=preview,boost=boost,auxiliary_blend=auxiliary_blend,
             motion_feedback=motion_feedback,persistence_s=persistence,path_envelope_rad=envelope,
             neural_source_sha256=hashlib.sha256(Path(cnn_file).read_bytes()).hexdigest() if cnn_file else None,
-            aligned_straight_acceleration_mps2=straight_acceleration,braking_preview_s=braking_preview,release_fast=release_fast,path_consensus=path_consensus),
-        internal_command_rates=dict(steering_radps=3.5,acceleration_mps2=3.,deceleration_mps2=6.))
-    module=torch.jit.script(ExitPolicy(source,float(blend),float(preview),float(boost),float(auxiliary_blend),float(motion_feedback),float(persistence),float(envelope),float(straight_acceleration),float(braking_preview),bool(release_fast),bool(path_consensus)).eval())
+            aligned_straight_acceleration_mps2=straight_acceleration,braking_preview_s=braking_preview,release_fast=release_fast,path_consensus=path_consensus,normal_acceleration_mps2=normal_acceleration),
+        internal_command_rates=dict(steering_radps=3.5,acceleration_mps2=normal_acceleration,deceleration_mps2=6.))
+    module=torch.jit.script(ExitPolicy(source,float(blend),float(preview),float(boost),float(auxiliary_blend),float(motion_feedback),float(persistence),float(envelope),float(straight_acceleration),float(braking_preview),bool(release_fast),bool(path_consensus),float(normal_acceleration)).eval())
     output.parent.mkdir(parents=True,exist_ok=True)
     torch.jit.save(module,str(output),_extra_files={'metadata.json':json.dumps(metadata)})
     return metadata
@@ -247,5 +248,6 @@ if __name__=='__main__':
     p.add_argument('--braking-preview',type=float,default=0.)
     p.add_argument('--release-fast',action='store_true')
     p.add_argument('--path-consensus',action='store_true')
-    a=p.parse_args();export(a.output,a.blend,a.preview,a.boost,a.auxiliary_blend,a.motion_feedback,a.persistence,a.envelope,a.cnn_file,a.straight_acceleration,a.braking_preview,a.release_fast,a.path_consensus)
+    p.add_argument('--normal-acceleration',type=float,default=3.)
+    a=p.parse_args();export(a.output,a.blend,a.preview,a.boost,a.auxiliary_blend,a.motion_feedback,a.persistence,a.envelope,a.cnn_file,a.straight_acceleration,a.braking_preview,a.release_fast,a.path_consensus,a.normal_acceleration)
     print(a.output,flush=True)

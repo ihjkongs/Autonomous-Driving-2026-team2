@@ -58,6 +58,38 @@ __pycache__
 !/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts
 !/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/deployment.json
 
+# Experiment 9: learned final commands with recurrent controller memory.
+!/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/
+/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/*
+!/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/
+/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/*
+!/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+!/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/deployment.json
+
+# Experiment10: Model9 procedure with an8m/s training/physical output range.
+!/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/
+/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/*
+!/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/
+/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/*
+!/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+!/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/deployment.json
+
+# Experiment11: frozen fast expert distilled into a LiDAR-only policy.
+!/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/
+/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/*
+!/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/
+/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/*
+!/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+!/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/deployment.json
+
+# Experiment13: selected experimental policy only; populations/checkpoints stay local.
+!/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/
+/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/*
+!/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/
+/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/*
+!/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts
+!/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/deployment.json
+
 # Experiment24: selected multi-resolution neural policy and frozen audit records only.
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/
 /results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/*
@@ -75,6 +107,10 @@ __pycache__
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/deployment_exit_release.json
 !/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/preflight_exit_scans.npz
 
+# Separate, unpromoted binary acceleration candidate for the qualifying track.
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.ts
+!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.json
+
 # Model25 is a mapped controller with a pinned, existing Model24 parent.
 !/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/
 /results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/*
@@ -86,10 +122,6 @@ __pycache__
 !results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/landmarks.json
 
 !/results/imitation/25_map_segment_hybrid_model24_1080_270_8mps_4frames/simulation_inputs.json
-
-# Separate, unpromoted binary acceleration candidate for the qualifying track.
-!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.ts
-!/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_segment_acceleration.json
 
 # Canonical frozen deployment: 26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208
 !/results/imitation/26_qualifying_reference_8mps_1080_270_4frames_realtest_20261208/

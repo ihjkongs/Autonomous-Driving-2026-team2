@@ -1,0 +1,51 @@
+{
+  "updates": 5000,
+  "examples": 95463,
+  "equivalent_dataset_passes": 52.3763133360569,
+  "first_100_mean_loss": 0.049638214074075225,
+  "last_100_mean_loss": 0.0012577555800089612,
+  "best_update": 4000,
+  "selection": {
+    "episodes": 92,
+    "completed": 92,
+    "completion_rate": 1.0,
+    "mean_lap_s": 103.96820652174563,
+    "mean_progress": 0.9993239632405754,
+    "counts": {
+      "complete": 92,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "selection_rule": "Completion rate, then lower completed-lap time, then progress.",
+  "input": "Single LiDAR scan only (1080 ranges).",
+  "device": "cuda:0",
+  "elapsed_s": 140.50655331899907,
+  "dataset_signature": "c7c7b80de4f5515b01a5f941b9416c1e9e2c16580b4f95719a65670828c19512",
+  "initial_best_update": 3000,
+  "initial_selection": {
+    "episodes": 23,
+    "completed": 23,
+    "completion_rate": 1.0,
+    "mean_lap_s": 103.63695652174555,
+    "mean_progress": 0.9993337666275063,
+    "counts": {
+      "complete": 23,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "selection_seeds": [
+    17,
+    19
+  ],
+  "selection_modes": [
+    "cl_grid_static",
+    "cl_random_static"
+  ],
+  "post_training_selection": true
+}

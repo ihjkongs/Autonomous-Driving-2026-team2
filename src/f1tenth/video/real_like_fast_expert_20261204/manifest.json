@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-04T21:17:16.970473+09:00",
+  "seed": 26000,
+  "controller": "Map/state/response-aware fast expert; not a learned Model11",
+  "simulator": "Frozen independent uncorrected-Model8 ERPM-speed effective-response plant",
+  "plant_file": "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+  "plant_sha256": "4632a76161dd974331ec863d47c23e6323d5c0c3227a8507410093a1bb377f51",
+  "frozen_teacher_sha256": "49bd0ce1ff7100f5fea5461c0af06e03e624cbfdc160a5e4e0ce7da1c33f3e3d",
+  "reference_rollout_sha256": "5a46a531a44aff391c9e979122ee2f72f6db1c59cc72a2cba271be245d6f1299",
+  "exact_reference_trace_reproduced": true,
+  "outcome": "complete",
+  "completed_laps": 5.000096679535464,
+  "elapsed_s": 79.5,
+  "mean_lap_s": 15.9,
+  "mean_speed_mps": 3.5861990060312277,
+  "max_speed_mps": 6.852812078049764,
+  "physics_hz": 40.0,
+  "playback_speed": 1.0,
+  "teacher": {
+    "tlad": 0.8,
+    "lateral_acceleration": 6.0,
+    "horizon_scale": 1.0,
+    "steering_slew": 3.5,
+    "mpc": true,
+    "planning_acceleration": 3.0,
+    "braking_deceleration": 3.0,
+    "command_acceleration": 3.0,
+    "command_deceleration": 4.0,
+    "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6_rates3"
+  },
+  "physical_vehicle_validated": false,
+  "source_sha256": {
+    "render_real_like_expert.py": "5fb0222f1421158433c3377eacef497cb743341ffdf336e32060853a027bdba1",
+    "utils/response_rollouts.py": "7c7952ee1946e88f9ce9e2b2e101a4995490eb28124b069ae7471472d1ec1119",
+    "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+  },
+  "video": "src/f1tenth/video/real_like_fast_expert_20261204/fast_expert_real_like_5laps.mp4",
+  "video_sha256": "56e0b1d5ab3eb6b22ab9af6ddb04f1c82f00fd5eb15f68582a2c0b321f782ca9",
+  "video_fps": 20.0,
+  "video_frames": 1590,
+  "video_duration_s": 79.5,
+  "preview_seconds": [
+    16.675,
+    32.35
+  ],
+  "gif": "src/f1tenth/video/real_like_fast_expert_20261204/one_lap_preview.gif",
+  "poster": "src/f1tenth/video/real_like_fast_expert_20261204/preview.png"
+}

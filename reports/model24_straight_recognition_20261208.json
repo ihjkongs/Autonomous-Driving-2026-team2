@@ -1,0 +1,461 @@
+{
+  "bag": "drive_model24_exit_limit8_20261208_145201",
+  "validation": {
+    "max_geometry_factor_error": 1.4901161193847656e-08,
+    "max_width_error_m": 0.0,
+    "max_gate_error": 0.0,
+    "max_speed_gate_error": 2.9802322387695312e-08
+  },
+  "provenance": {
+    "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+    "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+    "samples": 8001,
+    "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+    "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+    "external_ros_speed_limiter": false,
+    "internal_acceleration_mps2": {
+      "normal": 3.0,
+      "aligned_corridor_max": 6.0,
+      "formula": "3+3*speed_gate"
+    },
+    "internal_deceleration_mps2": 6.0,
+    "internal_steering_rate_radps": 3.5,
+    "replay_mean_absolute_error": {
+      "steering_rad": 0.0006637585794737597,
+      "speed_mps": 0.006315518382444573
+    },
+    "replay_p95_absolute_error": {
+      "steering_rad": 0.004553146660327911,
+      "speed_mps": 0.020461082458496094
+    },
+    "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+    "acceleration_limit_observed_range_mps2": [
+      3.0,
+      6.0
+    ],
+    "estimated_straight_blend_fraction": 0.2289713785776778,
+    "slope_definitions": {
+      "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+      "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+      "uses_future_samples": false
+    },
+    "limitations": [
+      "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+      "A model gate describes its own inferred straight corridor, not verified map position.",
+      "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+    ],
+    "slope_validation": {
+      "linear_ramp_correct": true,
+      "future_brake_cannot_change_prior_rate": true
+    }
+  },
+  "region_note": "Offline map-supported approximate location and heading only. Lower-return subset includes bends; x2..6 isolates a recurring short corridor, not surveyed road geometry.",
+  "regions": {
+    "lower_return": {
+      "samples": 616,
+      "approx_sample_duration_s": 15.409077754999963,
+      "left_fit": {
+        "mean": 0.6453654170036316,
+        "fraction_below_half": 0.336038961038961,
+        "fraction_near_zero": 0.3262987012987013,
+        "fraction_near_one": 0.5714285714285714
+      },
+      "left_span": {
+        "mean": 0.9598991274833679,
+        "fraction_below_half": 0.03409090909090909,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.8814935064935064
+      },
+      "left_count": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "right_fit": {
+        "mean": 0.9949401021003723,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.8977272727272727
+      },
+      "right_span": {
+        "mean": 0.490525484085083,
+        "fraction_below_half": 0.525974025974026,
+        "fraction_near_zero": 0.3409090909090909,
+        "fraction_near_one": 0.38311688311688313
+      },
+      "right_count": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "parallel": {
+        "mean": 0.3593434691429138,
+        "fraction_below_half": 0.6461038961038961,
+        "fraction_near_zero": 0.4577922077922078,
+        "fraction_near_one": 0.12175324675324675
+      },
+      "width_gate": {
+        "mean": 0.7930666208267212,
+        "fraction_below_half": 0.20454545454545456,
+        "fraction_near_zero": 0.17045454545454544,
+        "fraction_near_one": 0.7646103896103896
+      },
+      "direction": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "clearance": {
+        "mean": 0.9992955923080444,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.9935064935064936
+      },
+      "geometry": {
+        "mean": 0.2472173571586609,
+        "fraction_below_half": 0.7711038961038961,
+        "fraction_near_zero": 0.5665584415584416,
+        "fraction_near_one": 0.030844155844155844
+      },
+      "path_gate": {
+        "mean": 0.8313682675361633,
+        "fraction_below_half": 0.10876623376623376,
+        "fraction_near_zero": 0.07954545454545454,
+        "fraction_near_one": 0.6412337662337663
+      },
+      "joint_quality": {
+        "mean": 0.2472173571586609,
+        "fraction_below_half": 0.7711038961038961,
+        "fraction_near_zero": 0.5665584415584416,
+        "fraction_near_one": 0.030844155844155844
+      },
+      "front_gate": {
+        "mean": 0.776344895362854,
+        "fraction_below_half": 0.2435064935064935,
+        "fraction_near_zero": 0.040584415584415584,
+        "fraction_near_one": 0.7224025974025974
+      },
+      "memory_gate": {
+        "mean": 0.3559483587741852,
+        "fraction_below_half": 0.6217532467532467,
+        "fraction_near_zero": 0.5292207792207793,
+        "fraction_near_one": 0.22727272727272727
+      },
+      "gate": {
+        "mean": 0.3559483587741852,
+        "fraction_below_half": 0.6217532467532467,
+        "fraction_near_zero": 0.5292207792207793,
+        "fraction_near_one": 0.22727272727272727
+      },
+      "heading_gate": {
+        "mean": 0.8207707405090332,
+        "fraction_below_half": 0.14772727272727273,
+        "fraction_near_zero": 0.037337662337662336,
+        "fraction_near_one": 0.586038961038961
+      },
+      "steering_gate": {
+        "mean": 0.7407146692276001,
+        "fraction_below_half": 0.2532467532467532,
+        "fraction_near_zero": 0.17045454545454544,
+        "fraction_near_one": 0.6363636363636364
+      },
+      "speed_gate": {
+        "mean": 0.26959261298179626,
+        "fraction_below_half": 0.737012987012987,
+        "fraction_near_zero": 0.5292207792207793,
+        "fraction_near_one": 0.10551948051948051
+      },
+      "acceleration_limit": {
+        "mean": 3.8087775707244873,
+        "fraction_at_least_5p9": 0.10876623376623376
+      }
+    },
+    "lower_x2to6": {
+      "samples": 274,
+      "approx_sample_duration_s": 6.849132199999993,
+      "left_fit": {
+        "mean": 0.9697520732879639,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.8576642335766423
+      },
+      "left_span": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "left_count": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "right_fit": {
+        "mean": 0.9894198775291443,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.7883211678832117
+      },
+      "right_span": {
+        "mean": 0.7728650569915771,
+        "fraction_below_half": 0.23722627737226276,
+        "fraction_near_zero": 0.051094890510948905,
+        "fraction_near_one": 0.6131386861313869
+      },
+      "right_count": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "parallel": {
+        "mean": 0.4621832072734833,
+        "fraction_below_half": 0.583941605839416,
+        "fraction_near_zero": 0.2773722627737226,
+        "fraction_near_one": 0.17518248175182483
+      },
+      "width_gate": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "direction": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "clearance": {
+        "mean": 0.9984164237976074,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.9854014598540146
+      },
+      "geometry": {
+        "mean": 0.443063348531723,
+        "fraction_below_half": 0.5875912408759124,
+        "fraction_near_zero": 0.2773722627737226,
+        "fraction_near_one": 0.025547445255474453
+      },
+      "path_gate": {
+        "mean": 0.9917030334472656,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.948905109489051
+      },
+      "joint_quality": {
+        "mean": 0.443063348531723,
+        "fraction_below_half": 0.5875912408759124,
+        "fraction_near_zero": 0.2773722627737226,
+        "fraction_near_one": 0.025547445255474453
+      },
+      "front_gate": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "memory_gate": {
+        "mean": 0.7124190330505371,
+        "fraction_below_half": 0.22992700729927007,
+        "fraction_near_zero": 0.11313868613138686,
+        "fraction_near_one": 0.4562043795620438
+      },
+      "gate": {
+        "mean": 0.7124190330505371,
+        "fraction_below_half": 0.22992700729927007,
+        "fraction_near_zero": 0.11313868613138686,
+        "fraction_near_one": 0.4562043795620438
+      },
+      "heading_gate": {
+        "mean": 0.7919554114341736,
+        "fraction_below_half": 0.16058394160583941,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.4489051094890511
+      },
+      "steering_gate": {
+        "mean": 0.998511552810669,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 0.9854014598540146
+      },
+      "speed_gate": {
+        "mean": 0.5221760272979736,
+        "fraction_below_half": 0.48175182481751827,
+        "fraction_near_zero": 0.11313868613138686,
+        "fraction_near_one": 0.18248175182481752
+      },
+      "acceleration_limit": {
+        "mean": 4.5665283203125,
+        "fraction_at_least_5p9": 0.1897810218978102
+      }
+    },
+    "upper_straight": {
+      "samples": 1440,
+      "approx_sample_duration_s": 36.04740540600001,
+      "left_fit": {
+        "mean": 0.8501477837562561,
+        "fraction_below_half": 0.13680555555555557,
+        "fraction_near_zero": 0.10069444444444445,
+        "fraction_near_one": 0.7486111111111111
+      },
+      "left_span": {
+        "mean": 0.8898283839225769,
+        "fraction_below_half": 0.1,
+        "fraction_near_zero": 0.06736111111111111,
+        "fraction_near_one": 0.8222222222222222
+      },
+      "left_count": {
+        "mean": 1.0,
+        "fraction_below_half": 0.0,
+        "fraction_near_zero": 0.0,
+        "fraction_near_one": 1.0
+      },
+      "right_fit": {
+        "mean": 0.9583521485328674,
+        "fraction_below_half": 0.041666666666666664,
+        "fraction_near_zero": 0.03680555555555556,
+        "fraction_near_one": 0.9534722222222223
+      },
+      "right_span": {
+        "mean": 0.8396401405334473,
+        "fraction_below_half": 0.15902777777777777,
+        "fraction_near_zero": 0.13402777777777777,
+        "fraction_near_one": 0.7965277777777777
+      },
+      "right_count": {
+        "mean": 0.9653472900390625,
+        "fraction_below_half": 0.034722222222222224,
+        "fraction_near_zero": 0.034027777777777775,
+        "fraction_near_one": 0.9645833333333333
+      },
+      "parallel": {
+        "mean": 0.7861979007720947,
+        "fraction_below_half": 0.1909722222222222,
+        "fraction_near_zero": 0.11597222222222223,
+        "fraction_near_one": 0.6104166666666667
+      },
+      "width_gate": {
+        "mean": 0.967850923538208,
+        "fraction_below_half": 0.03194444444444444,
+        "fraction_near_zero": 0.03125,
+        "fraction_near_one": 0.9638888888888889
+      },
+      "direction": {
+        "mean": 0.96875,
+        "fraction_below_half": 0.03125,
+        "fraction_near_zero": 0.03125,
+        "fraction_near_one": 0.96875
+      },
+      "clearance": {
+        "mean": 0.9254862666130066,
+        "fraction_below_half": 0.0763888888888889,
+        "fraction_near_zero": 0.06041666666666667,
+        "fraction_near_one": 0.9138888888888889
+      },
+      "geometry": {
+        "mean": 0.6748006939888,
+        "fraction_below_half": 0.3,
+        "fraction_near_zero": 0.2076388888888889,
+        "fraction_near_one": 0.4736111111111111
+      },
+      "path_gate": {
+        "mean": 0.9121087789535522,
+        "fraction_below_half": 0.07222222222222222,
+        "fraction_near_zero": 0.04791666666666667,
+        "fraction_near_one": 0.8298611111111112
+      },
+      "joint_quality": {
+        "mean": 0.67067551612854,
+        "fraction_below_half": 0.3104166666666667,
+        "fraction_near_zero": 0.20833333333333334,
+        "fraction_near_one": 0.4722222222222222
+      },
+      "front_gate": {
+        "mean": 0.8998138308525085,
+        "fraction_below_half": 0.09861111111111111,
+        "fraction_near_zero": 0.05138888888888889,
+        "fraction_near_one": 0.8541666666666666
+      },
+      "memory_gate": {
+        "mean": 0.7428550720214844,
+        "fraction_below_half": 0.24791666666666667,
+        "fraction_near_zero": 0.2076388888888889,
+        "fraction_near_one": 0.6770833333333334
+      },
+      "gate": {
+        "mean": 0.7428550720214844,
+        "fraction_below_half": 0.24791666666666667,
+        "fraction_near_zero": 0.2076388888888889,
+        "fraction_near_one": 0.6770833333333334
+      },
+      "heading_gate": {
+        "mean": 0.7685295343399048,
+        "fraction_below_half": 0.21944444444444444,
+        "fraction_near_zero": 0.1673611111111111,
+        "fraction_near_one": 0.6763888888888889
+      },
+      "steering_gate": {
+        "mean": 0.8217253684997559,
+        "fraction_below_half": 0.17291666666666666,
+        "fraction_near_zero": 0.1326388888888889,
+        "fraction_near_one": 0.7576388888888889
+      },
+      "speed_gate": {
+        "mean": 0.6327229738235474,
+        "fraction_below_half": 0.3625,
+        "fraction_near_zero": 0.29444444444444445,
+        "fraction_near_one": 0.5451388888888888
+      },
+      "acceleration_limit": {
+        "mean": 4.898169040679932,
+        "fraction_at_least_5p9": 0.5479166666666667
+      }
+    }
+  },
+  "figure": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/figures/model24_straight_recognition_20261208.png",
+  "example_rows": [
+    {
+      "video_s": 35.436043879,
+      "bag_s": 42.623014646,
+      "left_slope": -0.08613769710063934,
+      "right_slope": -0.053417447954416275,
+      "slope_difference": 0.03272024914622307,
+      "parallel_factor": 1.0,
+      "right_span_m": 0.7480744123458862,
+      "geometry": 0.9197873473167419,
+      "path_gate": 1.0,
+      "heading_gate": 1.0,
+      "steering_gate": 1.0,
+      "gate": 1.0,
+      "acceleration_limit": 6.0
+    },
+    {
+      "video_s": 35.660208659,
+      "bag_s": 42.847179426,
+      "left_slope": -0.06679823994636536,
+      "right_slope": 0.20242269337177277,
+      "slope_difference": 0.2692209482192993,
+      "parallel_factor": 0.0,
+      "right_span_m": 0.4649254083633423,
+      "geometry": 0.0,
+      "path_gate": 1.0,
+      "heading_gate": 1.0,
+      "steering_gate": 1.0,
+      "gate": 0.0,
+      "acceleration_limit": 3.0
+    }
+  ],
+  "interpretation": {
+    "observed": "In the approximately localized lower x2..6m subset, wall parallelism is below0.5 in58.4% of accepted frames; neural path gate averages0.992 and estimated steering-alignment gate0.999. The latter gates therefore do not explain the main losses in this subset.",
+    "example": "At video35.44s all final factors allow acceleration6. At35.66s the two fitted wall slopes differ0.269, beyond the0.15 cutoff, geometry becomes0, then smoothed corridor gate0; neural path, estimated heading and steering gates remain1. Acceleration returns3.",
+    "caution": "Nonparallel fitted walls are an observed criterion failure, not proof the car should accelerate. Wall undulations, limited/unequal visible wall extent and a future bend can all affect this fit. No surveyed road curvature or counterfactual driving result exists.",
+    "span_definition": "The line span statistic is the robust weighted standard deviation of longitudinal x coordinates, not the length of a visible wall segment.",
+    "policy_changed": false
+  }
+}

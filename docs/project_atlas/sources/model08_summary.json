@@ -1,0 +1,44 @@
+{
+  "best_stage": 0,
+  "final": {
+    "episodes": 40,
+    "completed": 40,
+    "completion_rate": 1.0,
+    "mean_episode_s": 91.46125000000367,
+    "mean_lap_s": 18.292250000000735,
+    "mean_progress": 1.0,
+    "counts": {
+      "complete": 40,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "contract": {
+    "format": "f1tenth-physical-lidar-v1",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 1.0,
+    "max_speed": 6.0,
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "runtime_expert": false,
+    "runtime_track_configuration": false
+  },
+  "physical_vehicle_validated": false,
+  "same_map_specialization": true,
+  "artifact": "results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "artifact_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+  "selection": "Best development completion rate, then lap time; final seeds not used for checkpoint selection."
+}

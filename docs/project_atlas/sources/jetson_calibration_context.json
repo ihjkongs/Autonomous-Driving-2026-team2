@@ -1,0 +1,18 @@
+{
+  "kind": "user-provided terminal excerpts, transcribed from this conversation",
+  "not_a_live_jetson_query": true,
+  "dates": "2026-11-25 session context; comments mention 261119, exact original edit time unknown",
+  "first_inspected_jetson_settings": {
+    "speed_to_erpm_gain": 3000.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_offset": 0.545,
+    "gain_comment": "5300.0 - 261119 trial2,3 실측 기반",
+    "servo_comment": "0.53 - 261119 우측 휨 보정 (원래 0.494)"
+  },
+  "later_user_confirmed_calibrated_settings": {
+    "speed_to_erpm_gain": 3350.0,
+    "speed_to_erpm_offset": 0.0,
+    "steering_angle_to_servo_offset": 0.512
+  },
+  "status": "The conversation later states straight-line calibration completed, turning-radius calibration not completed. Values are historical observations, not present Jetson state."
+}

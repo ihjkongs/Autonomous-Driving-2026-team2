@@ -1,0 +1,159 @@
+{
+  "started_at": "2026-12-04T22:39:28.565114+09:00",
+  "algorithm": "clipped PPO, Gaussian latent residual action",
+  "model_number": 12,
+  "teacher_used_for_training": false,
+  "initial_policy": "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "frozen_pretrained_encoder": true,
+  "learned_correction_inputs": "4LiDAR frames + previously selected command only",
+  "critic_privileged": true,
+  "privileged_actor_inputs": false,
+  "learned_clearance_rule": true,
+  "online_weight_updates_on_vehicle": false,
+  "physical_vehicle_validated": false,
+  "source_sha256": {
+    "train_clearance_rl.py": "266c973380f4f12854b5b04dcc41e90421628e058b20ce634ac7cd5459cccace",
+    "algorithm/imitation/clearance_policy.py": "b2c48380910ef16c7899fc8c928c47d7d35c81296052be8ac33f7c386cc72812",
+    "utils/clearance_rl.py": "116922fb67a6ce6d84fb07f87f983da5c53a1fa55389c8b09bde419e07abdf16",
+    "utils/body_clearance.py": "622819e4bda3c19b32eba23041de477dbd8068f76d1787a418b8598db6661b11",
+    "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+    "utils/env.py": "bd6c393e50913533d7a614830d9a14c600d13c41f188e3cfc9c64640515c1825"
+  },
+  "original_sha256": {
+    "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+    "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+    "src/f1tenth/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "4cc8a772aeddb8fae9b1814b33c19d02bc4a798c3ead9b3502cdf2bd524da93c"
+  },
+  "training_families": [
+    "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+    "reports/model9_response_identification_20261204.json",
+    "reports/data/model9_independent_raw8_response_20261204/plant.json"
+  ],
+  "training_family_parameters": [
+    [
+      0.9418759114713596,
+      -0.021078846560061582,
+      0.05694827112896708,
+      0.08225985178824903,
+      4.340116458230305,
+      0.9563871536578984,
+      -0.09999999999994633,
+      0.27659823974445463,
+      0.11834165187208193,
+      3.0,
+      3.0,
+      0.30627349168162404,
+      0.004684252693451049
+    ],
+    [
+      0.9488304978819199,
+      -0.01885636064273357,
+      0.06164872597596295,
+      0.08579121158480785,
+      4.634864364699617,
+      0.9936930582543085,
+      -0.09999999999984494,
+      0.23764167152843318,
+      0.07495455375676913,
+      3.0,
+      3.0,
+      0.30912323777697026,
+      0.008199263666808097
+    ],
+    [
+      0.8436853885478386,
+      -0.018234992700773618,
+      0.0597365134842356,
+      0.0799977151146612,
+      4.923547348593039,
+      1.1269534620953157,
+      -0.1999995260969001,
+      0.2869801727106443,
+      0.08144089010531697,
+      3.0,
+      3.0,
+      0.28605359375247263,
+      0.002586837822494417
+    ]
+  ],
+  "selection_rule": "Most complete3lap trials, then lowest completed-trial lap time, then partial progress.",
+  "command_rates": {
+    "steering_radps": 3.5,
+    "acceleration_mps2": 3.0,
+    "deceleration_mps2": 4.0
+  },
+  "reward": {
+    "progress_per_m": 2.0,
+    "time_per_s": -0.3,
+    "clearance_soft_target_m": 0.15,
+    "clearance_quadratic_per_s": -3.0,
+    "collision": -40.0,
+    "complete": 20.0,
+    "steering_change_per_0p1_rad_squared": -0.02
+  },
+  "ppo": {
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip": 0.15,
+    "epochs": 6,
+    "minibatch": 256,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0003,
+    "target_kl": 0.02,
+    "initial_latent_std": [
+      0.0820849986238988,
+      0.1353352832366127
+    ]
+  },
+  "selection_seeds": [
+    63000,
+    63001,
+    63002,
+    63003,
+    63004,
+    63005,
+    63006,
+    63007,
+    63008,
+    63009,
+    63010,
+    63011
+  ],
+  "final_seeds": [
+    64000,
+    64001,
+    64002,
+    64003,
+    64004,
+    64005,
+    64006,
+    64007,
+    64008,
+    64009,
+    64010,
+    64011,
+    64012,
+    64013,
+    64014,
+    64015,
+    64016,
+    64017,
+    64018,
+    64019,
+    64020,
+    64021,
+    64022,
+    64023
+  ],
+  "training_seed_schedule": "610000+reset_count, never selection/final seeds",
+  "cli": {
+    "output": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/12_rl_ppo_qualifying_clearance_8mps_avgpool4_270pts_4frames",
+    "updates": 200,
+    "environments": 8,
+    "horizon": 256,
+    "evaluate_every": 25,
+    "workers": 8,
+    "probe_only": false
+  }
+}

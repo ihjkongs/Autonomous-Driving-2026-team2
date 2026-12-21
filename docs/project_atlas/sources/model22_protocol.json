@@ -1,0 +1,116 @@
+{
+  "model_number": 22,
+  "source_model19_sha256": "8d2b04e3e14189e50b7988f37215d63dddd9fa58e8b6bcc0eda29f2a8aa64169",
+  "started_at": "2026-12-05T01:21:07.837087+09:00",
+  "source_sha256": {
+    "select_coldstart_policy.py": "82a277df0298ac096bf8ffbff437e4380a6555032d92991ef20a382bc132fc50",
+    "algorithm/imitation/coldstart_policy.py": "f1f5133391d5f00ea9fc44bd8f1671107d4f4f2877fd8f44b8c5a2781644c634"
+  },
+  "options": [
+    [
+      0.0,
+      3.0
+    ],
+    [
+      0.75,
+      1.0
+    ],
+    [
+      0.75,
+      1.5
+    ],
+    [
+      0.75,
+      2.0
+    ],
+    [
+      1.5,
+      1.0
+    ],
+    [
+      1.5,
+      1.5
+    ],
+    [
+      1.5,
+      2.0
+    ],
+    [
+      2.5,
+      1.0
+    ],
+    [
+      2.5,
+      1.5
+    ],
+    [
+      2.5,
+      2.0
+    ]
+  ],
+  "method": "Development selection of an explicit reset ramp on a frozen neural/CEM policy",
+  "neural_weights_retrained_here": false,
+  "physical_simulator_changed": false,
+  "development_seeds": [
+    181000,
+    181001,
+    181002,
+    181003,
+    181004,
+    181005
+  ],
+  "final_seeds_reserved": [
+    224000,
+    224001,
+    224002,
+    224003,
+    224004,
+    224005,
+    224006,
+    224007,
+    224008,
+    224009,
+    224010,
+    224011,
+    224012,
+    224013,
+    224014,
+    224015,
+    224016,
+    224017,
+    224018,
+    224019,
+    224020,
+    224021,
+    224022,
+    224023
+  ],
+  "noise_final_seeds_reserved": [
+    232000,
+    232001,
+    232002,
+    232003,
+    232004,
+    232005,
+    232006,
+    232007,
+    232008,
+    232009,
+    232010,
+    232011,
+    232012,
+    232013,
+    232014,
+    232015,
+    232016,
+    232017,
+    232018,
+    232019,
+    232020,
+    232021,
+    232022,
+    232023
+  ],
+  "external_runtime_guard": false,
+  "physical_vehicle_validated": false
+}

@@ -1,0 +1,129 @@
+{
+  "started_at": "2026-12-04T19:05:02.848551+09:00",
+  "device": "cuda",
+  "seed": 9401,
+  "command_speed_cap_mps": 6.0,
+  "teacher": {
+    "tlad": 0.8,
+    "lateral_acceleration": 4.0,
+    "horizon_scale": 1.0,
+    "steering_slew": 3.5,
+    "mpc": true
+  },
+  "physical_vehicle_validated": false,
+  "map": "Qualifying_20261201",
+  "identification_source": "drive_model8_response_active_limit3_20261203_165314",
+  "heldout_real_source": "drive_model8_response_active_limit6_20261203_171510",
+  "selection_seeds": [
+    9700,
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706,
+    9707
+  ],
+  "final_seeds": [
+    9800,
+    9801,
+    9802,
+    9803,
+    9804,
+    9805,
+    9806,
+    9807,
+    9808,
+    9809,
+    9810,
+    9811,
+    9812,
+    9813,
+    9814,
+    9815
+  ],
+  "source_sha256": {
+    "train_response_policy.py": "76d2579bf7707f3a8b1f7f5a2f47838fec7e91bc76a3014bdddc4919b8c6bb31",
+    "utils/response_learning.py": "a6076fe12ed8c15bef36aed19fa9e8eaaf5539d35ca0ecd450ca3e2c1908668a",
+    "utils/response_rollouts.py": "f146d826299ee0b8e4999b1a4900120444ca29267dd42c50f19fb98e6f14ffe0",
+    "algorithm/imitation/response_policy.py": "f7e75b68f0b0e21536b3dae4149f051476be22f0fc4cbed636da01732890891b",
+    "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+    "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+  },
+  "method": "Recurrent final-command BC + simulated on-policy teacher aggregation; auxiliary successful cap3 labels",
+  "reference": "https://proceedings.mlr.press/v15/ross11a.html",
+  "reused_base": {
+    "source": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/response_learning_attempts/20261204_teacher_initial/data/base",
+    "original_protocol": {
+      "started_at": "2026-12-04T19:00:50.392828+09:00",
+      "device": "cuda",
+      "seed": 9401,
+      "command_speed_cap_mps": 6.0,
+      "teacher": {
+        "tlad": 0.8,
+        "lateral_acceleration": 4.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true
+      },
+      "physical_vehicle_validated": false,
+      "map": "Qualifying_20261201",
+      "identification_source": "drive_model8_response_active_limit3_20261203_165314",
+      "heldout_real_source": "drive_model8_response_active_limit6_20261203_171510",
+      "selection_seeds": [
+        9700,
+        9701,
+        9702,
+        9703,
+        9704,
+        9705,
+        9706,
+        9707
+      ],
+      "final_seeds": [
+        9800,
+        9801,
+        9802,
+        9803,
+        9804,
+        9805,
+        9806,
+        9807,
+        9808,
+        9809,
+        9810,
+        9811,
+        9812,
+        9813,
+        9814,
+        9815
+      ],
+      "source_sha256": {
+        "train_response_policy.py": "bcc9774dd2cc7b9d88f1c15ac767554411d783a890418de22ab653f1383e27ae",
+        "utils/response_learning.py": "b347b95ffed0481d83154b129ba0d3564f40f1cb995388275f4c7ecc96f73353",
+        "utils/response_rollouts.py": "f146d826299ee0b8e4999b1a4900120444ca29267dd42c50f19fb98e6f14ffe0",
+        "algorithm/imitation/response_policy.py": "f7e75b68f0b0e21536b3dae4149f051476be22f0fc4cbed636da01732890891b",
+        "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+        "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+      },
+      "method": "Recurrent final-command BC + simulated on-policy teacher aggregation; auxiliary successful cap3 labels",
+      "reference": "https://proceedings.mlr.press/v15/ross11a.html"
+    },
+    "collection_sha256": "49e22a5a974cd13e8ed6ed648a9d05d27234377df1b1307cb3d408e2ac5fb502",
+    "total_attempts": 32,
+    "accepted": 30,
+    "rejected": [
+      9402,
+      9415
+    ]
+  },
+  "real_labels": {
+    "rows": 6683,
+    "source": "drive_model8_response_active_limit3_20261203_165314_analysis",
+    "sha256": "21d67b399b6d6f4048645a6a437b47ba55ac6a6ee80296e611a6461d2ab79935",
+    "speed_loss_weight": 0.2,
+    "batch_probability": 0.1,
+    "note": "Successful cap3 drive only. Contains oscillatory labels; auxiliary, not an optimal teacher."
+  },
+  "warm_start_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d"
+}

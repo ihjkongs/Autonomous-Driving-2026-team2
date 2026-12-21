@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-03",
+  "user_observation": "Both runs hit the same corner frontally. Post-impact handling not specified.",
+  "settings": {
+    "policy": "model8",
+    "speed_limit_mps": 3.0,
+    "max_command_acceleration_mps2": 2.0,
+    "max_command_deceleration_mps2": 3.0,
+    "left_assist": false,
+    "keyboard_control": true
+  },
+  "runs": [
+    {
+      "bag": "drive_model8_limit3_20261203_154245",
+      "duration_s": 51.242313397,
+      "enabled_time_bag_s": 38.537643342,
+      "near_contact_proxy_bag_s": 48.348200929,
+      "near_contact_proxy_kst": "2026-12-03T15:43:59.343801+09:00",
+      "front_below_0p20m_bag_s": 48.427777813,
+      "physical_impact_time_note": "No impact sensor. Near-contact is front-sector p10 below0.30m; user reports frontal impact. This is not exact collision time.",
+      "snapshots": [
+        {
+          "bag_time_s": 47.54781404,
+          "time_kst": "2026-12-03T15:43:58.543414+09:00",
+          "front_p10_m": 1.1649555087089538,
+          "model_steer_rad": 0.2530380189418793,
+          "model_speed_mps": 2.3408114910125732,
+          "drive_steer_rad": 0.2530380189418793,
+          "drive_speed_mps": 2.4108450412750244,
+          "erpm3350_speed_mps": 2.607761194029851
+        },
+        {
+          "bag_time_s": 47.898412768,
+          "time_kst": "2026-12-03T15:43:58.894012+09:00",
+          "front_p10_m": 0.7804001033306122,
+          "model_steer_rad": 0.3578530251979828,
+          "model_speed_mps": 2.1189188957214355,
+          "drive_steer_rad": 0.33036139607429504,
+          "drive_speed_mps": 2.0872750282287598,
+          "erpm3350_speed_mps": 2.146865671641791
+        },
+        {
+          "bag_time_s": 48.198040701,
+          "time_kst": "2026-12-03T15:43:59.193640+09:00",
+          "front_p10_m": 0.5196486234664917,
+          "model_steer_rad": -0.46736058592796326,
+          "model_speed_mps": 3.479992389678955,
+          "drive_steer_rad": -0.46736058592796326,
+          "drive_speed_mps": 1.6143701076507568,
+          "erpm3350_speed_mps": 1.8017910447761194
+        },
+        {
+          "bag_time_s": 48.498729866,
+          "time_kst": "2026-12-03T15:43:59.494329+09:00",
+          "front_p10_m": 0.17330569624900818,
+          "model_steer_rad": 0.08615326881408691,
+          "model_speed_mps": 5.97313117980957,
+          "drive_steer_rad": 0.08615326881408691,
+          "drive_speed_mps": 2.212674379348755,
+          "erpm3350_speed_mps": 1.8259701492537312
+        }
+      ],
+      "reversal": {
+        "last_left_time_bag_s": 47.978026868,
+        "last_left_steer_rad": 0.3484443426132202,
+        "first_strong_right_time_bag_s": 48.048021915,
+        "right_steer_rad": -0.4280715584754944,
+        "interval_s": 0.06999504699999903,
+        "front_p10_m": 0.6225354492664337,
+        "model_speed_mps": 1.643402099609375,
+        "command_speed_mps": 1.8287800550460815,
+        "erpm3350_speed_mps": 1.9973134328358209
+      },
+      "max_drive_speed_mps": 3.0,
+      "fault_counts": {
+        "0": 2116
+      },
+      "pre_contact_motor_current_range_a": [
+        -3.76,
+        5.29
+      ],
+      "post_near_contact_motor_current_median_a": 30.04,
+      "first_zero_drive_after_near_contact_s": null,
+      "model_replay_and_conversion": {
+        "model8_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+        "replayed_samples": 496,
+        "max_steering_replay_error_rad": 3.2782554626464844e-07,
+        "max_speed_replay_error_mps": 5.7220458984375e-06,
+        "command_erpm_conversion_fit": {
+          "gain": 3350.0000000000014,
+          "offset": 8.206686087086102e-13,
+          "absolute_residual_p95": 3.637978807091713e-12
+        },
+        "command_servo_conversion_fit": {
+          "gain": 0.9999990028860459,
+          "offset": 0.5119972882765074,
+          "absolute_residual_p95": 3.116944551462275e-06
+        },
+        "motion_columns": [
+          "time",
+          "dt",
+          "laser_dx",
+          "laser_dy",
+          "dyaw",
+          "rmse",
+          "overlap",
+          "condition",
+          "scan_translation_speed",
+          "scan_yaw_rate",
+          "effective_bicycle_angle",
+          "command_steer",
+          "command_speed",
+          "erpm3350_speed"
+        ],
+        "motion_note": "Laser-only pair registration, no odometry yaw. Effective bicycle angle is an approximate diagnostic, not measured wheel angle or a completed calibration."
+      },
+      "policy_callback_interval_p50_p99_max_s": [
+        0.02500433450000017,
+        0.03414246090000326,
+        0.04140774500000077
+      ],
+      "scan_interval_p50_p99_max_s": [
+        0.02501565500000069,
+        0.03957010444000008,
+        0.05881468900000009
+      ],
+      "laser_response_fit": {
+        "approx_effective_delay_s": 0.155,
+        "approx_effective_angle_gain": 0.8726276173273183,
+        "offset_rad": -0.005089991535074522,
+        "residual_rmse_rad": 0.023239242941013764,
+        "samples": 40,
+        "note": "Exploratory in-sample lag/linear fit to scan-only motion, L=0.35m assumed. Not measured servo delay, wheel angle, independent calibration, or proof of sole cause. Simulator has0.05s buffer plus steering-rate dynamics."
+      }
+    },
+    {
+      "bag": "drive_model8_limit3_retry_20261203_154744",
+      "duration_s": 114.508879667,
+      "enabled_time_bag_s": 86.036516747,
+      "near_contact_proxy_bag_s": 108.308649031,
+      "near_contact_proxy_kst": "2026-12-03T15:49:34.947898+09:00",
+      "front_below_0p20m_bag_s": 108.355093907,
+      "physical_impact_time_note": "No impact sensor. Near-contact is front-sector p10 below0.30m; user reports frontal impact. This is not exact collision time.",
+      "snapshots": [
+        {
+          "bag_time_s": 107.505203058,
+          "time_kst": "2026-12-03T15:49:34.144452+09:00",
+          "front_p10_m": 1.2380567908287048,
+          "model_steer_rad": 0.2265104353427887,
+          "model_speed_mps": 2.437166213989258,
+          "drive_steer_rad": 0.2265104353427887,
+          "drive_speed_mps": 2.568694591522217,
+          "erpm3350_speed_mps": 2.627761194029851
+        },
+        {
+          "bag_time_s": 107.85464757,
+          "time_kst": "2026-12-03T15:49:34.493896+09:00",
+          "front_p10_m": 0.6500475466251373,
+          "model_steer_rad": 0.3622313141822815,
+          "model_speed_mps": 2.208141326904297,
+          "drive_steer_rad": 0.3622313141822815,
+          "drive_speed_mps": 2.208141326904297,
+          "erpm3350_speed_mps": 2.2582089552238807
+        },
+        {
+          "bag_time_s": 108.155117532,
+          "time_kst": "2026-12-03T15:49:34.794366+09:00",
+          "front_p10_m": 0.5512000858783722,
+          "model_steer_rad": -0.44457247853279114,
+          "model_speed_mps": 1.2131880521774292,
+          "drive_steer_rad": -0.4307210445404053,
+          "drive_speed_mps": 1.8999384641647339,
+          "erpm3350_speed_mps": 2.035223880597015
+        },
+        {
+          "bag_time_s": 108.454792826,
+          "time_kst": "2026-12-03T15:49:35.094041+09:00",
+          "front_p10_m": 0.1547561466693878,
+          "model_steer_rad": -0.031414102762937546,
+          "model_speed_mps": 5.989356517791748,
+          "drive_steer_rad": -0.03133050352334976,
+          "drive_speed_mps": 2.179457187652588,
+          "erpm3350_speed_mps": 1.8128358208955224
+        }
+      ],
+      "reversal": {
+        "last_left_time_bag_s": 107.974644544,
+        "last_left_steer_rad": 0.4082101583480835,
+        "first_strong_right_time_bag_s": 108.024806504,
+        "right_steer_rad": -0.3474564552307129,
+        "interval_s": 0.05016195999999695,
+        "front_p10_m": 0.6252988755702973,
+        "model_speed_mps": 3.840311288833618,
+        "command_speed_mps": 1.9510263204574585,
+        "erpm3350_speed_mps": 2.035223880597015
+      },
+      "max_drive_speed_mps": 3.0,
+      "fault_counts": {
+        "0": 4643
+      },
+      "pre_contact_motor_current_range_a": [
+        -3.9,
+        5.49
+      ],
+      "post_near_contact_motor_current_median_a": 29.9,
+      "first_zero_drive_after_near_contact_s": 112.610097055,
+      "model_replay_and_conversion": {
+        "model8_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+        "replayed_samples": 526,
+        "max_steering_replay_error_rad": 4.023313522338867e-07,
+        "max_speed_replay_error_mps": 5.7220458984375e-06,
+        "command_erpm_conversion_fit": {
+          "gain": 3350.000000000004,
+          "offset": 5.299653041539856e-13,
+          "absolute_residual_p95": 1.2732925824820995e-11
+        },
+        "command_servo_conversion_fit": {
+          "gain": 1.0000358186987106,
+          "offset": 0.511995030874011,
+          "absolute_residual_p95": 1.0787037246728913e-05
+        },
+        "motion_columns": [
+          "time",
+          "dt",
+          "laser_dx",
+          "laser_dy",
+          "dyaw",
+          "rmse",
+          "overlap",
+          "condition",
+          "scan_translation_speed",
+          "scan_yaw_rate",
+          "effective_bicycle_angle",
+          "command_steer",
+          "command_speed",
+          "erpm3350_speed"
+        ],
+        "motion_note": "Laser-only pair registration, no odometry yaw. Effective bicycle angle is an approximate diagnostic, not measured wheel angle or a completed calibration."
+      },
+      "policy_callback_interval_p50_p99_max_s": [
+        0.025253079000002288,
+        0.037147395530003,
+        0.046174535999995214
+      ],
+      "scan_interval_p50_p99_max_s": [
+        0.024929968999998664,
+        0.03603143263999838,
+        0.06087480300000436
+      ],
+      "laser_response_fit": {
+        "approx_effective_delay_s": 0.15,
+        "approx_effective_angle_gain": 0.8769248492774949,
+        "offset_rad": -0.014063261729518495,
+        "residual_rmse_rad": 0.030330346032563092,
+        "samples": 118,
+        "note": "Exploratory in-sample lag/linear fit to scan-only motion, L=0.35m assumed. Not measured servo delay, wheel angle, independent calibration, or proof of sole cause. Simulator has0.05s buffer plus steering-rate dynamics."
+      }
+    }
+  ],
+  "conclusions": [
+    "Both runs show strong left steering followed by rapid strong right reversal while frontal clearance is below about0.8m, then sustained~0.2m front returns consistent with the reported frontal collision.",
+    "Actual-scan replay reproduces Model8 output to floating-point precision. Command conversion fits ERPM=3350*v and servo=steer+0.512. No evidence of wrong model artifact, speed-cap bypass, joystick takeover or VESC fault initiating the impacts.",
+    "Around the reversal the policy target briefly drops near1.1-1.2m/s, but the slew-limited command and ERPM-derived speed remain higher. This reduces recovery margin; the bag does not prove removing the limiter would avoid collision.",
+    "Laser-only motion has an exploratory effective steering lag~0.15s and angle scale~0.87 under assumed geometry. Steering mismatch is a supported candidate, not a uniquely established cause.",
+    "left_turn_assist=false also disables the frontal distance stop housed inside that rule. Model8 minimum output speed is1m/s and there is no independent LiDAR-distance stop. After near-contact, policy speed rises toward6m/s while drive is capped at3, and motor current approaches30A. These late values are consequences after failure, not proof of an initiating overcurrent fault.",
+    "Supported root mechanism: late/unstable corner correction plus residual forward speed, without independent frontal-distance intervention. Whether geometry/sensor mismatch or uncalibrated steering dominates the initial deviation remains unresolved."
+  ],
+  "recommendations": [
+    "Complete low-speed left/right turning-radius and intermediate-angle calibration. Measure steering response and geometry before editing gain.",
+    "Match measurements in simulator and reproduce Model5 real baseline, then evaluate/retrain Model8 with matched and randomized steering response and realistic LiDAR.",
+    "Separate frontal stopping protection from optional left-route rule; use speed and stopping distance rather than treating a fixed threshold as guaranteed protection.",
+    "Do not raise ERPM gain or remove deceleration limiting as an inferred fix."
+  ],
+  "limitations": [
+    "No measured road-wheel angle, steering encoder, impact sensor or independent ground-truth speed/pose.",
+    "/odom yaw is not independent steering feedback; this project can synthesize it from command and ERPM.",
+    "Short-time scan registration depends on rolling scan, environment and assumed wheelbase; the effective-angle fit is diagnostic only.",
+    "No production code, policy, route-assist rule or calibration parameter changed."
+  ],
+  "figures": [
+    "figures/model8_two_real_collisions_timeline_20261203.png",
+    "figures/model8_two_real_collisions_scans_20261203.png"
+  ]
+}

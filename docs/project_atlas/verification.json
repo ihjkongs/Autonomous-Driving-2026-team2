@@ -1,0 +1,292 @@
+{
+  "all_assets_decode": {
+    "count": 39,
+    "failed": []
+  },
+  "all_local_dom_links": {
+    "count": 228
+  },
+  "metadata_contracts": [
+    {
+      "id": 5,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        1,
+        6
+      ],
+      "input": 4320
+    },
+    {
+      "id": 6,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        1,
+        6
+      ],
+      "input": 4320
+    },
+    {
+      "id": 7,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        1,
+        6
+      ],
+      "input": 4320
+    },
+    {
+      "id": 8,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        1,
+        6
+      ],
+      "input": 4320
+    },
+    {
+      "id": 9,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        6
+      ],
+      "input": 4320
+    },
+    {
+      "id": 10,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 11,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 12,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 13,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 14,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 15,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 16,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 17,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 19,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 20,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 21,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 22,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 23,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    },
+    {
+      "id": 24,
+      "output": [
+        "steering_angle_rad",
+        "target_speed_mps"
+      ],
+      "range": [
+        0,
+        8
+      ],
+      "input": 4320
+    }
+  ],
+  "search_spaced": 12,
+  "deep_model_after_filter": {
+    "filter": "all",
+    "selected": "24",
+    "visible": true
+  },
+  "lightbox": true,
+  "source_filters": 3,
+  "quiz_count": 8,
+  "network_remote_dependencies": false,
+  "print_contract": {
+    "chapters": 22,
+    "dossiers": 24,
+    "closed": 0
+  },
+  "console_exceptions": [],
+  "verified_at": "2026-12-05T03:19:31+0900",
+  "static_links_checked": 222,
+  "static_links_missing": [],
+  "browser_profiles": [
+    "1440x1000 desktop",
+    "390x844 mobile",
+    "file:// offline"
+  ],
+  "print_pdf_pages": 112,
+  "interaction_checks": [
+    "24 model dossier selections",
+    "real filter:2,5,6,7,8",
+    "pair comparison",
+    "one visible slide",
+    "ERPM saturation calculation",
+    "search",
+    "8 quizzes",
+    "image lightbox",
+    "both video metadata",
+    "deep link resets filter"
+  ],
+  "media_metadata": [
+    {
+      "file": "assets/expert.mp4",
+      "duration_s": 79.5,
+      "width": 1600
+    },
+    {
+      "file": "assets/model24.mp4",
+      "duration_s": 179.9,
+      "width": 1200
+    }
+  ],
+  "notes": [
+    "Print CSS additionally hides skip link and keeps metric cards intact after the full print check.",
+    "No driving code, learned weights or vehicle settings edited for this artifact."
+  ]
+}

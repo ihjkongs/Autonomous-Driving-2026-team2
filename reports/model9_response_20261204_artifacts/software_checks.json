@@ -1,0 +1,17 @@
+{
+  "tests_passed": 63,
+  "ros_runtime_tested": false,
+  "note": "ROS command routing uses stubs on this laptop; actual ROS/Jetson execution remains untested.",
+  "export_checks": {
+    "reset_max_difference": 0.0,
+    "cpu_latency_ms": {
+      "median": 0.4529469997578417,
+      "p95": 0.5663831499077786
+    },
+    "cpu_cuda": {
+      "max_steering_difference_rad": 0.00013627111911773682,
+      "max_speed_difference_mps": 0.00015175342559814453
+    },
+    "jetson_tested": false
+  }
+}

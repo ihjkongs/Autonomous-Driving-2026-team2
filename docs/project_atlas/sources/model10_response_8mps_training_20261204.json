@@ -1,0 +1,692 @@
+{
+  "model_number": 10,
+  "parent_experiment": 9,
+  "command_speed_cap_mps": 8.0,
+  "artifact": "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "sha256": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+  "protocol": {
+    "started_at": "2026-12-04T20:21:26.161675+09:00",
+    "device": "cuda",
+    "seed": 9401,
+    "model_number": 10,
+    "parent_model9_sha256": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "command_speed_cap_mps": 8.0,
+    "teacher": {
+      "tlad": 0.8,
+      "lateral_acceleration": 4.0,
+      "horizon_scale": 1.0,
+      "steering_slew": 3.5,
+      "mpc": true
+    },
+    "vehicle_parameters": [
+      0.9488304978819199,
+      -0.01885636064273357,
+      0.06164872597596295,
+      0.08579121158480785,
+      4.634864364699617,
+      0.9936930582543085,
+      -0.09999999999984494,
+      0.23764167152843318,
+      0.07495455375676913,
+      3.0,
+      3.0,
+      0.30912323777697026,
+      0.008199263666808097
+    ],
+    "selection_seeds": [
+      22000,
+      22001,
+      22002,
+      22003,
+      22004,
+      22005,
+      22006,
+      22007,
+      22008,
+      22009,
+      22010,
+      22011
+    ],
+    "final_seeds": [
+      23000,
+      23001,
+      23002,
+      23003,
+      23004,
+      23005,
+      23006,
+      23007,
+      23008,
+      23009,
+      23010,
+      23011,
+      23012,
+      23013,
+      23014,
+      23015,
+      23016,
+      23017,
+      23018,
+      23019,
+      23020,
+      23021,
+      23022,
+      23023
+    ],
+    "initial_updates": 1600,
+    "round_updates": 800,
+    "rounds": 2,
+    "source_sha256": {
+      "train_response_speed_variant.py": "9f05a6d9d10481651e13eb8c047cb250da60d7bfb7431314ca26ee09f7fda9d0",
+      "train_response_policy.py": "9e3802b69bdb9944fd0b9c45051852d166dafea63d5464652c480d8b25950563",
+      "algorithm/imitation/response_policy.py": "7f790d04c4ea88e3849ded2a762060b54c0318840e6fa1cb80e6e112ba2205b1",
+      "utils/response_learning.py": "2872c71dab686a7c80b757f9fb75d7212aa4a73215467ff7571435b92f4c892e",
+      "utils/response_rollouts.py": "dd806b4f66b29fb94fa4ccc7d0c17b4b17bbfd42a3eb6abfe50f4a01167f3d9c",
+      "utils/model9_reference_teacher.py": "87d722eedd256011219eb3dd76a4692f7792c89a3925eec0dd3cdfa728ea6971",
+      "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+      "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb",
+      "configs/experiment_qualifying_selected_6mps.yaml": "be7528f9095b827690cb035cdb49f3f3a2574f744acef19221393e3808ce01d5"
+    },
+    "inputs": {
+      "training_plant": "e57f96c8e8373c78d169e0afda847b0b3faa8b01b506e311e1899f1426b9f11e",
+      "independent_plant": "4632a76161dd974331ec863d47c23e6323d5c0c3227a8507410093a1bb377f51",
+      "alternate_plant": "a07a5a1f69958a600108019b90b1c16181da7d9f4adec6b845d180d467d7b96d"
+    },
+    "original_training_scenarios_sha256": {
+      "teacher_collection_source.json": "49e22a5a974cd13e8ed6ed648a9d05d27234377df1b1307cb3d408e2ac5fb502",
+      "recovery1.json": "f7cfacc72e828c5733455122264597950b7f4478a6a67e3b653ba7c73e55c3ed",
+      "recovery2.json": "9823d9171166c112ca11adf518217a30ba3ebe52e42f805c6b1dab90379b9945"
+    },
+    "base_teacher_version": "Historical Model9 base0.8s/50ms MPC, audited by exact cap6 replay",
+    "recovery_teacher_version": "Current delayed-history1s/25ms MPC, matching stored Model9 recovery source",
+    "changes": [
+      "Expert speed ceiling6->8",
+      "Policy physical output0..6->0..8",
+      "Training target/previous-command normalization uses the matching speed range"
+    ],
+    "unchanged": [
+      "Lateral acceleration4",
+      "Lookahead0.8",
+      "MPC shooting teacher and footprint",
+      "Steering slew3.5",
+      "Command acceleration2/deceleration3",
+      "Actual stored Model9 vehicle response draws",
+      "4 chronological LiDAR frames, avgpool4, CNN+GRU96",
+      "Model8 physical warm start",
+      "Normalized BC loss, updates1600+800+800, real-cap3 auxiliary batches10% and speed weight0.2"
+    ],
+    "physical_vehicle_validated": false,
+    "independent_simulators_excluded_from_training": true,
+    "teacher_collection": {
+      "attempts": 32,
+      "completed": 30,
+      "accepted": 30,
+      "rejected_seeds": [
+        9402,
+        9415
+      ],
+      "accepted_seeds": [
+        9400,
+        9401,
+        9403,
+        9404,
+        9405,
+        9406,
+        9407,
+        9408,
+        9409,
+        9410,
+        9411,
+        9412,
+        9413,
+        9414,
+        9416,
+        9417,
+        9418,
+        9419,
+        9420,
+        9421,
+        9422,
+        9423,
+        9424,
+        9425,
+        9426,
+        9427,
+        9428,
+        9429,
+        9430,
+        9431
+      ],
+      "rule": "First30 complete two-lap episodes, max64 attempts. First32 use exact original Model9 response draws and starts; extra32 reuse those response draws with fresh jitter seeds. Failures never label BC."
+    },
+    "real_labels": {
+      "rows": 6683,
+      "source": "drive_model8_response_active_limit3_20261203_165314_analysis",
+      "sha256": "21d67b399b6d6f4048645a6a437b47ba55ac6a6ee80296e611a6461d2ab79935",
+      "speed_loss_weight": 0.2,
+      "batch_probability": 0.1,
+      "note": "Successful cap3 drive only. Contains oscillatory labels; auxiliary, not an optimal teacher."
+    },
+    "selected_stage": 0,
+    "stages": [
+      {
+        "stage": 0,
+        "development": {
+          "episodes": 12,
+          "counts": {
+            "complete": 10,
+            "collision": 2
+          },
+          "completed": 10,
+          "mean_lap_s": 22.830000000000002,
+          "mean_speed_mps": 2.5670094812638826,
+          "max_speed_mps": 5.943044758451741,
+          "mean_steering_variation_radps": 0.48386927243761996
+        },
+        "best_stage": 0
+      },
+      {
+        "stage": 1,
+        "development": {
+          "episodes": 12,
+          "counts": {
+            "complete": 7,
+            "collision": 5
+          },
+          "completed": 7,
+          "mean_lap_s": 22.257142857142856,
+          "mean_speed_mps": 2.6237532905236507,
+          "max_speed_mps": 6.085515018971379,
+          "mean_steering_variation_radps": 0.42142608047784
+        },
+        "best_stage": 0
+      },
+      {
+        "stage": 2,
+        "development": {
+          "episodes": 12,
+          "counts": {
+            "complete": 6,
+            "collision": 6
+          },
+          "completed": 6,
+          "mean_lap_s": 22.722222222222225,
+          "mean_speed_mps": 2.5569652031446153,
+          "max_speed_mps": 6.068188417984299,
+          "mean_steering_variation_radps": 0.4116335601627548
+        },
+        "best_stage": 0
+      }
+    ],
+    "training_seeds": [
+      9400,
+      9401,
+      9402,
+      9403,
+      9404,
+      9405,
+      9406,
+      9407,
+      9408,
+      9409,
+      9410,
+      9411,
+      9412,
+      9413,
+      9414,
+      9415,
+      9416,
+      9417,
+      9418,
+      9419,
+      9420,
+      9421,
+      9422,
+      9423,
+      9424,
+      9425,
+      9426,
+      9427,
+      9428,
+      9429,
+      9430,
+      9431,
+      9600,
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606,
+      9607,
+      9608,
+      9609,
+      9610,
+      9611,
+      9612,
+      9613,
+      9614,
+      9615,
+      9616,
+      9617,
+      9618,
+      9619,
+      9620,
+      9621,
+      9622,
+      9623,
+      9624,
+      9625,
+      9626,
+      9627,
+      9628,
+      9629,
+      9630,
+      9631,
+      9700,
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706,
+      9707,
+      9708,
+      9709,
+      9710,
+      9711,
+      9712,
+      9713,
+      9714,
+      9715,
+      9716,
+      9717,
+      9718,
+      9719,
+      9720,
+      9721,
+      9722,
+      9723,
+      9724,
+      9725,
+      9726,
+      9727,
+      9728,
+      9729,
+      9730,
+      9731
+    ],
+    "trained_at": "2026-12-04T20:33:02.704502+09:00"
+  },
+  "selection": {
+    "selected_stage": 0,
+    "artifact_sha256": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+    "model9_sha256": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "selection_seeds": [
+      22000,
+      22001,
+      22002,
+      22003,
+      22004,
+      22005,
+      22006,
+      22007,
+      22008,
+      22009,
+      22010,
+      22011
+    ],
+    "final_stress_seeds": [
+      23000,
+      23001,
+      23002,
+      23003,
+      23004,
+      23005,
+      23006,
+      23007,
+      23008,
+      23009,
+      23010,
+      23011,
+      23012,
+      23013,
+      23014,
+      23015,
+      23016,
+      23017,
+      23018,
+      23019,
+      23020,
+      23021,
+      23022,
+      23023
+    ],
+    "independent_seeds": [
+      21000,
+      21001,
+      21002,
+      21003,
+      21004,
+      21005,
+      21006,
+      21007,
+      21008,
+      21009,
+      21010,
+      21011
+    ],
+    "cases": [
+      "model9_cap6",
+      "model10_cap6",
+      "model10_cap8"
+    ],
+    "no_selection_from_final_scores": true,
+    "physical_vehicle_validated": false
+  },
+  "results": {
+    "independent_raw8_erpm/model9_cap6": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 22.74416666666667,
+      "mean_speed_mps": 2.5702768992110516,
+      "max_speed_mps": 5.178751917848647,
+      "mean_steering_variation_radps": 0.4560588644190902
+    },
+    "independent_raw8_erpm/model10_cap6": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 23.171250000000004,
+      "mean_speed_mps": 2.5252865553059327,
+      "max_speed_mps": 5.078914394898796,
+      "mean_steering_variation_radps": 0.4501347361590849
+    },
+    "independent_raw8_erpm/model10_cap8": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 23.171250000000004,
+      "mean_speed_mps": 2.5252865553059327,
+      "max_speed_mps": 5.078914394898796,
+      "mean_steering_variation_radps": 0.4501347361590849
+    },
+    "alternate_raw8_lidar/model9_cap6": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 6.0599395901740865,
+      "mean_steering_variation_radps": 0.5042796668608206
+    },
+    "alternate_raw8_lidar/model10_cap6": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 5.990786013553224,
+      "mean_steering_variation_radps": 0.5217112665570282
+    },
+    "alternate_raw8_lidar/model10_cap8": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 5.990786013553224,
+      "mean_steering_variation_radps": 0.5217112665570282
+    },
+    "training_response_stress/model9_cap6": {
+      "episodes": 24,
+      "counts": {
+        "collision": 3,
+        "complete": 21
+      },
+      "completed": 21,
+      "mean_lap_s": 22.293809523809525,
+      "mean_speed_mps": 2.648814064453836,
+      "max_speed_mps": 6.196261991198521,
+      "mean_steering_variation_radps": 0.520675485751633
+    },
+    "training_response_stress/model10_cap8": {
+      "episodes": 24,
+      "counts": {
+        "collision": 5,
+        "complete": 19
+      },
+      "completed": 19,
+      "mean_lap_s": 22.812105263157893,
+      "mean_speed_mps": 2.5951298453504106,
+      "max_speed_mps": 6.288931293141143,
+      "mean_steering_variation_radps": 0.5166485310951073
+    }
+  },
+  "paired_completed": {
+    "independent_raw8_erpm/model10_cap6": {
+      "comparison": "model10_cap6",
+      "common_completed": 12,
+      "model9_lap_s": 22.74416666666667,
+      "variant_lap_s": 23.171250000000004
+    },
+    "independent_raw8_erpm/model10_cap8": {
+      "comparison": "model10_cap8",
+      "common_completed": 12,
+      "model9_lap_s": 22.74416666666667,
+      "variant_lap_s": 23.171250000000004
+    },
+    "alternate_raw8_lidar/model10_cap6": {
+      "comparison": "model10_cap6",
+      "common_completed": 0,
+      "model9_lap_s": null,
+      "variant_lap_s": null
+    },
+    "alternate_raw8_lidar/model10_cap8": {
+      "comparison": "model10_cap8",
+      "common_completed": 0,
+      "model9_lap_s": null,
+      "variant_lap_s": null
+    }
+  },
+  "teacher_labels": {
+    "model10": {
+      "rows": 53903,
+      "mean_command_speed_mps": 2.746708393096924,
+      "max_command_speed_mps": 6.737926006317139,
+      "command_speed_p95_mps": 4.925002527236935,
+      "fraction_command_above6": 0.0064745932508394706,
+      "fraction_command_above7": 0.0
+    },
+    "model9": {
+      "rows": 53911,
+      "mean_command_speed_mps": 2.746222734451294,
+      "max_command_speed_mps": 6.0,
+      "command_speed_p95_mps": 4.928299188613892,
+      "fraction_command_above6": 0.0,
+      "fraction_command_above7": 0.0
+    }
+  },
+  "reference_rollout_exactly_reproduced": true,
+  "physical_vehicle_validated": false,
+  "external_response_compensation": false,
+  "external_speed_limiter": false,
+  "limitations": [
+    "8m/s is a command ceiling, not a constant or guaranteed achieved vehicle speed.",
+    "Lateral4, planning/command acceleration2 and deceleration settings are unchanged.",
+    "Independent plant coefficients were fitted from uncorrected Model8 cap3 records; cap6/8 are extrapolation.",
+    "Alternate ICP-speed-based plant is also reported; simulator uncertainty is not hidden.",
+    "No tire saturation, current faults or battery regeneration limits identified.",
+    "Same map and LiDAR-only learner; not a general-track or real-vehicle completion claim.",
+    "Per-group lap averages use completed trials. Paired comparisons restrict to common completions."
+  ],
+  "software_checks": {
+    "metadata_max_speed_mps": 8.0,
+    "metadata_format": "f1tenth-recurrent-lidar-v2",
+    "reset_exact": true,
+    "untrained_timing_feature_disabled": true,
+    "cpu_latency_median_ms": 0.5259090012259549,
+    "cpu_latency_p95_ms": 1.5485149502637787,
+    "tests_passed": 74,
+    "device": "laptop, not Jetson",
+    "artifact_sha256": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+    "cpu_cuda_max_error": {
+      "steering_rad": 6.0439109802246094e-05,
+      "speed_mps": 0.00013208389282226562
+    },
+    "measured_during_parallel_cpu_rollouts": true
+  },
+  "speed_command_audit": {
+    "policy_sha256": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+    "command_cap_mps": 8.0,
+    "independent_plant_sha256": "4632a76161dd974331ec863d47c23e6323d5c0c3227a8507410093a1bb377f51",
+    "episodes": 12,
+    "all_original_trajectories_exactly_reproduced": true,
+    "evaluation_samples": 55611,
+    "max_raw_command_speed_mps": 5.796613693237305,
+    "fraction_raw_speed_above6": 0.0,
+    "fraction_raw_speed_above7": 0.0,
+    "every_policy_step_observed": true,
+    "rows": [
+      {
+        "seed": 21000,
+        "count": 4640,
+        "max_mps": 5.796613693237305,
+        "mean_mps": 2.750129762754358,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21001,
+        "count": 4678,
+        "max_mps": 5.696073532104492,
+        "mean_mps": 2.7353815193510607,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21002,
+        "count": 4627,
+        "max_mps": 5.717339515686035,
+        "mean_mps": 2.7554699952591566,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21003,
+        "count": 4605,
+        "max_mps": 5.749172210693359,
+        "mean_mps": 2.764080082088806,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21004,
+        "count": 4637,
+        "max_mps": 5.7453227043151855,
+        "mean_mps": 2.750867482220944,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21005,
+        "count": 4640,
+        "max_mps": 5.750899314880371,
+        "mean_mps": 2.7498633342570273,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21006,
+        "count": 4644,
+        "max_mps": 5.700987815856934,
+        "mean_mps": 2.7461464490796037,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21007,
+        "count": 4625,
+        "max_mps": 5.690464019775391,
+        "mean_mps": 2.763041347555212,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21008,
+        "count": 4634,
+        "max_mps": 5.711812496185303,
+        "mean_mps": 2.7523511154774094,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21009,
+        "count": 4610,
+        "max_mps": 5.721096992492676,
+        "mean_mps": 2.7638056197031977,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21010,
+        "count": 4641,
+        "max_mps": 5.705742835998535,
+        "mean_mps": 2.7468196813003485,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      },
+      {
+        "seed": 21011,
+        "count": 4630,
+        "max_mps": 5.746866703033447,
+        "mean_mps": 2.7565028512452128,
+        "fraction_above6": 0.0,
+        "fraction_above7": 0.0
+      }
+    ]
+  },
+  "base_comparison_audit": {
+    "shared_conditions": 32,
+    "all_vehicle_parameters_equal": true,
+    "all_initial_poses_equal": true,
+    "same_completed_seeds": true,
+    "base_cap6_full_array_replay": {
+      "scans": true,
+      "actions": true,
+      "previous": true,
+      "applied": true,
+      "initial_pose": true,
+      "vehicle_parameters": true
+    },
+    "model9_sha256": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "original_teacher_archive_sha256": "b347b95ffed0481d83154b129ba0d3564f40f1cb995388275f4c7ecc96f73353",
+    "retired_collection_used_for_training": false
+  },
+  "selected_checkpoint_uses_dagger": false,
+  "closed_loop_simulation_passed": false,
+  "recommendation": "Experimental comparison only; no speed/reliability improvement over Model9 established.",
+  "interpretation": {
+    "cap6_cap8_trajectories_exactly_equal": true,
+    "primary_lap_delta_s": 0.4270833333333357,
+    "primary_lap_delta_percent": 1.8777708569963192,
+    "command_ceiling8_never_active_in_primary_test": true,
+    "expert_mean_lap_speedup_s": 0.0033333333333338544,
+    "causal_limit": "Different output normalization and a single training seed also affect learned weights. Do not attribute the small slowdown uniquely to the speed ceiling."
+  },
+  "figure": "reports/figures/model10_response_8mps_training_20261204.png",
+  "speed_figure": "reports/figures/model10_response_8mps_speed_choice_20261204.png"
+}

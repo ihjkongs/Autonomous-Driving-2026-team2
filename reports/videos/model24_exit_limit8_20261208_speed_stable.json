@@ -1,0 +1,98 @@
+{
+  "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+  "video_start_bag_s": 7.186970767,
+  "video_end_bag_s": 207.422841402,
+  "source_scan_count": 9145,
+  "localized_frames": 2000,
+  "map_fit_display_accepted_fraction": 0.8625,
+  "speed": "Recorded /sensors/core motor electrical RPM divided by calibrated gain 3350.0; offset=0.0. Wheel-based estimate, not independently measured ground speed. Previous received sample is used; values older than0.20s are hidden.",
+  "position": "Offline robust SE(2) pose graph: consecutive LiDAR scan registration plus ERPM prior, map anchors rejected by fit and innovation; final positions checked against new raw scans. Not a moving-average cosmetic filter.",
+  "limits": [
+    "Offline batch reconstruction uses future scans. It is not a real-time localization qualification.",
+    "Smooth motion and small wall residuals do not prove absolute position accuracy. Longitudinal ambiguity and map wall changes remain.",
+    "Speed numbers come unchanged from recorded ERPM/3350, not from the reconstructed trajectory.",
+    "Poor map support is shown as motion prediction for up to1s and then the map vehicle is hidden; no old route is substituted as a measured trajectory."
+  ],
+  "scan_metadata": {
+    "angle_min": -2.356194496154785,
+    "angle_max": 2.356194496154785,
+    "angle_increment": 0.004363323096185923,
+    "time_increment": 1.736111516947858e-05,
+    "scan_time": 0.02500000037252903,
+    "range_min": 0.019999999552965164,
+    "range_max": 30.0
+  },
+  "stabilization": {
+    "method": "Offline robust SE(2) pose graph: consecutive LiDAR scan registration plus ERPM prior, map anchors rejected by fit and innovation; final positions checked against new raw scans. Not a moving-average cosmetic filter.",
+    "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+    "frames": 2000,
+    "lidar_motion_edge_accepted_fraction": 0.9714857428714357,
+    "first_pass_anchors": 1725,
+    "second_pass_anchors": 1490,
+    "old_fit_supported_fraction": 0.8625,
+    "final_fit_supported_fraction": 0.7305,
+    "display_fractions": {
+      "map_supported": 0.7305,
+      "motion_prediction": 0.2,
+      "hidden": 0.0695
+    },
+    "before": {
+      "max_step_m": 2.230859925544425,
+      "step_p95_m": 0.784681224207964,
+      "max_excess_over_erpm_distance_m": 1.8053351945691523,
+      "excess_over_erpm_plus_0p4_count": 88,
+      "max_heading_step_rad": 0.9896930708565232
+    },
+    "after": {
+      "max_step_m": 0.7411241426737308,
+      "step_p95_m": 0.628178432433082,
+      "max_excess_over_erpm_distance_m": 0.19308838743266954,
+      "excess_over_erpm_plus_0p4_count": 0,
+      "max_heading_step_rad": 0.4223609375644308
+    },
+    "optimization": [
+      {
+        "success": true,
+        "nfev": 51,
+        "cost": 1257.3656682327305,
+        "optimality": 0.003472985530218242,
+        "message": "`ftol` termination condition is satisfied."
+      },
+      {
+        "success": true,
+        "nfev": 5,
+        "cost": 617.4358992740251,
+        "optimality": 0.025509266652827822,
+        "message": "`ftol` termination condition is satisfied."
+      }
+    ],
+    "limits": [
+      "Offline batch reconstruction uses future scans. It is not a real-time localization qualification.",
+      "Smooth motion and small wall residuals do not prove absolute position accuracy. Longitudinal ambiguity and map wall changes remain.",
+      "Speed numbers come unchanged from recorded ERPM/3350, not from the reconstructed trajectory.",
+      "Poor map support is shown as motion prediction for up to1s and then the map vehicle is hidden; no old route is substituted as a measured trajectory."
+    ]
+  },
+  "video": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/videos/model24_exit_limit8_20261208_speed_stable.mp4",
+  "width": 1600,
+  "height": 900,
+  "fps": 15,
+  "frames": 3004,
+  "duration_s": 200.26666666666668,
+  "playback_speed": 1.0,
+  "file_bytes": 18587857,
+  "validation": {
+    "decoded_frames": 3004,
+    "fps": 15.0,
+    "sampled_frames": [
+      0,
+      38,
+      1502,
+      3003
+    ],
+    "full_decode_without_errors": true,
+    "sha256": "c8ed3d7aaf167d680f4eea9d0df0e0b0cfb674c5cee90072a9a924ad939fdfa6",
+    "same_source_scan_ids_and_times_as_original": true,
+    "unchanged_erpm_speed_source": true
+  }
+}

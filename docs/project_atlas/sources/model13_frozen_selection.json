@@ -1,0 +1,27 @@
+{
+  "generation": 16,
+  "parameters": [
+    0.1963538337563658,
+    0.01184962547909185,
+    0.7368135331006934,
+    0.0003171425054009627,
+    0.23040111498156868,
+    -0.2975798127941659,
+    -0.1954587612976953,
+    0.5019746267522103,
+    0.08827447236413283
+  ],
+  "development": {
+    "episodes": 12,
+    "completed": 8,
+    "collisions": 4,
+    "mean_lap_s": 19.525,
+    "mean_progress_laps": 2.0926488337375795,
+    "minimum_body_clearance_40hz_m": 0.0,
+    "max_speed_mps": 5.997591536886262,
+    "mean_speed_mps": 2.851143965767544
+  },
+  "policy_sha256": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd",
+  "frozen_at": "2026-12-04T23:14:02.328418+09:00",
+  "final_scores_used_for_selection": false
+}

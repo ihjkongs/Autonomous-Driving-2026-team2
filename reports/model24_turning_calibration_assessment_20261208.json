@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "source_bag": "drive_model24_exit_limit8_20261208_145201",
+  "source_database_sha256": "00d9ea4b59c2573636a353c82f3f37645ecb2188a375991b9f380d83467edb80",
+  "all_run": {
+    "samples": 1744,
+    "zero_delay": {
+      "delay_s": 0.0,
+      "effective_curvature_gain": 0.6539254635471535,
+      "yaw_bias_radps": 0.003927417248340188,
+      "yaw_rmse_radps": 0.8177113854233192
+    },
+    "best": {
+      "delay_s": 0.135,
+      "effective_curvature_gain": 0.8623918572412477,
+      "yaw_bias_radps": -0.08108471097473799,
+      "yaw_rmse_radps": 0.28846373996105373
+    }
+  },
+  "straight_entry_region": {
+    "samples": 220,
+    "zero_delay": {
+      "delay_s": 0.0,
+      "effective_curvature_gain": 0.9368122979440917,
+      "yaw_bias_radps": 0.05358235144529998,
+      "yaw_rmse_radps": 0.5916499845898914
+    },
+    "best": {
+      "delay_s": 0.135,
+      "effective_curvature_gain": 0.9146027400896913,
+      "yaw_bias_radps": -0.11463095316349427,
+      "yaw_rmse_radps": 0.19296333453595824
+    }
+  },
+  "method": "Least-squares effective yaw response: gain * ERPM3350_speed * tan(delayed_command)/0.35 + bias. Observed yaw uses relative pairwise scan ICP, never derivatives of map poses. Identical sample set across delays.",
+  "region_selection": "Approximate offline fitted map region:10<x<17.5m,-0.2<y<2m,cos(yaw)<-0.75. Region boundary is not independently surveyed.",
+  "conclusion": "A turning-radius calibration can identify static command-to-curvature error, but measured yaw timing is also relevant at the J-turn exit. Neither steering-gain adjustment direction nor collision elimination is established by these logs.",
+  "physical_wheel_angle_measured": false,
+  "physical_turning_radius_calibration_completed": false,
+  "lecture6": {
+    "path": "lecture note/6. RC_Car_Calibration_Manual.pdf",
+    "relevant_pdf_pages": [
+      14,
+      15,
+      16
+    ],
+    "scope": "Measure minimum inner-circle diameter, derive effective maximum steering, check equal diameter at that command, set simulator maximum steering."
+  },
+  "limitations": [
+    "Descriptive closed-loop fit, not a measured servo delay or steering ratio. Scan distortion, ICP motion prior, body slip, estimated wheelbase and chosen response model confound gain/delay.",
+    "Motion registration uses this run; there is no independent wheel-angle sensor, IMU yaw or surveyed trajectory.",
+    "The reported single contact has unknown exact timestamp and is not certified excluded from the fit.",
+    "Changing only simulator steering limits cannot alter an existing deployed TorchScript policy or physical servo command mapping.",
+    "Current Model24 contains its own empirical steering/response correction. New hardware calibration requires rechecking that combined response; do not blindly multiply a second gain."
+  ]
+}

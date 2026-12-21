@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-07",
+  "bag": "drive_model24_limit6_20261207_123229",
+  "source_db_sha256": "379f8bfecf4c1867e349415e4766e5f0882721c9db6d9772b01fb69ac944efce",
+  "start_kst": "2026-12-07T12:33:00.874593+09:00",
+  "duration_s": 30.081600211,
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "user_observation": {
+    "completed_laps": 0,
+    "impact": "front",
+    "after_impact": "pressed s and ended; no lift/move reported"
+  },
+  "actual_settings": {
+    "speed_cap_mps": 6.0,
+    "gain": 3350.0,
+    "offset": 0.0,
+    "servo_offset": 0.512,
+    "external_limiter": false,
+    "external_response_compensation": false,
+    "left_turn_assist": false
+  },
+  "command_chain": {
+    "candidate_vs_drive": {
+      "samples": 1044,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    },
+    "drive_vs_mux": {
+      "samples": 1044,
+      "max_abs_steering_rad": 0.0,
+      "max_abs_speed_mps": 0.0
+    }
+  },
+  "conversions": {
+    "_commands_motor_speed": {
+      "gain": 3349.999999999998,
+      "offset": -7.665314409114532e-13,
+      "absolute_residual_p95": 1.0913936421275139e-11
+    },
+    "_commands_servo_position": {
+      "gain": 0.9999999999999996,
+      "offset": 0.5119999999999993,
+      "absolute_residual_p95": 8.881784197001252e-16
+    }
+  },
+  "faults": {
+    "0": 1067
+  },
+  "precontact": {
+    "window_s": [
+      2.0,
+      21.296738983
+    ],
+    "peak_erpm3350_speed_mps": 5.120298507462687,
+    "mean_erpm3350_speed_mps": 2.7151525558050458,
+    "motor_current_a": [
+      -12.95,
+      31.67
+    ],
+    "steering_rate_p95_radps_receipt_clock": 3.5223174064478715,
+    "steering_abs_variation_rad_per_s": 1.1317315080528674
+  },
+  "landmarks": {
+    "first_front_p10_below_2.0m": 20.666882189,
+    "first_front_p10_below_1.0m": 20.866854897,
+    "first_front_p10_below_0.5m": 21.11677207,
+    "first_front_p10_below_0.3m": 21.226745206,
+    "first_front_p10_below_0.2m": 21.296738983,
+    "first_front_p10_below_0.15m": 21.316793095
+  },
+  "contact_indicators": {
+    "estimate": "contact-compatible front-distance collapse; not an impact-sensor timestamp",
+    "front_distance_first_below_0p2m_s": 21.296738983,
+    "front_distance_min_s": 21.426945273,
+    "front_distance_min_m": 0.12243388891220093,
+    "max_left_command_onset_s": 20.861884633,
+    "max_left_before_0p2m_s": 0.43485435000000194,
+    "recorded_s_command_s": 28.241930571,
+    "s_after_distance_collapse_s": 6.945191588,
+    "zero_drive_after_recorded_s_s": 0.0020025699999983715,
+    "user_timing_note": "User reports pressing s immediately after impact. The ~7s interval between the geometric contact proxy and recorded stop arrival does not identify human reaction versus keyboard/SSH delivery or exact impact timing."
+  },
+  "timeline": [
+    {
+      "bag_s": 19.75,
+      "absolute_time_kst": "2026-12-07T12:33:20.624+09:00",
+      "command_steer_rad": -0.0375189445912838,
+      "network_target_steer_rad": -0.03751886636018753,
+      "command_speed_mps": 4.710971355438232,
+      "network_target_speed_mps": 5.158112525939941,
+      "erpm3350_speed_mps": 3.6155223880597016,
+      "front_p10_m": 3.0880598068237304,
+      "motor_current_a": 19.79,
+      "icp_speed_mps": 4.1308186566804705,
+      "icp_yaw_rate_radps": 0.6432482657691072,
+      "icp_effective_steer_rad": 0.05444789265205608,
+      "icp_rmse_m": 0.0064065498786081395,
+      "icp_condition": 24.839151483396936,
+      "frozen_primary_speed_mps": 3.411138338574891,
+      "frozen_primary_yaw_radps": 0.4305770254722031,
+      "frozen_primary_effective_steer_rad": 0.044150664990278345
+    },
+    {
+      "bag_s": 20.25,
+      "absolute_time_kst": "2026-12-07T12:33:21.124+09:00",
+      "command_steer_rad": 0.00398062402382493,
+      "network_target_steer_rad": 0.003980626352131367,
+      "command_speed_mps": 5.723782539367676,
+      "network_target_speed_mps": 6.458981513977051,
+      "erpm3350_speed_mps": 4.902686567164179,
+      "front_p10_m": 3.965067410469055,
+      "motor_current_a": 14.5,
+      "icp_speed_mps": 5.332000511491355,
+      "icp_yaw_rate_radps": 0.016615133131232918,
+      "icp_effective_steer_rad": 0.0010906402348688491,
+      "icp_rmse_m": 0.009288375184696667,
+      "icp_condition": 14.085738448071364,
+      "frozen_primary_speed_mps": 4.642072646650005,
+      "frozen_primary_yaw_radps": -0.3439746230657413,
+      "frozen_primary_effective_steer_rad": -0.025928964479163645
+    },
+    {
+      "bag_s": 20.5,
+      "absolute_time_kst": "2026-12-07T12:33:21.374+09:00",
+      "command_steer_rad": -0.08951012045145035,
+      "network_target_steer_rad": -0.08951015770435333,
+      "command_speed_mps": 4.865286350250244,
+      "network_target_speed_mps": 3.439859390258789,
+      "erpm3350_speed_mps": 4.977611940298507,
+      "front_p10_m": 2.9251018524169923,
+      "motor_current_a": -0.28,
+      "icp_speed_mps": 5.716931459122725,
+      "icp_yaw_rate_radps": -0.22982663983250148,
+      "icp_effective_steer_rad": -0.01406943861681369,
+      "icp_rmse_m": 0.012797252311298695,
+      "icp_condition": 6.780883228733843,
+      "frozen_primary_speed_mps": 5.013412061790667,
+      "frozen_primary_yaw_radps": -0.41724782695195467,
+      "frozen_primary_effective_steer_rad": -0.029120976703792212
+    },
+    {
+      "bag_s": 20.7,
+      "absolute_time_kst": "2026-12-07T12:33:21.574+09:00",
+      "command_steer_rad": 0.1911511868238449,
+      "network_target_steer_rad": 0.3562246561050415,
+      "command_speed_mps": 4.064974784851074,
+      "network_target_speed_mps": 1.8815070390701294,
+      "erpm3350_speed_mps": 4.737910447761194,
+      "front_p10_m": 1.726776897907257,
+      "motor_current_a": -9.82,
+      "icp_speed_mps": 4.926565292349669,
+      "icp_yaw_rate_radps": -0.5175827941756822,
+      "icp_effective_steer_rad": -0.03675428774032968,
+      "icp_rmse_m": 0.02393837811726643,
+      "icp_condition": 4.581789173920309,
+      "frozen_primary_speed_mps": 4.811034738206476,
+      "frozen_primary_yaw_radps": -0.9154483879703548,
+      "frozen_primary_effective_steer_rad": -0.06650014089897102
+    },
+    {
+      "bag_s": 20.8,
+      "absolute_time_kst": "2026-12-07T12:33:21.674+09:00",
+      "command_steer_rad": 0.44951730966567993,
+      "network_target_steer_rad": 0.44951722025871277,
+      "command_speed_mps": 3.7441067695617676,
+      "network_target_speed_mps": 1.6363412141799927,
+      "erpm3350_speed_mps": 4.364477611940298,
+      "front_p10_m": 1.2554430842399598,
+      "motor_current_a": -9.69,
+      "icp_speed_mps": 5.601596384595837,
+      "icp_yaw_rate_radps": 0.6927561663698869,
+      "icp_effective_steer_rad": 0.04325791891988903,
+      "icp_rmse_m": 0.02444511542415844,
+      "icp_condition": 5.04690284587159,
+      "frozen_primary_speed_mps": 4.584763380604998,
+      "frozen_primary_yaw_radps": 0.7472768932715335,
+      "frozen_primary_effective_steer_rad": 0.05698521847969215
+    },
+    {
+      "bag_s": 20.9,
+      "absolute_time_kst": "2026-12-07T12:33:21.774+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 3.2639331817626953,
+      "network_target_speed_mps": 1.2835302352905273,
+      "erpm3350_speed_mps": 4.184477611940299,
+      "front_p10_m": 0.8100499331951141,
+      "motor_current_a": -9.84,
+      "icp_speed_mps": 4.809275055025441,
+      "icp_yaw_rate_radps": 2.896443605696963,
+      "icp_effective_steer_rad": 0.20775033353324102,
+      "icp_rmse_m": 0.03745260784456278,
+      "icp_condition": 7.010138297476368,
+      "frozen_primary_speed_mps": 4.308546066220857,
+      "frozen_primary_yaw_radps": 4.154796141273407,
+      "frozen_primary_effective_steer_rad": 0.32550509654382304
+    },
+    {
+      "bag_s": 21.0,
+      "absolute_time_kst": "2026-12-07T12:33:21.874+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.861506700515747,
+      "network_target_speed_mps": 1.6817901134490967,
+      "erpm3350_speed_mps": 3.4098507462686567,
+      "front_p10_m": 0.7619749009609222,
+      "motor_current_a": -7.46,
+      "icp_speed_mps": 3.8663861244802535,
+      "icp_yaw_rate_radps": 3.0955570929608602,
+      "icp_effective_steer_rad": 0.2732141992248233,
+      "icp_rmse_m": 0.025268082699641328,
+      "icp_condition": 5.988856073339879,
+      "frozen_primary_speed_mps": 4.008546066220856,
+      "frozen_primary_yaw_radps": 5.076644997972969,
+      "frozen_primary_effective_steer_rad": 0.41723432652524256
+    },
+    {
+      "bag_s": 21.1,
+      "absolute_time_kst": "2026-12-07T12:33:21.974+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.4634194374084473,
+      "network_target_speed_mps": 0.7474446296691895,
+      "erpm3350_speed_mps": 2.8829850746268657,
+      "front_p10_m": 0.526199471950531,
+      "motor_current_a": -3.79,
+      "icp_speed_mps": 3.069936849029748,
+      "icp_yaw_rate_radps": 3.01976483795614,
+      "icp_effective_steer_rad": 0.3315699426376119,
+      "icp_rmse_m": 0.021238879228128074,
+      "icp_condition": 5.7620918739657965,
+      "frozen_primary_speed_mps": 3.7085460662208556,
+      "frozen_primary_yaw_radps": 4.855065644804701,
+      "frozen_primary_effective_steer_rad": 0.4296559130836615
+    },
+    {
+      "bag_s": 21.2,
+      "absolute_time_kst": "2026-12-07T12:33:22.074+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.144507884979248,
+      "network_target_speed_mps": 1.1100205183029175,
+      "erpm3350_speed_mps": 2.3008955223880596,
+      "front_p10_m": 0.33605422973632815,
+      "motor_current_a": -1.25,
+      "icp_speed_mps": 3.7815132239994638,
+      "icp_yaw_rate_radps": 3.2560899428734285,
+      "icp_effective_steer_rad": 0.2927124346618899,
+      "icp_rmse_m": 0.048162441261344315,
+      "icp_condition": 5.251069884272201,
+      "frozen_primary_speed_mps": 3.408546066220855,
+      "frozen_primary_yaw_radps": 4.476825182977364,
+      "frozen_primary_effective_steer_rad": 0.4308863074659551
+    },
+    {
+      "bag_s": 21.3,
+      "absolute_time_kst": "2026-12-07T12:33:22.174+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 1.9359631538391113,
+      "network_target_speed_mps": 1.9359626770019531,
+      "erpm3350_speed_mps": 1.9823880597014925,
+      "front_p10_m": 0.16553426831960677,
+      "motor_current_a": -1.08,
+      "icp_speed_mps": 3.7815132239994638,
+      "icp_yaw_rate_radps": 3.2560899428734285,
+      "icp_effective_steer_rad": 0.2927124346618899,
+      "icp_rmse_m": 0.048162441261344315,
+      "icp_condition": 5.251069884272201,
+      "frozen_primary_speed_mps": 3.108546066220854,
+      "frozen_primary_yaw_radps": 4.084112838193625,
+      "frozen_primary_effective_steer_rad": 0.4310081816185731
+    },
+    {
+      "bag_s": 21.4,
+      "absolute_time_kst": "2026-12-07T12:33:22.274+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 1.6153737306594849,
+      "network_target_speed_mps": 0.455663800239563,
+      "erpm3350_speed_mps": 1.693731343283582,
+      "front_p10_m": 0.12839633226394653,
+      "motor_current_a": 0.31,
+      "icp_speed_mps": 1.7925941111395738,
+      "icp_yaw_rate_radps": 1.3340471014068607,
+      "icp_effective_steer_rad": 0.2548079853486649,
+      "icp_rmse_m": 0.045455228219267514,
+      "icp_condition": 13.181090202298789,
+      "frozen_primary_speed_mps": 2.8085460662208535,
+      "frozen_primary_yaw_radps": 3.690080058339994,
+      "frozen_primary_effective_steer_rad": 0.431020253608896
+    },
+    {
+      "bag_s": 21.7,
+      "absolute_time_kst": "2026-12-07T12:33:22.574+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.170832633972168,
+      "network_target_speed_mps": 2.1708314418792725,
+      "erpm3350_speed_mps": 0.9955223880597015,
+      "front_p10_m": 0.2744538575410843,
+      "motor_current_a": 22.83,
+      "icp_speed_mps": 0.05856336194412547,
+      "icp_yaw_rate_radps": 0.07895966936480676,
+      "icp_effective_steer_rad": 0.440913656198242,
+      "icp_rmse_m": 0.014245693917486259,
+      "icp_condition": 24.0289477203863,
+      "frozen_primary_speed_mps": 2.0514872309374885,
+      "frozen_primary_yaw_radps": 2.6931195577039873,
+      "frozen_primary_effective_steer_rad": 0.43069920509289183
+    },
+    {
+      "bag_s": 22.0,
+      "absolute_time_kst": "2026-12-07T12:33:22.874+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.2260894775390625,
+      "network_target_speed_mps": 2.2260892391204834,
+      "erpm3350_speed_mps": 0.9713432835820895,
+      "front_p10_m": 0.29254109859466554,
+      "motor_current_a": 26.81,
+      "icp_speed_mps": 0.011039964626749057,
+      "icp_yaw_rate_radps": -0.009556343504509294,
+      "icp_effective_steer_rad": -0.29417453286036316,
+      "icp_rmse_m": 0.010450170873033156,
+      "icp_condition": 23.856569681655255,
+      "frozen_primary_speed_mps": 2.0294329906847435,
+      "frozen_primary_yaw_radps": 2.666429545994438,
+      "frozen_primary_effective_steer_rad": 0.4310212675382343
+    },
+    {
+      "bag_s": 28.24,
+      "absolute_time_kst": "2026-12-07T12:33:29.114+09:00",
+      "command_steer_rad": 0.47999998927116394,
+      "network_target_steer_rad": 0.47999998927116394,
+      "command_speed_mps": 2.1871132850646973,
+      "network_target_speed_mps": 2.187113046646118,
+      "erpm3350_speed_mps": 1.0038805970149254,
+      "front_p10_m": 0.28981548845767974,
+      "motor_current_a": 26.47,
+      "icp_speed_mps": 0.01616644525861425,
+      "icp_yaw_rate_radps": -0.005359293057245875,
+      "icp_effective_steer_rad": -0.11551101777002955,
+      "icp_rmse_m": 0.006567163221567565,
+      "icp_condition": 24.856993704474593,
+      "frozen_primary_speed_mps": 2.0322669301539884,
+      "frozen_primary_yaw_radps": 2.6701552036572203,
+      "frozen_primary_effective_steer_rad": 0.4310215808409587
+    }
+  ],
+  "model_replay": {
+    "scan_header_dt": {
+      "samples": 729,
+      "mean_abs_error": [
+        0.0001483120021050341,
+        0.00129061612327403
+      ],
+      "p95_abs_error": [
+        0.001056677103042603,
+        0.0042869806289672855
+      ],
+      "max_abs_error": [
+        0.005562394857406616,
+        0.023834943771362305
+      ]
+    },
+    "recorded_prediction_receipt_dt": {
+      "samples": 729,
+      "mean_abs_error": [
+        0.0004938980672466639,
+        0.0038329612039571274
+      ],
+      "p95_abs_error": [
+        0.0028231471776962317,
+        0.01337265968322754
+      ],
+      "max_abs_error": [
+        0.04688175022602081,
+        0.05435061454772949
+      ]
+    },
+    "network_target_exact_channel_matches": {
+      "steering": 642,
+      "speed": 80,
+      "total_samples": 729,
+      "note": "Other samples are rate limited; recording timestamps are not the actual inference dt."
+    }
+  },
+  "local_motion_diagnostics": {
+    "accepted_pairs": 267,
+    "precontact_quality_pairs": 166,
+    "exploratory_effective_steering_fit": {
+      "samples": 166,
+      "effective_delay_s": 0.14,
+      "effective_gain": 0.8543084937528718,
+      "bias_rad": -0.015880738665913125,
+      "rmse_rad": 0.04144080683988725
+    },
+    "same_fit_method_applied_to_frozen_primary": {
+      "samples": 166,
+      "effective_delay_s": 0.125,
+      "effective_gain": 0.9306450622250066,
+      "bias_rad": -0.020911304394972182,
+      "rmse_rad": 0.016015485356755243
+    },
+    "same_command_replay_timestep_s": 0.025,
+    "same_command_replay_interpolation": "latest received command on each40Hz replay tick; original exact actuator time unknown",
+    "same_commands_primary_yaw_rmse_radps": 0.3954019278119051,
+    "same_commands_primary_speed_vs_icp_rmse_mps": 0.5076957234757833,
+    "post_contact_icp_speed_median_mps": 0.014446969547647895,
+    "source": "Undeskewed pairwise ICP; ERPM weak forward prior; no odom yaw. Approximate diagnostic, not steering calibration."
+  },
+  "startup": {
+    "recorded_inference_timeout_logs": [
+      {
+        "t": 0.634227187,
+        "level": 40,
+        "node": "agent_node",
+        "message": "Scan rejected: Policy inference exceeded scan_timeout"
+      }
+    ],
+    "prediction_gaps_over_200ms_s": [
+      0.4176578120000001
+    ],
+    "final_approach_max_prediction_gap_s": 0.03369453100000186
+  },
+  "findings": [
+    "Frozen policy hash and running parameters identify Model24 at cap6; raw commands equal downstream drive/mux and match ERPM/servo conversions.",
+    "No VESC fault is present in the received record. No pre-impact command dropout/telemetry shutdown explains the final collision.",
+    "Large repeated steering changes occur before impact. The final approach enters a strong left command with substantial forward speed and little frontal room.",
+    "At t20.9s command is+0.48rad, ERPM proxy4.18m/s, frontp10~0.81m. At21.3s frontp10~0.17m and proxy~1.98m/s remain despite max-left demand.",
+    "Local LiDAR motion responds less/late relative to steering command during fast transitions; frozen primary same-command response does not exactly reproduce it. This is consistent with remaining sim-to-real response gap, but does not isolate uncalibrated steering versus tyres/map/observation effects.",
+    "After the contact-compatible collapse, the policy remains at+0.48rad and~2.2m/s until the recorded s signal. The chosen Model24 has no active independent frontal-distance stop.",
+    "Startup shows an inference-timeout log and a later0.418s prediction gap. Final approach resumes~40Hz without such a gap, so startup timeout alone does not explain a collision~21s later."
+  ],
+  "limitations": [
+    "No measured road-wheel angle, independent ground-truth speed/pose, impact sensor, or accepted global map localization.",
+    "ICP is local effective motion with rolling-scan and geometry errors; per-time inferred angles are not measured steering.",
+    "Recorder timestamps do not reveal inference monotonic dt exactly; stateful replay timing mismatch is reported.",
+    "After contact ERPM rotation is not evidence that the chassis continues moving.",
+    "Same-command response simulation is not a closed-loop counterfactual avoidance test.",
+    "No VESC fault does not rule out ordinary current limiting; firmware current/tyre/thermal settings were not read from the controller.",
+    "The fitted response has no independently identified tyre saturation. For fixed steering it computes yaw rate=v*tan(delta)/0.35, whose validity during fast recovery is unproven.",
+    "The only overt startup timeout log is rate limited; it does not establish exactly one overlong inference invocation.",
+    "User reports immediate s after collision; recorder shows stop arrival about7s after the geometric contact proxy. No keyboard-generation timestamp exists to assign this difference to user timing or SSH/ROS transport."
+  ],
+  "settings_evidence": {
+    "files": {
+      "agent_model24.yaml": "10720b3fa97256f2ba94fc67211e050270351f90891b4c9fac5865908aefb33e",
+      "agent_node.actual.yaml": "31959856513b829a5c0a7138d627184faaf5037e1ad914fecd511bd8ec0e44e5",
+      "vesc_local_changes.diff": "41e8276cfabcb790b13e5e43f2746195f3824257928bc5f020b5e10b180e3a18",
+      "vesc.yaml": "d106fc14cf66915a83e7df6f61d45ab3516cd606b484a91a72d544df794c21e4",
+      "ackermann_to_vesc.actual.yaml": "0387c2f2468a7b558c0c760a1f786e390de50b85832ccd35b75c3bc26b69a729",
+      "vesc_driver.actual.yaml": "83a71b36245d81b885fdcea14dac89eaad9028ab8babef28bf8cff9b7d7707af",
+      "git_commit.txt": "1d57196d13c066600e40fa03427a506aeb7868fdae1ea77a46e32529493e27c2",
+      "policy_sha256.txt": "4c6b403b96407303984b5879757ae350c4872a2f27d9538d319929a799e9741a"
+    },
+    "jetson_commit": "e7efe170f0aa9b6017266394b70497e74e514a23",
+    "agent_actual": {
+      "/agent_node": {
+        "ros__parameters": {
+          "algo_idx": 2,
+          "command_preview_topic": "/agent/command_preview",
+          "compensated_candidate_topic": "/agent/compensated_candidate",
+          "control_topic": "/agent/control",
+          "device": "auto",
+          "drive_topic": "/drive",
+          "dry_run": false,
+          "enable_speed_limiter": false,
+          "keyboard_control": true,
+          "keyboard_timeout": 0.5,
+          "laser_yaw_offset": 0.0,
+          "left_assist_front_distance": 2.6,
+          "left_assist_front_min_distance": 1.5,
+          "left_assist_left_distance": 3.0,
+          "left_assist_model_steer_max": 0.35,
+          "left_assist_speed": 0.8,
+          "left_assist_steer": 0.45,
+          "left_turn_assist": false,
+          "max_acceleration": 3.0,
+          "max_deceleration": 4.0,
+          "name": "imitation",
+          "nominal_command_topic": "/agent/nominal_command",
+          "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+          "prediction_topic": "/agent/prediction",
+          "project_root": "/home/team2/Autonomous-Driving-2026-team2",
+          "response_compensation_experimental_max_speed": 0.0,
+          "response_compensation_file": "",
+          "response_compensation_mode": "shadow",
+          "scan_timeout": 0.2,
+          "scan_topic": "/scan",
+          "speed_limit": 6.0,
+          "use_sim_time": false
+        }
+      }
+    },
+    "converter_actual": {
+      "/ackermann_to_vesc_node": {
+        "ros__parameters": {
+          "speed_to_erpm_gain": 3350.0,
+          "speed_to_erpm_offset": 0.0,
+          "steering_angle_to_servo_gain": 1.0,
+          "steering_angle_to_servo_offset": 0.512,
+          "use_sim_time": false
+        }
+      }
+    },
+    "driver_actual": {
+      "/vesc_driver_node": {
+        "ros__parameters": {
+          "brake_max": 20000.0,
+          "brake_min": -20000.0,
+          "current_max": 100.0,
+          "current_min": 0.0,
+          "duty_cycle_max": 0.0,
+          "duty_cycle_min": 0.0,
+          "port": "/dev/sensors/vesc",
+          "position_max": 0.0,
+          "position_min": 0.0,
+          "servo_max": 1.0,
+          "servo_min": 0.0,
+          "speed_max": 30000.0,
+          "speed_min": -30000.0,
+          "use_sim_time": false
+        }
+      }
+    },
+    "remote_policy_sha_matches_frozen_local": true
+  },
+  "steering_variation_context": {
+    "simulator_primary_cap6_24_trials_mean_radps": 0.571220319881987,
+    "simulator_range_radps": [
+      0.562441539743191,
+      0.5790648093011248
+    ],
+    "real_precontact_segment_radps": 1.1317315080528674,
+    "note": "Different route-position/time coverage, not a controlled paired causal experiment. Real excludes startup and post-contact."
+  },
+  "analysis_script": {
+    "path": "/home/jiwon/projects/drive_model24_limit6_20261207_123229_analysis/analyze_collision.py",
+    "sha256": "69bb647136f82f7b5500ff2c986f1c84ec65e4831c3626e0922d02083b199eae"
+  },
+  "figures": [
+    "reports/figures/model24_real_collision_timeline_20261207.png",
+    "reports/figures/model24_real_collision_scans_20261207.png"
+  ]
+}

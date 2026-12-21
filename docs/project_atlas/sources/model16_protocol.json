@@ -1,0 +1,57 @@
+{
+  "model_number": 16,
+  "started_at": "2026-12-05T00:23:44.210296+09:00",
+  "source_policy": "src/f1tenth/results/imitation/14_bc_trajectory_aux_rawtarget_dagger_qualifying_8mps_270pts_4frames/sim2real/driving_policy.ts",
+  "source_policy_sha256": "b4ffbb9e2d0ab9274387c595f7b0abe6edd6b231f730cd9ccdd3247ffc3f5013",
+  "method": "CEM optimization of10 observation-dependent refinement coefficients; Model14 CNN frozen",
+  "generations": 20,
+  "population": 24,
+  "training_seed_schedule": "830000+3*generation+family",
+  "development_seeds": [
+    76000,
+    76001,
+    76002,
+    76003,
+    76004,
+    76005
+  ],
+  "development_laps": 10,
+  "final_seeds_reserved": [
+    156000,
+    156001,
+    156002,
+    156003,
+    156004,
+    156005,
+    156006,
+    156007,
+    156008,
+    156009,
+    156010,
+    156011,
+    156012,
+    156013,
+    156014,
+    156015,
+    156016,
+    156017,
+    156018,
+    156019,
+    156020,
+    156021,
+    156022,
+    156023
+  ],
+  "response_families": [
+    "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+    "reports/model9_response_identification_20261204.json",
+    "reports/data/model9_independent_raw8_response_20261204/plant.json"
+  ],
+  "actor_inputs": "LiDAR and internal previous commands/base outputs only",
+  "privileged_runtime_inputs": false,
+  "source_sha256": {
+    "search_fast_clearance_policy.py": "eba3fc9d2509881e753a5985b7e2c6061c47690ce6d5477cb7330b5998665a7d",
+    "algorithm/imitation/fast_clearance_policy.py": "9693d2d4b12ebfb2f147ed2d3c89ca6d882e528803557f752c3d39085a6f0e14"
+  },
+  "physical_vehicle_validated": false
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "effective-response-learning-v1",
+  "parameters": [
+    0.9488304978819199,
+    -0.01885636064273357,
+    0.06164872597596295,
+    0.08579121158480785,
+    4.634864364699617,
+    0.9936930582543085,
+    -0.09999999999984494,
+    0.23764167152843318,
+    0.07495455375676913,
+    3.0,
+    3.0,
+    0.30912323777697026,
+    0.008199263666808097
+  ],
+  "parameter_names": [
+    "steering_gain",
+    "steering_bias",
+    "steering_tau",
+    "steering_delay",
+    "steering_rate",
+    "speed_gain",
+    "speed_bias",
+    "speed_tau",
+    "speed_delay",
+    "acceleration",
+    "deceleration",
+    "effective_slip_gain",
+    "effective_slip_bias"
+  ],
+  "fit_success": true,
+  "metrics": {
+    "identification": {
+      "samples": 1556,
+      "speed_rmse_mps": 0.0720924214545052,
+      "yaw_rate_rmse_radps": 0.20414577447617482
+    },
+    "heldout": {
+      "samples": 1700,
+      "speed_rmse_mps": 0.07646209056693135,
+      "yaw_rate_rmse_radps": 0.235450262780694
+    }
+  },
+  "training_source": "drive_model8_response_active_limit3_20261203_165314",
+  "heldout_source": "drive_model8_response_active_limit6_20261203_171510",
+  "training_database_sha256": "f35029b0e14c5df90ea4d575da2e18e0d5cd24eb29c313a5da478882f1ab74e2",
+  "heldout_database_sha256": "2fdd9026d81251a64396532379fc7812f0729cb0d4d48ea13e646b58248781c3",
+  "bounds": {
+    "steering_gain": [
+      0.65,
+      1.3
+    ],
+    "steering_bias": [
+      -0.05,
+      0.05
+    ],
+    "steering_tau": [
+      0.02,
+      0.2
+    ],
+    "steering_delay": [
+      0.0,
+      0.2
+    ],
+    "steering_rate": [
+      1.5,
+      6.0
+    ],
+    "speed_gain": [
+      0.85,
+      1.15
+    ],
+    "speed_bias": [
+      -0.1,
+      0.1
+    ],
+    "speed_tau": [
+      0.04,
+      0.5
+    ],
+    "speed_delay": [
+      0.0,
+      0.2
+    ],
+    "acceleration": [
+      1.5,
+      5.0
+    ],
+    "deceleration": [
+      1.5,
+      5.0
+    ]
+  },
+  "near_bounds": [
+    "speed_bias"
+  ],
+  "physical_ground_truth": false,
+  "limitations": [
+    "ERPM/3350 speed proxy and local undeskewed LiDAR yaw; no wheel-angle or ground-speed sensor.",
+    "Acceleration/rate parameters may be unidentifiable; randomization is a hypothesis.",
+    "Heldout cap6 record is excluded from parameter fitting and policy action labels."
+  ]
+}

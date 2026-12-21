@@ -1,0 +1,1560 @@
+{
+  "started_at": "2026-12-04T22:20:49.266505+09:00",
+  "model_number": 11,
+  "seed": 11001,
+  "device": "cuda",
+  "teacher": {
+    "tlad": 0.8,
+    "lateral_acceleration": 6.0,
+    "horizon_scale": 1.0,
+    "steering_slew": 3.5,
+    "mpc": true,
+    "planning_acceleration": 3.0,
+    "braking_deceleration": 3.0,
+    "command_acceleration": 3.0,
+    "command_deceleration": 4.0,
+    "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6_rates3"
+  },
+  "teacher_sha256": "49bd0ce1ff7100f5fea5461c0af06e03e624cbfdc160a5e4e0ce7da1c33f3e3d",
+  "route_sha256": "bfab9c0dd34183efd9a6c5c4c44c169e041efda180ae7510725616457506629e",
+  "plant_sha256": "e57f96c8e8373c78d169e0afda847b0b3faa8b01b506e311e1899f1426b9f11e",
+  "plant_parameters": [
+    0.9488304978819199,
+    -0.01885636064273357,
+    0.06164872597596295,
+    0.08579121158480785,
+    4.634864364699617,
+    0.9936930582543085,
+    -0.09999999999984494,
+    0.23764167152843318,
+    0.07495455375676913,
+    3.0,
+    3.0,
+    0.30912323777697026,
+    0.008199263666808097
+  ],
+  "command_speed_cap_mps": 8.0,
+  "input": "4 chronological1080-ray frames; spatial avgpool4->270 per frame; CNN+GRU96",
+  "method": "Final-actuator-command BC plus2 simulated DAgger collection rounds; no slow real auxiliary labels",
+  "initial_updates": 4800,
+  "recovery_updates": 1600,
+  "selection_seeds": [
+    33000,
+    33001,
+    33002,
+    33003,
+    33004,
+    33005,
+    33006,
+    33007,
+    33008,
+    33009,
+    33010,
+    33011
+  ],
+  "final_stress_seeds": [
+    34000,
+    34001,
+    34002,
+    34003,
+    34004,
+    34005,
+    34006,
+    34007,
+    34008,
+    34009,
+    34010,
+    34011,
+    34012,
+    34013,
+    34014,
+    34015,
+    34016,
+    34017,
+    34018,
+    34019,
+    34020,
+    34021,
+    34022,
+    34023
+  ],
+  "reference_seeds": [
+    35000,
+    35001,
+    35002,
+    35003,
+    35004,
+    35005,
+    35006,
+    35007,
+    35008,
+    35009,
+    35010,
+    35011
+  ],
+  "source_sha256": {
+    "train_fast_response_policy.py": "e32e70285cd5fd3332e3bc169b2d08e17abab602e22a638e6dfa6050a25798fb",
+    "train_response_policy.py": "9d3658291642104ed716a234af6b426772579c3ea6ea685275bf4f257b2ce2a3",
+    "algorithm/imitation/response_policy.py": "c1757a68f2e15452ad5981b3edde9f69f4f4673444809cd2039d422108682bd9",
+    "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+    "utils/response_rollouts.py": "dcb67640b6bb206daf6582ec9d055d62dded33de1250d6632d17da734307e29a",
+    "utils/body_clearance.py": "622819e4bda3c19b32eba23041de477dbd8068f76d1787a418b8598db6661b11",
+    "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+    "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb",
+    "configs/experiment_qualifying_selected_6mps.yaml": "be7528f9095b827690cb035cdb49f3f3a2574f744acef19221393e3808ce01d5"
+  },
+  "original_policy_sha256": {
+    "results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+    "results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf"
+  },
+  "selection_rule": "Most completed three-lap development trials, then lowest completed-trial mean lap. Final results never choose weights.",
+  "external_clearance_guard": false,
+  "teacher_margin_redesign": false,
+  "original_wall_margin_audit": "reports/fast_expert_clearance_audit_20261204.json",
+  "physical_vehicle_validated": false,
+  "neural_structure": {
+    "internal_command_rates": {
+      "steering_radps": 3.5,
+      "acceleration_mps2": 3.0,
+      "deceleration_mps2": 4.0,
+      "nominal_step_s": 0.025
+    },
+    "steering_saturation_scale": 1.1,
+    "auxiliary_absolute_candidate_loss_weight": 0.5
+  },
+  "recovery_teacher_probabilities": [
+    0.85,
+    0.6
+  ],
+  "initial_attempt": "reports/model11_initial_training_attempt_20261204.json",
+  "reused_attempt": {
+    "path": "src/f1tenth/results/response_learning_attempts/20261204_fast_initial_2400updates",
+    "weights_sha256": "9072f1ccab8ce5d0b76bede30d5105515844da90ca8e88b649405f32143cd33d",
+    "base_data": {
+      "episodes": 48,
+      "frames": 63096,
+      "mean_command_speed_mps": 3.6629085540771484,
+      "max_command_speed_mps": 8.0,
+      "command_above6_fraction": 0.12176683149486497,
+      "details": [
+        {
+          "seed": 30000,
+          "frames": 1320,
+          "sha256": "efd95d0e899700ef5358385ce64000e32f165de1cfe28cfe27f8f9802cde60ca",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30001,
+          "frames": 1319,
+          "sha256": "6d7aff262aa49d335d21181dc8113bed92baa3237dac33f5ce7dc7f256261430",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30002,
+          "frames": 1307,
+          "sha256": "21ee1fae5b60af2e2f2067357b25b0dab601466fd9a2de533e2d7229b5b035f3",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30003,
+          "frames": 1309,
+          "sha256": "1d3799c90da49b6b4f6b675761c59f8bccf7b14419e6572a1c604f0892756cf0",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30004,
+          "frames": 1322,
+          "sha256": "8603f4a9c85d9aebf62c077044d887e294ff1728dbe5b67c346ab0bc318d13a3",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30005,
+          "frames": 1331,
+          "sha256": "8811506e6cb2fc62133482ce40d0ecc6f830275fde32d52172b1486509de3131",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30006,
+          "frames": 1322,
+          "sha256": "910c5f48eb04b7bda9d387a3a6278ca5c128cbaa2a78a705a088d26ea1a2e334",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30007,
+          "frames": 1318,
+          "sha256": "3bbf5476354fa26c78ce4494ec4fd14f0a53c69be2606b3def97d594cf77cd98",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30008,
+          "frames": 1312,
+          "sha256": "f4532ad5642852b16587e71b6450ab738e9bd5a39d0fcd72584b1c2493a6bb60",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30009,
+          "frames": 1331,
+          "sha256": "f75da285d6424dcff61c0948e2bacfbfab0413ee91c47d603f6d3226e4346d5c",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30010,
+          "frames": 1290,
+          "sha256": "45e6bbcdadb520019d940b5e37b9d4a2e0cf104bda4260039b6f9dca514a7e42",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30011,
+          "frames": 1309,
+          "sha256": "9d1351187ebb3cdda13741b53817d5ac31e6e8b3f15930b5873e8caa0c87f8ff",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30012,
+          "frames": 1308,
+          "sha256": "e565f8313961ddbea3dba5c2a730e1a9df0c928843b5b422b72cd9d96aa954bb",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30013,
+          "frames": 1309,
+          "sha256": "328021a0cafbeece87a25a08e4cd46c638232e371d4ce4abcfb1628e04f46c8a",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30014,
+          "frames": 1304,
+          "sha256": "c2c5b295de779b26ffe84ef3158ccec30349b9a59cc65555d494d3a469c0ae68",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30015,
+          "frames": 1310,
+          "sha256": "0df447d9e8ef4083132f94e0b0374d7faf1a35d1b68593b6160091cf471a5d87",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30016,
+          "frames": 1326,
+          "sha256": "47ffb566da8125e34d40b476dcdc6fc801dcc06d3c2aab9686b9e310f175f300",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30017,
+          "frames": 1327,
+          "sha256": "4d3968f3b080370f8904a912b0b5acaccf914f6f18d208086bd4e31126242615",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30018,
+          "frames": 1321,
+          "sha256": "e06bb1bd9a512fa41b07c653af778c631941e84fa0e2acf5bc53b8d77cfd6998",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30019,
+          "frames": 1338,
+          "sha256": "245db47bef09bc72d0100240d7c705dedb6d277caf3eb718c054ebea70d6e143",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30020,
+          "frames": 1298,
+          "sha256": "37a5f4de32bb0807c4da48d5c89823ca3ac111e49078332e79be76abf44050da",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30021,
+          "frames": 1302,
+          "sha256": "7eb98473048b878b4c1ff0764de3fea533ddc66307c7fcb9f56941d0d3e8318f",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30022,
+          "frames": 1310,
+          "sha256": "9917a8268b841d9d7cedcb161a502ac20dd7f0c31a4164d3dc845a57bcc2c1af",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30023,
+          "frames": 1298,
+          "sha256": "12edd29a7cadc2572d49adad8f8433abd69726fb9c7d90178c19d3b6abe530ca",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30024,
+          "frames": 1308,
+          "sha256": "675072bd31a99dd2883756193e5787a39e3272f16a80c2e257554e5c144b734a",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30025,
+          "frames": 1343,
+          "sha256": "697bbcebd78356d6e5863ee0b1db0df13a0279f6eb11fa3b40d43ab4d36bf88a",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30026,
+          "frames": 1324,
+          "sha256": "e70d823c42595146810babfedbeaa5c51808b99c73bda66dad9a8a16002be363",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30027,
+          "frames": 1311,
+          "sha256": "d3bf6b0a494eaffc6bdd5bd8f1fb1a5f9e796b5a9ab389e384dac35a30b0742d",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30028,
+          "frames": 1310,
+          "sha256": "5f324b81bd9921ed8c87fbf8a16947c0a10543a34080e26347f86bb01b2ed016",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30029,
+          "frames": 1298,
+          "sha256": "c5be9187ce2a4a9703b471c785595abe556ab61c8c7ad38f0fc31e4078a7f11c",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30030,
+          "frames": 1314,
+          "sha256": "9b5e81b317c5a80a22d8d443f52d808d5f5cca01f1524aaa9a41619134bc1b08",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30031,
+          "frames": 1305,
+          "sha256": "08d52ca563b1a40098602d0025a23141a363f19d74481636ab7aa0f6214107b4",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30032,
+          "frames": 1305,
+          "sha256": "95cad8c4db3530eb67f1c25a26b50413120bb099cb91a6e12610034f2e7dd784",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30033,
+          "frames": 1319,
+          "sha256": "c3d91d8db54c8ae3d4e07b2976e1f7591a5a15b83e1f31d186c51d6792c711d7",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30034,
+          "frames": 1306,
+          "sha256": "16224ff5f7b83ce9e4902e4d20b98a15542fae6fe4983b0766a7521e1b9921b0",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30035,
+          "frames": 1320,
+          "sha256": "53da20ceb1b0bc9619ed1204e035322e6d14f0fde57dd7018eea1c2ae86b32a4",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30036,
+          "frames": 1289,
+          "sha256": "bf733546b4c749eb999d7b3084b9ca8c6a08312e517ecd6f9bb2f3b081e619bf",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30037,
+          "frames": 1344,
+          "sha256": "b4050114ad775e6113c527a6fb3324cfb9b3f220ac355190bf243baddc9e406d",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30038,
+          "frames": 1312,
+          "sha256": "a7f66ffe52b00afa90d7d555e34b218809d0cc378dc8cbca932ee774e9ac4815",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30039,
+          "frames": 1315,
+          "sha256": "32712466242899e20ef7a0a16b04d9da8d6986e9d1f1a771d131047cf7587e23",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30040,
+          "frames": 1303,
+          "sha256": "0a27079b9b274ca52c3fae316ba783e1cd660969146499886002bcccff7a594b",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30041,
+          "frames": 1305,
+          "sha256": "8f0ba514775bb3e51f76387e32100f8583a76e43d95cfdf957066d7cef1bbb71",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30042,
+          "frames": 1317,
+          "sha256": "4a578f5574117302530194507f00964a59b2fa763ef723606de44f6f79d66e08",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30043,
+          "frames": 1354,
+          "sha256": "bc812d5cac58386a4c5629b2e6521730cd2448df7d80e6cb47f4c88bcff328c2",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30044,
+          "frames": 1284,
+          "sha256": "ade1f6e0bc2be50eb2fce833981798e2fd284c0c5339eca772e74116cb8722c2",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30045,
+          "frames": 1315,
+          "sha256": "e9c683271b962d261a7bc103460d221f834416c0101ff1e150c1f5571fa75575",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30046,
+          "frames": 1312,
+          "sha256": "faf284e9dd8c5b06d701ad5c9517c514dfad4f1f289d063dc4453d5c518e70b0",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        },
+        {
+          "seed": 30047,
+          "frames": 1342,
+          "sha256": "ce68ce55111c362439f4fc9fe40a3f1ec88cfcf473d9a8e5b8157065d94be6bd",
+          "teacher_fraction": 1.0,
+          "recovery_reference": null
+        }
+      ]
+    },
+    "extra_recovery": [
+      {
+        "episodes": 9,
+        "frames": 12607,
+        "mean_command_speed_mps": 3.4747326374053955,
+        "max_command_speed_mps": 7.370462417602539,
+        "command_above6_fraction": 0.06559847703656699,
+        "details": [
+          {
+            "seed": 31005,
+            "frames": 1345,
+            "sha256": "97c497002bf19fad49e9929e19602a992fdd02c3496ac7b548f0a7adac94d124",
+            "teacher_fraction": 0.32788104089219333,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31006,
+            "frames": 1525,
+            "sha256": "09870f78e38677463853379c7a959a2d9538e0cf5d3a8e7a3b661426b91c577f",
+            "teacher_fraction": 0.33508196721311473,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31009,
+            "frames": 1365,
+            "sha256": "666d8b68c3c1cb93f1f3b98f8167da8bd6e5523f6b5b5287bbaffa3247725143",
+            "teacher_fraction": 0.3311355311355311,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31011,
+            "frames": 1314,
+            "sha256": "fe5b6ee5c4bc23d596868542d6151e0c84518818bffeb2e31319f92f975d51fe",
+            "teacher_fraction": 0.3508371385083714,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31013,
+            "frames": 1530,
+            "sha256": "fd6d10798a01df530344dbac2d72a405a180063c3b07142ce215841068162fe9",
+            "teacher_fraction": 0.3392156862745098,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31017,
+            "frames": 1366,
+            "sha256": "768eb6a258d53b72a44021a56139284207298a1c98ddf565c6ef7351f24be757",
+            "teacher_fraction": 0.3191800878477306,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31021,
+            "frames": 1328,
+            "sha256": "724c67b64b02544b56a426ee6f1e76972eb23f502c920d0b1fd391df1b954fcf",
+            "teacher_fraction": 0.2996987951807229,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31026,
+            "frames": 1238,
+            "sha256": "1440b3f8b612e305da3649360ee9ed2a02a8c946001093f6893efe1e15e059b0",
+            "teacher_fraction": 0.33198707592891763,
+            "recovery_reference": "expert_raceline"
+          },
+          {
+            "seed": 31028,
+            "frames": 1596,
+            "sha256": "372753926b9501da0270a5cb3d25ca838f7ad852ef2a4b80a7fdd34909bea5d0",
+            "teacher_fraction": 0.3276942355889724,
+            "recovery_reference": "expert_raceline"
+          }
+        ]
+      }
+    ]
+  },
+  "selected_stage": 0,
+  "stages": [
+    {
+      "stage": 0,
+      "collection": {
+        "reused": true,
+        "data_audit": {
+          "episodes": 48,
+          "frames": 63096,
+          "mean_command_speed_mps": 3.6629085540771484,
+          "max_command_speed_mps": 8.0,
+          "command_above6_fraction": 0.12176683149486497,
+          "details": [
+            {
+              "seed": 30000,
+              "frames": 1320,
+              "sha256": "efd95d0e899700ef5358385ce64000e32f165de1cfe28cfe27f8f9802cde60ca",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30001,
+              "frames": 1319,
+              "sha256": "6d7aff262aa49d335d21181dc8113bed92baa3237dac33f5ce7dc7f256261430",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30002,
+              "frames": 1307,
+              "sha256": "21ee1fae5b60af2e2f2067357b25b0dab601466fd9a2de533e2d7229b5b035f3",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30003,
+              "frames": 1309,
+              "sha256": "1d3799c90da49b6b4f6b675761c59f8bccf7b14419e6572a1c604f0892756cf0",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30004,
+              "frames": 1322,
+              "sha256": "8603f4a9c85d9aebf62c077044d887e294ff1728dbe5b67c346ab0bc318d13a3",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30005,
+              "frames": 1331,
+              "sha256": "8811506e6cb2fc62133482ce40d0ecc6f830275fde32d52172b1486509de3131",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30006,
+              "frames": 1322,
+              "sha256": "910c5f48eb04b7bda9d387a3a6278ca5c128cbaa2a78a705a088d26ea1a2e334",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30007,
+              "frames": 1318,
+              "sha256": "3bbf5476354fa26c78ce4494ec4fd14f0a53c69be2606b3def97d594cf77cd98",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30008,
+              "frames": 1312,
+              "sha256": "f4532ad5642852b16587e71b6450ab738e9bd5a39d0fcd72584b1c2493a6bb60",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30009,
+              "frames": 1331,
+              "sha256": "f75da285d6424dcff61c0948e2bacfbfab0413ee91c47d603f6d3226e4346d5c",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30010,
+              "frames": 1290,
+              "sha256": "45e6bbcdadb520019d940b5e37b9d4a2e0cf104bda4260039b6f9dca514a7e42",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30011,
+              "frames": 1309,
+              "sha256": "9d1351187ebb3cdda13741b53817d5ac31e6e8b3f15930b5873e8caa0c87f8ff",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30012,
+              "frames": 1308,
+              "sha256": "e565f8313961ddbea3dba5c2a730e1a9df0c928843b5b422b72cd9d96aa954bb",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30013,
+              "frames": 1309,
+              "sha256": "328021a0cafbeece87a25a08e4cd46c638232e371d4ce4abcfb1628e04f46c8a",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30014,
+              "frames": 1304,
+              "sha256": "c2c5b295de779b26ffe84ef3158ccec30349b9a59cc65555d494d3a469c0ae68",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30015,
+              "frames": 1310,
+              "sha256": "0df447d9e8ef4083132f94e0b0374d7faf1a35d1b68593b6160091cf471a5d87",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30016,
+              "frames": 1326,
+              "sha256": "47ffb566da8125e34d40b476dcdc6fc801dcc06d3c2aab9686b9e310f175f300",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30017,
+              "frames": 1327,
+              "sha256": "4d3968f3b080370f8904a912b0b5acaccf914f6f18d208086bd4e31126242615",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30018,
+              "frames": 1321,
+              "sha256": "e06bb1bd9a512fa41b07c653af778c631941e84fa0e2acf5bc53b8d77cfd6998",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30019,
+              "frames": 1338,
+              "sha256": "245db47bef09bc72d0100240d7c705dedb6d277caf3eb718c054ebea70d6e143",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30020,
+              "frames": 1298,
+              "sha256": "37a5f4de32bb0807c4da48d5c89823ca3ac111e49078332e79be76abf44050da",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30021,
+              "frames": 1302,
+              "sha256": "7eb98473048b878b4c1ff0764de3fea533ddc66307c7fcb9f56941d0d3e8318f",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30022,
+              "frames": 1310,
+              "sha256": "9917a8268b841d9d7cedcb161a502ac20dd7f0c31a4164d3dc845a57bcc2c1af",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30023,
+              "frames": 1298,
+              "sha256": "12edd29a7cadc2572d49adad8f8433abd69726fb9c7d90178c19d3b6abe530ca",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30024,
+              "frames": 1308,
+              "sha256": "675072bd31a99dd2883756193e5787a39e3272f16a80c2e257554e5c144b734a",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30025,
+              "frames": 1343,
+              "sha256": "697bbcebd78356d6e5863ee0b1db0df13a0279f6eb11fa3b40d43ab4d36bf88a",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30026,
+              "frames": 1324,
+              "sha256": "e70d823c42595146810babfedbeaa5c51808b99c73bda66dad9a8a16002be363",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30027,
+              "frames": 1311,
+              "sha256": "d3bf6b0a494eaffc6bdd5bd8f1fb1a5f9e796b5a9ab389e384dac35a30b0742d",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30028,
+              "frames": 1310,
+              "sha256": "5f324b81bd9921ed8c87fbf8a16947c0a10543a34080e26347f86bb01b2ed016",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30029,
+              "frames": 1298,
+              "sha256": "c5be9187ce2a4a9703b471c785595abe556ab61c8c7ad38f0fc31e4078a7f11c",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30030,
+              "frames": 1314,
+              "sha256": "9b5e81b317c5a80a22d8d443f52d808d5f5cca01f1524aaa9a41619134bc1b08",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30031,
+              "frames": 1305,
+              "sha256": "08d52ca563b1a40098602d0025a23141a363f19d74481636ab7aa0f6214107b4",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30032,
+              "frames": 1305,
+              "sha256": "95cad8c4db3530eb67f1c25a26b50413120bb099cb91a6e12610034f2e7dd784",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30033,
+              "frames": 1319,
+              "sha256": "c3d91d8db54c8ae3d4e07b2976e1f7591a5a15b83e1f31d186c51d6792c711d7",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30034,
+              "frames": 1306,
+              "sha256": "16224ff5f7b83ce9e4902e4d20b98a15542fae6fe4983b0766a7521e1b9921b0",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30035,
+              "frames": 1320,
+              "sha256": "53da20ceb1b0bc9619ed1204e035322e6d14f0fde57dd7018eea1c2ae86b32a4",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30036,
+              "frames": 1289,
+              "sha256": "bf733546b4c749eb999d7b3084b9ca8c6a08312e517ecd6f9bb2f3b081e619bf",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30037,
+              "frames": 1344,
+              "sha256": "b4050114ad775e6113c527a6fb3324cfb9b3f220ac355190bf243baddc9e406d",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30038,
+              "frames": 1312,
+              "sha256": "a7f66ffe52b00afa90d7d555e34b218809d0cc378dc8cbca932ee774e9ac4815",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30039,
+              "frames": 1315,
+              "sha256": "32712466242899e20ef7a0a16b04d9da8d6986e9d1f1a771d131047cf7587e23",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30040,
+              "frames": 1303,
+              "sha256": "0a27079b9b274ca52c3fae316ba783e1cd660969146499886002bcccff7a594b",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30041,
+              "frames": 1305,
+              "sha256": "8f0ba514775bb3e51f76387e32100f8583a76e43d95cfdf957066d7cef1bbb71",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30042,
+              "frames": 1317,
+              "sha256": "4a578f5574117302530194507f00964a59b2fa763ef723606de44f6f79d66e08",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30043,
+              "frames": 1354,
+              "sha256": "bc812d5cac58386a4c5629b2e6521730cd2448df7d80e6cb47f4c88bcff328c2",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30044,
+              "frames": 1284,
+              "sha256": "ade1f6e0bc2be50eb2fce833981798e2fd284c0c5339eca772e74116cb8722c2",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30045,
+              "frames": 1315,
+              "sha256": "e9c683271b962d261a7bc103460d221f834416c0101ff1e150c1f5571fa75575",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30046,
+              "frames": 1312,
+              "sha256": "faf284e9dd8c5b06d701ad5c9517c514dfad4f1f289d063dc4453d5c518e70b0",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            },
+            {
+              "seed": 30047,
+              "frames": 1342,
+              "sha256": "ce68ce55111c362439f4fc9fe40a3f1ec88cfcf473d9a8e5b8157065d94be6bd",
+              "teacher_fraction": 1.0,
+              "recovery_reference": null
+            }
+          ]
+        }
+      },
+      "development": {
+        "episodes": 12,
+        "counts": {
+          "collision": 12
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_speed_mps": null,
+        "max_speed_mps": 7.133336973668662,
+        "mean_steering_variation_radps": 0.5511747419752915
+      },
+      "selected_stage": 0
+    },
+    {
+      "stage": 1,
+      "collection": {
+        "summary": {
+          "episodes": 32,
+          "counts": {
+            "complete": 32
+          },
+          "completed": 32,
+          "mean_lap_s": 16.340234375,
+          "mean_speed_mps": 3.497521722965252,
+          "max_speed_mps": 7.047702130235393,
+          "mean_steering_variation_radps": 0.43467807385794155
+        },
+        "data_audit": {
+          "episodes": 32,
+          "frames": 41831,
+          "mean_command_speed_mps": 3.6142897605895996,
+          "max_command_speed_mps": 7.924785137176514,
+          "command_above6_fraction": 0.1146040018168344,
+          "details": [
+            {
+              "seed": 36000,
+              "frames": 1275,
+              "sha256": "639bbb5619b50e6edbe4d3f730728423efa8a82f14e1848e8728d32c0e048bf3",
+              "teacher_fraction": 0.8729411764705882,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36001,
+              "frames": 1305,
+              "sha256": "a02f5eda16447f34bdeac2de7d4c63c63da62df5b76d8decc878e91e9f2dab7a",
+              "teacher_fraction": 0.8367816091954023,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36002,
+              "frames": 1279,
+              "sha256": "9b560b5ec198514a84c744fdb99cf7dccc2b994e6e3781977e467c854c53c854",
+              "teacher_fraction": 0.8436278342455042,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36003,
+              "frames": 1316,
+              "sha256": "4017aa49e83793cd75e64c79411f5b3fe4306b6654f94409052f1d1b3c21f4df",
+              "teacher_fraction": 0.8670212765957447,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36004,
+              "frames": 1339,
+              "sha256": "2a9200c07b25feb2cf037a89ea1d946f3c4cda2a44ee6561fe1d210a7a2d9747",
+              "teacher_fraction": 0.8536221060492906,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36005,
+              "frames": 1291,
+              "sha256": "f209ae6b38911295a8f876f123a98c174a3b9e65e861f362f9f286cec03ee33c",
+              "teacher_fraction": 0.8381099922540666,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36006,
+              "frames": 1284,
+              "sha256": "5af2b347af59b659a36f97f3208daa04721b07eef10be87ba92c1ab3bda688eb",
+              "teacher_fraction": 0.8551401869158879,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36007,
+              "frames": 1329,
+              "sha256": "b9a8bc64c622d086d1bf08e06d7a4730f77f44462852591d18ea7012fc947b26",
+              "teacher_fraction": 0.8555304740406321,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36008,
+              "frames": 1323,
+              "sha256": "eef40479379a8355db6d94dde9f5ad99e5ab07babe4d2943665d62e5b03a4ac5",
+              "teacher_fraction": 0.8480725623582767,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36009,
+              "frames": 1314,
+              "sha256": "18affec8da0c019a13a686e2f85add08da067d17c3e87626122a5aff43769301",
+              "teacher_fraction": 0.8493150684931506,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36010,
+              "frames": 1298,
+              "sha256": "37d2be9e19a056e6c201ce2d021c0592e93a3a25ed1948632e8e34f1947780e2",
+              "teacher_fraction": 0.8628659476117103,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36011,
+              "frames": 1296,
+              "sha256": "ac12d1a01c510075576ea38c9b499854046600ec2a1892294399145bffaa2067",
+              "teacher_fraction": 0.8410493827160493,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36012,
+              "frames": 1305,
+              "sha256": "47303aec12024e48ee52b52cd3c01e2766c2c94bdbf7ee758569210a190c4941",
+              "teacher_fraction": 0.8666666666666667,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36013,
+              "frames": 1323,
+              "sha256": "17e401ca48ed0b252d8f8b4ff9fa6ba68e48bdaa2798a441a7fa40a5145f220a",
+              "teacher_fraction": 0.8397581254724111,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36014,
+              "frames": 1297,
+              "sha256": "f704a5c3af674d30b77351f6dd86ff4d09c7403c784cddbdb5bfd14f9fe8af1e",
+              "teacher_fraction": 0.8550501156515035,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36015,
+              "frames": 1362,
+              "sha256": "9b41015759c90433491482625f30bddeea2ab13008a074faa90965644b6b3d1b",
+              "teacher_fraction": 0.8458149779735683,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36016,
+              "frames": 1263,
+              "sha256": "30926c1c4123307026fb6b5fc8d1c9fa2b179dc818c7e075693fe0f86d3201d6",
+              "teacher_fraction": 0.8535233570863024,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36017,
+              "frames": 1329,
+              "sha256": "1146668b2c8e43a579babc0fce72756e6acd3481c6d4f73a83f9fb6f199df561",
+              "teacher_fraction": 0.8532731376975169,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36018,
+              "frames": 1310,
+              "sha256": "f28f1659dc246852c183b48ad37d154d4a513511f953a0e11a219bb92145106a",
+              "teacher_fraction": 0.8580152671755725,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36019,
+              "frames": 1323,
+              "sha256": "c5d4916e5f4b2f25cbafa945b7405e5194b5c28b92839a4f9b1fe5ebe3474d63",
+              "teacher_fraction": 0.8473167044595616,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36020,
+              "frames": 1274,
+              "sha256": "dd1a651f56637b813b886f4d69a99ffffd0d5d3e660c1a7a4d319496440bb117",
+              "teacher_fraction": 0.8492935635792779,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36021,
+              "frames": 1315,
+              "sha256": "8c357840359d2ce924e5ee0148b2ff6f93454dc3b55f4a89c017513f4c7b2ff1",
+              "teacher_fraction": 0.8577946768060837,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36022,
+              "frames": 1282,
+              "sha256": "1566ffe4b75e12357f13e6e37ae4c2c4df054275d84ac56570d8cf0ce488fe0a",
+              "teacher_fraction": 0.8658346333853354,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36023,
+              "frames": 1287,
+              "sha256": "6ce4e208fc106ea5c41466fed8b238ff2dd9de0576d538f971fbab1a4d53ce01",
+              "teacher_fraction": 0.8694638694638694,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36024,
+              "frames": 1315,
+              "sha256": "754e24eba876790d6fbda8b819aeb9d5ba00eabf4af28393067ba2e1021477c4",
+              "teacher_fraction": 0.8570342205323194,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36025,
+              "frames": 1303,
+              "sha256": "97626a027c260163418c4908fea0826a7133218eda49391c4a51d6807eb7724e",
+              "teacher_fraction": 0.8557175748273216,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36026,
+              "frames": 1340,
+              "sha256": "943867668e61e1b9caba1c900217484fda6bf1011e4358e17236388f17f524ec",
+              "teacher_fraction": 0.8649253731343284,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36027,
+              "frames": 1299,
+              "sha256": "5f6608a51b3831429972c97b1dadff95f4098fc9ffb425bc9738ca51a5f5fbc4",
+              "teacher_fraction": 0.8537336412625096,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36028,
+              "frames": 1264,
+              "sha256": "84dde94f50d2473e4cba5e76649dd0f0fd15b8957656b1c8875abaca8b43cc72",
+              "teacher_fraction": 0.8591772151898734,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36029,
+              "frames": 1362,
+              "sha256": "839c9ebba6351aab877f26dd4c9ddcc25225ca2043e66b0b02f06f9fee8a7dbb",
+              "teacher_fraction": 0.842143906020558,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36030,
+              "frames": 1324,
+              "sha256": "64ef96d25c6bac206b32890748213ced97d7b00a736080e748d9ac7002a3408f",
+              "teacher_fraction": 0.8549848942598187,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 36031,
+              "frames": 1305,
+              "sha256": "f4cd58e3e5a9507f33b1c9d91f035abdbd031a9a7465d32f695d15cf4a017caa",
+              "teacher_fraction": 0.849808429118774,
+              "recovery_reference": "expert_raceline"
+            }
+          ]
+        }
+      },
+      "development": {
+        "episodes": 12,
+        "counts": {
+          "collision": 12
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_speed_mps": null,
+        "max_speed_mps": 7.166309878868125,
+        "mean_steering_variation_radps": 0.583794501362428
+      },
+      "selected_stage": 0
+    },
+    {
+      "stage": 2,
+      "collection": {
+        "summary": {
+          "episodes": 32,
+          "counts": {
+            "complete": 31,
+            "collision": 1
+          },
+          "completed": 31,
+          "mean_lap_s": 16.368548387096773,
+          "mean_speed_mps": 3.493953169268298,
+          "max_speed_mps": 7.236209233114038,
+          "mean_steering_variation_radps": 0.4825698077075825
+        },
+        "data_audit": {
+          "episodes": 31,
+          "frames": 40594,
+          "mean_command_speed_mps": 3.676285982131958,
+          "max_command_speed_mps": 7.801677703857422,
+          "command_above6_fraction": 0.12255505739764497,
+          "details": [
+            {
+              "seed": 37000,
+              "frames": 1311,
+              "sha256": "a0c5745b9a2eed72bd45181c878142460b42219533d431866841e394cba28271",
+              "teacher_fraction": 0.6102212051868803,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37001,
+              "frames": 1337,
+              "sha256": "0959cad1a9132ed99f8dd100bde1860a1e1e3dbfefd47fc7da8a7df98f96c169",
+              "teacher_fraction": 0.6140613313388182,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37002,
+              "frames": 1262,
+              "sha256": "1a544ddadea5608bb54a09d7308569aa63012275af064bd51fed17a23e810e13",
+              "teacher_fraction": 0.6093502377179081,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37003,
+              "frames": 1301,
+              "sha256": "50fa853e5754ad00279c162ef1d1c5e5d05a96f73db5491728f891f0d9699dbc",
+              "teacher_fraction": 0.6233666410453498,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37004,
+              "frames": 1235,
+              "sha256": "fa30210de42ec6ca3206550280915abf3b0964dd5f52952aa609792c143fce47",
+              "teacher_fraction": 0.6,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37005,
+              "frames": 1240,
+              "sha256": "51446eb6061488ca4163193ed7a5e0b4ab3a53319e7b9b7039d36de4d109bdae",
+              "teacher_fraction": 0.614516129032258,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37006,
+              "frames": 1391,
+              "sha256": "7d19b091d0f72a324272a4133ac17bb7baf1be2d76febeff93cb8140bccb884c",
+              "teacher_fraction": 0.606038820992092,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37007,
+              "frames": 1423,
+              "sha256": "38847d5fcb89799ff8f8e6860c25c0cd36c85bfc0d2f23825c4b8229a22ee06e",
+              "teacher_fraction": 0.6191145467322557,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37008,
+              "frames": 1335,
+              "sha256": "1684bf06fe372be63286fa7b603ab81f4bc6b5797441cdbc21589ef168728f5f",
+              "teacher_fraction": 0.6262172284644195,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37009,
+              "frames": 1352,
+              "sha256": "75bffc19f89845b71dc752e7f2b47fddecfd16238d117c50a3557e94bfcc6340",
+              "teacher_fraction": 0.6190828402366864,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37010,
+              "frames": 1313,
+              "sha256": "711bf3681d0520646365f8d180edbbfc77c1d7f46459fd232399cdf920351a65",
+              "teacher_fraction": 0.5978674790555979,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37011,
+              "frames": 1392,
+              "sha256": "6b4f91c75508496d52141abe550d5852fc0ddd47617474b56b0262f5771d5d5f",
+              "teacher_fraction": 0.5962643678160919,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37012,
+              "frames": 1326,
+              "sha256": "1cbb4d911f92f9068f8e5602051988539b31c443bf5ed1568e349c9db12da998",
+              "teacher_fraction": 0.5942684766214178,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37013,
+              "frames": 1211,
+              "sha256": "e0379c4f8db2dc05f6d029b19b90910b99d4c18f8c245ed2d50db2638e2fc4e1",
+              "teacher_fraction": 0.6251032204789431,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37014,
+              "frames": 1350,
+              "sha256": "c9340ef192fb5d10132ead55c843e0cdf8d7d88ee0af45abcaa7852ee29da0b4",
+              "teacher_fraction": 0.6229629629629629,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37015,
+              "frames": 1361,
+              "sha256": "6ce59eef75f83a028d903905a164c416ca9dbc191325148168899ec607609430",
+              "teacher_fraction": 0.6326230712711242,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37016,
+              "frames": 1336,
+              "sha256": "bbc2117fb37840d24c1f8676179b35b2bf60fe016518bd3a96798275a356ab71",
+              "teacher_fraction": 0.594311377245509,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37017,
+              "frames": 1354,
+              "sha256": "a7045d019cf9ecb7f96094742ddc7aeb3de95981aa3414be48787d5eaaccacda",
+              "teacher_fraction": 0.5997045790251108,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37018,
+              "frames": 1313,
+              "sha256": "700621f3b9213180a0cc15f5de45d125d9e5e3dc9aec16bba6ec09d8c3c4f40c",
+              "teacher_fraction": 0.6176694592536177,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37019,
+              "frames": 1222,
+              "sha256": "6be0716f2a4f890864af696127f1129a5c50568aa72780c63175446123eb5a49",
+              "teacher_fraction": 0.6382978723404256,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37020,
+              "frames": 1300,
+              "sha256": "59edcd0bc341798756c73d3a352dd3a57c8112138ce6482a413561bf1512a3f7",
+              "teacher_fraction": 0.5969230769230769,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37021,
+              "frames": 1197,
+              "sha256": "8526a527c237d62e99d45bed3b7991fdd55175ae50907532e3e8b9b13032448e",
+              "teacher_fraction": 0.6223893065998329,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37022,
+              "frames": 1259,
+              "sha256": "6375547fb8b08dc9d99d255fae73547803d00fa3a127ac72685d4e34b0df7206",
+              "teacher_fraction": 0.6274821286735505,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37023,
+              "frames": 1387,
+              "sha256": "a0b84c4c9d92ab7d924f7f395500a7f1f32073216c811897bf7ca2c59a85a9b2",
+              "teacher_fraction": 0.619322278298486,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37024,
+              "frames": 1314,
+              "sha256": "c237bf41369b125d24632529cb9d731b8f28f50a2fe571eebb49c829280cd397",
+              "teacher_fraction": 0.604261796042618,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37025,
+              "frames": 1337,
+              "sha256": "902904b6f7f86544981b66e470252482754a49340f847699c008ac9ecd103ca2",
+              "teacher_fraction": 0.5848915482423336,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37026,
+              "frames": 1277,
+              "sha256": "4794293080d92972584f9f4e52da1b509808cdf5ec53187f23668b02b4a59343",
+              "teacher_fraction": 0.572435395458105,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37027,
+              "frames": 1245,
+              "sha256": "a5f3d0ba39f2b8bc7ca4da6d55d470964a8e54c1a3569b4c860628ffe755330a",
+              "teacher_fraction": 0.6096385542168675,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37028,
+              "frames": 1279,
+              "sha256": "a32723aee8fb1867e7ca08215de9a53c5cc31a003c16f30adadfe9c221d6108a",
+              "teacher_fraction": 0.6207974980453479,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37029,
+              "frames": 1246,
+              "sha256": "64f771fb0cba880d8c7a81bf9f09383d813df82d5337e4b3ea360a07b4e592ef",
+              "teacher_fraction": 0.6211878009630819,
+              "recovery_reference": "expert_raceline"
+            },
+            {
+              "seed": 37031,
+              "frames": 1388,
+              "sha256": "13997d4aa38583c69d0a5b234fc8d284453c5ae89bcb1c35d355702ff3e67ece",
+              "teacher_fraction": 0.6203170028818443,
+              "recovery_reference": "expert_raceline"
+            }
+          ]
+        }
+      },
+      "development": {
+        "episodes": 12,
+        "counts": {
+          "collision": 12
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_speed_mps": null,
+        "max_speed_mps": 7.259574287377582,
+        "mean_steering_variation_radps": 0.594050246388616
+      },
+      "selected_stage": 0
+    }
+  ],
+  "training_seeds": [
+    30000,
+    30001,
+    30002,
+    30003,
+    30004,
+    30005,
+    30006,
+    30007,
+    30008,
+    30009,
+    30010,
+    30011,
+    30012,
+    30013,
+    30014,
+    30015,
+    30016,
+    30017,
+    30018,
+    30019,
+    30020,
+    30021,
+    30022,
+    30023,
+    30024,
+    30025,
+    30026,
+    30027,
+    30028,
+    30029,
+    30030,
+    30031,
+    30032,
+    30033,
+    30034,
+    30035,
+    30036,
+    30037,
+    30038,
+    30039,
+    30040,
+    30041,
+    30042,
+    30043,
+    30044,
+    30045,
+    30046,
+    30047,
+    31005,
+    31006,
+    31009,
+    31011,
+    31013,
+    31017,
+    31021,
+    31026,
+    31028,
+    36000,
+    36001,
+    36002,
+    36003,
+    36004,
+    36005,
+    36006,
+    36007,
+    36008,
+    36009,
+    36010,
+    36011,
+    36012,
+    36013,
+    36014,
+    36015,
+    36016,
+    36017,
+    36018,
+    36019,
+    36020,
+    36021,
+    36022,
+    36023,
+    36024,
+    36025,
+    36026,
+    36027,
+    36028,
+    36029,
+    36030,
+    36031,
+    37000,
+    37001,
+    37002,
+    37003,
+    37004,
+    37005,
+    37006,
+    37007,
+    37008,
+    37009,
+    37010,
+    37011,
+    37012,
+    37013,
+    37014,
+    37015,
+    37016,
+    37017,
+    37018,
+    37019,
+    37020,
+    37021,
+    37022,
+    37023,
+    37024,
+    37025,
+    37026,
+    37027,
+    37028,
+    37029,
+    37030,
+    37031
+  ],
+  "trained_at": "2026-12-04T22:26:12.523628+09:00"
+}

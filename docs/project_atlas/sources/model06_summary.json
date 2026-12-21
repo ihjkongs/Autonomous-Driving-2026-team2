@@ -1,0 +1,75 @@
+{
+  "best_stage": 3,
+  "final": {
+    "episodes": 2320,
+    "completed": 2318,
+    "completion_rate": 0.9991379310344828,
+    "mean_episode_s": 49.35232959447644,
+    "mean_lap_s": 16.450776531492146,
+    "mean_progress": 0.9991501638679842,
+    "counts": {
+      "complete": 2318,
+      "collision": 2,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "training": {
+    "episodes": 1920,
+    "completed": 1918,
+    "completion_rate": 0.9989583333333333,
+    "mean_episode_s": 48.97106360792336,
+    "mean_lap_s": 16.32368786930779,
+    "mean_progress": 0.9989731146738142,
+    "counts": {
+      "complete": 1918,
+      "collision": 2,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "heldout": {
+    "episodes": 400,
+    "completed": 400,
+    "completion_rate": 1.0,
+    "mean_episode_s": 51.18049999999842,
+    "mean_lap_s": 17.06016666666614,
+    "mean_progress": 1.0,
+    "counts": {
+      "complete": 400,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "artifact": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "contract": {
+    "format": "f1tenth-physical-lidar-v1",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 1.0,
+    "max_speed": 6.0,
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "runtime_expert": false,
+    "runtime_track_configuration": false
+  },
+  "sha256": "56de4baca9d44bd5606cab5c5d3221b2cfc7924c0cbd5ece817b9fde83c87303",
+  "physical_vehicle_validated": false,
+  "teacher_during_evaluation": false,
+  "evaluated_deployment_artifact_directly": true,
+  "finished_at": "2026-11-25T22:33:22.878078+09:00"
+}

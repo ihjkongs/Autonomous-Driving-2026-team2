@@ -1,0 +1,321 @@
+{
+  "model": "5",
+  "artifact_sha256": "7e3d2eef75cc1a651cc7baa0f8e0c330f75e3e83517409cfced0733482ca7417",
+  "settings": {
+    "speed_limit_mps": 6.0,
+    "max_acceleration": 2.0,
+    "max_deceleration": 3.0,
+    "assist_version_commit": "9802d88",
+    "assist_sha256": "4e07425f26c2fcd515c60c8f815cb946ede0fd09e7bb8387de6731e849217698",
+    "assist_speed_cap": 0.8,
+    "assist_steer_rad": 0.45,
+    "assist_model_steer_max": 0.35,
+    "assist_stop_distance_m": 0.4
+  },
+  "protocol": "Closed-loop rollout, not recorded-scan replay. Same physical map reconstruction and 4-frame LiDAR input. One external deployment command limiter; native command limiter bypassed. All whole-track completed laps and same-passage assist intervals reported, including completed laps preceding a terminal collision/stop.",
+  "results": {
+    "nominal": {
+      "episodes": 4,
+      "outcomes": {
+        "collision": 4
+      },
+      "completed_full_laps": 0,
+      "comparable_same_passage_intervals": 0,
+      "mean_comparable_lap_s": null,
+      "fastest_comparable_lap_s": null,
+      "slowest_comparable_lap_s": null,
+      "complete_episodes_mean_lap_s": null
+    },
+    "randomized": {
+      "episodes": 4,
+      "outcomes": {
+        "collision": 4
+      },
+      "completed_full_laps": 0,
+      "comparable_same_passage_intervals": 0,
+      "mean_comparable_lap_s": null,
+      "fastest_comparable_lap_s": null,
+      "slowest_comparable_lap_s": null,
+      "complete_episodes_mean_lap_s": null
+    }
+  },
+  "real_reference": {
+    "bag": "drive_model5_leftassist_v2_limit6_20261201_223337",
+    "same_passage_intervals": 11,
+    "mean_lap_s": 24.684287718181817,
+    "fastest_lap_s": 24.19563553
+  },
+  "limitations": [
+    "Physical response is assumed, not independently identified; ERPM gain3350 calibration does not establish delay or braking response.",
+    "Reconstructed map and simulation initial poses differ from the actual run.",
+    "Interval averages from episodes that later fail are not a collision-free completion claim."
+  ],
+  "additional_mapping_start_tests": {
+    "nominal": {
+      "episodes": 2,
+      "outcomes": {
+        "collision": 2
+      },
+      "completed_full_laps": 0,
+      "comparable_same_passage_intervals": 0,
+      "mean_comparable_lap_s": null,
+      "fastest_comparable_lap_s": null,
+      "slowest_comparable_lap_s": null,
+      "complete_episodes_mean_lap_s": null
+    },
+    "randomized": {
+      "episodes": 2,
+      "outcomes": {
+        "collision": 2
+      },
+      "completed_full_laps": 0,
+      "comparable_same_passage_intervals": 0,
+      "mean_comparable_lap_s": null,
+      "fastest_comparable_lap_s": null,
+      "slowest_comparable_lap_s": null,
+      "complete_episodes_mean_lap_s": null
+    }
+  },
+  "all_trials": {
+    "episodes": 12,
+    "completed_episodes": 0,
+    "collisions": 12,
+    "completed_full_laps": 0,
+    "mapped_start_pose": [
+      -0.13,
+      0.0,
+      0.0
+    ],
+    "mapped_start_note": "Start of the successful mapping bag, not a registered pose from the last real driving bag."
+  },
+  "trial_outcomes": [
+    {
+      "seed": 613,
+      "reset": "cl_grid_static",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 22.974999999999763,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 6.2,
+          "state": "turning",
+          "progress_m": 17.350446391450756
+        },
+        {
+          "time_s": 7.75,
+          "state": "cooldown",
+          "progress_m": 18.651329364520276
+        },
+        {
+          "time_s": 8.0,
+          "state": "idle",
+          "progress_m": 18.84867709303705
+        },
+        {
+          "time_s": 22.75,
+          "state": "blocked_front",
+          "progress_m": 49.70347282940884
+        }
+      ]
+    },
+    {
+      "seed": 22817,
+      "reset": "cl_grid_static",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 22.799999999999773,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 6.050000000000001,
+          "state": "turning",
+          "progress_m": 17.22760681325645
+        },
+        {
+          "time_s": 7.6000000000000005,
+          "state": "cooldown",
+          "progress_m": 18.54982621667842
+        },
+        {
+          "time_s": 7.8500000000000005,
+          "state": "idle",
+          "progress_m": 18.747833529230668
+        },
+        {
+          "time_s": 22.6,
+          "state": "blocked_front",
+          "progress_m": 49.638190311696924
+        }
+      ]
+    },
+    {
+      "seed": 613,
+      "reset": "cl_random_static",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 2.7249999999999943,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 2.5250000000000004,
+          "state": "blocked_front",
+          "progress_m": 2.675815900352518
+        }
+      ]
+    },
+    {
+      "seed": 22817,
+      "reset": "cl_random_static",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 4.374999999999995,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 1.725,
+          "state": "turning",
+          "progress_m": 1.4461674490574978
+        },
+        {
+          "time_s": 4.125,
+          "state": "blocked_front",
+          "progress_m": 3.261314490504901
+        }
+      ]
+    },
+    {
+      "seed": 613,
+      "reset": "cl_grid_static",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 22.599999999999785,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 6.0,
+          "state": "turning",
+          "progress_m": 17.34332952757358
+        },
+        {
+          "time_s": 7.550000000000001,
+          "state": "cooldown",
+          "progress_m": 18.646721615828476
+        },
+        {
+          "time_s": 7.800000000000001,
+          "state": "idle",
+          "progress_m": 18.84310342553089
+        },
+        {
+          "time_s": 22.425,
+          "state": "blocked_front",
+          "progress_m": 49.760327185882936
+        }
+      ]
+    },
+    {
+      "seed": 22817,
+      "reset": "cl_grid_static",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 26.19999999999958,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 6.25,
+          "state": "turning",
+          "progress_m": 17.23948923543822
+        },
+        {
+          "time_s": 7.825,
+          "state": "cooldown",
+          "progress_m": 18.550294206371298
+        },
+        {
+          "time_s": 8.075000000000001,
+          "state": "idle",
+          "progress_m": 18.74272913092785
+        }
+      ]
+    },
+    {
+      "seed": 613,
+      "reset": "cl_random_static",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 2.7249999999999943,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 2.5250000000000004,
+          "state": "blocked_front",
+          "progress_m": 2.6699959600655347
+        }
+      ]
+    },
+    {
+      "seed": 22817,
+      "reset": "cl_random_static",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 4.349999999999994,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 1.8250000000000002,
+          "state": "turning",
+          "progress_m": 1.4334729465672353
+        },
+        {
+          "time_s": 4.15,
+          "state": "blocked_front",
+          "progress_m": 3.2557761206892337
+        }
+      ]
+    },
+    {
+      "seed": 613,
+      "reset": "mapped_start",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 19.799999999999944,
+      "completed_laps": 0,
+      "assist_events": []
+    },
+    {
+      "seed": 22817,
+      "reset": "mapped_start",
+      "response_kind": "nominal",
+      "outcome": "collision",
+      "elapsed_s": 19.799999999999944,
+      "completed_laps": 0,
+      "assist_events": []
+    },
+    {
+      "seed": 613,
+      "reset": "mapped_start",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 16.55000000000013,
+      "completed_laps": 0,
+      "assist_events": [
+        {
+          "time_s": 16.35,
+          "state": "blocked_front",
+          "progress_m": 31.831533602624972
+        }
+      ]
+    },
+    {
+      "seed": 22817,
+      "reset": "mapped_start",
+      "response_kind": "randomized",
+      "outcome": "collision",
+      "elapsed_s": 19.649999999999952,
+      "completed_laps": 0,
+      "assist_events": []
+    }
+  ],
+  "figure": "reports/figures/model5_v2_matched_simulation_20261202.png"
+}

@@ -1,0 +1,578 @@
+{
+  "model_number": 9,
+  "selected_stage": 0,
+  "final": {
+    "episodes": 24,
+    "counts": {
+      "complete": 21,
+      "collision": 3
+    },
+    "completed": 21,
+    "mean_lap_s": 22.05166666666667,
+    "mean_speed_mps": 2.67987050074368,
+    "max_speed_mps": 6.369245574641842,
+    "mean_steering_variation_radps": 0.515758712569415
+  },
+  "baselines": {
+    "raw": {
+      "episodes": 24,
+      "counts": {
+        "collision": 12,
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 19.410833333333333,
+      "mean_speed_mps": 2.9844658854861166,
+      "max_speed_mps": 6.266923636103343,
+      "mean_steering_variation_radps": 0.4809222381912887
+    },
+    "corrected": {
+      "episodes": 24,
+      "counts": {
+        "collision": 8,
+        "complete": 16
+      },
+      "completed": 16,
+      "mean_lap_s": 19.159062500000005,
+      "mean_speed_mps": 2.922275023325205,
+      "max_speed_mps": 6.124971240601127,
+      "mean_steering_variation_radps": 0.6850012696601849
+    }
+  },
+  "artifact": "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+  "sha256": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+  "heldout_real_action_replay": {
+    "source": "drive_model8_response_active_limit6_20261203_171510_analysis",
+    "rows": 7360,
+    "steering_rmse_rad": 0.030220514266631873,
+    "speed_rmse_mps": 0.4912884701542597,
+    "note": "Off-policy fixed observations/recorded previous commands; no collision or lap-time guarantee."
+  },
+  "physical_vehicle_validated": false,
+  "closed_loop_simulation_passed": false,
+  "external_response_compensation": false,
+  "enable_speed_limiter_for_comparison": false,
+  "limitations": [
+    "Known map only; effective plant fit is not independent physical truth.",
+    "Electrical current, battery limits and tire saturation are not identified.",
+    "Simulation completion does not establish real-vehicle collision avoidance."
+  ],
+  "independent_validation": {
+    "training_seeds": [
+      9400,
+      9401,
+      9403,
+      9404,
+      9405,
+      9406,
+      9407,
+      9408,
+      9409,
+      9410,
+      9411,
+      9412,
+      9413,
+      9414,
+      9416,
+      9417,
+      9418,
+      9419,
+      9420,
+      9421,
+      9422,
+      9423,
+      9424,
+      9425,
+      9426,
+      9427,
+      9428,
+      9429,
+      9430,
+      9431,
+      9600,
+      9601,
+      9602,
+      9603,
+      9604,
+      9605,
+      9606,
+      9607,
+      9608,
+      9609,
+      9610,
+      9611,
+      9612,
+      9613,
+      9614,
+      9615,
+      9616,
+      9617,
+      9618,
+      9619,
+      9620,
+      9621,
+      9622,
+      9623,
+      9624,
+      9625,
+      9626,
+      9627,
+      9628,
+      9629,
+      9630,
+      9631,
+      9700,
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706,
+      9707,
+      9708,
+      9709,
+      9710,
+      9711,
+      9712,
+      9713,
+      9714,
+      9715,
+      9716,
+      9717,
+      9718,
+      9719,
+      9720,
+      9721,
+      9722,
+      9723,
+      9724,
+      9725,
+      9726,
+      9727,
+      9728,
+      9729,
+      9730,
+      9731
+    ],
+    "selection_seeds": [
+      12000,
+      12001,
+      12002,
+      12003,
+      12004,
+      12005,
+      12006,
+      12007,
+      12008,
+      12009,
+      12010,
+      12011
+    ],
+    "final_seeds": [
+      13000,
+      13001,
+      13002,
+      13003,
+      13004,
+      13005,
+      13006,
+      13007,
+      13008,
+      13009,
+      13010,
+      13011,
+      13012,
+      13013,
+      13014,
+      13015,
+      13016,
+      13017,
+      13018,
+      13019,
+      13020,
+      13021,
+      13022,
+      13023
+    ],
+    "selection": [
+      {
+        "stage": 0,
+        "summary": {
+          "episodes": 12,
+          "counts": {
+            "complete": 11,
+            "collision": 1
+          },
+          "completed": 11,
+          "mean_lap_s": 21.886363636363637,
+          "mean_speed_mps": 2.673287933415706,
+          "max_speed_mps": 5.925413307333773,
+          "mean_steering_variation_radps": 0.5238543321628025
+        }
+      },
+      {
+        "stage": 1,
+        "summary": {
+          "episodes": 12,
+          "counts": {
+            "collision": 4,
+            "complete": 8
+          },
+          "completed": 8,
+          "mean_lap_s": 21.802083333333336,
+          "mean_speed_mps": 2.652670354653599,
+          "max_speed_mps": 5.838737131365979,
+          "mean_steering_variation_radps": 0.44868874946761
+        }
+      },
+      {
+        "stage": 2,
+        "summary": {
+          "episodes": 12,
+          "counts": {
+            "collision": 4,
+            "complete": 8
+          },
+          "completed": 8,
+          "mean_lap_s": 21.55104166666667,
+          "mean_speed_mps": 2.676859269569402,
+          "max_speed_mps": 5.758588622045798,
+          "mean_steering_variation_radps": 0.4505730524192713
+        }
+      },
+      {
+        "stage": 3,
+        "summary": {
+          "episodes": 12,
+          "counts": {
+            "collision": 5,
+            "complete": 7
+          },
+          "completed": 7,
+          "mean_lap_s": 21.657142857142862,
+          "mean_speed_mps": 2.656077697202075,
+          "max_speed_mps": 5.7142732941509,
+          "mean_steering_variation_radps": 0.47288586913142217
+        }
+      }
+    ],
+    "selected_stage": 0,
+    "selection_rule": "Complete 3 laps first, then mean lap time; fresh final scores not consulted",
+    "old_selection_overlap": [
+      9700,
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706,
+      9707
+    ],
+    "correction": "Original development scores are retired. Every frozen checkpoint is compared on fresh disjoint selection seeds. Final starts are also new.",
+    "artifact_sha256": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+    "untrained_dt_feature_disabled_before_selection": true
+  },
+  "input_contract": {
+    "format": "f1tenth-recurrent-lidar-v2",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 0.0,
+    "max_speed": 6.0,
+    "hidden_size": 96,
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "internal_state": "GRU memory and previous selected command; reset on stop or stale scan",
+    "runtime_expert": false,
+    "runtime_track_configuration": false,
+    "external_response_compensation": false,
+    "training_final_actuator_commands": true,
+    "external_speed_limiter_required": false,
+    "physical_vehicle_validated": false,
+    "timing": "nominal40Hz; untrained dt feature disabled; timeout still resets state"
+  },
+  "protocol": {
+    "started_at": "2026-12-04T19:05:02.848551+09:00",
+    "device": "cuda",
+    "seed": 9401,
+    "command_speed_cap_mps": 6.0,
+    "teacher": {
+      "tlad": 0.8,
+      "lateral_acceleration": 4.0,
+      "horizon_scale": 1.0,
+      "steering_slew": 3.5,
+      "mpc": true
+    },
+    "physical_vehicle_validated": false,
+    "map": "Qualifying_20261201",
+    "identification_source": "drive_model8_response_active_limit3_20261203_165314",
+    "heldout_real_source": "drive_model8_response_active_limit6_20261203_171510",
+    "selection_seeds": [
+      9700,
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706,
+      9707
+    ],
+    "final_seeds": [
+      9800,
+      9801,
+      9802,
+      9803,
+      9804,
+      9805,
+      9806,
+      9807,
+      9808,
+      9809,
+      9810,
+      9811,
+      9812,
+      9813,
+      9814,
+      9815
+    ],
+    "source_sha256": {
+      "train_response_policy.py": "76d2579bf7707f3a8b1f7f5a2f47838fec7e91bc76a3014bdddc4919b8c6bb31",
+      "utils/response_learning.py": "a6076fe12ed8c15bef36aed19fa9e8eaaf5539d35ca0ecd450ca3e2c1908668a",
+      "utils/response_rollouts.py": "f146d826299ee0b8e4999b1a4900120444ca29267dd42c50f19fb98e6f14ffe0",
+      "algorithm/imitation/response_policy.py": "f7e75b68f0b0e21536b3dae4149f051476be22f0fc4cbed636da01732890891b",
+      "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+      "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+    },
+    "method": "Recurrent final-command BC + simulated on-policy teacher aggregation; auxiliary successful cap3 labels",
+    "reference": "https://proceedings.mlr.press/v15/ross11a.html",
+    "reused_base": {
+      "source": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/response_learning_attempts/20261204_teacher_initial/data/base",
+      "original_protocol": {
+        "started_at": "2026-12-04T19:00:50.392828+09:00",
+        "device": "cuda",
+        "seed": 9401,
+        "command_speed_cap_mps": 6.0,
+        "teacher": {
+          "tlad": 0.8,
+          "lateral_acceleration": 4.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true
+        },
+        "physical_vehicle_validated": false,
+        "map": "Qualifying_20261201",
+        "identification_source": "drive_model8_response_active_limit3_20261203_165314",
+        "heldout_real_source": "drive_model8_response_active_limit6_20261203_171510",
+        "selection_seeds": [
+          9700,
+          9701,
+          9702,
+          9703,
+          9704,
+          9705,
+          9706,
+          9707
+        ],
+        "final_seeds": [
+          9800,
+          9801,
+          9802,
+          9803,
+          9804,
+          9805,
+          9806,
+          9807,
+          9808,
+          9809,
+          9810,
+          9811,
+          9812,
+          9813,
+          9814,
+          9815
+        ],
+        "source_sha256": {
+          "train_response_policy.py": "bcc9774dd2cc7b9d88f1c15ac767554411d783a890418de22ab653f1383e27ae",
+          "utils/response_learning.py": "b347b95ffed0481d83154b129ba0d3564f40f1cb995388275f4c7ecc96f73353",
+          "utils/response_rollouts.py": "f146d826299ee0b8e4999b1a4900120444ca29267dd42c50f19fb98e6f14ffe0",
+          "algorithm/imitation/response_policy.py": "f7e75b68f0b0e21536b3dae4149f051476be22f0fc4cbed636da01732890891b",
+          "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+          "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+        },
+        "method": "Recurrent final-command BC + simulated on-policy teacher aggregation; auxiliary successful cap3 labels",
+        "reference": "https://proceedings.mlr.press/v15/ross11a.html"
+      },
+      "collection_sha256": "49e22a5a974cd13e8ed6ed648a9d05d27234377df1b1307cb3d408e2ac5fb502",
+      "total_attempts": 32,
+      "accepted": 30,
+      "rejected": [
+        9402,
+        9415
+      ]
+    },
+    "real_labels": {
+      "rows": 6683,
+      "source": "drive_model8_response_active_limit3_20261203_165314_analysis",
+      "sha256": "21d67b399b6d6f4048645a6a437b47ba55ac6a6ee80296e611a6461d2ab79935",
+      "speed_loss_weight": 0.2,
+      "batch_probability": 0.1,
+      "note": "Successful cap3 drive only. Contains oscillatory labels; auxiliary, not an optimal teacher."
+    },
+    "warm_start_sha256": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d"
+  },
+  "accepted_datasets": {
+    "recovery2": {
+      "episodes": 29,
+      "rows": 51785,
+      "outcomes": {
+        "complete": 29,
+        "collision": 3
+      }
+    },
+    "recovery1": {
+      "episodes": 28,
+      "rows": 49457,
+      "outcomes": {
+        "complete": 28,
+        "collision": 4
+      }
+    },
+    "base": {
+      "episodes": 30,
+      "rows": 53911,
+      "outcomes": {
+        "complete": 30
+      }
+    }
+  },
+  "rejected_collection_seeds": {
+    "recovery2": [
+      9723,
+      9712,
+      9703
+    ],
+    "recovery1": [
+      9605,
+      9630,
+      9604,
+      9603
+    ],
+    "base": []
+  },
+  "export_checks": {
+    "reset_max_difference": 0.0,
+    "cpu_latency_ms": {
+      "median": 0.4529469997578417,
+      "p95": 0.5663831499077786
+    },
+    "cpu_cuda": {
+      "max_steering_difference_rad": 0.00013627111911773682,
+      "max_speed_difference_mps": 0.00015175342559814453
+    },
+    "jetson_tested": false
+  },
+  "current_source_sha256": {
+    "train_response_policy.py": "75f567faf4451878908352e77fa20f96354b105039f10fc78791b569ee0625bd",
+    "utils/response_learning.py": "a6076fe12ed8c15bef36aed19fa9e8eaaf5539d35ca0ecd450ca3e2c1908668a",
+    "utils/response_rollouts.py": "32c1c396871569bdb08184db62a4f594068e127de896a03afd501fb718cf8b4b",
+    "algorithm/imitation/response_policy.py": "443746d4bf56f1a4d40a452e5f7dee796f7fd7075a6f508618bf0dbe5565b2de",
+    "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+    "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+  },
+  "code_audit_note": "Initial training source snapshot and hashes are retained in backup/ and protocol. An unused teacher calculation was removed from pure-policy evaluation. Recovery seed generation was corrected for future runs; this run uses a separate disjoint checkpoint selection/final audit in independent_validation/. Current source hashes need not equal the initial snapshot.",
+  "additional_training": {
+    "seed": 9404,
+    "updates": 6000,
+    "initial_weights_sha256": "75027e524996f5a2178ca6345a90e741d1274e7db0356cb4cc98fd9564127bca",
+    "sampling": "20% startup;35% sharp-turn-centered;45% uniform; never cross episodes",
+    "loss": "Steering weight6 times(1+2*abs(target normalized steering)); speed and temporal losses retained",
+    "source_sha256": "75f567faf4451878908352e77fa20f96354b105039f10fc78791b569ee0625bd",
+    "selection_data_used_for_gradient": false
+  },
+  "heldout_model8_raw_vs_applied": {
+    "rows": 7360,
+    "steering_rmse_rad": 0.053613740958391165,
+    "speed_rmse_mps": 0.5707492654715971,
+    "note": "Deviation from the successful corrected commands, not error relative to an optimal expert or ground-truth vehicle trajectory."
+  },
+  "recommendation": "dry_run_only_collisions_remain",
+  "central_response_diagnostic": {
+    "model9": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 22.01375,
+      "mean_speed_mps": 2.6605341753565406,
+      "max_speed_mps": 5.452272226979376,
+      "mean_steering_variation_radps": 0.5059819997515383
+    },
+    "model8_corrected": {
+      "episodes": 12,
+      "counts": {
+        "complete": 12
+      },
+      "completed": 12,
+      "mean_lap_s": 18.937083333333337,
+      "mean_speed_mps": 2.9379111469598445,
+      "max_speed_mps": 5.3572456664837675,
+      "mean_steering_variation_radps": 0.6888750707632245
+    },
+    "scope": "Central fitted effective response only; independent starts, no checkpoint selection or parameter fit. Randomized-response failures remain valid and must also be reported."
+  },
+  "failure_diagnostic": {
+    "student_failed_seeds": [
+      13003,
+      13007,
+      13023
+    ],
+    "teacher": {
+      "episodes": 3,
+      "counts": {
+        "collision": 3
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 5.03907054051649,
+      "mean_steering_variation_radps": 0.3023356351331143
+    },
+    "conditions": [
+      {
+        "seed": 13003,
+        "teacher_outcome": "collision",
+        "teacher_progress_laps": 0.9540263700315538
+      },
+      {
+        "seed": 13007,
+        "teacher_outcome": "collision",
+        "teacher_progress_laps": 0.6369908195958358
+      },
+      {
+        "seed": 13023,
+        "teacher_outcome": "collision",
+        "teacher_progress_laps": 0.07293990032173851
+      }
+    ],
+    "scope": "Post-test diagnostic only. No gradient update or checkpoint selection. Teacher failure is not proof that the real car cannot drive this condition."
+  },
+  "software_checks": {
+    "tests_passed": 63,
+    "ros_runtime_tested": false,
+    "note": "ROS command routing uses stubs on this laptop; actual ROS/Jetson execution remains untested."
+  },
+  "figure": "reports/figures/model9_response_training_20261204.png",
+  "selected_checkpoint_uses_dagger": false,
+  "selected_checkpoint_uses_corner_finetune": false,
+  "scope": "Qualifying map, forward direction, 6m/s command cap; simulation central response and uncertain response family, not physical validation."
+}

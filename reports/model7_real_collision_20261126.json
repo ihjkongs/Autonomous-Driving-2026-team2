@@ -1,0 +1,187 @@
+{
+  "bag": "/home/jiwon/projects/drive_model7_limit6_20261126_155437",
+  "start_kst": "2026-11-26T15:54:50.420773+09:00",
+  "end_kst": "2026-11-26T15:56:25.471870+09:00",
+  "user_observation": "Collision at end of model 7 test; exact side, lap count and intervention unspecified.",
+  "model_identity_note": "Model 7 according to supplied launch command; bag log does not include policy path or file hash.",
+  "command_chain_checks": {
+    "samples": 2283,
+    "motor_gain3350_offset0_max_error_erpm": 0.0,
+    "mux_speed_max_error": 0.0,
+    "mux_steer_max_error": 0.0,
+    "servo_gain1_offset0p512_max_error": 0.0,
+    "note": "All 2282 downstream commands equal corresponding first 2282 drive messages. One additional zero-speed drive message at bag end lacks recorded downstream delivery; vehicle stop cannot be confirmed from this bag."
+  },
+  "fault_counts": {
+    "0": 4088
+  },
+  "scan_max_gap_s": 0.12665159899999878,
+  "drive_max_gap_s": 0.05788635600000447,
+  "motor_command_max_gap_s": 0.05762092000000507,
+  "warnings_errors": [],
+  "contact_vicinity_inferred_bag_seconds": [
+    91.7,
+    92.0
+  ],
+  "contact_time_note": "Approximate, inferred from frontal range collapse and motor speed change; no contact sensor or synchronized video.",
+  "timeline": [
+    {
+      "t": 90.8,
+      "time_kst": "2026-11-26T15:56:21.220773+09:00",
+      "raw_speed": 3.0506608486175537,
+      "drive_speed": 3.636029005050659,
+      "rpm_derived_speed": 3.5880597014925373,
+      "steer": 0.06245070695877075,
+      "front_min": 3.4860000610351562,
+      "current_motor": 3.12,
+      "fault": 0
+    },
+    {
+      "t": 91.1,
+      "time_kst": "2026-11-26T15:56:21.520773+09:00",
+      "raw_speed": 3.429577112197876,
+      "drive_speed": 3.5299158096313477,
+      "rpm_derived_speed": 3.5507462686567166,
+      "steer": 0.37562721967697144,
+      "front_min": 2.2709999084472656,
+      "current_motor": 2.53,
+      "fault": 0
+    },
+    {
+      "t": 91.3,
+      "time_kst": "2026-11-26T15:56:21.720773+09:00",
+      "raw_speed": 1.4032951593399048,
+      "drive_speed": 2.927474021911621,
+      "rpm_derived_speed": 3.332537313432836,
+      "steer": 0.19332212209701538,
+      "front_min": 1.6770000457763672,
+      "current_motor": -0.34,
+      "fault": 0
+    },
+    {
+      "t": 91.4,
+      "time_kst": "2026-11-26T15:56:21.820773+09:00",
+      "raw_speed": 5.497900485992432,
+      "drive_speed": 2.861793041229248,
+      "rpm_derived_speed": 3.156417910447761,
+      "steer": 0.020682793110609055,
+      "front_min": 1.406999945640564,
+      "current_motor": -4.32,
+      "fault": 0
+    },
+    {
+      "t": 91.5,
+      "time_kst": "2026-11-26T15:56:21.920773+09:00",
+      "raw_speed": 4.737642765045166,
+      "drive_speed": 2.840294122695923,
+      "rpm_derived_speed": 2.9844776119402985,
+      "steer": -0.1943160891532898,
+      "front_min": 1.0850000381469727,
+      "current_motor": -1.26,
+      "fault": 0
+    },
+    {
+      "t": 91.7,
+      "time_kst": "2026-11-26T15:56:22.120773+09:00",
+      "raw_speed": 1.4655581712722778,
+      "drive_speed": 2.3229336738586426,
+      "rpm_derived_speed": 2.7659701492537314,
+      "steer": 0.47223007678985596,
+      "front_min": 0.4830000102519989,
+      "current_motor": -2.31,
+      "fault": 0
+    },
+    {
+      "t": 91.9,
+      "time_kst": "2026-11-26T15:56:22.320773+09:00",
+      "raw_speed": 1.296884536743164,
+      "drive_speed": 1.7356146574020386,
+      "rpm_derived_speed": 2.2486567164179103,
+      "steer": 0.43996959924697876,
+      "front_min": 0.09300000220537186,
+      "current_motor": -7.4,
+      "fault": 0
+    },
+    {
+      "t": 92.1,
+      "time_kst": "2026-11-26T15:56:22.520773+09:00",
+      "raw_speed": 4.797986030578613,
+      "drive_speed": 2.1358578205108643,
+      "rpm_derived_speed": 1.3164179104477611,
+      "steer": 0.08480855822563171,
+      "front_min": 0.125,
+      "current_motor": 16.18,
+      "fault": 0
+    }
+  ],
+  "findings": [
+    "All 4088 recorded VESC states report fault 0; command messages continued through approach. No recorded warning or error.",
+    "At bag t=91.30s, raw target=1.40, limited command=2.93, ERPM-derived speed=3.33 m/s: both command limiting and drivetrain response produced speed lag.",
+    "At t=91.40s, raw target rebounds to 5.50 m/s, while front distance is 1.41m. At 91.50s steering becomes negative before returning positive and near saturation by 91.70s. These changes precede inferred contact vicinity and show inconsistent corner handling.",
+    "The limiter slows both deceleration and acceleration; in this run it also suppresses abrupt unsafe raw acceleration requests. Removing it cannot be justified as a complete fix.",
+    "Near contact, front range approaches 0.1m; model continues forward requests after apparent contact.",
+    "No matched start poses or independent lap timing/ground speed are available, so these two runs do not establish which policy is faster or more reliable."
+  ],
+  "motor_current_extrema_A": [
+    -8.69,
+    26.63
+  ],
+  "interpretation_limits": [
+    "ERPM/3350 assumes current calibration and no wheel slip; not independent ground speed.",
+    "No contact sensor/video or measured steering angle.",
+    "Model identity follows supplied launch command; policy hash is not logged.",
+    "Greater time before collision in one run is not proof of better reliability."
+  ],
+  "figures": [
+    "figures/model7_real_collision_timeline_20261126.png",
+    "figures/model7_real_collision_scans_20261126.png"
+  ],
+  "comparison_descriptive_only": {
+    "6": {
+      "window_s": [
+        13.781882161,
+        56.2
+      ],
+      "window_note": "Warmup first 2s excluded; ends 0.5s before inferred contact. Different trajectories and durations; descriptive only.",
+      "elapsed_command_to_inferred_contact_s": 44.918117839000004,
+      "fault_counts": {
+        "0": 2509
+      },
+      "model_target": {
+        "time_weighted_mean_mps": 2.9859283373352943,
+        "max_mps": 5.999999523162842
+      },
+      "drive_command": {
+        "time_weighted_mean_mps": 2.7586727067307315,
+        "max_mps": 4.420377254486084
+      },
+      "rpm_derived": {
+        "time_weighted_mean_mps": 2.5666971081753576,
+        "max_mps": 4.0113432835820895
+      }
+    },
+    "7": {
+      "window_s": [
+        40.002280887,
+        91.2
+      ],
+      "window_note": "Warmup first 2s excluded; ends 0.5s before inferred contact. Different trajectories and durations; descriptive only.",
+      "elapsed_command_to_inferred_contact_s": 53.697719113000005,
+      "fault_counts": {
+        "0": 4088
+      },
+      "model_target": {
+        "time_weighted_mean_mps": 3.2173730386817594,
+        "max_mps": 6.0
+      },
+      "drive_command": {
+        "time_weighted_mean_mps": 2.9358897636773014,
+        "max_mps": 4.8496785163879395
+      },
+      "rpm_derived": {
+        "time_weighted_mean_mps": 2.726809592265888,
+        "max_mps": 4.403582089552239
+      }
+    }
+  }
+}

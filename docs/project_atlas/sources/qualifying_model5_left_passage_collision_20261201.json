@@ -1,0 +1,137 @@
+{
+  "bag": "qualifying_mapping_model5_20261201_212510",
+  "bag_start_kst": "2026-12-01T21:25:35.292461+09:00",
+  "bag_end_kst": "2026-12-01T21:27:34.083400+09:00",
+  "user_observation": "Collision after a scene with two spaces; intended race route was left. The intended route comes from user, not inferred global topology.",
+  "runtime_settings_log": [
+    "Model loaded on cuda:0; dry_run=False; waiting for /scan. Predictions: /agent/prediction; speed_limit=1.50 m/s, acceleration=1.00, deceleration=3.00 m/s^2, enable_speed_limiter=True"
+  ],
+  "start_event_bag_s": 66.230167416,
+  "stop_event_bag_s": 106.388971648,
+  "fault_counts": {
+    "0": 4849
+  },
+  "contact_vicinity_inferred_bag_s": [
+    99.6,
+    100.0
+  ],
+  "contact_time_note": "Inferred from near-front range reduction and motor RPM drop; no synchronized video or contact sensor.",
+  "timeline": [
+    {
+      "bag_time_s": 97.4,
+      "time_kst": "2026-12-01T21:27:12.692461+09:00",
+      "steer_rad": 0.38120537996292114,
+      "steer_deg": 21.8414593995563,
+      "command_mps": 1.300539493560791,
+      "rpm_derived_mps_gain3350": 1.2540298507462686,
+      "front_sector_min_m": 1.253999948501587,
+      "left_85_95_degree_median_m": 2.311500072479248
+    },
+    {
+      "bag_time_s": 98,
+      "time_kst": "2026-12-01T21:27:13.292461+09:00",
+      "steer_rad": 0.1669798046350479,
+      "steer_deg": 9.567238069507267,
+      "command_mps": 1.5,
+      "rpm_derived_mps_gain3350": 1.2611940298507462,
+      "front_sector_min_m": 2.2660000324249268,
+      "left_85_95_degree_median_m": 6.03000020980835
+    },
+    {
+      "bag_time_s": 98.2,
+      "time_kst": "2026-12-01T21:27:13.492461+09:00",
+      "steer_rad": 0.08348110318183899,
+      "steer_deg": 4.783114881415522,
+      "command_mps": 1.3524410724639893,
+      "rpm_derived_mps_gain3350": 1.3164179104477611,
+      "front_sector_min_m": 1.9609999656677246,
+      "left_85_95_degree_median_m": 5.851500034332275
+    },
+    {
+      "bag_time_s": 98.4,
+      "time_kst": "2026-12-01T21:27:13.692461+09:00",
+      "steer_rad": -0.14994864165782928,
+      "steer_deg": -8.591424310713178,
+      "command_mps": 1.362863302230835,
+      "rpm_derived_mps_gain3350": 1.3095522388059702,
+      "front_sector_min_m": 1.6710000038146973,
+      "left_85_95_degree_median_m": 5.760500192642212
+    },
+    {
+      "bag_time_s": 98.6,
+      "time_kst": "2026-12-01T21:27:13.892461+09:00",
+      "steer_rad": 0.2287617176771164,
+      "steer_deg": 13.107080937062047,
+      "command_mps": 1.362186312675476,
+      "rpm_derived_mps_gain3350": 1.261492537313433,
+      "front_sector_min_m": 1.38100004196167,
+      "left_85_95_degree_median_m": 4.206499934196472
+    },
+    {
+      "bag_time_s": 99,
+      "time_kst": "2026-12-01T21:27:14.292461+09:00",
+      "steer_rad": 0.19999495148658752,
+      "steer_deg": 11.458866644105115,
+      "command_mps": 1.1295660734176636,
+      "rpm_derived_mps_gain3350": 1.1205970149253732,
+      "front_sector_min_m": 0.8809999823570251,
+      "left_85_95_degree_median_m": 3.821000099182129
+    },
+    {
+      "bag_time_s": 99.4,
+      "time_kst": "2026-12-01T21:27:14.692461+09:00",
+      "steer_rad": 0.4359588027000427,
+      "steer_deg": 24.978599436289006,
+      "command_mps": 1.4377645254135132,
+      "rpm_derived_mps_gain3350": 1.086865671641791,
+      "front_sector_min_m": 0.48100000619888306,
+      "left_85_95_degree_median_m": 2.384999990463257
+    },
+    {
+      "bag_time_s": 99.8,
+      "time_kst": "2026-12-01T21:27:15.092461+09:00",
+      "steer_rad": 0.46781596541404724,
+      "steer_deg": 26.803880407062998,
+      "command_mps": 1.4198142290115356,
+      "rpm_derived_mps_gain3350": 1.1191044776119403,
+      "front_sector_min_m": 0.0989999994635582,
+      "left_85_95_degree_median_m": 1.7459999918937683
+    },
+    {
+      "bag_time_s": 100,
+      "time_kst": "2026-12-01T21:27:15.292461+09:00",
+      "steer_rad": 0.396312952041626,
+      "steer_deg": 22.70705951835577,
+      "command_mps": 1.5,
+      "rpm_derived_mps_gain3350": 0.7429850746268657,
+      "front_sector_min_m": 0.07599999755620956,
+      "left_85_95_degree_median_m": 1.725000023841858
+    }
+  ],
+  "findings": [
+    "An open corridor is visible to vehicle left. At t=98.0..98.4, the median measured range in 85..95 degree left-facing rays is about 5.8..6.0m, while front clearance decreases and a boundary closes the space ahead. Long range alone does not establish whole-route connectivity or vehicle clearance.",
+    "Policy initially commands a left turn (+21.8deg at 97.4), then relaxes to +9.6deg at98.0 and +4.8deg at98.2, then briefly commands right (-8.6deg at98.4). It does not consistently complete the left route selection.",
+    "At t=99.4, policy returns to strong left (+25deg), but front-sector range is only0.48m and motor-derived speed is about1.09m/s. Exact recoverability requires vehicle pose/steering measurements, so not declared mathematically unavoidable.",
+    "Motor speed is about1.2..1.4m/s in the decision interval and no VESC fault is recorded. Compared with prior high-speed cases, insufficient route selection/turn continuation is a more direct supported explanation here.",
+    "Current learned policy has no route instruction, global map localization or verified dead-end planner. It cannot be assumed to infer race direction from visible free space alone."
+  ],
+  "interpretation_limits": [
+    "No measured steering angle or video. Command arc illustration does not include slip, steering lag, footprint or laser-to-axle translation.",
+    "User-specified left race route is not independently proven to reconnect to a complete lap by this partial scan sequence.",
+    "No general claim that this course is unavoidable for every LiDAR-only policy, or that a largest-gap rule would solve it.",
+    "This bag covers only partial traversal before collision, not several complete laps."
+  ],
+  "mapping_relevance": {
+    "scan_messages": 4666,
+    "odom_messages": 3272,
+    "tf_messages": 3272,
+    "tf_static_messages": 1,
+    "recommended_next_step": "Collect remaining route at low speed with manual intervention through this corner; mapping need not depend on autonomous completion. Stop autonomous drive with s before manual teleop; higher-priority teleop must be deliberately operated. Keep recording scan, odom and TF."
+  },
+  "figures": [
+    "figures/qualifying_model5_left_passage_collision_20261201.png",
+    "figures/qualifying_model5_collision_timeline_20261201.png"
+  ],
+  "analysis_directory": "/home/jiwon/projects/qualifying_mapping_model5_20261201_212510_analysis",
+  "controller_or_model_changes": "None"
+}

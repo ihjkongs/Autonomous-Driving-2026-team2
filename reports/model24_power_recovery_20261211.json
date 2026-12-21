@@ -1,0 +1,1212 @@
+{
+  "created_at": "2026-12-11T14:33:54.144984+09:00",
+  "scope": "Read-only comparison of three physical-run recordings; no runtime/model/calibration changes.",
+  "method": "Match original scan header nanoseconds to command header nanoseconds; subtract bag receive timestamps.",
+  "runs": {
+    "reference": {
+      "bag": "drive_model24_exit_limit6_20261208_143730",
+      "database_sha256": "e052481e97ca1cad702834cfa70b7ad2d25efd6e9a61ea67f5595d21f3e91c99",
+      "start_kst": "2026-12-08T14:37:50.611557+09:00",
+      "duration_s": 365.396043548,
+      "prediction_span_bag_s": [
+        149.797241043,
+        314.807771252
+      ],
+      "latency_window_bag_s": [
+        149.797241043,
+        314.807771253
+      ],
+      "latency_window_note": "All recorded prediction-active data; recording may begin after driving started.",
+      "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "git_commit": "502b628c5d6b568a197d1ac6c36cb30bd1ee0432",
+      "actual_agent_parameters": {
+        "algo_idx": 2,
+        "command_preview_topic": "/agent/command_preview",
+        "compensated_candidate_topic": "/agent/compensated_candidate",
+        "control_topic": "/agent/control",
+        "device": "auto",
+        "drive_topic": "/drive",
+        "dry_run": false,
+        "enable_speed_limiter": false,
+        "keyboard_control": true,
+        "keyboard_timeout": 0.5,
+        "laser_yaw_offset": 0.0,
+        "left_assist_front_distance": 2.6,
+        "left_assist_front_min_distance": 1.5,
+        "left_assist_left_distance": 3.0,
+        "left_assist_model_steer_max": 0.35,
+        "left_assist_speed": 0.8,
+        "left_assist_steer": 0.45,
+        "left_turn_assist": false,
+        "max_acceleration": 6.0,
+        "max_deceleration": 6.0,
+        "name": "imitation",
+        "nominal_command_topic": "/agent/nominal_command",
+        "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts",
+        "prediction_topic": "/agent/prediction",
+        "project_root": "/home/team2/Autonomous-Driving-2026-team2",
+        "response_compensation_experimental_max_speed": 0.0,
+        "response_compensation_file": "",
+        "response_compensation_mode": "shadow",
+        "scan_timeout": 0.2,
+        "scan_topic": "/scan",
+        "speed_limit": 6.0,
+        "use_sim_time": false
+      },
+      "actual_ackermann_parameters": {
+        "speed_to_erpm_gain": 3350.0,
+        "speed_to_erpm_offset": 0.0,
+        "steering_angle_to_servo_gain": 1.0,
+        "steering_angle_to_servo_offset": 0.512,
+        "use_sim_time": false
+      },
+      "scan_contract": [
+        {
+          "frame": "laser",
+          "values": [
+            -2.356194496154785,
+            2.356194496154785,
+            0.004363323096185923,
+            1.736111516947858e-05,
+            0.02500000037252903,
+            0.019999999552965164,
+            30.0
+          ],
+          "rays": 1081,
+          "count": 14420
+        }
+      ],
+      "scan_receive_interval_ms": {
+        "n": 14419,
+        "minimum": 0.34611299999998124,
+        "median": 25.887925999995787,
+        "p95": 30.57005400000321,
+        "p99": 33.36774044001544,
+        "maximum": 334.09599400000013
+      },
+      "scan_header_interval_ms": {
+        "n": 14419,
+        "minimum": 13.284236,
+        "median": 26.330775,
+        "p95": 30.097319199999998,
+        "p99": 30.35106182,
+        "maximum": 50.119623
+      },
+      "settled_active_scan_header_interval_ms": {
+        "n": 6508,
+        "minimum": 14.297296,
+        "median": 25.852774500000002,
+        "p95": 30.05016145,
+        "p99": 30.362274830000004,
+        "maximum": 50.119623
+      },
+      "nonfinite_raw_ranges": 0,
+      "scan_receive_to_command": {
+        "_agent_prediction": {
+          "receive_difference_ms": {
+            "n": 6591,
+            "minimum": 2.4725199999977576,
+            "median": 21.149798999999803,
+            "p95": 26.51938449999136,
+            "p99": 35.31351550001322,
+            "maximum": 72.31624099998157
+          },
+          "newer_scans_already_recorded": {
+            "n": 6591,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 6510,
+              "minimum": 2.4725199999977576,
+              "median": 21.133349999985285,
+              "p95": 26.083239000003278,
+              "p99": 33.04249335999912,
+              "maximum": 48.246561000013344
+            },
+            "newer_scans_already_recorded": {
+              "n": 6510,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 1.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_agent_nominal_command": {
+          "receive_difference_ms": {
+            "n": 6590,
+            "minimum": 0.8110420000093654,
+            "median": 19.632624999999848,
+            "p95": 24.616789200032937,
+            "p99": 31.05728896000382,
+            "maximum": 71.32487800001286
+          },
+          "newer_scans_already_recorded": {
+            "n": 6590,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 6510,
+              "minimum": 0.8110420000093654,
+              "median": 19.61667400000522,
+              "p95": 24.360459049995594,
+              "p99": 29.03203291000493,
+              "maximum": 43.367087999996556
+            },
+            "newer_scans_already_recorded": {
+              "n": 6510,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 1.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_drive": {
+          "receive_difference_ms": {
+            "n": 6590,
+            "minimum": 2.674984999998742,
+            "median": 21.586087999992287,
+            "p95": 27.25543660000085,
+            "p99": 35.79968455001732,
+            "maximum": 73.07358799999975
+          },
+          "newer_scans_already_recorded": {
+            "n": 6590,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 6509,
+              "minimum": 2.674984999998742,
+              "median": 21.57063199999243,
+              "p95": 26.671762599994505,
+              "p99": 34.25096200003054,
+              "maximum": 48.40854599999034
+            },
+            "newer_scans_already_recorded": {
+              "n": 6509,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 1.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_ackermann_cmd": {
+          "receive_difference_ms": {
+            "n": 6590,
+            "minimum": 3.1251300000008086,
+            "median": 22.24258700000803,
+            "p95": 28.26894575000409,
+            "p99": 37.05824304001393,
+            "maximum": 73.70843800001126
+          },
+          "newer_scans_already_recorded": {
+            "n": 6590,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 6509,
+              "minimum": 3.1251300000008086,
+              "median": 22.23105000001624,
+              "p95": 27.694358199988713,
+              "p99": 35.74859387998459,
+              "maximum": 49.185316000006196
+            },
+            "newer_scans_already_recorded": {
+              "n": 6509,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 1.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        }
+      },
+      "prediction_messages_without_recorded_source_scan": {
+        "count": 0,
+        "bag_times_s": []
+      },
+      "sample_counts": {
+        "scans": 14420,
+        "predictions": 6591,
+        "core": 14002
+      },
+      "command_chain": {
+        "candidate_vs_drive": {
+          "samples": 6590,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        },
+        "drive_vs_mux": {
+          "samples": 6590,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        }
+      },
+      "conversion_fits": {
+        "_commands_motor_speed": {
+          "gain": 3349.969720229665,
+          "offset": 0.16108838392206035,
+          "absolute_residual_p95": 0.121093114204632
+        },
+        "_commands_servo_position": {
+          "gain": 0.9999752836920053,
+          "offset": 0.5120023628138979,
+          "absolute_residual_p95": 1.395100577476771e-05
+        }
+      },
+      "faults_all": {
+        "0": 14002
+      },
+      "active_statistics": {
+        "original_model_speed": {
+          "count": 6591,
+          "mean": 3.1056051492948775,
+          "min": 0.07500000298023224,
+          "p05": 1.3273810148239136,
+          "median": 2.7696404457092285,
+          "p95": 6.128641605377197,
+          "max": 6.2236456871032715
+        },
+        "nominal_speed": {
+          "count": 6590,
+          "mean": 3.095514007801351,
+          "min": 0.18108923733234406,
+          "p05": 1.328872525691986,
+          "median": 2.7697962522506714,
+          "p95": 6.0,
+          "max": 6.0
+        },
+        "final_speed": {
+          "count": 6590,
+          "mean": 3.094876773216746,
+          "min": 0.07500000298023224,
+          "p05": 1.3272438049316408,
+          "median": 2.7694846391677856,
+          "p95": 6.0,
+          "max": 6.0
+        },
+        "erpm3350_speed": {
+          "count": 5645,
+          "mean": 2.8128828840738733,
+          "min": -0.06746268656716418,
+          "p05": 1.263044776119403,
+          "median": 2.415820895522388,
+          "p95": 5.612537313432836,
+          "max": 5.864776119402985
+        },
+        "motor_current_a": {
+          "count": 5645,
+          "mean": 6.479473870682019,
+          "min": -14.34,
+          "p05": -9.55,
+          "median": 6.32,
+          "p95": 23.76,
+          "max": 31.61
+        },
+        "battery_current_a": {
+          "count": 5645,
+          "mean": 1.0146767050487158,
+          "min": -1.57,
+          "p05": -0.79,
+          "median": 0.62,
+          "p95": 4.338000000000002,
+          "max": 7.44
+        },
+        "front_p10_m": {
+          "count": 6589,
+          "mean": 2.2049731583059025,
+          "min": 0.3507716566324234,
+          "p05": 0.858486704826355,
+          "median": 1.7407265186309815,
+          "p95": 4.767434492111205,
+          "max": 5.646741628646851
+        }
+      },
+      "stop": {
+        "control_bag_s": 314.787722033,
+        "first_later_zero_ERPM_bag_s": 314.812900805,
+        "recorder_observed_delta_ms": 25.178772000003846,
+        "note": "Recorder timestamps only; not a measured physical stopping time."
+      },
+      "warnings_and_errors": [],
+      "relevant_control_logs": [
+        {
+          "t": 149.765789482,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive enabled by l"
+        },
+        {
+          "t": 314.813605095,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive stopped by s"
+        }
+      ]
+    },
+    "failed": {
+      "bag": "drive_model24_exit_limit6_20261211_121839",
+      "database_sha256": "d3346cbdff580c60034fcc145b80686fef8459898fd49ccbd2263297eb92538f",
+      "start_kst": "2026-12-11T12:19:02.974735+09:00",
+      "duration_s": 28.45675771,
+      "prediction_span_bag_s": [
+        4.261549494,
+        27.284681653
+      ],
+      "latency_window_bag_s": [
+        4.261549494,
+        17.26294751
+      ],
+      "latency_window_note": "Ends at the previously identified sustained front-proximity marker; not an independently measured impact time.",
+      "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "git_commit": "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+      "actual_agent_parameters": {
+        "algo_idx": 2,
+        "command_preview_topic": "/agent/command_preview",
+        "compensated_candidate_topic": "/agent/compensated_candidate",
+        "control_topic": "/agent/control",
+        "device": "auto",
+        "drive_topic": "/drive",
+        "dry_run": false,
+        "enable_speed_limiter": false,
+        "keyboard_control": true,
+        "keyboard_timeout": 0.5,
+        "laser_yaw_offset": 0.0,
+        "left_assist_front_distance": 2.6,
+        "left_assist_front_min_distance": 1.5,
+        "left_assist_left_distance": 3.0,
+        "left_assist_model_steer_max": 0.35,
+        "left_assist_speed": 0.8,
+        "left_assist_steer": 0.45,
+        "left_turn_assist": false,
+        "max_acceleration": 6.0,
+        "max_deceleration": 6.0,
+        "name": "imitation",
+        "nominal_command_topic": "/agent/nominal_command",
+        "policy_backend": "torchscript",
+        "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts",
+        "prediction_topic": "/agent/prediction",
+        "project_root": "/home/team2/Autonomous-Driving-2026-team2",
+        "response_compensation_experimental_max_speed": 0.0,
+        "response_compensation_file": "",
+        "response_compensation_mode": "shadow",
+        "scan_timeout": 0.2,
+        "scan_topic": "/scan",
+        "speed_limit": 6.0,
+        "use_sim_time": false
+      },
+      "actual_ackermann_parameters": {
+        "speed_to_erpm_gain": 3350.0,
+        "speed_to_erpm_offset": 0.0,
+        "steering_angle_to_servo_gain": 1.0,
+        "steering_angle_to_servo_offset": 0.512,
+        "use_sim_time": false
+      },
+      "scan_contract": [
+        {
+          "frame": "laser",
+          "values": [
+            -2.356194496154785,
+            2.356194496154785,
+            0.004363323096185923,
+            1.736111516947858e-05,
+            0.02500000037252903,
+            0.019999999552965164,
+            30.0
+          ],
+          "rays": 1081,
+          "count": 1135
+        }
+      ],
+      "scan_receive_interval_ms": {
+        "n": 1134,
+        "minimum": 1.656628999999299,
+        "median": 25.37396300000161,
+        "p95": 31.41088119999864,
+        "p99": 34.952566510000175,
+        "maximum": 50.349777000000984
+      },
+      "scan_header_interval_ms": {
+        "n": 1134,
+        "minimum": 16.010119,
+        "median": 25.9672665,
+        "p95": 30.134223950000003,
+        "p99": 30.44255592,
+        "maximum": 50.061454
+      },
+      "settled_active_scan_header_interval_ms": {
+        "n": 438,
+        "minimum": 16.010119,
+        "median": 26.832765000000002,
+        "p95": 30.13916135,
+        "p99": 31.37082835,
+        "maximum": 34.195753
+      },
+      "nonfinite_raw_ranges": 0,
+      "scan_receive_to_command": {
+        "_agent_prediction": {
+          "receive_difference_ms": {
+            "n": 495,
+            "minimum": 39.04650099999962,
+            "median": 135.80047100000047,
+            "p95": 150.05708010000063,
+            "p99": 155.16515214000003,
+            "maximum": 159.04572000000084
+          },
+          "newer_scans_already_recorded": {
+            "n": 495,
+            "minimum": 1.0,
+            "median": 5.0,
+            "p95": 5.0,
+            "p99": 6.0,
+            "maximum": 6.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 430,
+              "minimum": 115.56668300000084,
+              "median": 135.28622450000148,
+              "p95": 147.90254099999984,
+              "p99": 152.42698842999965,
+              "maximum": 155.978257000001
+            },
+            "newer_scans_already_recorded": {
+              "n": 430,
+              "minimum": 4.0,
+              "median": 5.0,
+              "p95": 5.0,
+              "p99": 6.0,
+              "maximum": 6.0
+            },
+            "over_50ms": 430,
+            "over_100ms": 430
+          }
+        },
+        "_agent_nominal_command": {
+          "receive_difference_ms": {
+            "n": 494,
+            "minimum": 58.06408100000038,
+            "median": 133.7697735000001,
+            "p95": 147.68439499999988,
+            "p99": 152.30640929000063,
+            "maximum": 159.25858700000006
+          },
+          "newer_scans_already_recorded": {
+            "n": 494,
+            "minimum": 2.0,
+            "median": 5.0,
+            "p95": 5.0,
+            "p99": 6.0,
+            "maximum": 6.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 430,
+              "minimum": 112.88844200000092,
+              "median": 133.43231400000022,
+              "p95": 146.08409135000028,
+              "p99": 150.57744382999965,
+              "maximum": 153.3670580000006
+            },
+            "newer_scans_already_recorded": {
+              "n": 430,
+              "minimum": 4.0,
+              "median": 5.0,
+              "p95": 5.0,
+              "p99": 5.0,
+              "maximum": 6.0
+            },
+            "over_50ms": 430,
+            "over_100ms": 430
+          }
+        },
+        "_drive": {
+          "receive_difference_ms": {
+            "n": 494,
+            "minimum": 62.428103000000235,
+            "median": 135.63029249999926,
+            "p95": 150.5822579,
+            "p99": 154.57495901000067,
+            "maximum": 158.0091960000001
+          },
+          "newer_scans_already_recorded": {
+            "n": 494,
+            "minimum": 2.0,
+            "median": 5.0,
+            "p95": 5.0,
+            "p99": 6.0,
+            "maximum": 6.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 430,
+              "minimum": 114.36957999999997,
+              "median": 135.16446349999978,
+              "p95": 147.6470565999989,
+              "p99": 152.43920450000073,
+              "maximum": 154.63126400000073
+            },
+            "newer_scans_already_recorded": {
+              "n": 430,
+              "minimum": 4.0,
+              "median": 5.0,
+              "p95": 5.0,
+              "p99": 5.0,
+              "maximum": 6.0
+            },
+            "over_50ms": 430,
+            "over_100ms": 430
+          }
+        },
+        "_ackermann_cmd": {
+          "receive_difference_ms": {
+            "n": 495,
+            "minimum": 40.56383200000013,
+            "median": 136.57814499999967,
+            "p95": 152.33459600000003,
+            "p99": 156.43188926000053,
+            "maximum": 159.91776300000015
+          },
+          "newer_scans_already_recorded": {
+            "n": 495,
+            "minimum": 1.0,
+            "median": 5.0,
+            "p95": 6.0,
+            "p99": 6.0,
+            "maximum": 6.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 430,
+              "minimum": 114.99573200000057,
+              "median": 136.25729299999944,
+              "p95": 149.38470375000048,
+              "p99": 154.71276183999993,
+              "maximum": 159.50582099999977
+            },
+            "newer_scans_already_recorded": {
+              "n": 430,
+              "minimum": 4.0,
+              "median": 5.0,
+              "p95": 5.0,
+              "p99": 6.0,
+              "maximum": 6.0
+            },
+            "over_50ms": 430,
+            "over_100ms": 430
+          }
+        }
+      },
+      "prediction_messages_without_recorded_source_scan": {
+        "count": 0,
+        "bag_times_s": []
+      },
+      "sample_counts": {
+        "scans": 1135,
+        "predictions": 898,
+        "core": 1301
+      },
+      "command_chain": {
+        "candidate_vs_drive": {
+          "samples": 897,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        },
+        "drive_vs_mux": {
+          "samples": 896,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        }
+      },
+      "conversion_fits": {
+        "_commands_motor_speed": {
+          "gain": 3349.4501808419095,
+          "offset": 2.161491724381185,
+          "absolute_residual_p95": 1.5945170923250764
+        },
+        "_commands_servo_position": {
+          "gain": 0.9996279930616356,
+          "offset": 0.5120546970304526,
+          "absolute_residual_p95": 0.00022096110373337474
+        }
+      },
+      "faults_all": {
+        "0": 1301
+      },
+      "active_statistics": {
+        "original_model_speed": {
+          "count": 898,
+          "mean": 2.7216521726883864,
+          "min": 0.07500000298023224,
+          "p05": 1.0879284679889678,
+          "median": 3.080381155014038,
+          "p95": 3.8263822436332693,
+          "max": 5.027868270874023
+        },
+        "nominal_speed": {
+          "count": 897,
+          "mean": 2.724602732520837,
+          "min": 0.20085252821445465,
+          "p05": 1.0891664743423461,
+          "median": 3.0807929039001465,
+          "p95": 3.828318548202512,
+          "max": 5.027868270874023
+        },
+        "final_speed": {
+          "count": 896,
+          "mean": 2.724132469206649,
+          "min": 0.20085252821445465,
+          "p05": 1.0891268253326416,
+          "median": 3.080381155014038,
+          "p95": 3.830254852771759,
+          "max": 5.027868270874023
+        },
+        "erpm3350_speed": {
+          "count": 1058,
+          "mean": 1.6777933583500266,
+          "min": -0.06477611940298507,
+          "p05": 0.8632089552238806,
+          "median": 1.146865671641791,
+          "p95": 3.6353731343283577,
+          "max": 4.447761194029851
+        },
+        "motor_current_a": {
+          "count": 1058,
+          "mean": 16.80834593572779,
+          "min": -12.18,
+          "p05": -6.373,
+          "median": 17.72,
+          "p95": 30.5915,
+          "max": 32.3
+        },
+        "battery_current_a": {
+          "count": 1058,
+          "mean": 1.376710775047259,
+          "min": -1.0,
+          "p05": -0.3015,
+          "median": 1.82,
+          "p95": 2.34,
+          "max": 5.65
+        },
+        "front_p10_m": {
+          "count": 919,
+          "mean": 1.0914904060813075,
+          "min": 0.05052763111889362,
+          "p05": 0.07090884163975716,
+          "median": 0.711907011270523,
+          "p95": 3.815016419887542,
+          "max": 12.36524314880371
+        }
+      },
+      "stop": {
+        "control_bag_s": 26.818720572,
+        "first_later_zero_ERPM_bag_s": 27.289450417,
+        "recorder_observed_delta_ms": 470.72984500000103,
+        "note": "Recorder timestamps only; not a measured physical stopping time."
+      },
+      "warnings_and_errors": [],
+      "relevant_control_logs": [
+        {
+          "t": 4.216284964,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive enabled by l"
+        },
+        {
+          "t": 27.295316441,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Keyboard heartbeat lost; stopped. Press l to restart."
+        }
+      ]
+    },
+    "recovered": {
+      "bag": "drive_model24_exit_limit6_20261211_141808",
+      "database_sha256": "e4f12c6e5adfa8e770061ff9ea78ecb107f87e760a268fe96919bcdbd7a1ca2e",
+      "start_kst": "2026-12-11T14:18:27.503673+09:00",
+      "duration_s": 135.204456193,
+      "prediction_span_bag_s": [
+        0.034080955,
+        116.141267299
+      ],
+      "latency_window_bag_s": [
+        0.034080955,
+        116.14126730000001
+      ],
+      "latency_window_note": "All recorded prediction-active data; recording may begin after driving started.",
+      "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "git_commit": "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+      "actual_agent_parameters": {
+        "algo_idx": 2,
+        "command_preview_topic": "/agent/command_preview",
+        "compensated_candidate_topic": "/agent/compensated_candidate",
+        "control_topic": "/agent/control",
+        "device": "auto",
+        "drive_topic": "/drive",
+        "dry_run": false,
+        "enable_speed_limiter": false,
+        "keyboard_control": true,
+        "keyboard_timeout": 0.5,
+        "laser_yaw_offset": 0.0,
+        "left_assist_front_distance": 2.6,
+        "left_assist_front_min_distance": 1.5,
+        "left_assist_left_distance": 3.0,
+        "left_assist_model_steer_max": 0.35,
+        "left_assist_speed": 0.8,
+        "left_assist_steer": 0.45,
+        "left_turn_assist": false,
+        "max_acceleration": 6.0,
+        "max_deceleration": 6.0,
+        "name": "imitation",
+        "nominal_command_topic": "/agent/nominal_command",
+        "policy_backend": "torchscript",
+        "policy_file": "/home/team2/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts",
+        "prediction_topic": "/agent/prediction",
+        "project_root": "/home/team2/Autonomous-Driving-2026-team2",
+        "response_compensation_experimental_max_speed": 0.0,
+        "response_compensation_file": "",
+        "response_compensation_mode": "shadow",
+        "scan_timeout": 0.2,
+        "scan_topic": "/scan",
+        "speed_limit": 6.0,
+        "use_sim_time": false
+      },
+      "actual_ackermann_parameters": {
+        "speed_to_erpm_gain": 3350.0,
+        "speed_to_erpm_offset": 0.0,
+        "steering_angle_to_servo_gain": 1.0,
+        "steering_angle_to_servo_offset": 0.512,
+        "use_sim_time": false
+      },
+      "scan_contract": [
+        {
+          "frame": "laser",
+          "values": [
+            -2.356194496154785,
+            2.356194496154785,
+            0.004363323096185923,
+            1.736111516947858e-05,
+            0.02500000037252903,
+            0.019999999552965164,
+            30.0
+          ],
+          "rays": 1081,
+          "count": 5371
+        }
+      ],
+      "scan_receive_interval_ms": {
+        "n": 5370,
+        "minimum": 1.77375099999999,
+        "median": 25.53468449999885,
+        "p95": 30.180491050003155,
+        "p99": 34.220437030000745,
+        "maximum": 49.79239099999955
+      },
+      "scan_header_interval_ms": {
+        "n": 5370,
+        "minimum": 13.448079,
+        "median": 26.546922,
+        "p95": 30.052025150000002,
+        "p99": 30.31545452,
+        "maximum": 100.249239
+      },
+      "settled_active_scan_header_interval_ms": {
+        "n": 4553,
+        "minimum": 13.448079,
+        "median": 26.670651,
+        "p95": 30.044744,
+        "p99": 30.3231406,
+        "maximum": 50.06097
+      },
+      "nonfinite_raw_ranges": 0,
+      "scan_receive_to_command": {
+        "_agent_prediction": {
+          "receive_difference_ms": {
+            "n": 4609,
+            "minimum": -6.123631000000018,
+            "median": 20.185991999994712,
+            "p95": 24.90874699999921,
+            "p99": 31.294378040000137,
+            "maximum": 45.63995499999862
+          },
+          "newer_scans_already_recorded": {
+            "n": 4609,
+            "minimum": -1.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 1,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 4555,
+              "minimum": 4.0701970000043275,
+              "median": 20.183015000000637,
+              "p95": 24.803177099999377,
+              "p99": 30.979150339997332,
+              "maximum": 45.63995499999862
+            },
+            "newer_scans_already_recorded": {
+              "n": 4555,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 2.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_agent_nominal_command": {
+          "receive_difference_ms": {
+            "n": 4609,
+            "minimum": -6.667766000000075,
+            "median": 18.740147999999124,
+            "p95": 23.02485579999924,
+            "p99": 27.553809239989278,
+            "maximum": 44.85226399999931
+          },
+          "newer_scans_already_recorded": {
+            "n": 4609,
+            "minimum": -1.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 1,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 4555,
+              "minimum": 3.30487500000487,
+              "median": 18.738485000000082,
+              "p95": 22.964866100004855,
+              "p99": 27.408468259996397,
+              "maximum": 44.85226399999931
+            },
+            "newer_scans_already_recorded": {
+              "n": 4555,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 2.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_drive": {
+          "receive_difference_ms": {
+            "n": 4608,
+            "minimum": -5.920460999999988,
+            "median": 20.672061000004405,
+            "p95": 25.511342600003665,
+            "p99": 32.761812779997896,
+            "maximum": 46.669983999997555
+          },
+          "newer_scans_already_recorded": {
+            "n": 4608,
+            "minimum": -1.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 1,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 4554,
+              "minimum": 4.790431000003537,
+              "median": 20.66401350000646,
+              "p95": 25.440751800000065,
+              "p99": 32.654841620001406,
+              "maximum": 46.669983999997555
+            },
+            "newer_scans_already_recorded": {
+              "n": 4554,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 2.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        },
+        "_ackermann_cmd": {
+          "receive_difference_ms": {
+            "n": 4594,
+            "minimum": 5.394918999996889,
+            "median": 21.448855500000086,
+            "p95": 26.172772350000262,
+            "p99": 35.05607719001077,
+            "maximum": 47.98673699999512
+          },
+          "newer_scans_already_recorded": {
+            "n": 4594,
+            "minimum": 0.0,
+            "median": 0.0,
+            "p95": 1.0,
+            "p99": 1.0,
+            "maximum": 2.0
+          },
+          "negative_receive_differences": 0,
+          "after_first_two_seconds": {
+            "receive_difference_ms": {
+              "n": 4554,
+              "minimum": 5.394918999996889,
+              "median": 21.433703499997847,
+              "p95": 26.14600399999922,
+              "p99": 35.05848399000669,
+              "maximum": 47.98673699999512
+            },
+            "newer_scans_already_recorded": {
+              "n": 4554,
+              "minimum": 0.0,
+              "median": 0.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "maximum": 2.0
+            },
+            "over_50ms": 0,
+            "over_100ms": 0
+          }
+        }
+      },
+      "prediction_messages_without_recorded_source_scan": {
+        "count": 27,
+        "bag_times_s": [
+          0.034080955,
+          0.056579807,
+          0.078368059,
+          0.100485274,
+          0.129085358,
+          0.148395945,
+          0.178707699,
+          0.196985952,
+          0.229506855,
+          0.250764987,
+          0.279665266,
+          0.297902495,
+          0.330886924,
+          0.357761161,
+          0.37888422,
+          0.401929799,
+          0.428429184,
+          0.450950564,
+          0.481902486,
+          0.508583281,
+          0.528724407,
+          0.550651924,
+          0.91835811,
+          0.919978451,
+          0.923712388,
+          0.926894765,
+          0.928832742
+        ]
+      },
+      "sample_counts": {
+        "scans": 5371,
+        "predictions": 4636,
+        "core": 4697
+      },
+      "command_chain": {
+        "candidate_vs_drive": {
+          "samples": 4634,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        },
+        "drive_vs_mux": {
+          "samples": 4594,
+          "max_abs_steering_rad": 0.0,
+          "max_abs_speed_mps": 0.0
+        }
+      },
+      "conversion_fits": {
+        "_commands_motor_speed": {
+          "gain": 3349.862882220412,
+          "offset": 0.40882482406375376,
+          "absolute_residual_p95": 0.41388185346659156
+        },
+        "_commands_servo_position": {
+          "gain": 0.9999473394398951,
+          "offset": 0.5119858260815029,
+          "absolute_residual_p95": 3.9450986782485487e-05
+        }
+      },
+      "faults_all": {
+        "0": 4697
+      },
+      "active_statistics": {
+        "original_model_speed": {
+          "count": 4636,
+          "mean": 3.1743418331241124,
+          "min": 0.15680935978889465,
+          "p05": 1.4778355956077576,
+          "median": 2.72030508518219,
+          "p95": 5.972575306892395,
+          "max": 6.280506134033203
+        },
+        "nominal_speed": {
+          "count": 4634,
+          "mean": 3.1683527355371335,
+          "min": 0.15680935978889465,
+          "p05": 1.477701199054718,
+          "median": 2.719601035118103,
+          "p95": 5.972681784629821,
+          "max": 6.0
+        },
+        "final_speed": {
+          "count": 4634,
+          "mean": 3.168405425014118,
+          "min": 0.15680935978889465,
+          "p05": 1.477701199054718,
+          "median": 2.72030508518219,
+          "p95": 5.972681784629821,
+          "max": 6.0
+        },
+        "erpm3350_speed": {
+          "count": 3852,
+          "mean": 2.872305295950156,
+          "min": 0.3534328358208955,
+          "p05": 1.3065522388059703,
+          "median": 2.3761194029850747,
+          "p95": 5.301149253731342,
+          "max": 5.754029850746269
+        },
+        "motor_current_a": {
+          "count": 3852,
+          "mean": 6.071199376947041,
+          "min": -13.45,
+          "p05": -9.5,
+          "median": 5.25,
+          "p95": 22.027999999999995,
+          "max": 30.26
+        },
+        "battery_current_a": {
+          "count": 3852,
+          "mean": 0.9530581516095535,
+          "min": -1.55,
+          "p05": -0.7844999999999999,
+          "median": 0.47,
+          "p95": 4.288999999999996,
+          "max": 7.22
+        },
+        "front_p10_m": {
+          "count": 4609,
+          "mean": 2.192758851993185,
+          "min": 0.3645966500043869,
+          "p05": 0.8001330018043518,
+          "median": 1.6414568066596984,
+          "p95": 4.560078048706052,
+          "max": 5.934769868850708
+        }
+      },
+      "stop": {
+        "control_bag_s": 116.142889816,
+        "first_later_zero_ERPM_bag_s": 116.151512008,
+        "recorder_observed_delta_ms": 8.622192000004247,
+        "note": "Recorder timestamps only; not a measured physical stopping time."
+      },
+      "warnings_and_errors": [],
+      "relevant_control_logs": [
+        {
+          "t": 116.15194699,
+          "level": 20,
+          "node": "agent_node",
+          "message": "Autonomous drive stopped by s"
+        }
+      ]
+    }
+  },
+  "settings_comparison": {
+    "agent_parameter_differences_across_three_runs": {
+      "policy_backend": [
+        null,
+        "torchscript",
+        "torchscript"
+      ]
+    },
+    "todays_git_commit_identical": true,
+    "todays_policy_identical": true,
+    "todays_actual_agent_parameters_identical": true,
+    "todays_actual_calibration_identical": true
+  },
+  "median_receive_difference_reduction_percent": 85.13555081852799,
+  "conclusion": "The persistent roughly136ms recorded delay is absent in the new run; the roughly20ms median is similar to the earlier successful reference. This supports a runtime/power-environment contribution, not a proven sole CPU-frequency cause.",
+  "power_state_evidence": {
+    "source": "User-provided Jetson console logs; nvpmodel/clocks were not stored in these bag snapshots.",
+    "reported_failed_mode": "MODE_15W_4CORE ID1",
+    "reported_repeat_mode": "MODE_10W_DESKTOP ID5 after nvpmodel -m5, without reapplying jetson_clocks",
+    "observed_CPU_max_GHz_before_after": [
+      1.4208,
+      1.9072
+    ],
+    "observed_GPU_max_GHz_before_after": [
+      1.10925,
+      0.51
+    ],
+    "separate_preflight_median_ms_before_after": [
+      19.28026,
+      15.252209
+    ],
+    "scope": "Before/after comparison; inference-time CPU/GPU frequency/temperature traces are unavailable."
+  },
+  "recording_caveats": [
+    "The repeat recorder started after driving was already active. Its first27 predictions lack a recorded source scan, all within the first0.93s.",
+    "Early repeat messages are bunched in receive time; one matched prediction precedes its scan receive by6.12ms. This is recorder-observation skew, not negative physical execution time. Both all-matched and after-first2s statistics are retained.",
+    "The repeat prediction receive gap0.55065->0.91836s corresponds to only30.04ms between its source scan headers. It does not establish an actual367.7ms policy pause.",
+    "After the first2s, repeat median20.18ms and p9524.80ms, max45.64ms; no matched prediction exceeds50ms.",
+    "Receive-time latency is not callback/GPU profiling or end-to-end sensor-to-wheel delay.",
+    "No repeated physical A/B test with power mode as the only intervention; CPU frequency alone is not proven causal.",
+    "User reported about5 laps. Lap count, lap time and absence of light contact were not independently validated here.",
+    "ERPM/3350 is a calibrated wheel-speed proxy, not independent ground speed.",
+    "Stable scan metadata/rate and this successful run do not certify every LiDAR beam or exclude intermittent hardware faults."
+  ]
+}

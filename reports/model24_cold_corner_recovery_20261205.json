@@ -1,0 +1,56 @@
+{
+  "seed": 181005,
+  "parameters": [
+    0.8056913523451236,
+    -0.018350618860288274,
+    0.06719637003592925,
+    0.06814063921498924,
+    5.644160545448178,
+    1.2883200507404988,
+    -0.1999995260969001,
+    0.26837678193646214,
+    0.0831994643437635,
+    3.326471885255101,
+    2.5851157433054333,
+    0.28605359375247263,
+    0.002586837822494417
+  ],
+  "initial_pose": [
+    0.5644738078117371,
+    -2.4698944091796875,
+    0.0,
+    0.0,
+    3.3444904123598316
+  ],
+  "generator_source_sha256": "fd657b925085f16004d4f132b1bcf8dc1682c02a8ae291b3e4ff06d49177b2d4",
+  "training_development_diagnosis": true,
+  "independent_final_benchmark": false,
+  "display_first_seconds": 3.0,
+  "sources": {
+    "src/f1tenth/results/cold_corner_teacher_20261205/margin0.03_width0.15_h40.json": "de6518a6e866c7f2b924afc0d25d0e644c592daabd80aa720e4007654cbdd8e9",
+    "src/f1tenth/results/imitation/21_bc_multiscale_adversarial_dagger_1080_270_8mps_4frames/development/stage3.json": "298ecef1e2daece4d2c9dee08c7b3414b5e0b5613e7b49ff0bc689192d69ebf5",
+    "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/development/candidate50.json": "13ecaf6820fa619320bac2159cc6945ea44ad9ad6be94e71d0097e47a0af028c"
+  },
+  "outcomes": [
+    {
+      "controller": "Privileged expert +3cm planning margin",
+      "outcome": "complete",
+      "continuous_laps_required": 1,
+      "elapsed_s": 16.35
+    },
+    {
+      "controller": "Model21 neural policy",
+      "outcome": "collision",
+      "continuous_laps_required": 10,
+      "elapsed_s": 1.7000000000000002
+    },
+    {
+      "controller": "Model24 selected neural + output scales",
+      "outcome": "complete",
+      "continuous_laps_required": 10,
+      "elapsed_s": 125.25
+    }
+  ],
+  "figure": "reports/figures/model24_cold_corner_recovery_20261205.png",
+  "physical_vehicle_validated": false
+}

@@ -1,0 +1,2767 @@
+{
+  "title": "라이다에서 모델24까지",
+  "date": "2026-12-05",
+  "models": [
+    {
+      "id": 1,
+      "title": "첫 BC · 전문가부터 다시 확인",
+      "phase": "A · 기반 만들기",
+      "network": "MLP",
+      "input": "1080점 원본",
+      "frames": 1,
+      "cap": 4,
+      "method": "BC",
+      "parent": [],
+      "change": "라이다 거리와 전문가의 조향·속도 쌍을 MLP에 지도학습한 최초 실험. 기본 50회에 추가 3,000회 업데이트를 진행했다.",
+      "labels": "기존 전문가 데이터 100,313개. 당시 전문가와 수집·시뮬레이터에 문제가 남아 있었다.",
+      "result": "23개 트랙, 트랙당 1회 시험에서 1/23 완주. Budapest만 105.225초. 이 값은 성공한 한 트랙의 시간이다.",
+      "lesson": "학습 손실이 내려가도 폐루프 주행은 실패할 수 있다. 학생만 오래 학습하기 전에 전문가와 데이터부터 검증해야 했다.",
+      "real": "실차 시험 기록 없음",
+      "status": "초기 실패",
+      "notes": [
+        "14/92는 수리 전 전문가의 별도 검증 결과다. 모델 1의 1/23과 서로 다른 시험이다."
+      ],
+      "output": "actor.pt는 정규화 행동 2개 → 실행 코드가 조향 rad·속도 m/s로 환산",
+      "output_range": "조향 ±0.48rad / 속도 1~4m/s",
+      "memory": "현재 스캔만",
+      "scope": "기존 넓은 23맵",
+      "folder": "src/f1tenth/results/imitation/1_bc_mlp_4mps_initial_1080pts_1frame",
+      "evidence": [
+        {
+          "name": "run_summary.json",
+          "url": "sources/model01_run_summary.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/1_bc_mlp_4mps_initial_1080pts_1frame/sim2real/actor.pt",
+      "artifact_hash": "c82af4e6318c83efeb0349c9391235c8af82cc711c96e2543f7f85452773903e"
+    },
+    {
+      "id": 2,
+      "title": "검증한 전문가로 다시 학습",
+      "phase": "A · 기반 만들기",
+      "network": "MLP",
+      "input": "1080점 원본",
+      "frames": 1,
+      "cap": 4,
+      "method": "BC",
+      "parent": [],
+      "change": "경로 추종·수치 적분·데이터 채택 오류를 고친 뒤, 검증된 4m/s 전문가 데이터로 다시 학습했다.",
+      "labels": "23개 넓은 트랙의 검증 데이터 95,463개. 배치 1,000, 5,000회 업데이트(약 52.4회 데이터 순회).",
+      "result": "모델 선택 시험 92/92, 별도 새 시드 시험 230/230 단일 랩 완주. 모두 학습에 사용 가능한 23개 맵 범위다.",
+      "lesson": "정상 전문가를 확보하니 크게 개선됐다. 그러나 넓은 시뮬레이션 맵의 성공은 좁은 실차 트랙의 성공을 보장하지 않았다.",
+      "real": "11/10 실차: 가다 서다·과전류 오류. Speed PID 조정, 명령 가감속 제한, ERPM 게인 비교. 최종 gain2500 + 제한 2/3에서 사용자 약 6바퀴 무충돌.",
+      "status": "실차 시험",
+      "notes": [
+        "actor.pt + 관측 정규화 pkl + 설정 파일을 함께 사용하는 구형 배포 형식이다."
+      ],
+      "output": "actor.pt는 정규화 행동 2개 → 실행 코드가 조향 rad·속도 m/s로 환산",
+      "output_range": "조향 ±0.48rad / 속도 1~4m/s",
+      "memory": "현재 스캔만",
+      "scope": "기존 넓은 23맵",
+      "folder": "src/f1tenth/results/imitation/2_bc_mlp_4mps_verified_1080pts_1frame_realtest_20261110",
+      "evidence": [
+        {
+          "name": "training_summary.json",
+          "url": "sources/model02_training_summary.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/2_bc_mlp_4mps_verified_1080pts_1frame_realtest_20261110/sim2real/actor.pt",
+      "artifact_hash": "170c875081da4384f8a3df31895bd9a36e8e0aa21e83437520df4832837e5700"
+    },
+    {
+      "id": 3,
+      "title": "6m/s · 시간 정보 추가",
+      "phase": "B · 더 빠르게, 더 일반적으로",
+      "network": "MLP",
+      "input": "1080점 원본",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC",
+      "parent": [],
+      "change": "한 시점만 보던 입력을 최근 4개 스캔으로 늘렸다. 프레임을 붙여 4,320개 거리값을 MLP에 넣는다.",
+      "labels": "6m/s 상한 전문가 데이터 164,733개. 5,000회 업데이트.",
+      "result": "모델 선택 32/92 완주. 59회 충돌, 1회 체크포인트 조기 종료. 성공 랩 평균 98.32초는 실패를 제외한 값이다.",
+      "lesson": "과거 스캔을 추가한다고 저절로 안정화되지는 않는다. 더 빠른 전문가·입력 확대에 맞는 학습과 표현력이 필요했다.",
+      "real": "실차 시험 기록 없음",
+      "status": "불완전",
+      "notes": [],
+      "output": "actor.pt는 정규화 행동 2개 → 실행 코드가 조향 rad·속도 m/s로 환산",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "기존 넓은 23맵",
+      "folder": "src/f1tenth/results/imitation/3_bc_mlp_6mps_temporal_1080pts_4frames",
+      "evidence": [
+        {
+          "name": "training_summary.json",
+          "url": "sources/model03_training_summary.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/3_bc_mlp_6mps_temporal_1080pts_4frames/sim2real/actor.pt",
+      "artifact_hash": "502e4eea3ae18230198d2b0c5384c4bb5d35ec8a4f1313e58e4c9d157423ff1d"
+    },
+    {
+      "id": 4,
+      "title": "모델 3 추가 학습 · 조향 강조",
+      "phase": "B · 더 빠르게, 더 일반적으로",
+      "network": "MLP",
+      "input": "1080점 원본",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC 추가 학습",
+      "parent": [
+        3
+      ],
+      "change": "모델 3 가중치에서 10,000회 더 학습하고 조향 오차의 비중을 높였다. 새 데이터나 새 센서를 추가한 것은 아니다.",
+      "labels": "모델 3과 같은 164,733개. 조향 손실 가중치 3.",
+      "result": "선택 시험 86/92. 엄격한 별도 시험 133/138, 충돌 5회. 선택 시험과 최종 시험을 합쳐 한 성공률로 쓰면 안 된다.",
+      "lesson": "더 긴 학습으로 좋아졌지만 완전한 복구 능력은 부족했다. CNN과 실패 상태의 전문가 재질의로 방향을 바꿨다.",
+      "real": "실차 시험 기록 없음",
+      "status": "불완전",
+      "notes": [],
+      "output": "actor.pt는 정규화 행동 2개 → 실행 코드가 조향 rad·속도 m/s로 환산",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "기존 넓은 23맵",
+      "folder": "src/f1tenth/results/imitation/4_bc_mlp_6mps_temporal_refined_1080pts_4frames",
+      "evidence": [
+        {
+          "name": "training_summary.json",
+          "url": "sources/model04_training_summary.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/4_bc_mlp_6mps_temporal_refined_1080pts_4frames/sim2real/actor.pt",
+      "artifact_hash": "bb4dc4a6b5309a413e77e67fa8102fa5e0eb3cec3eb2f67a06a5706fada2be21"
+    },
+    {
+      "id": 5,
+      "title": "CNN + DAgger · 실차 기준점",
+      "phase": "B · 더 빠르게, 더 일반적으로",
+      "network": "시간 CNN",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC + DAgger",
+      "parent": [],
+      "change": "MLP 가중치를 재사용하지 않고 CNN을 새로 학습했다. 공간적으로 인접한 4점을 평균하고, 4개 시각과 프레임 차이를 함께 본다.",
+      "labels": "18개 맵 학습·5개 맵 유보. 기본 126,456개 + 학생이 벗어난 상태에서 얻은 복구 라벨. 기본 8,000회, DAgger 단계별 4,000회; 최종 선택은 2단계다.",
+      "result": "23맵 새 시드 138/138, 새 생성 맵 12/12, 내보낸 파일 46/46 시험에서 각각 3연속 랩. 시험들이 서로 겹치므로 단순 합산 성공률은 피한다.",
+      "lesson": "학생이 실제로 가는 상태를 학습시킨 효과가 컸다. 넓은 맵에서 배웠기 때문에 작은 맵에서는 속도가 낮거나 갈림길 선택이 틀릴 수 있었다.",
+      "real": "11/12 gain2500→5300 비교, 마지막 5300 약 5바퀴 뒤 충돌. 11/25 보정 gain3350에서 약 10바퀴. 11/26 무제한·gain4500/5000 비교. 12/1 예선 맵에서 왼쪽 보조 규칙을 추가했다.",
+      "status": "실차 시험",
+      "notes": [
+        "독립 배포용 driving_policy.ts에 전처리·단위 변환이 들어간다. ROS에서 다시 4점 평균하면 입력이 어긋난다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "넓은 맵 18학습 +5유보·새 생성맵",
+      "folder": "src/f1tenth/results/imitation/5_bc_cnn_6mps_dagger_avgpool4_270pts",
+      "evidence": [
+        {
+          "name": "manifest.json",
+          "url": "sources/model05_manifest.json"
+        },
+        {
+          "name": "summary.json",
+          "url": "sources/model05_summary.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model05_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/5_bc_cnn_6mps_dagger_avgpool4_270pts/sim2real/driving_policy.ts",
+      "artifact_hash": "7e3d2eef75cc1a651cc7baa0f8e0c330f75e3e83517409cfced0733482ca7417",
+      "metadata": {
+        "format": "f1tenth-physical-lidar-v1",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 1.0,
+        "max_speed": 6.0,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "runtime_expert": false,
+        "runtime_track_configuration": false
+      }
+    },
+    {
+      "id": 6,
+      "title": "작은 맵 · 레이스라인 전문가",
+      "phase": "C · 트랙 크기와 속도 계획",
+      "network": "시간 CNN",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC + DAgger",
+      "parent": [],
+      "change": "480개 작은 학습 맵과 100개 검증 맵을 활용했다. 중심선보다 빠른 레이스라인과 곡률 기반 속도 계획으로 전문가를 만들고 같은 계열 CNN을 학습했다.",
+      "labels": "6m/s 상한, 허용 횡가속도 4m/s². 다른 응답·가감속 조건은 비교를 위해 유지.",
+      "result": "580맵×2출발×2시드=2,320시험(각 3랩) 중 2,318완주. 전체 성공 랩 평균 16.45초. 100검증맵 400/400,17.06초.",
+      "lesson": "작은 트랙 전문가로 목표 속도 분포가 개선됐다. 다만 일부 검증 맵은 전문가 파라미터 선택에도 사용되어 완전히 독립된 검증은 아니다.",
+      "real": "11/26 15:43:03 기록: 코너 정면 충돌. 모델 파일/전처리/명령 변환은 기록과 일치. 늦고 불안정한 코너 대응과 감속·조향 응답 지연이 겹친 것으로 분석.",
+      "status": "실차 시험",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "작은 480학습+100검증 맵",
+      "folder": "src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "manifest.json",
+          "url": "sources/model06_manifest.json"
+        },
+        {
+          "name": "summary.json",
+          "url": "sources/model06_summary.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model06_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "56de4baca9d44bd5606cab5c5d3221b2cfc7924c0cbd5ece817b9fde83c87303",
+      "metadata": {
+        "format": "f1tenth-physical-lidar-v1",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 1.0,
+        "max_speed": 6.0,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "runtime_expert": false,
+        "runtime_track_configuration": false
+      }
+    },
+    {
+      "id": 7,
+      "title": "횡가속도 5.3 전문가",
+      "phase": "C · 트랙 크기와 속도 계획",
+      "network": "시간 CNN",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC + DAgger",
+      "parent": [],
+      "change": "모델 6의 방법과 차량 조건을 유지하고 전문가의 코너 속도 기준을 높였다. 횡가속도 6·5.5에서 충돌하여 5·5.3을 비교한 뒤 5.3을 선택했다.",
+      "labels": "허용 횡가속도 5.3m/s², 속도 상한 6m/s. 이는 계획 기준이며 실차가 반드시 그 횡가속도를 내는 뜻은 아니다.",
+      "result": "최종 2,315/2,320완주, 충돌 5. 검증 100맵 400/400,15.62초. 같은 74개 개발맵 비교에서는 5/6/7 모두 148/148이고 18.86/15.33/14.11초.",
+      "lesson": "개발 맵에서는 빨라졌지만 실차에서 문제가 남았다. 횡가속도 수치만 높이는 것으로 센서·조향 응답 차이가 해결되지는 않는다.",
+      "real": "11/26 15:54:37 기록 마지막 충돌. 급한 조향 전환·감속 중 남은 속도 관측. VESC 오류나 잘못된 모델 로딩이 충돌을 시작했다는 증거는 없었다.",
+      "status": "실차 시험",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "작은 480학습+100검증 맵",
+      "folder": "src/f1tenth/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "manifest.json",
+          "url": "sources/model07_manifest.json"
+        },
+        {
+          "name": "summary.json",
+          "url": "sources/model07_summary.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model07_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "06b348976d6b073951d172c031793035dc3ecf8ab36d82c88795ee138c25f849",
+      "metadata": {
+        "format": "f1tenth-physical-lidar-v1",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 1.0,
+        "max_speed": 6.0,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "runtime_expert": false,
+        "runtime_track_configuration": false
+      }
+    },
+    {
+      "id": 8,
+      "title": "실제 예선 맵에 특화",
+      "phase": "D · 예선 맵과 응답 보정",
+      "network": "시간 CNN",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 6,
+      "method": "BC 미세 조정 · DAgger 후보 비교",
+      "parent": [
+        7
+      ],
+      "change": "실제 라이다·주행 기록으로 복원한 예선 맵에 모델 7을 미세 조정했다. DAgger 후보도 만들었지만 최종 선택 파일은 기본 BC 단계 0이다.",
+      "labels": "예선 맵의 전문가 주행과 출발 위치·차량 응답 변화. 정적 레이스라인 후보는 실제 추종 시험에서 탈락하여 최종 전문가로 채택하지 않았다.",
+      "result": "새 출발 40회×5연속 랩 모두 완주, 평균 18.292초. 별도 지터 20회×5랩도 완주. 같은 예선 맵 범위의 시험이다.",
+      "lesson": "실제와 비슷한 지도만 넣어도 차량의 조향·가감속 응답 차이는 남는다. 외부 응답 보정을 추가한 뒤 실차 반복 주행이 가능해졌다.",
+      "real": "12/3 무보정 limit3 두 번 같은 코너 정면 충돌. 응답 보정 후 limit3 약 5바퀴, limit6 약 10바퀴 무충돌(사용자 관찰). 신경망 가중치는 동일했다.",
+      "status": "실차 시험",
+      "notes": [
+        "보정 후 limit6에서 ERPM/3350 속도 추정 평균 2.69·최대 4.70m/s. 제한 6은 평균 6이나 실속도 6을 뜻하지 않는다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 1~6m/s",
+      "memory": "4개 라이다 스캔을 붙여 사용; 별도 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model08_protocol.json"
+        },
+        {
+          "name": "summary.json",
+          "url": "sources/model08_summary.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model08_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/8_bc_cnn_qualifying_6mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+      "metadata": {
+        "format": "f1tenth-physical-lidar-v1",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 1.0,
+        "max_speed": 6.0,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "runtime_expert": false,
+        "runtime_track_configuration": false
+      }
+    },
+    {
+      "id": 9,
+      "title": "보정을 학생 신경망으로",
+      "phase": "E · 실차 응답을 학습하기",
+      "network": "CNN + GRU",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 6,
+      "method": "최종 명령 BC",
+      "parent": [
+        8
+      ],
+      "change": "모델 8의 인지부에서 시작해 GRU 기억과 이전 명령을 사용한다. 외부 응답 보정 뒤의 최종 액추에이터 명령을 직접 배우도록 바꿨다.",
+      "labels": "응답을 반영한 시뮬레이션 전문가 + 성공한 저속 실차 기록의 일부 라벨. 회복 학습 후보도 비교했지만 선택은 단계 0이며 DAgger 후보는 채택하지 않았다.",
+      "result": "훈련 응답 변화 최종 21/24, 성공 평균 22.05초. 독립 raw8-ERPM 응답 비교 12/12 약 22.74초. 다른 LiDAR 기반 응답에서는 실패했다.",
+      "lesson": "보정을 학습에 흡수하는 것은 가능하지만, 평균적인 안전 라벨을 복제해 더 느려졌고 모든 응답에 강건하지 않았다.",
+      "real": "실차 시험 기록 없음",
+      "status": "실차 미검증",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~6m/s",
+      "memory": "4개 스캔 + 이전 명령 2개 + dt + GRU96 상태",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model09_protocol.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model09_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/9_bc_gru_qualifying_realresponse_6mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 6.0,
+        "hidden_size": 96,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "internal_state": "GRU memory and previous selected command; reset on stop or stale scan",
+        "runtime_expert": false,
+        "runtime_track_configuration": false,
+        "external_response_compensation": false,
+        "training_final_actuator_commands": true,
+        "external_speed_limiter_required": false,
+        "physical_vehicle_validated": false,
+        "timing": "nominal40Hz; untrained dt feature disabled; timeout still resets state"
+      }
+    },
+    {
+      "id": 10,
+      "title": "상한만 8로 바꾸면?",
+      "phase": "E · 실차 응답을 학습하기",
+      "network": "CNN + GRU",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "최종 명령 BC",
+      "parent": [
+        8
+      ],
+      "change": "모델 9 절차의 속도 상한을 8m/s로 늘렸다. 나머지 횡가속도·계획·명령 가감속 조건은 유지했다.",
+      "labels": "전문가 평균 명령 2.747m/s, 6초과 라벨은 약 0.65%, 7초과는 0%. 상한만 바꿔도 대부분 라벨은 그대로다.",
+      "result": "독립 ERPM 응답 12/12,23.17초. 같은 모델의 cap6·8 궤적이 완전히 같았다. 훈련 응답 스트레스 19/24. 선택 파일은 DAgger 후보가 아니다.",
+      "lesson": "출력 상한은 속도를 요구하는 목표가 아니다. 더 빨라지려면 더 빠르면서 추종 가능한 전문가와 안정적인 학생이 필요하다.",
+      "real": "실차 시험 기록 없음",
+      "status": "개선 미확인",
+      "notes": [
+        "실험 절차는 9/10에서 이어졌지만 초기 CNN·행동 기준은 모델 8에서 가져왔다. 실험의 논리적 순서와 실제 가중치 계보를 구분한다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 명령 2개 + dt + GRU96 상태",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model10_protocol.json"
+        },
+        {
+          "name": "frozen_selection.json",
+          "url": "sources/model10_frozen_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model10_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/10_bc_gru_qualifying_realresponse_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "50716c526a22a229ae1a4f09f9287b15e9cad13f0764ca35dc6d7a47cf3ffccf",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 96,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "internal_state": "GRU memory and previous selected command; reset on stop or stale scan",
+        "runtime_expert": false,
+        "runtime_track_configuration": false,
+        "external_response_compensation": false,
+        "training_final_actuator_commands": true,
+        "external_speed_limiter_required": false,
+        "physical_vehicle_validated": false
+      }
+    },
+    {
+      "id": 11,
+      "title": "빠른 전문가를 직접 복제",
+      "phase": "E · 실차 응답을 학습하기",
+      "network": "CNN + GRU",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "BC + DAgger 후보",
+      "parent": [
+        8
+      ],
+      "change": "빠른 레이스라인·응답 반영 전문가의 최종 명령을 복제했다. 저속 실차 보조 라벨은 제외했다. 전문가를 학생보다 좋은 정보를 가진 교사로 사용했다.",
+      "labels": "빠른 전문가 주행 + 두 차례 학생 상태에서의 전문가 재질의. 모든 개발 단계가 완주 0이라 동률 규칙에 따라단계 0을 유지했다.",
+      "result": "학생 최종 0/48. 같은 조건 전문가 48/48, 약 15.93~16.33초. 성공한 학생 랩이 없어 평균 랩타임을 줄 수 없다.",
+      "lesson": "전문가의 빠른 궤적을 오차 없이 모사하기 어렵다. 작은 복제 오차·다른 관측 이력이 좁은 여유에서 누적됐다. 단일 원인으로 확정한 것은 아니다.",
+      "real": "실차 시험 기록 없음",
+      "status": "실패",
+      "notes": [
+        "실험 절차는 9/10에서 이어졌지만 초기 CNN·행동 기준은 모델 8에서 가져왔다. 실험의 논리적 순서와 실제 가중치 계보를 구분한다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 명령 2개 + dt + GRU96 상태",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model11_protocol.json"
+        },
+        {
+          "name": "frozen_selection.json",
+          "url": "sources/model11_frozen_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model11_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/11_bc_gru_qualifying_fast_raceline_8mps_dagger_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "4cc8a772aeddb8fae9b1814b33c19d02bc4a798c3ead9b3502cdf2bd524da93c",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 96,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "internal_state": "GRU memory and previous selected command; reset on stop or stale scan",
+        "runtime_expert": false,
+        "runtime_track_configuration": false,
+        "external_response_compensation": false,
+        "training_final_actuator_commands": true,
+        "external_speed_limiter_required": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0,
+          "nominal_step_s": 0.025
+        },
+        "steering_saturation_scale": 1.1
+      }
+    },
+    {
+      "id": 12,
+      "title": "PPO 잔차 강화학습 시도",
+      "phase": "F · 빠른 정책 탐색",
+      "network": "CNN + 잔차 actor",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "PPO 시도",
+      "parent": [
+        8
+      ],
+      "change": "고정한 모델 8 인지부 위에서 보상으로 보정 행동을 배우려 했다. 학습 중 critic은 추가 상태를 볼 수 있지만 실행 actor에는 라이다·내부 기억만 주는 구상이다.",
+      "labels": "환경 상호작용과 완주·속도·벽 거리 보상. 전문가 행동 복제만 하는 BC와 다른 학습 방식이다.",
+      "result": "GPU 드라이버 대기 문제로 중단. 학습 완료·최종 평가 완료 모두 false. 성공 모델로 계산하지 않는다.",
+      "lesson": "강화학습이라는 이름만으로 성능이 보장되지 않는다. 완료하지 않은 실험은 중단 상태 그대로 남겼다.",
+      "real": "실차 시험 기록 없음",
+      "status": "중단",
+      "notes": [
+        "270점 CNN 외에 원본 스캔을 구간별 최소 거리·차이 또는 방향별 거리로 요약한 특징도 사용한다. 입력이 단순 270점 평균만인 구조와 다르다.",
+        "중간 driving_policy.ts 파일이 남아 있어도 최종 채택·검증된 배포 모델이라는 뜻은 아니다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/12_rl_ppo_qualifying_clearance_8mps_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model12_protocol.json"
+        },
+        {
+          "name": "attempt_status.json",
+          "url": "sources/model12_attempt_status.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model12_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/12_rl_ppo_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "84b8d68b22963c2fa2e12f9ba70f7cc18086e3863f86c4d03aed92df8162f29d",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "internal_state": "previous selected command; one-element hidden ABI placeholder, no GRU",
+        "runtime_expert": false,
+        "runtime_track_configuration": false,
+        "external_response_compensation": false,
+        "external_clearance_guard": false,
+        "learned_observation_dependent_correction": true,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "physical_vehicle_validated": false
+      }
+    },
+    {
+      "id": 13,
+      "title": "CEM ·9개 계수 탐색",
+      "phase": "F · 빠른 정책 탐색",
+      "network": "고정 CNN + 구조화 보정",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "CEM 에피소드 탐색",
+      "parent": [
+        8
+      ],
+      "change": "CNN 전체를 학습하는 대신 모델 8 기반의 9개 구조화 보정 계수를 여러 주행 결과로 탐색했다. PPO 정책 경사 학습과는 다르다.",
+      "labels": "완주·시간·벽 간격을 점수로 사용해 좋은 계수 분포를 좁히는 CEM. 실행 때는 라이다에서 계산한 특징과 고정 신경망을 사용한다.",
+      "result": "독립 12랩 비교에서 primary cap8 24/24,18.723초. stress cap8 14/24. 앞선 10랩 보고서의 12/24와는 시드·시험 길이가 다르다.",
+      "lesson": "느린 기준점보다 나아졌지만 응답 변화에서 실패가 남았다. 이후 모델 24와 같은 조건으로 비교하는 기준 정책이 됐다.",
+      "real": "실차 시험 기록 없음",
+      "status": "시뮬레이션 기준점",
+      "notes": [
+        "270점 CNN 외에 원본 스캔을 구간별 최소 거리·차이 또는 방향별 거리로 요약한 특징도 사용한다. 입력이 단순 270점 평균만인 구조와 다르다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model13_protocol.json"
+        },
+        {
+          "name": "frozen_selection.json",
+          "url": "sources/model13_frozen_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model13_metadata.json"
+        }
+      ],
+      "artifact": "src/f1tenth/results/imitation/13_rl_cem_qualifying_clearance_8mps_avgpool4_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 2,
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "internal_state": "Previous selected command and previous BASE steering/speed. No GRU.",
+        "runtime_expert": false,
+        "runtime_track_configuration": false,
+        "external_response_compensation": false,
+        "external_clearance_guard": false,
+        "learned_observation_dependent_correction": true,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "physical_vehicle_validated": false,
+        "optimization": "CEM evolutionary episodic policy search, not full-network PPO",
+        "structured_correction_coefficients": [
+          0.19635383784770966,
+          0.011849625036120415,
+          0.7368135452270508,
+          0.000317142519634217,
+          0.23040111362934113,
+          -0.297579824924469,
+          -0.19545875489711761,
+          0.5019746422767639,
+          0.08827447146177292
+        ],
+        "correction_features": [
+          "base_steer",
+          "constant",
+          "base_minus_previous_steer",
+          "left_right_clearance_balance",
+          "base_speed",
+          "base_speed_times_abs_steer",
+          "base_speed_times_frontal_approach",
+          "base_speed_derivative",
+          "frontal_left_right_preview"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "title": "궤적도 함께 배우는 CNN",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "궤적 보조 CNN",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "raw-target BC + DAgger",
+      "parent": [
+        8
+      ],
+      "change": "가감속 제한을 통과한 최종 행동만 외우는 대신 제한 전 목표를 학습하고, 지역 경로와 운동 상태도 보조 과제로 예측한다. CNN 전체를 학습했다.",
+      "labels": "행동 2개 + 미래 지역 경로 7점(x,y=14개) + 속도·유효 조향 2개. 보조 정답은 학습 중에만 지도·차량 상태로 만든다.",
+      "result": "개발 10연속 랩 조건 primary 4/6, 성공 평균 15.042초. stress 2/6. 빠르지만 안정성 목표는 미달.",
+      "lesson": "경로를 함께 표현하도록 하니 빨라졌으나 일부 출발·응답에 취약했다. 15초라는 시간만 보고 채택하면 실패를 숨기게 된다.",
+      "real": "실차 시험 기록 없음",
+      "status": "속도 개선 · 미완성",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/14_bc_trajectory_aux_rawtarget_dagger_qualifying_8mps_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model14_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model14_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model14_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 4,
+          "collisions": 2,
+          "mean_lap_s": 15.041875000000001,
+          "mean_progress_laps": 7.405421461589904,
+          "minimum_body_clearance_40hz_m": 0.03412395716819938,
+          "max_speed_mps": 6.761054418054301,
+          "mean_speed_mps": 3.7657588777032864
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 2,
+          "collisions": 4,
+          "mean_lap_s": 15.8475,
+          "mean_progress_laps": 4.061663283696779,
+          "minimum_body_clearance_40hz_m": 0.0023173854030955616,
+          "max_speed_mps": 7.098848615980327,
+          "mean_speed_mps": 3.564854074209575
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/14_bc_trajectory_aux_rawtarget_dagger_qualifying_8mps_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "b4ffbb9e2d0ab9274387c595f7b0abe6edd6b231f730cd9ccdd3247ffc3f5013",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "internal_state": "previous selected command, one-element ABI placeholder; no GRU",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        }
+      }
+    },
+    {
+      "id": 15,
+      "title": "RMA 영감 · GRU 적응",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 인지부 + 적응 GRU",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "지도학습 적응",
+      "parent": [
+        14
+      ],
+      "change": "모델 14의 인지부를 고정하고 GRU와 행동부를 학습해 과거 반응에서 차량 특성을 추정하도록 시도했다.",
+      "labels": "목표 행동과 궤적·운동 보조 라벨. RMA에서 영감을 받은 구현이며 원 논문 전체를 재현한 것은 아니다.",
+      "result": "개발 primary 1/6, stress0/6. 한 성공의 14.19초를 안정적인 평균 성능으로 해석하면 안 된다.",
+      "lesson": "기억 장치를 더하는 것만으로 강건한 차량 적응이 생기지 않았다.",
+      "real": "실차 시험 기록 없음",
+      "status": "실패",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 명령 + 적응 GRU128 상태",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/15_bc_rma_gru_trajectory_rawtarget_dagger_qualifying_8mps_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model15_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model15_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model15_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 1,
+          "collisions": 5,
+          "mean_lap_s": 14.190000000000001,
+          "mean_progress_laps": 3.936261333711507,
+          "minimum_body_clearance_40hz_m": 0.02134579164761241,
+          "max_speed_mps": 6.955561413438511,
+          "mean_speed_mps": 3.996495601235561
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 0,
+          "collisions": 6,
+          "mean_lap_s": null,
+          "mean_progress_laps": 1.3480181309582828,
+          "minimum_body_clearance_40hz_m": 0.0,
+          "max_speed_mps": 6.594184001958229,
+          "mean_speed_mps": null
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/15_bc_rma_gru_trajectory_rawtarget_dagger_qualifying_8mps_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "3a8b6ec6325720de78bd6e9958708352feb2bbd5f86d12bae6ed6751b85954ce",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 128,
+        "internal_state": "128-dimensional causal GRU and previous selected command",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "method": "RMA-inspired supervised motion/response adaptation + raw-target DAgger; not original RMA RL",
+        "inferred_response_factors": [
+          "steering_gain",
+          "steering_bias",
+          "speed_gain"
+        ],
+        "privileged_response_at_runtime": false
+      }
+    },
+    {
+      "id": 16,
+      "title": "모델 14의 10개 계수 조정",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 모델14 CNN + 계수",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "CEM 계수 탐색",
+      "parent": [
+        14
+      ],
+      "change": "신경망 가중치는 고정하고 조향·속도·미리보기·간격 관련 10개 계수를 CEM으로 탐색했다.",
+      "labels": "에피소드 완주와 랩타임을 점수로 하는 탐색. 새 BC 데이터로 CNN 전체를 다시 학습한 모델은 아니다.",
+      "result": "개발 primary6/6 평균 15.515초, stress5/6. 최종 독립 강건성 검증을 통과한 모델은 아니다.",
+      "lesson": "작은 보정으로 일부 실패를 줄일 수 있었지만, 관측 표현이나 잘못된 궤적 자체는 바뀌지 않았다.",
+      "real": "실차 시험 기록 없음",
+      "status": "부분 개선",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/16_cem_refined_model14_qualifying_8mps_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model16_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model16_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model16_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.515,
+          "mean_progress_laps": 10.001385711926433,
+          "minimum_body_clearance_40hz_m": 0.023712133092426927,
+          "max_speed_mps": 6.3279560103443275,
+          "mean_speed_mps": 3.6175381265256186
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.996,
+          "mean_progress_laps": 8.445442835835062,
+          "minimum_body_clearance_40hz_m": 0.02118724616618475,
+          "max_speed_mps": 6.8055918030071405,
+          "mean_speed_mps": 3.5229338422740866
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/16_cem_refined_model14_qualifying_8mps_270pts_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "5c7b78f20d791f9c614bd56518dcbe16b70313765a8a6f323d07683bd409ee78",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 2,
+        "internal_state": "previous raw base targets and selected command",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "base_network": "Model14, frozen",
+        "optimization": "CEM episodic search of10 observation-dependent correction coefficients",
+        "coefficients": [
+          -0.020301351323723793,
+          0.002136648865416646,
+          0.041606355458498,
+          -0.015179900452494621,
+          0.02819388173520565,
+          -0.04672284051775932,
+          0.013557481579482555,
+          0.017423095181584358,
+          -0.024547366425395012,
+          0.02504533715546131
+        ],
+        "deep_network_trained_in_this_refinement": false
+      }
+    },
+    {
+      "id": 17,
+      "title": "1080 +270 멀티스케일",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "멀티스케일 궤적 CNN",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "전체 CNN BC + DAgger",
+      "parent": [
+        14
+      ],
+      "change": "1080점의 세부 형상과 270점의 넓은 형상을 두 가지 가지(branch)에서 동시에 읽는다. 평균으로 잃는 세부 정보를 되살렸다.",
+      "labels": "더 강한 예측 전문가와 raw-target 행동·궤적 보조 라벨, 학생이 방문한 상태의 재질의. 기존 CNN 전체를 미세 조정했다.",
+      "result": "개발 primary6/6 14.805초, stress6/6. 새 12랩 최종 primary24/24, stress21/24, 별도 잡음 21/24. 개발 성공을 최종 성공으로 착각하면 안 된다.",
+      "lesson": "표현력과 전문가가 함께 개선되어 빨라졌지만 세 가지 취약한 상황을 실제로 발견했다. 이를 다음 복구 학습의 출발점으로 사용했다.",
+      "real": "실차 시험 기록 없음",
+      "status": "강건성 실패 발견",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/17_bc_multiscale_1080_270_robust_teacher_8mps_dagger_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model17_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model17_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model17_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 14.804583333333333,
+          "mean_progress_laps": 10.000712279090925,
+          "minimum_body_clearance_40hz_m": 0.020383469029080177,
+          "max_speed_mps": 6.765906148318608,
+          "mean_speed_mps": 3.762654726158322
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 14.50125,
+          "mean_progress_laps": 10.00097042893565,
+          "minimum_body_clearance_40hz_m": 0.017275608026905226,
+          "max_speed_mps": 7.322754674782597,
+          "mean_speed_mps": 3.8604256392503515
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/17_bc_multiscale_1080_270_robust_teacher_8mps_dagger_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "6a7181e008b36c262b26ef0487a6d67bdb40ebab20bfb827e9bc37b759a594f7",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "internal_state": "previous selected command, one-element ABI placeholder; no GRU",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "teacher": "lateral-choice predictive expert on a smoother route",
+        "deep_network_trained": true,
+        "raw_target_supervision": true
+      }
+    },
+    {
+      "id": 18,
+      "title": "계수 탐색을 크게 늘려보기",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 모델14 CNN + 계수",
+      "input": "1080→평균4→270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "확대 탐색",
+      "parent": [
+        14
+      ],
+      "change": "모델 14 기반 계수 후보 480개를 알려진 두 가지 어려운 출발 조건에서 검사했다.",
+      "labels": "480×2=960개 선별 에피소드. 어려운 두 조건을 모두 통과할 후보를 찾는 선별 단계였다.",
+      "result": "두 조건 동시 통과 후보 0개. 탐색 중단, 최종 정책 파일 없음.",
+      "lesson": "같은 표현의 계수만 더 많이 찾아도 해결되지 않는 문제가 있었다. 실험 폴더가 있다고 배포 가능한 모델이 있는 것은 아니다.",
+      "real": "실차 시험 기록 없음",
+      "status": "중단",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/18_model14_cem_expanded_development_8mps_270pts_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model18_protocol.json"
+        },
+        {
+          "name": "attempt_status.json",
+          "url": "sources/model18_attempt_status.json"
+        }
+      ],
+      "development": null,
+      "artifact": null
+    },
+    {
+      "id": 19,
+      "title": "실패 직전 상태를 복원해 탐색",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 모델17 멀티스케일 + 계수",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "반례 CEM 탐색",
+      "parent": [
+        17
+      ],
+      "change": "실패 직전의 위치만이 아니라 지연 큐·라이다 이력·명령 기억·난수 상태까지 복원하고 계수를 탐색했다.",
+      "labels": "9개 실패 상태와 3개 정상 상태를 포함한 12개 지역 복구 점수. 최종 선택은 12세대.",
+      "result": "지역 12개 복구를 달성했으나 전체 10연속 랩 개발 stress5/6. primary6/6 약 15.265초.",
+      "lesson": "실패 직전 몇 초를 복구한 것과 출발부터 10바퀴를 완주한 것은 다르다.",
+      "real": "실차 시험 기록 없음",
+      "status": "지역 복구 · 미완성",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/19_cem_counterexample_model17_multiscale_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model19_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model19_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model19_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.265,
+          "mean_progress_laps": 10.001025443167343,
+          "minimum_body_clearance_40hz_m": 0.024707653823004553,
+          "max_speed_mps": 6.57237740788895,
+          "mean_speed_mps": 3.6610900657381955
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.680000000000001,
+          "mean_progress_laps": 8.339940256575582,
+          "minimum_body_clearance_40hz_m": 0.022808311708127985,
+          "max_speed_mps": 7.243582817901126,
+          "mean_speed_mps": 3.6063088259580325
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/19_cem_counterexample_model17_multiscale_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "8d2b04e3e14189e50b7988f37215d63dddd9fa58e8b6bcc0eda29f2a8aa64169",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 2,
+        "internal_state": "previous raw base targets and selected command",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "base_network": "Model17, frozen, multiscale1080/270",
+        "optimization": "CEM on parity-checked local counterexamples; full fresh-start development and final tests separate",
+        "coefficients": [
+          -0.005997959058731794,
+          0.0020407596603035927,
+          0.032431360334157944,
+          -0.005252259783446789,
+          -0.012364290654659271,
+          -0.020429525524377823,
+          -0.005298836622387171,
+          0.03241049125790596,
+          0.0361475795507431,
+          -0.012267927639186382
+        ],
+        "deep_network_trained_in_this_refinement": false,
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "title": "반례로 CNN을 다시 학습",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "멀티스케일 궤적 CNN",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "반례 복구 BC",
+      "parent": [
+        17
+      ],
+      "change": "계수만 바꾸던 19와 달리 모델 17의 전체 CNN 가중치를 다시 학습했다. 정상 전역 주행도 섞어 잊어버리지 않도록 했다.",
+      "labels": "12개 복원 상태×6개 잡음 조건=72개 전문가 재질의. 전문가 계획 여유에만 3cm를 추가했으며 실제 충돌 벽을 옮기지 않았다. 3,000회 업데이트.",
+      "result": "개발 primary6/6 15.008초, stress4/6. 재학습이 모든 반응 조건을 개선하지는 않았다.",
+      "lesson": "복구 데이터가 부족하거나 특정 상황에 치우치면 다른 상태에서 나빠질 수 있다. 더 긴 자율 주행 데이터가 필요했다.",
+      "real": "실차 시험 기록 없음",
+      "status": "부분 개선",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/20_bc_multiscale_counterexample_recovery_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model20_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model20_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model20_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.008333333333333,
+          "mean_progress_laps": 10.001223083767064,
+          "minimum_body_clearance_40hz_m": 0.02789168182717346,
+          "max_speed_mps": 6.910792523330699,
+          "mean_speed_mps": 3.720962340483084
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 4,
+          "collisions": 2,
+          "mean_lap_s": 15.81,
+          "mean_progress_laps": 7.646147393104883,
+          "minimum_body_clearance_40hz_m": 0.014357090946509915,
+          "max_speed_mps": 7.5679242391135775,
+          "mean_speed_mps": 3.5711457884728244
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/20_bc_multiscale_counterexample_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "02a91fea887ae4b04a942b660cdff12e539c834c3e2086f9a0e5f6f6744cbb91",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "internal_state": "previous selected command, one-element ABI placeholder; no GRU",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "teacher": "lateral-choice predictive expert on a smoother route",
+        "deep_network_trained": true,
+        "raw_target_supervision": true,
+        "model_number": 20,
+        "counterexample_recovery_learned_in_cnn": true,
+        "external_clearance_guard": false,
+        "teacher_planning_extra_margin_m": 0.03,
+        "runtime_extra_margin_parameter": false
+      }
+    },
+    {
+      "id": 21,
+      "title": "출발부터의 적대적 DAgger",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "멀티스케일 궤적 CNN",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "전체 CNN · 적대적 DAgger",
+      "parent": [
+        20
+      ],
+      "change": "쉬운 상태만 모으지 않고 실제 출발부터 실패하는 응답·잡음·불리한 출발을 포함했다. 교사가 미리 20스텝 운전해 주던 수집 워밍업도 제거했다.",
+      "labels": "단계당 48개 조건, 단계당 2,500회, 총 3단계. 접촉 전 학생 상태에서 전문가에게 질의하고 정상 주행도 유지했다.",
+      "result": "선택 3단계 개발 primary6/6 14.915초, stress5/6. 특정 차가운 출발(181005) 실패가 남았다.",
+      "lesson": "이 전체 학습 신경망이 모델 24의 실제 인지·행동 기반이다. 모델 24에서 CNN을 새로 학습하지 않았다.",
+      "real": "실차 시험 기록 없음",
+      "status": "모델24 기반",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/21_bc_multiscale_adversarial_dagger_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model21_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model21_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model21_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 14.914583333333333,
+          "mean_progress_laps": 10.001460267833268,
+          "minimum_body_clearance_40hz_m": 0.03571097443654587,
+          "max_speed_mps": 6.807712591072289,
+          "mean_speed_mps": 3.7410324495536558
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.293500000000003,
+          "mean_progress_laps": 8.340278235423542,
+          "minimum_body_clearance_40hz_m": 0.01680998646354932,
+          "max_speed_mps": 7.4936921436393265,
+          "mean_speed_mps": 3.6886379348734573
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/21_bc_multiscale_adversarial_dagger_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "6fac29eccd188cecec776f240e8020dcc2b4c85fd1cef04c818152e7ff142747",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "internal_state": "previous selected command, one-element ABI placeholder; no GRU",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "teacher": "lateral-choice predictive expert on a smoother route",
+        "deep_network_trained": true,
+        "raw_target_supervision": true
+      }
+    },
+    {
+      "id": 22,
+      "title": "출발 가속만 낮춰 해결?",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 모델19 + 출발 램프",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "출발 램프 선별",
+      "parent": [
+        19
+      ],
+      "change": "처음 몇 초 가속을 줄이는 10가지 램프를 시험했다. 폴더명에는 model17이 남아 있지만 실제 사용 원본은 모델 19다.",
+      "labels": "알려진 어려운 출발에서의 10개 선별 시험. 새로운 전체 CNN 학습이 아니다.",
+      "result": "어려운 출발 10/10 실패. 중단, 최종 배포 정책을 선택하지 않았다.",
+      "lesson": "속도만 낮추어도 궤적의 방향 문제가 남으면 충돌한다.",
+      "real": "실차 시험 기록 없음",
+      "status": "중단",
+      "notes": [
+        "폴더 이름보다 protocol·실제 학습 스크립트·원본 해시를 우선해 해석했다.",
+        "중간 driving_policy.ts 파일이 남아 있어도 최종 채택·검증된 배포 모델이라는 뜻은 아니다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/22_cem_model17_counterexample_coldstart_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model22_protocol.json"
+        },
+        {
+          "name": "attempt_status.json",
+          "url": "sources/model22_attempt_status.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model22_metadata.json"
+        }
+      ],
+      "development": null,
+      "artifact": "src/f1tenth/results/imitation/22_cem_model17_counterexample_coldstart_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "db63bad1cc0f9e1fdd7ba70ebedb15870065db1ca9ae20e7d7f95622561b97a0",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 3,
+        "internal_state": "base policy memory plus elapsed time since reset",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "base_network": "Model17, frozen, multiscale1080/270",
+        "optimization": "CEM on parity-checked local counterexamples; full fresh-start development and final tests separate",
+        "coefficients": [
+          -0.005997959058731794,
+          0.0020407596603035927,
+          0.032431360334157944,
+          -0.005252259783446789,
+          -0.012364290654659271,
+          -0.020429525524377823,
+          -0.005298836622387171,
+          0.03241049125790596,
+          0.0361475795507431,
+          -0.012267927639186382
+        ],
+        "deep_network_trained_in_this_refinement": false,
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "startup_ramp": {
+          "duration_s": 0.0,
+          "acceleration_mps2": 3.0,
+          "neural_layer": false,
+          "structural_command_bound": true
+        },
+        "runtime_privileged_state": false
+      }
+    },
+    {
+      "id": 23,
+      "title": "속도 과대예측을 더 벌주기",
+      "phase": "G · 궤적·실패 복구 학습",
+      "network": "고정 인지·조향 + 속도 head",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "속도부129개 파라미터 학습",
+      "parent": [
+        21
+      ],
+      "change": "모델 21의 인지부와 조향은 고정하고 속도 출력부의 129개 파라미터만 학습했다. 너무 빠른 예측의 손실을 더 크게 줬다.",
+      "labels": "속도 과대예측 가중치 2·4·8을 비교. 위험 민감 비대칭 제곱 손실이며 CVaR 강화학습은 아니다. 최종 선택은 2.",
+      "result": "primary 모두 6/6, 각각 15.16/15.50/15.88초. stress는 모두 5/6. 더 보수적인 속도만으로 마지막 실패가 사라지지 않았다.",
+      "lesson": "같은 궤적 오류가 남아 있으면 감속만으로 한계가 있다. 조향 반응도 함께 봐야 했다.",
+      "real": "실차 시험 기록 없음",
+      "status": "부분 학습 · 미해결",
+      "notes": [],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/23_bc_risk_sensitive_speed_multiscale_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model23_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model23_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model23_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.160416666666665,
+          "mean_progress_laps": 10.001100808045468,
+          "minimum_body_clearance_40hz_m": 0.03567452066784611,
+          "max_speed_mps": 6.7164345902630505,
+          "mean_speed_mps": 3.6804161074645183
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 5,
+          "collisions": 1,
+          "mean_lap_s": 15.588500000000002,
+          "mean_progress_laps": 8.340967666714787,
+          "minimum_body_clearance_40hz_m": 0.012549389135882669,
+          "max_speed_mps": 7.368718634923096,
+          "mean_speed_mps": 3.6200975917669274
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/23_bc_risk_sensitive_speed_multiscale_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "14c4c244c42968482352cc020677665acd15c0ab43033a39f3a46b15db46adc5",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 1,
+        "internal_state": "previous selected command, one-element ABI placeholder; no GRU",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "teacher": "lateral-choice predictive expert on a smoother route",
+        "deep_network_trained": true,
+        "raw_target_supervision": true,
+        "model_number": 23,
+        "neural_speed_weights_trained": 129,
+        "steering_bitwise_frozen": true,
+        "asymmetric_speed_overestimate_weight": 2.0
+      }
+    },
+    {
+      "id": 24,
+      "title": "모델 21 + 조향 1.12 · 속도 0.97",
+      "phase": "H · 현재 도달점",
+      "network": "고정 모델21 멀티스케일 CNN",
+      "input": "1080점 + 평균270점",
+      "frames": 4,
+      "cap": 8,
+      "method": "64개 구조화 후보 탐색",
+      "parent": [
+        21
+      ],
+      "change": "64개 조향·선행·속도·방향 후보를 구조적으로 비교해 50번 후보를 선택했다. CNN 가중치는 모델 21과 같고 조향×1.12, 속도×0.97만 활성이다.",
+      "labels": "새 전문가 데이터로 전체 신경망을 학습한 것이 아니라, 개발 10랩 시험으로 계수를 고른다. 모델 21이 이미 학습한 라이다→행동 관계가 기반이다.",
+      "result": "원래 맵의새 120시험 각각 12연속 랩 모두 완주. primary cap8 평균 14.994초. 이후 벽 변화 360시험은 301완주/59충돌 판정으로 전체 통과하지 못했다.",
+      "lesson": "목표한 약 15초·12랩을 특정 시뮬레이션 조건에서는 달성했다. 국소 5cm 변화는 통과했지만 전체 통로 축소·일부 10cm 변화에는 취약하고 실차 시험은 아직 없다.",
+      "real": "실차 시험 기록 없음. 최신 config의 낮은 기본 상한·dry_run은 검증 결과와 별도로 확인해야 하는 배포 설정이다.",
+      "status": "시뮬레이션 목표 달성 · 조건부",
+      "notes": [
+        "벽 거리 특징 계수는 모두 0이다. “벽 간격별 가변 보정이 이미 활성”이라는 설명은 선택된 24번 파일에는 맞지 않는다.",
+        "GRU가 없다. 파일 형식의 recurrent 표시는 명령 상태를 주고받는 인터페이스이며 신경망 구조가 GRU라는 뜻이 아니다.",
+        "파일 안의 조향 3.5rad/s·가속 3·감속 4m/s² 제한은 학습된 값이 아닌 명시적 코드다."
+      ],
+      "output": "조향각(rad) + 목표 속도(m/s), 행동 2개",
+      "output_range": "조향 ±0.48rad / 속도 0~8m/s",
+      "memory": "4개 스캔 + 이전 최종 명령 + dt; 신경망 GRU 없음",
+      "scope": "복원한 실제 예선 맵 · 같은 맵 중심",
+      "folder": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames",
+      "evidence": [
+        {
+          "name": "protocol.json",
+          "url": "sources/model24_protocol.json"
+        },
+        {
+          "name": "selection.json",
+          "url": "sources/model24_selection.json"
+        },
+        {
+          "name": "배포 파일 내부 metadata",
+          "url": "sources/model24_metadata.json"
+        }
+      ],
+      "development": {
+        "primary": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 15.015000000000002,
+          "mean_progress_laps": 10.000917330015456,
+          "minimum_body_clearance_40hz_m": 0.032018560967044495,
+          "max_speed_mps": 6.599368184820902,
+          "mean_speed_mps": 3.6763776580291605
+        },
+        "stress": {
+          "episodes": 6,
+          "completed": 6,
+          "collisions": 0,
+          "mean_lap_s": 14.874166666666667,
+          "mean_progress_laps": 10.001436530780593,
+          "minimum_body_clearance_40hz_m": 0.015307821714296285,
+          "max_speed_mps": 8.178901322768908,
+          "mean_speed_mps": 3.775028644732562
+        }
+      },
+      "artifact": "src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy.ts",
+      "artifact_hash": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+      "metadata": {
+        "format": "f1tenth-recurrent-lidar-v2",
+        "lidar_frames": 4,
+        "obs_dim": 4320,
+        "rays_per_frame": 1080,
+        "fov_rad": 4.7,
+        "max_range_m": 30.0,
+        "timestep_s": 0.025,
+        "max_steer": 0.48,
+        "min_speed": 0.0,
+        "max_speed": 8.0,
+        "hidden_size": 2,
+        "internal_state": "previous raw base targets and selected command",
+        "frame_order": "oldest_to_newest",
+        "initial_history": "repeat_first_scan",
+        "input": "raw_lidar_metres",
+        "output": [
+          "steering_angle_rad",
+          "target_speed_mps"
+        ],
+        "auxiliary_predictions": "seven local trajectory points, vehicle speed and effective steering",
+        "auxiliary_ground_truth_at_runtime": false,
+        "runtime_map": false,
+        "runtime_expert": false,
+        "external_response_compensation": false,
+        "physical_vehicle_validated": false,
+        "internal_command_rates": {
+          "steering_radps": 3.5,
+          "acceleration_mps2": 3.0,
+          "deceleration_mps2": 4.0
+        },
+        "base_network": "Model21 full-CNN multiscale1080/270, trained with raw-target BC and DAgger",
+        "optimization": "Structured grid search of64 gain/lead/speed/heading candidates, then full10lap development selection",
+        "coefficients": [
+          0.11999999731779099,
+          0.0,
+          0.0,
+          -0.029999999329447746,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deep_network_trained_in_this_refinement": false,
+        "lidar_spatial_branches": [
+          1080,
+          270
+        ],
+        "model_number": 24,
+        "full_cnn_retrained_here": false,
+        "selected_constant_steering_multiplier": 1.12,
+        "selected_constant_speed_multiplier": 0.97,
+        "selected_nonzero_coefficients": {
+          "steering_gain": 0.12,
+          "speed_gain": -0.03
+        },
+        "active_clearance_distance_feature_coefficients": false,
+        "learned_response_compensation_network": false,
+        "full_cnn_retrained_in_model21": true,
+        "full_cnn_retrained_in_this_refinement": false,
+        "runtime_privileged_state": false
+      }
+    }
+  ],
+  "timeline": [
+    [
+      "2026-11-06~07",
+      "전문가와 데이터부터 수리",
+      "모델 1의 1/23 완주를 출발점으로 경로 추종·수집·수치 적분 오류를 고쳤다. 23개 맵 반복 검증 뒤 모델 2를 다시 학습했다.",
+      "sources/expert_repair_report.md"
+    ],
+    [
+      "2026-11-10 13:36",
+      "Jetson 모델 전달",
+      "Git 커밋·푸시·풀, torch210 가상환경, CPU/CUDA 로딩, 강의 8 ROS 연동을 확인했다. 시각은 Jetson 파일 전송 기록 기준.",
+      "sources/2026-11-10_sim2real_worklog.md"
+    ],
+    [
+      "2026-11-10 18:24~20:28",
+      "모델 2 실차 문제 분석",
+      "가다 서다·과전류, PID 조정, 제한 유무·gain2500/2800/3200 비교. 최종 2500+제한에서 약 6바퀴 관찰.",
+      "sources/2026-11-10_sim2real_worklog.md"
+    ],
+    [
+      "2026-11-12 16:33~17:16",
+      "모델 5 실차 속도 실험",
+      "상한 3→4→6, gain2500→3200→3800→4300→5300. 마지막 재시험 약 5바퀴 뒤 충돌. 의도적으로 둔 장애물 충돌 기록은 별도 구분.",
+      "sources/2026-11-12_sim2real_worklog.md"
+    ],
+    [
+      "2026-11-19 표기가 있는 설정 ·11/25 확인",
+      "팀원 조정 기록",
+      "Jetson의 설정 주석에 11/19 실험 표시가 남아 있었다. 11/25 대화에서 gain3000·offset0·servo0.545와 main 차이를 확인했고, 이후 직진 보정값 3350·0·0.512를 사용했다. 정확한 수정 시각은 확인되지 않는다.",
+      "sources/jetson_calibration_context.json"
+    ],
+    [
+      "2026-11-25 18:55~20:42",
+      "USB·키보드·직진 캘리브레이션",
+      "누락된 VESC 시리얼, 브랜치·실행 환경을 점검. 최종 gain3350·offset0·servo0.512. 모델 5 limit6 약 10바퀴 관찰. 회전반경 보정은 미완료.",
+      "sources/model6_model7_collision_root_cause_20261126.json"
+    ],
+    [
+      "2026-11-25~26",
+      "작은 맵 580개 · 모델 6/7",
+      "작은 맵의 레이스라인 전문가를 만들고 횡가속도 4와 5.3을 비교했다. 6·5.5 후보 전문가의 충돌을 확인하고 5.3을 선택.",
+      "sources/model7_raceline_lat5p3_training_20261126.json"
+    ],
+    [
+      "2026-11-26 15:43 /15:54",
+      "실차 모델 6/7 충돌",
+      "같은 코너에서 늦은 조향·급한 전환·남은 속도를 확인했다. 모델 내보내기와 ROS 변환 오류는 기록으로 재현해 제외했다.",
+      "sources/model6_model7_collision_root_cause_20261126.json"
+    ],
+    [
+      "2026-11-26 16:29~16:35",
+      "모델 5 · 가감속과 게인 비교",
+      "gain3350 무제한,4500/5000 제한 주행. 모든 ERPM은 고정된실측 3350으로 환산해 비교했다.",
+      "sources/model5_gain_speed_comparison_20261126.json"
+    ],
+    [
+      "2026-12-01 21:25",
+      "예선 맵 갈림 구간 충돌",
+      "두 개의 열린 공간 중 왼쪽을 가야 했는데 모델 5가 올바른 통과를 유지하지 못했다. 보조 규칙 개발을 시작했다.",
+      "sources/qualifying_model5_left_passage_collision_20261201.json"
+    ],
+    [
+      "2026-12-01 21:48",
+      "저속 반복 주행으로 맵 복원",
+      "왼쪽 보조를 켠 모델 5로 사용자 약 10바퀴 주행. 라이다·오도메트리 기록에서 예선 맵을 복원했다.",
+      "sources/qualifying_track_and_expert_20261201.json"
+    ],
+    [
+      "2026-12-01 22:18 /22:33",
+      "상한 6 보조 규칙 시험",
+      "v1·v2 모두 반복 후 같은 구간 충돌. v2의 12회 정상 통과 뒤 마지막 진입에서는 연속 3프레임 조건을 못 채웠다. 분석 후 v3 수정.",
+      "sources/model5_leftassist_v2_limit6_collision_20261201.json"
+    ],
+    [
+      "2026-12-01~03",
+      "예선 전용 모델 8",
+      "모델 7에서 미세 조정. 순수 BC 선택본이 시뮬레이션 새출발 40×5랩을 통과했다.",
+      "sources/model8_qualifying_training_20261201.json"
+    ],
+    [
+      "2026-12-03 15:42 /15:47",
+      "모델 8 무보정 두 번 충돌",
+      "상한 3에서도 같은 코너 정면 충돌. 시뮬레이션과 실측 명령·궤적의 차이를 분석했다.",
+      "sources/model8_two_real_collisions_20261203.json"
+    ],
+    [
+      "2026-12-03 16:53 /17:15",
+      "응답 보정 후 실차 반복 성공",
+      "동일 모델 8에 외부 보정. 상한 3 약 5바퀴, 상한 6 약 10바퀴 무충돌 관찰. 낮아진 실제 최종 속도도 함께 기록했다.",
+      "sources/model8_response_active_limit6_20261203.json"
+    ],
+    [
+      "2026-12-04",
+      "모니터와 ResponseSim",
+      "맵·위치·라이다 웹 모니터를 구현. 실차 로그 기반 유효 응답을 시뮬레이션에 반영하고 직선 와리가리·속도 정체를 분석했다.",
+      "sources/TRACK_MONITOR_GUIDE.md"
+    ],
+    [
+      "2026-12-04 19:05~23:04",
+      "모델 9~13",
+      "보정 명령을 신경망으로 복제→8m/s 상한→빠른 전문가→PPO 중단→CEM 탐색. 각 시각은 protocol의 시작 시각이며 전체 작업이 직렬이었다는 뜻은 아니다.",
+      "sources/model9_response_training_20261204.json"
+    ],
+    [
+      "2026-12-05 00:28~01:36",
+      "모델 14~24",
+      "궤적 보조·멀티스케일·반례 복구·적대적 DAgger·부분 학습·계수 탐색. 같은 계열에서 갈라진 실험이므로 숫자 순서가 완료 시각 순서와 같지는 않다.",
+      "sources/fast_robust_development_20261205.json"
+    ],
+    [
+      "2026-12-05 01:38~01:47",
+      "모델 24 최종 12랩 시험",
+      "소프트웨어 검사와 새로운 출발·응답·잡음 120시험 통과. 평균약 15초. 실차 성공을 뜻하지 않는다.",
+      "sources/model24_fast_robust_response_summary_20261205.json"
+    ],
+    [
+      "2026-12-05 02:21 이후",
+      "5~10cm 벽 변화 추가 시험",
+      "15개 지도·360시험에서 301완주. 국소 5cm 변화는 통과했지만 전체 축소와 일부 10cm에서 실패를 확인했다.",
+      "sources/model24_map_geometry_20261205.json"
+    ]
+  ],
+  "sources": [
+    {
+      "path": "docs/TRACK_MONITOR_GUIDE.md",
+      "url": "sources/TRACK_MONITOR_GUIDE.md",
+      "bytes": 20105,
+      "sha256": "3ca45ffb3e49847cc26539f74b42115c7f51b222a635beba7732589b74a1c182"
+    },
+    {
+      "path": "reports/2026-11-10_sim2real_worklog.md",
+      "url": "sources/2026-11-10_sim2real_worklog.md",
+      "bytes": 52978,
+      "sha256": "8406450beec0e77fbaed6db1d6be06bd94c00aee25d59a43b7de62b9b6bb13d4"
+    },
+    {
+      "path": "reports/2026-11-12_sim2real_worklog.md",
+      "url": "sources/2026-11-12_sim2real_worklog.md",
+      "bytes": 30747,
+      "sha256": "80ed055eb0d0829ae8f90ef1e70fb21bb3c3fe187c371e2f3fea3ee31e612c04"
+    },
+    {
+      "path": "reports/braking_review_20261112.json",
+      "url": "sources/braking_review_20261112.json",
+      "bytes": 11911,
+      "sha256": "f92a80096145ed170a276aa82359fe053dbf692bfce3fc90edf6eccff60fe344"
+    },
+    {
+      "path": "reports/experiment_directory_migration_20261112.json",
+      "url": "sources/experiment_directory_migration_20261112.json",
+      "bytes": 6882,
+      "sha256": "41ef945f1236177f3495ebe44ba53a7d7bf4421d4384f6bb068ca4b8a192a89f"
+    },
+    {
+      "path": "reports/expert_cap6_vs_cap8_20261126.json",
+      "url": "sources/expert_cap6_vs_cap8_20261126.json",
+      "bytes": 582059,
+      "sha256": "422072aa604676d25ec52416a4ff037ef2fac8c1251bff4f7e13c097de2499c8"
+    },
+    {
+      "path": "reports/expert_speed_limit_diagnosis_20261126.json",
+      "url": "sources/expert_speed_limit_diagnosis_20261126.json",
+      "bytes": 14045,
+      "sha256": "24ee5ebfe3a45e287cd2e6583d420322076078d0b8a70b1d5a268743be63c2e8"
+    },
+    {
+      "path": "reports/fast_expert_clearance_audit_20261204.json",
+      "url": "sources/fast_expert_clearance_audit_20261204.json",
+      "bytes": 22434,
+      "sha256": "2e8a5788ab165b9bf90e7f2d345a5dfc720d0788b0e185ce0d8213c9b74f30c4"
+    },
+    {
+      "path": "reports/fast_robust_development_20261205.json",
+      "url": "sources/fast_robust_development_20261205.json",
+      "bytes": 82176,
+      "sha256": "cc76ba3b9131faa5a3ffd1076473a42fafa0516fc6b41df3c70e048a270534b2"
+    },
+    {
+      "path": "reports/left_turn_assist_fix_validation_20261201.json",
+      "url": "sources/left_turn_assist_fix_validation_20261201.json",
+      "bytes": 9615,
+      "sha256": "00ac0e44097239b7229499476a8d7738ed95d8029f3698fdeb9c98ba6bda197f"
+    },
+    {
+      "path": "reports/left_turn_assist_replay_20261201.json",
+      "url": "sources/left_turn_assist_replay_20261201.json",
+      "bytes": 4717,
+      "sha256": "6a341cd56b5f3cd4b61d95f35a03d04e8f818fea85d649e6a89400e6662009ef"
+    },
+    {
+      "path": "reports/left_turn_assist_v3_validation_20261201.json",
+      "url": "sources/left_turn_assist_v3_validation_20261201.json",
+      "bytes": 17847,
+      "sha256": "48bd85e8fba4cf4fc42abb1d40b8645c746a9260cbff0c132941252efce694b7"
+    },
+    {
+      "path": "reports/model10_response_8mps_command_audit_20261204.json",
+      "url": "sources/model10_response_8mps_command_audit_20261204.json",
+      "bytes": 2748,
+      "sha256": "80befdc204a7b973efdf017071e6a16f36eecbe2b9505c79527e8e636a5cf305"
+    },
+    {
+      "path": "reports/model10_response_8mps_training_20261204.json",
+      "url": "sources/model10_response_8mps_training_20261204.json",
+      "bytes": 19036,
+      "sha256": "12d6f43abce5d61acd5dfe9b57a7edba984925442a76409452524baecd64f31e"
+    },
+    {
+      "path": "reports/model11_fast_response_training_20261204.json",
+      "url": "sources/model11_fast_response_training_20261204.json",
+      "bytes": 160911,
+      "sha256": "b7d8a7f47c6465d7aadbea5b09b6115b4471c3e85d33e5e44b87ebbc3cdb4eb7"
+    },
+    {
+      "path": "reports/model11_initial_training_attempt_20261204.json",
+      "url": "sources/model11_initial_training_attempt_20261204.json",
+      "bytes": 4675,
+      "sha256": "2fe855824c073adaabccb11310620b033a05644253d1497d767f3336a6798a0f"
+    },
+    {
+      "path": "reports/model12_clearance_rl_attempt_20261204.json",
+      "url": "sources/model12_clearance_rl_attempt_20261204.json",
+      "bytes": 1018,
+      "sha256": "005d9c36585800a3b9cde8a7066053fe05970a53348bb597f983768ce1ce6fcf"
+    },
+    {
+      "path": "reports/model13_6vs8_10laps_20261204.json",
+      "url": "sources/model13_6vs8_10laps_20261204.json",
+      "bytes": 10949,
+      "sha256": "e03ecb9d34f92f09002ae4961213d1d4dbdae7d8a7132f90e83a96327202cb28"
+    },
+    {
+      "path": "reports/model13_clearance_search_20261204.json",
+      "url": "sources/model13_clearance_search_20261204.json",
+      "bytes": 11109,
+      "sha256": "e4f93ea4328a084ae5b1774dc6c4f6865112c550ad2df034616f769a5faf831b"
+    },
+    {
+      "path": "reports/model17_lidar_noise12laps_20261205.json",
+      "url": "sources/model17_lidar_noise12laps_20261205.json",
+      "bytes": 9597627,
+      "sha256": "19a9e4a3c0aea1e1f1ffa434849a561e20c2551659558e03b625be9353a0bd40"
+    },
+    {
+      "path": "reports/model17_response_sim_final12laps_20261205.json",
+      "url": "sources/model17_response_sim_final12laps_20261205.json",
+      "bytes": 8266,
+      "sha256": "d76328571defcbe6d03b0d087fc5873b1dc53ab91d2390ca1a1ae3638e4b2262"
+    },
+    {
+      "path": "reports/model24_artifact_audit_20261205.json",
+      "url": "sources/model24_artifact_audit_20261205.json",
+      "bytes": 496,
+      "sha256": "c85aa41646cfe86dbb90be9b461f282d2eb4c8274c07e0f5505482ffc98940b0"
+    },
+    {
+      "path": "reports/model24_cold_corner_recovery_20261205.json",
+      "url": "sources/model24_cold_corner_recovery_20261205.json",
+      "bytes": 1872,
+      "sha256": "6f517abd760d3a786f0ef1882fd3792d4b4ab65ff8b7f5918e18a59e52bd502a"
+    },
+    {
+      "path": "reports/model24_fast_robust_response_summary_20261205.json",
+      "url": "sources/model24_fast_robust_response_summary_20261205.json",
+      "bytes": 15575,
+      "sha256": "6dfad917de22d5b0489d2958cec730ce2079941226f3da4cf8c3f4b80b2ef7d0"
+    },
+    {
+      "path": "reports/model24_lidar_noise12laps_20261205.json",
+      "url": "sources/model24_lidar_noise12laps_20261205.json",
+      "bytes": 10584648,
+      "sha256": "631a4c0df9a6fadfbb1c1ae8898ee133281ec5d9a15929df6c745c49d12b2cc8"
+    },
+    {
+      "path": "reports/model24_map_geometry_20261205.json",
+      "url": "sources/model24_map_geometry_20261205.json",
+      "bytes": 237685,
+      "sha256": "0b6affd289c75698062ab26bcedf12c6933068e823e742b6001f42f93a4d2905"
+    },
+    {
+      "path": "reports/model24_map_geometry_artifact_audit_20261205.json",
+      "url": "sources/model24_map_geometry_artifact_audit_20261205.json",
+      "bytes": 1608,
+      "sha256": "f0e64df7c66a8675981792d248799d2d4235851543b7f2afe0c6e1f495d931ea"
+    },
+    {
+      "path": "reports/model24_map_geometry_failure_audit_20261205.json",
+      "url": "sources/model24_map_geometry_failure_audit_20261205.json",
+      "bytes": 80296,
+      "sha256": "5884c1a4b7c3746525558bded96bf09ab39d7cf97e1486df815b73fe0bf959fe"
+    },
+    {
+      "path": "reports/model24_response_sim_final12laps_20261205.json",
+      "url": "sources/model24_response_sim_final12laps_20261205.json",
+      "bytes": 8247,
+      "sha256": "538b1ed010831992483b308950f737048bdbb5b6ac842497913948abdf4e3bd0"
+    },
+    {
+      "path": "reports/model5_gain_speed_comparison_20261126.json",
+      "url": "sources/model5_gain_speed_comparison_20261126.json",
+      "bytes": 151010,
+      "sha256": "bca31b539a8138bf233ac76f199f91ec4718955d821dfeb5c12d4f431682f8cd"
+    },
+    {
+      "path": "reports/model5_leftassist_limit6_collision_20261201.json",
+      "url": "sources/model5_leftassist_limit6_collision_20261201.json",
+      "bytes": 8277,
+      "sha256": "9789de0df294fa610f8b1db2415a988eaaa7ced30a6b9c7c2ceb8344cea86733"
+    },
+    {
+      "path": "reports/model5_leftassist_v2_limit6_collision_20261201.json",
+      "url": "sources/model5_leftassist_v2_limit6_collision_20261201.json",
+      "bytes": 10743,
+      "sha256": "512c3a045bb40e3ea38437f7aa5108547722ad7ab48c0ed18f643cd9076238ab"
+    },
+    {
+      "path": "reports/model5_model6_model7_matched_simulation_20261126.json",
+      "url": "sources/model5_model6_model7_matched_simulation_20261126.json",
+      "bytes": 2069,
+      "sha256": "cc65c211d84e7498170e2d94cd7ff0546b76c183bc7db3d346c75d2f0edc28ff"
+    },
+    {
+      "path": "reports/model5_sim_gap_diagnosis_20261202.json",
+      "url": "sources/model5_sim_gap_diagnosis_20261202.json",
+      "bytes": 2978,
+      "sha256": "d838813775256242a18716a81c38fc9e587ebece52a58d094c2f566ff23f0c29"
+    },
+    {
+      "path": "reports/model5_v2_matched_simulation_20261202.json",
+      "url": "sources/model5_v2_matched_simulation_20261202.json",
+      "bytes": 8688,
+      "sha256": "bebc1b8dd6047a2da175a040324210bd2c64cb88c3a95341d3046223ae583656"
+    },
+    {
+      "path": "reports/model6_model7_collision_root_cause_20261126.json",
+      "url": "sources/model6_model7_collision_root_cause_20261126.json",
+      "bytes": 47579,
+      "sha256": "218df8ad91b7996fa28e7adf5be5d272879579cb0c27205a0a60e14bd70c48f3"
+    },
+    {
+      "path": "reports/model6_model7_deployment_20261126.json",
+      "url": "sources/model6_model7_deployment_20261126.json",
+      "bytes": 3372,
+      "sha256": "7d14d3c9b6e579ecb2fbb9d80cd5916a4ca9c066e835966002449e999479afc0"
+    },
+    {
+      "path": "reports/model6_raceline_training_20261125.json",
+      "url": "sources/model6_raceline_training_20261125.json",
+      "bytes": 333113,
+      "sha256": "8b28ded2918e456513602bb0454f0d95f4eb7795df593bd24cd21d49db699c5f"
+    },
+    {
+      "path": "reports/model6_real_collision_20261126.json",
+      "url": "sources/model6_real_collision_20261126.json",
+      "bytes": 5463,
+      "sha256": "f4fe4e3c5621d492694ee920638a33d040cf9cfb56d7e6dd53856d95774495a5"
+    },
+    {
+      "path": "reports/model6_real_speed_estimate_20261126.json",
+      "url": "sources/model6_real_speed_estimate_20261126.json",
+      "bytes": 3950,
+      "sha256": "6f82267cc3098fc51e19e7b4a850a4773d9e04992f4e01e5945593ddbd5d34fd"
+    },
+    {
+      "path": "reports/model7_expert_lat5_validation_20261126.json",
+      "url": "sources/model7_expert_lat5_validation_20261126.json",
+      "bytes": 7611,
+      "sha256": "10d75b17a953c5142835e47c9fc4b3df41641f6b08902f101b5a20fa5f233926"
+    },
+    {
+      "path": "reports/model7_expert_lat5p3_fresh_validation_20261126.json",
+      "url": "sources/model7_expert_lat5p3_fresh_validation_20261126.json",
+      "bytes": 5252,
+      "sha256": "112c9efe7471756834ff90b93a2132fd65bc5714ae95e8245019869073836102"
+    },
+    {
+      "path": "reports/model7_expert_lat5p3_validation_20261126.json",
+      "url": "sources/model7_expert_lat5p3_validation_20261126.json",
+      "bytes": 13822,
+      "sha256": "f8ed1a54b2c2c5bc80739c515542b3da3a70fcc53405dd91c5f567aa921546d9"
+    },
+    {
+      "path": "reports/model7_expert_lat5p5_validation_20261126.json",
+      "url": "sources/model7_expert_lat5p5_validation_20261126.json",
+      "bytes": 20392,
+      "sha256": "410d4b614954ba295fbd193fb149f95f3f240effa82ff94dc589336160697764"
+    },
+    {
+      "path": "reports/model7_expert_validation_20261126.json",
+      "url": "sources/model7_expert_validation_20261126.json",
+      "bytes": 49481,
+      "sha256": "a306ae54aeebec217fbba594f9f5c128b828892c342ca89b0a2423a45dd2548c"
+    },
+    {
+      "path": "reports/model7_raceline_lat5p3_training_20261126.json",
+      "url": "sources/model7_raceline_lat5p3_training_20261126.json",
+      "bytes": 35518,
+      "sha256": "58947bf82a717bafa745934b964ab8042165fc35e7b537ecf32b7c0ba4a34d1a"
+    },
+    {
+      "path": "reports/model7_real_collision_20261126.json",
+      "url": "sources/model7_real_collision_20261126.json",
+      "bytes": 6926,
+      "sha256": "eb77a7ee2c9dccdc3b46c2e7c52541b603f9d827cefaaa47eefc58573e3844d6"
+    },
+    {
+      "path": "reports/model8_qualifying_training_20261201.json",
+      "url": "sources/model8_qualifying_training_20261201.json",
+      "bytes": 9522,
+      "sha256": "ca025a1150418ffe2b94489fc183f4078ccb08202b146d4b81ebb9ba005ab7e5"
+    },
+    {
+      "path": "reports/model8_response_active_limit3_20261203.json",
+      "url": "sources/model8_response_active_limit3_20261203.json",
+      "bytes": 10768,
+      "sha256": "abccc7a61c6aa598bc3d366dc9cabe2c687b3df26e8895519120c3e2087c41f6"
+    },
+    {
+      "path": "reports/model8_response_active_limit6_20261203.json",
+      "url": "sources/model8_response_active_limit6_20261203.json",
+      "bytes": 15328,
+      "sha256": "49315c803377737f5aa2c88806730d435b98cbcbb05a7fa5d07ccab22a86cfd0"
+    },
+    {
+      "path": "reports/model8_response_closed_loop_20261203.json",
+      "url": "sources/model8_response_closed_loop_20261203.json",
+      "bytes": 10054,
+      "sha256": "b9beec0c230c6b766fcc4eef4737b0f52590a26db2815b13d4a263e8e48717c5"
+    },
+    {
+      "path": "reports/model8_response_compensation_20261203.json",
+      "url": "sources/model8_response_compensation_20261203.json",
+      "bytes": 10309,
+      "sha256": "a2a0d858df54699e1bb8462cc815ef26fe82c30e0e2e18c048bf73215ee1de2d"
+    },
+    {
+      "path": "reports/model8_straight_wobble_20261204.json",
+      "url": "sources/model8_straight_wobble_20261204.json",
+      "bytes": 13430,
+      "sha256": "9403372e7ffed0cbf3158dc7fac319801c3ebb75cf4de0bff5ac95d2bbf2604d"
+    },
+    {
+      "path": "reports/model8_two_real_collisions_20261203.json",
+      "url": "sources/model8_two_real_collisions_20261203.json",
+      "bytes": 12899,
+      "sha256": "fed9df1157e77b3037ac42b1dca1fd024c39e7aafcda03a769a417a5efa5a256"
+    },
+    {
+      "path": "reports/model9_independent_raw8_erpm_response_20261204.json",
+      "url": "sources/model9_independent_raw8_erpm_response_20261204.json",
+      "bytes": 10332,
+      "sha256": "9b4bd8d05d9f022e1e5076ed297bc143781ef6eae392063bb362c4885b64224d"
+    },
+    {
+      "path": "reports/model9_independent_raw8_response_20261204.json",
+      "url": "sources/model9_independent_raw8_response_20261204.json",
+      "bytes": 7448,
+      "sha256": "10e13f2766a396b2fcc1bcbbd92c90489acf11a222ddbc6e9dd9788352f23c1d"
+    },
+    {
+      "path": "reports/model9_response_identification_20261204.json",
+      "url": "sources/model9_response_identification_20261204.json",
+      "bytes": 2285,
+      "sha256": "e57f96c8e8373c78d169e0afda847b0b3faa8b01b506e311e1899f1426b9f11e"
+    },
+    {
+      "path": "reports/model9_response_training_20261204.json",
+      "url": "sources/model9_response_training_20261204.json",
+      "bytes": 16537,
+      "sha256": "bcf705fd44e5e461bb968b67d90ef9186c4df75dedb343ad3d6c6ff60514eb9d"
+    },
+    {
+      "path": "reports/model_inventory_20261126.json",
+      "url": "sources/model_inventory_20261126.json",
+      "bytes": 16394,
+      "sha256": "34a4ce55d97b828b02171dc2d7bba4f6d9bb55bcfa929975d0984b6da32cd6f4"
+    },
+    {
+      "path": "reports/novel_track_manifest_20261112.json",
+      "url": "sources/novel_track_manifest_20261112.json",
+      "bytes": 1996,
+      "sha256": "e68809df9aa8eb6d383cdf371c171e5852422f5a181972a1e593e0588790a22d"
+    },
+    {
+      "path": "reports/policy_failure_diagnostics_20261112.json",
+      "url": "sources/policy_failure_diagnostics_20261112.json",
+      "bytes": 1358581,
+      "sha256": "a21edbaf728d006af08c674fd4c46377a3e34761b8b4b2ecb31cae98bd9c7162"
+    },
+    {
+      "path": "reports/policy_failure_diagnostics_strict_20261112.json",
+      "url": "sources/policy_failure_diagnostics_strict_20261112.json",
+      "bytes": 518151,
+      "sha256": "3370ebd7ced1be4e33f150606b41e2c42fa3ce79dad8522635d7257b263acfeb"
+    },
+    {
+      "path": "reports/qualifying_baselines_20261201.json",
+      "url": "sources/qualifying_baselines_20261201.json",
+      "bytes": 1237,
+      "sha256": "6d708af2fb7382098323a441a0ef097dc78f4031b2484b61b77e38d9fe98312b"
+    },
+    {
+      "path": "reports/qualifying_mapping_20261201.json",
+      "url": "sources/qualifying_mapping_20261201.json",
+      "bytes": 4517,
+      "sha256": "419b3033335828a31664b06811ea1d2a29927bbe78581c8aa8385240140de4f5"
+    },
+    {
+      "path": "reports/qualifying_model5_left_passage_collision_20261201.json",
+      "url": "sources/qualifying_model5_left_passage_collision_20261201.json",
+      "bytes": 6605,
+      "sha256": "373cf4f19a86b982f9aaaf4bd5cdfe5ff606c5c80bd4f69586a7e20f3bc2cec9"
+    },
+    {
+      "path": "reports/qualifying_track_and_expert_20261201.json",
+      "url": "sources/qualifying_track_and_expert_20261201.json",
+      "bytes": 10198,
+      "sha256": "fe26b2eae7dd3052cb16292ef8c59d4b23558d8ea36dc333119bcb32813c47ac"
+    },
+    {
+      "path": "reports/raceline_expert_20261125.json",
+      "url": "sources/raceline_expert_20261125.json",
+      "bytes": 2649698,
+      "sha256": "2e916cdbdec8291234018b23fd99c5ae83a5cb4f947b60a1166693ea3209a64e"
+    },
+    {
+      "path": "reports/recovery_export_verification_20261112.json",
+      "url": "sources/recovery_export_verification_20261112.json",
+      "bytes": 897,
+      "sha256": "50b8b318f2f50e4f76e4aab76532407910bd38f30a6f2cc92c72e84190541f6e"
+    },
+    {
+      "path": "reports/recovery_policy_20261112.json",
+      "url": "sources/recovery_policy_20261112.json",
+      "bytes": 247065,
+      "sha256": "8b3528c2e62567e84198e576e164455758d24c8c27f28493a01c0ee5784c2a38"
+    },
+    {
+      "path": "reports/research/fast_robust_20261205/review_notes.json",
+      "url": "sources/review_notes.json",
+      "bytes": 2313,
+      "sha256": "845f4e21d5e17b03ce0ec153680c82e4819e4da1f84433594fc96c30e81444bf"
+    },
+    {
+      "path": "reports/research/fast_robust_20261205/sources.json",
+      "url": "sources/sources.json",
+      "bytes": 2403,
+      "sha256": "000af24d6874c76176e384a11df7cd8b6a24fabadea01970afcc44434bd76ece"
+    },
+    {
+      "path": "reports/response_speed_improvement_20261204.json",
+      "url": "sources/response_speed_improvement_20261204.json",
+      "bytes": 38925,
+      "sha256": "9348cd8ec65e952423d509e3a272cc051c580b23f7bb44151fe1bb3095541bac"
+    },
+    {
+      "path": "reports/response_speed_routes_20261204.json",
+      "url": "sources/response_speed_routes_20261204.json",
+      "bytes": 7373,
+      "sha256": "a6c45fcacc576fa990d1c0b738da4387bde826240d4a2dbd90b3fcd8f5cbaba0"
+    },
+    {
+      "path": "reports/response_speed_search_20261204.json",
+      "url": "sources/response_speed_search_20261204.json",
+      "bytes": 10046,
+      "sha256": "4ed71ec956d550990b732fd1f189c51d7d17e397d1bbc958884d41487a6eb2f3"
+    },
+    {
+      "path": "reports/sim2real_20261110.json",
+      "url": "sources/sim2real_20261110.json",
+      "bytes": 5535,
+      "sha256": "7e44be154f0f87b0ec799ed080fd7a123a4e2d432ff6608b9221db79b70d9b9c"
+    },
+    {
+      "path": "reports/sim2real_20261110_timeline.json",
+      "url": "sources/sim2real_20261110_timeline.json",
+      "bytes": 24002,
+      "sha256": "ea8c7fca1d0187530e98b7cda088e261d04619604067e1c777ea8340fe4e8c53"
+    },
+    {
+      "path": "reports/sim6mps_20261112.json",
+      "url": "sources/sim6mps_20261112.json",
+      "bytes": 1455780,
+      "sha256": "37c83a2ba36eb016b9f512d15324d1df3c287a18b8797db98616d73f611776fb"
+    },
+    {
+      "path": "reports/sim6mps_dataset_equivalence_20261112.json",
+      "url": "sources/sim6mps_dataset_equivalence_20261112.json",
+      "bytes": 1401,
+      "sha256": "7c220829b62ce001f1c537d191fb74d57ac59b4234c65694d61ff48dd383965d"
+    },
+    {
+      "path": "reports/small_maps_expert_20261125.json",
+      "url": "sources/small_maps_expert_20261125.json",
+      "bytes": 394728,
+      "sha256": "24a6b69869c536c377d0f097b5fb46092fcc7260f8945b50bf6ed07777197c24"
+    },
+    {
+      "path": "reports/small_maps_import_20261125.json",
+      "url": "sources/small_maps_import_20261125.json",
+      "bytes": 19258,
+      "sha256": "8588bbef86d394a7b9730a6b6758968966ffef635ca914e86d0426a22fd6a4a9"
+    },
+    {
+      "path": "reports/track_monitor_implementation_20261204.json",
+      "url": "sources/track_monitor_implementation_20261204.json",
+      "bytes": 1774,
+      "sha256": "8e23eb22e0ed0e62c2eeeeaf9e78d5a5f98ce0e634ed87277b33f5ed593b6d8a"
+    },
+    {
+      "path": "src/f1tenth/expert_optimization_report.md",
+      "url": "sources/expert_optimization_report.md",
+      "bytes": 7753,
+      "sha256": "c1ae475a205a4d7ee00568be7eebd53053be2d346b596878c40b34d3502a73e6"
+    },
+    {
+      "path": "src/f1tenth/expert_repair_report.md",
+      "url": "sources/expert_repair_report.md",
+      "bytes": 13234,
+      "sha256": "010b88f8bdd7b128485a7c06b8316d3f9d8d30e490081e3824b9039ca3038acd"
+    },
+    {
+      "path": "src/f1tenth/imitation_training_report.md",
+      "url": "sources/imitation_training_report.md",
+      "bytes": 10997,
+      "sha256": "ad38c55fa7432323ead03961a5ef364f454208753d0bafcc15c71a5b1aa6c99c"
+    },
+    {
+      "path": "대화 발췌 / Jetson 설정 확인",
+      "url": "sources/jetson_calibration_context.json",
+      "bytes": 857,
+      "sha256": "1ca30e47435492d96f3d98f48a8a5026e689763491d88e3b106b96d5b1e227f2"
+    }
+  ],
+  "results24": {
+    "primary/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.165625,
+      "mean_progress_laps": 12.000893521703418,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 5.632687665406333,
+      "mean_speed_mps": 3.638755741567931,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.071197265479103,
+      "max_command_speed_mps": 6.0
+    },
+    "primary/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.993836805555555,
+      "mean_progress_laps": 12.00081633058806,
+      "minimum_body_clearance_40hz_m": 0.020931305012276337,
+      "max_speed_mps": 6.603835188322022,
+      "mean_speed_mps": 3.6803937315141204,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.897311237555067,
+      "max_command_speed_mps": 7.385934829711914
+    },
+    "primary/model13/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.74513888888889,
+      "mean_progress_laps": 12.000696311457808,
+      "minimum_body_clearance_40hz_m": 0.07691777986236731,
+      "max_speed_mps": 5.604457647831408,
+      "mean_speed_mps": 2.9634525935285425,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 18.659197853639377,
+      "max_command_speed_mps": 6.0
+    },
+    "primary/model13/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.723437500000003,
+      "mean_progress_laps": 12.000741306608411,
+      "minimum_body_clearance_40hz_m": 0.07691777986236731,
+      "max_speed_mps": 5.850204473717316,
+      "mean_speed_mps": 2.9672027348316026,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 18.637388179603345,
+      "max_command_speed_mps": 6.446842193603516
+    },
+    "stress/candidate/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 15.097395833333332,
+      "mean_progress_laps": 12.000900625284741,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 6.5322790669375985,
+      "mean_speed_mps": 3.677221249805029,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 15.004927523251702,
+      "max_command_speed_mps": 6.0
+    },
+    "stress/candidate/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 14.932378472222224,
+      "mean_progress_laps": 12.000944900212355,
+      "minimum_body_clearance_40hz_m": 0.018917581238567977,
+      "max_speed_mps": 7.471171438187764,
+      "mean_speed_mps": 3.7176823179885563,
+      "required_continuous_laps": 12,
+      "all_trials_complete": true,
+      "total_whole_laps": 288,
+      "flying_lap_mean_s": 14.837226901228263,
+      "max_command_speed_mps": 7.450899124145508
+    },
+    "stress/model13/cap6": {
+      "episodes": 24,
+      "completed": 14,
+      "collisions": 10,
+      "mean_lap_s": 18.881696428571427,
+      "mean_progress_laps": 7.485201208175752,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.38201362509277,
+      "mean_speed_mps": 2.957122107301321,
+      "required_continuous_laps": 12,
+      "all_trials_complete": false,
+      "total_whole_laps": 174,
+      "flying_lap_mean_s": 18.806121923580672,
+      "max_command_speed_mps": 6.0
+    },
+    "stress/model13/cap8": {
+      "episodes": 24,
+      "completed": 14,
+      "collisions": 10,
+      "mean_lap_s": 18.85223214285714,
+      "mean_progress_laps": 7.400972347983559,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.687668465522889,
+      "mean_speed_mps": 2.9618928479085356,
+      "required_continuous_laps": 12,
+      "all_trials_complete": false,
+      "total_whole_laps": 172,
+      "flying_lap_mean_s": 18.776927154856754,
+      "max_command_speed_mps": 6.530008316040039
+    }
+  },
+  "noise24": {
+    "episodes": 24,
+    "completed": 24,
+    "collisions": 0,
+    "mean_lap_s": 14.531857638888889,
+    "mean_progress_laps": 12.001108337655593,
+    "minimum_body_clearance_40hz_m": 0.009050440547922511,
+    "max_speed_mps": 7.8145335537515885,
+    "mean_speed_mps": 3.8215829671632022
+  },
+  "matched567": {
+    "5": {
+      "episodes": 148,
+      "completed": 148,
+      "collisions": 0,
+      "mean_lap_s": 18.864527027026494,
+      "time_weighted_actual_speed_mps": 2.475808686079917,
+      "time_weighted_target_speed_mps": 2.6324905062617123,
+      "source": "src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames/baseline_model5_development/episodes.jsonl"
+    },
+    "6": {
+      "episodes": 148,
+      "completed": 148,
+      "collisions": 0,
+      "mean_lap_s": 15.331756756756421,
+      "time_weighted_actual_speed_mps": 2.987653122906618,
+      "time_weighted_target_speed_mps": 3.134231492588224,
+      "source": "src/f1tenth/results/imitation/6_bc_cnn_raceline_6mps_dagger_avgpool4_270pts_4frames/stages/3/development/episodes.jsonl",
+      "lap_reduction_vs_model5_percent": 18.7270545675956
+    },
+    "7": {
+      "episodes": 148,
+      "completed": 148,
+      "collisions": 0,
+      "mean_lap_s": 14.114864864864595,
+      "time_weighted_actual_speed_mps": 3.2620824414790306,
+      "time_weighted_target_speed_mps": 3.453838216981841,
+      "source": "src/f1tenth/results/imitation/7_bc_cnn_raceline_lat5p3_6mps_dagger_avgpool4_270pts_4frames/stages/3/development/episodes.jsonl",
+      "lap_reduction_vs_model5_percent": 25.177743154425436
+    }
+  },
+  "research": [
+    {
+      "name": "dagger",
+      "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "pdf_sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7",
+      "text_bytes": 68585
+    },
+    {
+      "name": "rma",
+      "url": "https://arxiv.org/pdf/2107.04034",
+      "pdf_sha256": "d8660da881851756287efab24d85f5c629ba97878f70297eb429a8e8a9a57846",
+      "text_bytes": 81199
+    },
+    {
+      "name": "tal",
+      "url": "https://arxiv.org/pdf/2306.07003",
+      "pdf_sha256": "86561030feab5b9283032a5e5e164237234516cac68098f3d108f66b9bb2c8e1",
+      "text_bytes": 64361
+    },
+    {
+      "name": "flight",
+      "url": "https://arxiv.org/pdf/2110.05113",
+      "pdf_sha256": "9f6c4e319a95ffcca6ec85fd7e2446f3a4f22ddc8b6921b033a16e5876a424a9",
+      "text_bytes": 157688
+    },
+    {
+      "name": "fastrlap",
+      "url": "https://proceedings.mlr.press/v229/stachowicz23a/stachowicz23a.pdf",
+      "pdf_sha256": "01ece6083f2162effb0a2105aca67743013f0fae7d88b76b039f3162cc53c55d",
+      "text_bytes": 46690
+    },
+    {
+      "name": "cheating",
+      "url": "https://proceedings.mlr.press/v100/chen20a/chen20a.pdf",
+      "pdf_sha256": "7389764555e9b56a6b6050b834f802bcb9395cbc4fa82d5e193214e73d8a4733",
+      "text_bytes": 41520
+    },
+    {
+      "name": "dart",
+      "url": "https://proceedings.mlr.press/v78/laskey17a/laskey17a.pdf",
+      "pdf_sha256": "b040bfe4c11ba7208e467016b8240ad94e771b15b1e74652d454a7f9ac1c4471",
+      "text_bytes": 56240
+    },
+    {
+      "name": "asymmetric",
+      "url": "https://www.roboticsproceedings.org/rss14/p08.pdf",
+      "pdf_sha256": "0b21e6d3646be11e03b2d2811ba184075938631c94bf20da79f815d2ae390dba",
+      "text_bytes": 63984
+    },
+    {
+      "name": "trad_rl",
+      "url": "https://arxiv.org/pdf/2603.05842",
+      "pdf_sha256": "7c1962e22550b1fad0e221f113fbc16c59a72c5961f3fe39583468fbb76ce4c9",
+      "text_bytes": 115039
+    },
+    {
+      "name": "drive_fast_learn_faster",
+      "url": "https://arxiv.org/pdf/2505.07321",
+      "pdf_sha256": "8443053211174dcf0df7ada7c3b19e8637329cdfd279836c56002e255d60a228",
+      "text_bytes": 113861
+    },
+    {
+      "name": "epopt",
+      "url": "https://arxiv.org/pdf/1610.01283",
+      "pdf_sha256": "bf4cccbc91b940bd90efca22f2c26bd59f9b3beb3d9b08cdbc4fd7ee0b7b7050",
+      "text_bytes": 62684
+    },
+    {
+      "name": "mega_dagger",
+      "url": "https://arxiv.org/pdf/2303.00638",
+      "pdf_sha256": "2c4682477c283ef5c4b807440b0fa7bf1dea2dd03acfc40aadb6235fe46c70e1",
+      "text_bytes": 55823
+    }
+  ],
+  "geometry": {
+    "episodes": 360,
+    "completed": 301,
+    "collisions": 59,
+    "mean_lap_s": 14.924634551495018,
+    "mean_progress_laps": 8.529016804297438,
+    "minimum_body_clearance_40hz_m": 0.0,
+    "max_speed_mps": 7.671448814253878,
+    "mean_speed_mps": 3.7092936786126405,
+    "outcomes": {
+      "complete": 301,
+      "collision": 59
+    },
+    "all_trials_complete": false,
+    "total_whole_laps": 3046,
+    "flying_lap_mean_s": 14.807166037181437,
+    "minimum_successful_body_clearance_m": 0.004667359429180072
+  },
+  "built_at": "2026-12-05T03:20:59+09:00"
+}

@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-05T02:37:21.859650+09:00",
+  "passed": true,
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "trials": 360,
+  "completed_10lap_trials": 301,
+  "failures": 59,
+  "body_contact": 20,
+  "native_ttc_only": 39,
+  "failed_trajectories_reproduced_exactly": 59,
+  "original_inputs_unchanged": {
+    "policy": true,
+    "original_map": true,
+    "vesc": true,
+    "source": true,
+    "test_maps": true
+  },
+  "geometry_unit_tests_passed": 4,
+  "unit_test_command": "python -m pytest -q tests/test_map_perturbation.py",
+  "no_training_or_policy_selection": true,
+  "physical_vehicle_validated": false,
+  "artifact_sha256": {
+    "reports/model24_map_geometry_20261205.json": "0b6affd289c75698062ab26bcedf12c6933068e823e742b6001f42f93a4d2905",
+    "reports/model24_map_geometry_failure_audit_20261205.json": "5884c1a4b7c3746525558bded96bf09ab39d7cf97e1486df815b73fe0bf959fe",
+    "reports/data/model24_map_geometry_20261205/protocol.json": "6ce593836f7912c5d859676ccb4371c1c8019a03af8741b2e0515d343421f9f7",
+    "reports/data/model24_map_geometry_20261205/maps_manifest.json": "1ec5abd7c1dc7fb673a84f085b675c8d98abcdef4f9a492facf15f73bc4a9368",
+    "reports/figures/model24_map_geometry_variants_20261205.png": "213759b1279284add4a9ea755dea529ac4472c87c42781c442b5eb144f70cd3c",
+    "reports/figures/model24_map_geometry_results_20261205.png": "132d2bfe8bae6bf8f027c37da69ba87b4884297e559381494f2d3fb8214b3ba8",
+    "reports/figures/model24_map_geometry_failures_20261205.png": "58e7acb19689fd958c0d75e7297050769f996d2693fa6ba28d7989edaeb01ff9"
+  }
+}

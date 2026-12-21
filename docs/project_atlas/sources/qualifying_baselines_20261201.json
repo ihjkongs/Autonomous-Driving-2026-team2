@@ -1,0 +1,62 @@
+{
+  "5": {
+    "episodes": 4,
+    "completed": 0,
+    "completion_rate": 0.0,
+    "mean_episode_s": null,
+    "mean_lap_s": null,
+    "mean_progress": 0.061544289480902487,
+    "counts": {
+      "complete": 0,
+      "collision": 4,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "6": {
+    "episodes": 4,
+    "completed": 0,
+    "completion_rate": 0.0,
+    "mean_episode_s": null,
+    "mean_lap_s": null,
+    "mean_progress": 0.04545444324571826,
+    "counts": {
+      "complete": 0,
+      "collision": 4,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "7": {
+    "episodes": 4,
+    "completed": 0,
+    "completion_rate": 0.0,
+    "mean_episode_s": null,
+    "mean_lap_s": null,
+    "mean_progress": 0.043743016652845,
+    "counts": {
+      "complete": 0,
+      "collision": 4,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  },
+  "8": {
+    "episodes": 4,
+    "completed": 4,
+    "completion_rate": 1.0,
+    "mean_episode_s": 55.36249999999792,
+    "mean_lap_s": 18.454166666665976,
+    "mean_progress": 1.0,
+    "counts": {
+      "complete": 4,
+      "collision": 0,
+      "timeout": 0,
+      "early_checkpoint": 0,
+      "error": 0
+    }
+  }
+}

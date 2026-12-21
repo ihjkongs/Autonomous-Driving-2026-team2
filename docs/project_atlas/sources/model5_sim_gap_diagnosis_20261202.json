@@ -1,0 +1,106 @@
+{
+  "actual_scan_to_jetson_prediction_check": {
+    "samples": 518,
+    "steering_abs_error_rad": {
+      "median": 2.9802322387695312e-08,
+      "p90": 7.450580596923828e-08,
+      "p95": 8.940696716308594e-08,
+      "max": 2.8312206268310547e-07
+    },
+    "speed_abs_error_mps": {
+      "median": 2.384185791015625e-07,
+      "p90": 7.152557373046875e-07,
+      "p95": 9.5367431640625e-07,
+      "max": 2.384185791015625e-06
+    }
+  },
+  "model_metadata": {
+    "format": "f1tenth-physical-lidar-v1",
+    "lidar_frames": 4,
+    "obs_dim": 4320,
+    "rays_per_frame": 1080,
+    "fov_rad": 4.7,
+    "max_range_m": 30.0,
+    "timestep_s": 0.025,
+    "max_steer": 0.48,
+    "min_speed": 1.0,
+    "max_speed": 6.0,
+    "frame_order": "oldest_to_newest",
+    "initial_history": "repeat_first_scan",
+    "input": "raw_lidar_metres",
+    "output": [
+      "steering_angle_rad",
+      "target_speed_mps"
+    ],
+    "runtime_expert": false,
+    "runtime_track_configuration": false
+  },
+  "reconstructed_map_at_recorded_poses": {
+    "samples": 311,
+    "ray_abs_error_m": {
+      "median": 0.06860161481144261,
+      "p90": 0.21746073529477553,
+      "p95": 0.3594880274097678,
+      "max": 29.25
+    },
+    "fraction_rays_error_over_0p5m": 0.035460581159938075,
+    "steering_abs_difference_rad": {
+      "median": 0.01757870614528656,
+      "p90": 0.0601508729159832,
+      "p95": 0.0815584734082222,
+      "max": 0.37175774574279785
+    },
+    "speed_abs_difference_mps": {
+      "median": 0.14081287384033203,
+      "p90": 1.2158600091934204,
+      "p95": 1.8269124031066895,
+      "max": 3.3882641792297363
+    },
+    "fraction_steering_difference_over_0p1_rad": 0.028938906752411574,
+    "fraction_speed_difference_over_0p5_mps": 0.2540192926045016,
+    "note": "Mapping trajectory is estimated; this comparison combines map/pose error, rasterization, sensor effects and environmental changes. It does not isolate one physical cause."
+  },
+  "simulation_vehicle_assumptions": {
+    "timestep": 0.025,
+    "mu": 1.0489,
+    "C_Sf": 4.718,
+    "C_Sr": 5.4562,
+    "length_f": 0.2,
+    "length_r": 0.15,
+    "sv_max": 2.65,
+    "width": 0.29,
+    "length": 0.57,
+    "lidar_pos_offset": 0.13,
+    "longitudinal_response": {
+      "acceleration": 2.0,
+      "deceleration": 3.0,
+      "time_constant": 0.25,
+      "delay": 0.1,
+      "command_acceleration": 2.0,
+      "command_deceleration": 3.0,
+      "ranges": {
+        "acceleration": [
+          1.5,
+          2.5
+        ],
+        "deceleration": [
+          2.0,
+          3.5
+        ],
+        "time_constant": [
+          0.15,
+          0.4
+        ],
+        "delay": [
+          0.05,
+          0.2
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "The reconstructed map is estimated from the same mapping bag, not independently surveyed.",
+    "Real wheel angle and identified tire/steering dynamics are unavailable.",
+    "The same-scan replay checks model and input pipeline, not closed-loop stability."
+  ]
+}

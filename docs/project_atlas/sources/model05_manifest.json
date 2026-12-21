@@ -1,0 +1,80 @@
+{
+  "training_maps": [
+    "Sochi",
+    "Nuerburgring",
+    "Monza",
+    "Melbourne",
+    "Austin",
+    "Silverstone",
+    "IMS",
+    "Budapest",
+    "Montreal",
+    "Oschersleben",
+    "YasMarina",
+    "Zandvoort",
+    "Catalunya",
+    "BrandsHatch",
+    "Shanghai",
+    "Hockenheim",
+    "SaoPaulo",
+    "MexicoCity"
+  ],
+  "heldout_maps": [
+    "Spa",
+    "Sakhir",
+    "Sepang",
+    "MoscowRaceway",
+    "Spielberg"
+  ],
+  "base_examples": 126456,
+  "fresh_weights": true,
+  "uses_previous_23_track_model": false,
+  "track_statistics_used": false,
+  "checkpoint_selection_maps": [
+    "Sochi",
+    "Nuerburgring",
+    "Monza",
+    "Melbourne",
+    "Austin",
+    "Silverstone",
+    "IMS",
+    "Budapest",
+    "Montreal",
+    "Oschersleben",
+    "YasMarina",
+    "Zandvoort",
+    "Catalunya",
+    "BrandsHatch",
+    "Shanghai",
+    "Hockenheim",
+    "SaoPaulo",
+    "MexicoCity"
+  ],
+  "checkpoint_selection_seed": 401,
+  "final_seeds": [
+    613,
+    22817,
+    99173
+  ],
+  "dataset_signature": "9e9ddf5fa21c009a498bcbd945e24fe31d1d91912d6fdd23f9ffbecf30420bd8",
+  "method": "Fresh temporal CNN, reflection augmentation, recovery-oracle DAgger; teacher only during collection.",
+  "device": "cuda",
+  "config": {
+    "dataset": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/expert_data_6mps_randomized_strict_20261112.pkl",
+    "output": "results/recovery/cnn_dagger_20261112",
+    "experiment": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/configs/experiment_6mps_randomized.yaml",
+    "heldout": [
+      "Spa",
+      "Sakhir",
+      "Sepang",
+      "MoscowRaceway",
+      "Spielberg"
+    ],
+    "initial_updates": 8000,
+    "round_updates": 4000,
+    "rounds": 3,
+    "batch_size": 512,
+    "workers": 6,
+    "seed": 41
+  }
+}

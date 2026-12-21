@@ -1,0 +1,51 @@
+{
+  "expert_samples": 100313,
+  "baseline_updates": 50,
+  "additional_training": {
+    "updates": 3000,
+    "mean_loss_first_100": 0.05629510816186666,
+    "mean_loss_last_100": 0.019302440993487834,
+    "elapsed_s": 19.20692253499965
+  },
+  "evaluation": {
+    "seed": 124,
+    "start": "cl_grid_static",
+    "episodes_per_track": 1,
+    "max_episode_steps": 10000,
+    "tracks": 23,
+    "completed": 1,
+    "success_ratio": 0.043478260869565216,
+    "mean_success_lap_time_s": 105.225,
+    "success_maps": [
+      "Budapest"
+    ],
+    "fail_maps": [
+      "Sochi",
+      "Spa",
+      "Nuerburgring",
+      "Monza",
+      "Melbourne",
+      "Austin",
+      "Silverstone",
+      "Sakhir",
+      "IMS",
+      "Montreal",
+      "Sepang",
+      "Oschersleben",
+      "YasMarina",
+      "MoscowRaceway",
+      "Zandvoort",
+      "Catalunya",
+      "BrandsHatch",
+      "Shanghai",
+      "Hockenheim",
+      "SaoPaulo",
+      "Spielberg",
+      "MexicoCity"
+    ],
+    "note": "These tracks were also available during expert data collection; this is not a held-out-track generalization evaluation."
+  },
+  "actor": "sim2real/actor.pt",
+  "checkpoint": "checkpoint/model.pt",
+  "expert_data": "../../../expert_data.pkl"
+}

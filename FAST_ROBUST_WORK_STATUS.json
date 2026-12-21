@@ -1,0 +1,38 @@
+{
+  "user_objective": "ResponseSim (identified real response), approximately15s lap, >=10 continuous laps, robust to response variation, LiDAR-only runtime; compare6/8mps caps.",
+  "date": "2026-12-05",
+  "project_root": "/home/jiwon/projects/Autonomous-Driving-2026-team2",
+  "python": "/home/jiwon/venv/torch210/bin/python",
+  "status": "COMPLETED: simulation target passed; no physical-car validation or Git push performed",
+  "model17": "New full CNN multiscale1080/270, raw-target BC+trajectory auxiliaries+3DAgger rounds; development12/12 at14.8/14.5s. Frozen independent12lap evaluation: nominal caps6/8 each24/24, response stress each21/24. Extra8mmLiDAR noise21/24. Not robust enough. All reports/files preserved.",
+  "model19": "FINISHED gen12selected, primary6/6 at15.265s,stress5/6. Not qualified; full-CNN frozen17+CEM10coefficients.",
+  "running_model19_log": "src/f1tenth/results/response_learning_logs/model19_counterexample_search_20261205.log",
+  "running_model19_pid_at_launch": 18405,
+  "next_optional_model20": "COMPLETED: genuine full-CNN recovery fine-tuning, 72local episodes+safe global rehearsal,3000updates. Primary new development6/6 at15.008s,stress4/6. Not qualified; source preserved.",
+  "important": [
+    "Do not spawn agents (developer restriction). No Git commit/push requested for this task; none done.",
+    "Keep updates in Korean every60s during work. No approval needed for authorized local training/evaluation.",
+    "All old policies and VESC calibration preserved. Never change physical simulator to make tests pass.",
+    "Model14 fast4/6nominal15.04s,2/6stress; Model15RMA-styleGRU failed; Model16CEM nominal6/6,stress5/6 at15.515s. Model18 screened480candidates on2hard10lapcases,0passedboth; stopped after960trials, no final artifact.",
+    "New robust privileged expert smoothroute+offsetMPChas6/6dev10laps at14.8575s. Teacher uses map/truepose/plant; student never does.",
+    "Research10primary PDFs downloaded, methods reviewed. README contains glossary, methods/application limits and trial histories. reports/research/.../sources.json contains hashes. Do not claim exhaustive literature review or exact algorithm reproductions.",
+    "validate_fast_response_candidate.py --model19 --seed-start184000 runs192paired12laptrials againstModel13. Source/frozen weights checks and resumption supported.",
+    "validate_fast_lidar_noise.py still hardcodes seed172000: MUST add configurable seed-start (preserve old source in backup) or new script for192000 before testingModel19, since172000 was used as training counterexamples.",
+    "Do not call local4second continuation survival a10lap success. Always full fresh-start final trials.",
+    "Root FAST_ROBUST_WORK_STATUS.json is a recovery aid and may become stale; inspect actual files/processes before resuming."
+  ],
+  "model21": "FINISHED full-CNN DAgger3stages; selectedstage3primary6/6 at14.9146s,stress5/6. Final seeds214000 not consumed. Still fails cold low-steering-gain corner.",
+  "model22": "STOPPED: 10coldstart acceleration ramp candidates all failed same3lap development screen. No successful final model claimed.",
+  "running_model21_pid_at_launch": 24145,
+  "model23": "ACTIVE: speed-only neural head129parameters fine-tuned from frozen21 with asymmetric overestimate loss.24new conservative margin3cmexpert laps allcompleted. Candidateweights2/4/8. Final reserved234000,noise242000. Need full12lap fresh validation afterdevelopmentselection.",
+  "running_model23_pid_at_launch": 27735,
+  "model24": {
+    "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+    "full_response_trials": 96,
+    "noise_trials": 24,
+    "laps_each": 12,
+    "total_completed_laps": 1440,
+    "primary_cap8_mean_lap_s": 14.993836805555555,
+    "summary_report": "reports/model24_fast_robust_response_summary_20261205.json"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-04",
+  "profile": {
+    "schema": "independent-uncorrected-model8-response-v1",
+    "frozen_at_utc": "2026-12-04T10:58:49.999500+00:00",
+    "source_report": "reports/model8_response_compensation_20261203.json",
+    "source_report_sha256": "a2a0d858df54699e1bb8462cc815ef26fe82c30e0e2e18c048bf73215ee1de2d",
+    "identification_bag": "drive_model8_limit3_20261203_154245",
+    "heldout_bag": "drive_model8_limit3_retry_20261203_154744",
+    "parameters": [
+      0.8436853885478386,
+      -0.018234992700773618,
+      0.0597365134842356,
+      0.0799977151146612,
+      4.923547348593039,
+      1.1269534620953157,
+      -0.1999995260969001,
+      0.2869801727106443,
+      0.08144089010531697,
+      3.0,
+      3.0,
+      0.28605359375247263,
+      0.002586837822494417
+    ],
+    "parameter_names": [
+      "steering_effective_gain",
+      "steering_bias_rad",
+      "steering_tau_s",
+      "steering_dead_time_s",
+      "steering_rate_limit_radps",
+      "speed_gain",
+      "speed_bias_mps",
+      "speed_tau_s",
+      "speed_dead_time_s",
+      "acceleration_limit_mps2",
+      "deceleration_limit_mps2",
+      "translation_slip_angle_gain",
+      "translation_slip_angle_bias_rad"
+    ],
+    "record_sha256": {
+      "train": "78afa6dfb6aef03621b086920eeec24580f01763de4d465f8c3eda00dd73e740",
+      "validation": "67d179ffa0883803a5951158e7ee79fc15da0b7fa416e22ae664718570335064"
+    },
+    "database_sha256": {
+      "train": "32af4db2384d7f5d431dd8db413cd059c2b6d574f42d5983470827b4d16423eb",
+      "validation": "6e83760aa70d077ba93b1bb3c01eef27e6d7766f77b41fb6437b075f00925a2a"
+    },
+    "used_validation_fitted_parameters": false,
+    "used_model9_training_data": false,
+    "optimized_in_this_experiment": false,
+    "timestep_s": 0.025,
+    "response_source": "Previously identified on uncorrected Model8 first run only, 2026-12-03.",
+    "independent_of_model9_weights": true,
+    "external_command_compensation": false,
+    "supported_recorded_command_speed_max_mps": 3.0,
+    "calibration": {
+      "speed_to_erpm_gain": 3350.0,
+      "speed_to_erpm_offset": 0.0,
+      "steering_angle_to_servo_gain": 1.0,
+      "steering_angle_to_servo_offset": 0.512
+    },
+    "warnings": [
+      "Acceleration and steering-rate bounds are weakly identified in these short records.",
+      "Effective slip/yaw from undeskewed LiDAR; no surveyed pose, ground speed or wheel-angle sensor.",
+      "Speed bias is at its fit bound; model form is approximate.",
+      "The same effective-response equation family was used in Model9 training; parameter/data independence is not simulator-family independence."
+    ]
+  },
+  "protocol": {
+    "plant_sha256": "a07a5a1f69958a600108019b90b1c16181da7d9f4adec6b845d180d467d7b96d",
+    "policy_sha256": {
+      "model8_raw": "70a4206fe76c772f405a5083bed2c0b680803e9a8330f3075e3a52b7ef8f188d",
+      "model9": "913c392d4bc9893c36e9a6ec207ab70a0c828ca417ce5346df209ed7cdcdbe48"
+    },
+    "seeds": [
+      21000,
+      21001,
+      21002,
+      21003,
+      21004,
+      21005,
+      21006,
+      21007,
+      21008,
+      21009,
+      21010,
+      21011
+    ],
+    "laps": 5,
+    "caps": [
+      3.0,
+      6.0
+    ],
+    "model8_limiter": [
+      2.0,
+      3.0
+    ],
+    "model9_limiter": false,
+    "compensation": false,
+    "selection_or_training": false
+  },
+  "same_commands": [
+    {
+      "role": "identification",
+      "bag": "drive_model8_limit3_20261203_154245",
+      "window_bag_s": [
+        38.569080313,
+        48.148200929
+      ],
+      "measurement_samples": 85,
+      "nominal": {
+        "speed_rmse_mps": 0.2784435736138314,
+        "yaw_rate_rmse_radps": 0.3424140353938562
+      },
+      "independent_response_40hz": {
+        "speed_rmse_mps": 0.23986942230089803,
+        "yaw_rate_rmse_radps": 0.1887423675861861
+      },
+      "nominal_path": {
+        "position_rmse_m": 2.6292715373316233,
+        "heading_rmse_rad": 0.9359227395534981
+      },
+      "independent_response_40hz_path": {
+        "position_rmse_m": 0.7981882090453526,
+        "heading_rmse_rad": 0.11668431392306165
+      }
+    },
+    {
+      "role": "held_out",
+      "bag": "drive_model8_limit3_retry_20261203_154744",
+      "window_bag_s": [
+        86.090880118,
+        108.108649031
+      ],
+      "measurement_samples": 209,
+      "nominal": {
+        "speed_rmse_mps": 0.24159032229504035,
+        "yaw_rate_rmse_radps": 0.3334772867264898
+      },
+      "independent_response_40hz": {
+        "speed_rmse_mps": 0.20304924978289035,
+        "yaw_rate_rmse_radps": 0.20354241280950391
+      },
+      "nominal_path": {
+        "position_rmse_m": 10.792797279811223,
+        "heading_rmse_rad": 2.0353417644203944
+      },
+      "independent_response_40hz_path": {
+        "position_rmse_m": 3.2119410357388047,
+        "heading_rmse_rad": 0.39279233694867943
+      }
+    }
+  ],
+  "closed_loop": {
+    "model8_raw_cap3": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 3.180860841600615,
+      "mean_steering_variation_radps": 0.3993774847873817
+    },
+    "model9_cap3": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 3.1808608255792072,
+      "mean_steering_variation_radps": 0.4360090093184253
+    },
+    "model8_raw_cap6": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 6.045330749271874,
+      "mean_steering_variation_radps": 0.47423236385354
+    },
+    "model9_cap6": {
+      "episodes": 12,
+      "counts": {
+        "collision": 12
+      },
+      "completed": 0,
+      "mean_lap_s": null,
+      "mean_speed_mps": null,
+      "max_speed_mps": 6.0599395901740865,
+      "mean_steering_variation_radps": 0.5042796668608206
+    }
+  },
+  "paired_completed": {
+    "cap3": {
+      "common_completed": 0,
+      "model8_mean_lap_s": null,
+      "model9_mean_lap_s": null
+    },
+    "cap6": {
+      "common_completed": 0,
+      "model8_mean_lap_s": null,
+      "model9_mean_lap_s": null
+    }
+  },
+  "retrained": false,
+  "modified_vehicle_config": false,
+  "physical_vehicle_validated": false,
+  "exact_real_collision_reproduced": false,
+  "limitations": [
+    "Acceleration and steering-rate bounds are weakly identified in these short records.",
+    "Effective slip/yaw from undeskewed LiDAR; no surveyed pose, ground speed or wheel-angle sensor.",
+    "Speed bias is at its fit bound; model form is approximate.",
+    "The same effective-response equation family was used in Model9 training; parameter/data independence is not simulator-family independence.",
+    "Closed-loop starts are common simulator centerline starts with jitter; actual real-bag starts are NOT registered.",
+    "No claim of reproducing the same collision corner or full real trajectory from policy alone.",
+    "cap3 is within recorded command range, not a proof of plant accuracy at every state.",
+    "cap6 is out-of-range extrapolation, not a calibrated high-speed prediction.",
+    "Model9 cap3 uses only a hard output cap; model8 additionally retains its recorded ordinary 2/3 command limiter.",
+    "Per-model mean lap uses successful episodes; use paired_completed for shared-success speed comparison."
+  ]
+}

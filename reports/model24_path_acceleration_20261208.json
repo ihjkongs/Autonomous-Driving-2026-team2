@@ -1,0 +1,1641 @@
+{
+  "finished_at": "2026-12-08T16:54:32.469318+09:00",
+  "purpose": "Change local positive-acceleration recognition while retaining global3/6 limits and speed cap8",
+  "fixed": {
+    "speed_cap_mps": 8.0,
+    "normal_acceleration_mps2": 3.0,
+    "aligned_acceleration_max_mps2": 6.0,
+    "deceleration_mps2": 6.0,
+    "steering_controller_unchanged": true,
+    "neural_weights_unchanged": true,
+    "pre_rate_speed_target_logic_unchanged": true,
+    "external_ros_limiter": false
+  },
+  "new_recognition": [
+    "Every neural path segment from1.2m to5m agrees with the near-path tangent; do not average away S bends.",
+    "Finite-return LiDAR verifies an expanded body-width free corridor and current footprint margin.",
+    "Visible preview covers at least5m and a speed-dependent braking reserve using explicit design assumptions.",
+    "Velocity-dependent estimated yaw rate checks the car has actually straightened.",
+    "Latest rolling candidate requires estimated speed>=2m/s to enter,>=1.5m/s to hold, excluding standing-start acceleration from this comparison.",
+    "75ms entry confirmation; separate relaxed hold thresholds; no blind hold through a detected obstacle/missing required evidence.",
+    "Only additional positive speed slew may change; otherwise the original action passes through bit exactly."
+  ],
+  "protocol": {
+    "continuous_laps_per_trial": 10,
+    "development_seeds": [
+      408800,
+      408801
+    ],
+    "worlds": [
+      "current",
+      "current_stress",
+      "old",
+      "old_stress"
+    ],
+    "paired_initial_pose_and_response": true,
+    "observations": "Original simulator LiDAR, without added sensor missing-return stress",
+    "collision_checks_hz": 40.0,
+    "current_response": "December7 effective-response fit; same simulator as prior normal3vs4 comparison"
+  },
+  "development": {
+    "path_isolated": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": 0.00474771461922785,
+      "min_body_clearance_40hz_m": 0.022437193857649775,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 71.95,
+          "progress_laps": 4.589868632654852,
+          "terminal_xy_m": [
+            8.888183687516884,
+            -3.8478077507345825
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_isolated/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.941515165293152,
+          "reduction_s": 0.00856912171904689,
+          "reduction_percent": 0.05731821677079952
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.82469713979092,
+          "reduction_s": 0.0005369507788426375,
+          "reduction_percent": 0.00362187049163823
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.824332494817291,
+          "reduction_s": -0.014848218779718536,
+          "reduction_percent": -0.1002615520092326
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.817778585486288,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.846276419662907,
+          "reduction_s": 0.038976148616423956,
+          "reduction_percent": 0.2618440529486389
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.9474536723121,
+          "reduction_s": 0.004284560859523445
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.824514817304106,
+          "reduction_s": -0.007155634000437949
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.832027502574597,
+          "reduction_s": 0.019488074308211978
+        }
+      }
+    },
+    "path_isolated_no_yaw": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": 0.005356282920731965,
+      "min_body_clearance_40hz_m": 0.022437193857649775,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 71.95,
+          "progress_laps": 4.589868632654852,
+          "terminal_xy_m": [
+            8.888183687516884,
+            -3.8478077507345825
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_isolated_no_yaw/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.941515165293152,
+          "reduction_s": 0.00856912171904689,
+          "reduction_percent": 0.05731821677079952
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.830982584307142,
+          "reduction_s": -0.005748493737378624,
+          "reduction_percent": -0.038775062182898036
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.821993847795722,
+          "reduction_s": -0.012509571758149818,
+          "reduction_percent": -0.08447000263466893
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.809571809881106,
+          "reduction_s": 0.008206775605181349,
+          "reduction_percent": 0.04879821412480589
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.846276419662907,
+          "reduction_s": 0.038976148616423956,
+          "reduction_percent": 0.2618440529486389
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.9474536723121,
+          "reduction_s": 0.004284560859523445
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.826488216051432,
+          "reduction_s": -0.00912903274776422
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.827924114772006,
+          "reduction_s": 0.023591462110802652
+        }
+      }
+    },
+    "path_preview5": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": -0.0012312946435650523,
+      "min_body_clearance_40hz_m": 0.029252430383321256,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 71.95,
+          "progress_laps": 4.589868632654852,
+          "terminal_xy_m": [
+            8.888183687516884,
+            -3.8478077507345825
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_preview5/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.941515165293152,
+          "reduction_s": 0.00856912171904689,
+          "reduction_percent": 0.05731821677079952
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.830982584307142,
+          "reduction_s": -0.005748493737378624,
+          "reduction_percent": -0.038775062182898036
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.832254085943077,
+          "reduction_s": -0.0227698099055047,
+          "reduction_percent": -0.15375153841344294
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.809571809881106,
+          "reduction_s": 0.008206775605181349,
+          "reduction_percent": 0.04879821412480589
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.882129224465631,
+          "reduction_s": 0.0031233438136997194,
+          "reduction_percent": 0.02098280697202012
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.9474536723121,
+          "reduction_s": 0.004284560859523445
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.83161833512511,
+          "reduction_s": -0.014259151821441662
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.845850517173368,
+          "reduction_s": 0.005665059709440534
+        }
+      }
+    },
+    "path_preview6": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": -0.0029074532797374836,
+      "min_body_clearance_40hz_m": 0.026787533160893925,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 71.95,
+          "progress_laps": 4.589868632654852,
+          "terminal_xy_m": [
+            8.888183687516884,
+            -3.8478077507345825
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_preview6/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.941515165293152,
+          "reduction_s": 0.00856912171904689,
+          "reduction_percent": 0.05731821677079952
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.830982584307142,
+          "reduction_s": -0.005748493737378624,
+          "reduction_percent": -0.038775062182898036
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.832254085943077,
+          "reduction_s": -0.0227698099055047,
+          "reduction_percent": -0.15375153841344294
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.809571809881106,
+          "reduction_s": 0.008206775605181349,
+          "reduction_percent": 0.04879821412480589
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.893862334918838,
+          "reduction_s": -0.0086097666395073,
+          "reduction_percent": -0.05784091737788061
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.9474536723121,
+          "reduction_s": 0.004284560859523445
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.83161833512511,
+          "reduction_s": -0.014259151821441662
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.851717072399971,
+          "reduction_s": -0.0002014955171629751
+        }
+      }
+    },
+    "path_rolling": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": -0.0033203894697615105,
+      "min_body_clearance_40hz_m": 0.026853066604296105,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 133.775,
+          "progress_laps": 8.589725917905136,
+          "terminal_xy_m": [
+            8.87961180257223,
+            -3.847589889811535
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_rolling/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.9500842870122,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.82469713979092,
+          "reduction_s": 0.0005369507788426375,
+          "reduction_percent": 0.00362187049163823
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.832776576237576,
+          "reduction_s": -0.02329230020000317,
+          "reduction_percent": -0.1572796173442122
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.817778585486288,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.8857399451465,
+          "reduction_s": -0.0004873768671700418,
+          "reduction_percent": -0.00327422638570909
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.951738233171623,
+          "reduction_s": 0.0
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.82873685801425,
+          "reduction_s": -0.011377674710580266
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.851759265316394,
+          "reduction_s": -0.0002436884335850209
+        }
+      }
+    },
+    "path_strict": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": 0.005870520881523384,
+      "min_body_clearance_40hz_m": 0.026669610511395287,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 25.700000000000003,
+          "progress_laps": 1.5897508871582622,
+          "terminal_xy_m": [
+            8.880803760496514,
+            -3.848661997083772
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_strict/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.955378549204394,
+          "reduction_s": -0.0019863698733466606,
+          "reduction_percent": -0.013283740903233119
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.950436703489764,
+          "reduction_s": -0.00035241647756478756,
+          "reduction_percent": -0.0023572875630604125
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.812071536211485,
+          "reduction_s": 0.013162554358277845,
+          "reduction_percent": 0.08878479947004993
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.821054490766649,
+          "reduction_s": -0.011570214729076156,
+          "reduction_percent": -0.07812706042571176
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.806233645106467,
+          "reduction_s": 0.0115449403798209,
+          "reduction_percent": 0.06864723733361648
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.854957415766778,
+          "reduction_s": 0.030295152512552548,
+          "reduction_percent": 0.2035246118504695
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.952907626347079,
+          "reduction_s": -0.001169393175455724
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.816563013489066,
+          "reduction_s": 0.0007961698146008445
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.830595530436621,
+          "reduction_s": 0.020920046446186724
+        }
+      }
+    },
+    "path_yaw_guard": {
+      "conditions": 8,
+      "completed": 7,
+      "collisions": 1,
+      "all_trials_complete": false,
+      "reference_completed": 8,
+      "mean_paired_flying_lap_reduction_s": 0.0033345091547058053,
+      "min_body_clearance_40hz_m": 0.030510502233463636,
+      "failures": [
+        {
+          "world": "current_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "collision",
+          "elapsed_s": 71.95,
+          "progress_laps": 4.589868632654852,
+          "terminal_xy_m": [
+            8.888183687516884,
+            -3.8478077507345825
+          ],
+          "episode": "reports/data/model24_path_acceleration_20261208/development/path_yaw_guard/current_stress/cap8/408801.json"
+        }
+      ],
+      "pairs": [
+        {
+          "world": "current",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.953392179331047,
+          "candidate_flying_lap_s": 14.953392179331047,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "current",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.9500842870122,
+          "candidate_flying_lap_s": 14.941515165293152,
+          "reduction_s": 0.00856912171904689,
+          "reduction_percent": 0.05731821677079952
+        },
+        {
+          "world": "current_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0,
+          "reduction_percent": 0.0
+        },
+        {
+          "world": "old",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.825234090569763,
+          "candidate_flying_lap_s": 14.829197791057105,
+          "reduction_s": -0.003963700487341626,
+          "reduction_percent": -0.026736174708114124
+        },
+        {
+          "world": "old",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.809484276037573,
+          "candidate_flying_lap_s": 14.805336216453346,
+          "reduction_s": 0.00414805958422626,
+          "reduction_percent": 0.028009480322944206
+        },
+        {
+          "world": "old_stress",
+          "seed": 408800,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 16.817778585486288,
+          "candidate_flying_lap_s": 16.809121861964982,
+          "reduction_s": 0.00865672352130531,
+          "reduction_percent": 0.051473644258677814
+        },
+        {
+          "world": "old_stress",
+          "seed": 408801,
+          "reference_outcome": "complete",
+          "candidate_outcome": "complete",
+          "reference_flying_lap_s": 14.88525256827933,
+          "candidate_flying_lap_s": 14.879321208533627,
+          "reduction_s": 0.005931359745703801,
+          "reduction_percent": 0.039847222736036116
+        }
+      ],
+      "worlds": {
+        "current": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.951738233171623,
+          "candidate_flying_lap_s": 14.9474536723121,
+          "reduction_s": 0.004284560859523445
+        },
+        "current_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 1,
+          "reference_flying_lap_s": 16.91132408388785,
+          "candidate_flying_lap_s": 16.91132408388785,
+          "reduction_s": 0.0
+        },
+        "old": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 14.817359183303669,
+          "candidate_flying_lap_s": 14.817267003755227,
+          "reduction_s": 9.217954844231713e-05
+        },
+        "old_stress": {
+          "conditions": 2,
+          "reference_completed": 2,
+          "completed": 2,
+          "reference_flying_lap_s": 15.851515576882809,
+          "candidate_flying_lap_s": 15.844221535249304,
+          "reduction_s": 0.0072940416335045555
+        }
+      }
+    }
+  },
+  "heldout": {},
+  "artifacts": {
+    "path_isolated": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_isolated.ts",
+      "sha256": "45f5801f00848d2502e0093a153d285f08179c9a75eefbd02d05c993b1e17b02",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 5.0,
+        "estimated_yaw_rate_entry_radps": 0.15,
+        "estimated_yaw_rate_hold_radps": 0.25,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": true
+    },
+    "path_isolated_no_yaw": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_isolated_no_yaw.ts",
+      "sha256": "34bb96cb7db4ed9959139468c6300f42a8e5a6f1ed932b8ccbca6caeedabf87d",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 5.0,
+        "estimated_yaw_rate_entry_radps": 1000.0,
+        "estimated_yaw_rate_hold_radps": 1000.1,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": true
+    },
+    "path_preview5": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_preview5.ts",
+      "sha256": "4be941d5fed9c6bbdf78eb34107247d57e1cf9583c94e85542e1f0b729b48cb8",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 5.0,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": false
+    },
+    "path_preview6": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_preview6.ts",
+      "sha256": "f3c7f97b0f4f57772de5ac192b3d7f3c5542a801a6723ad3a344fb769f7da71d",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 6.0,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": false
+    },
+    "path_rolling": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_rolling.ts",
+      "sha256": "4899cf28dfbb8cb1846a2e2f67f84d9253d7183e1f9259b1b8e55aab9cf06629",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 6.0,
+        "estimated_yaw_rate_entry_radps": 0.15,
+        "estimated_yaw_rate_hold_radps": 0.25,
+        "rolling_speed_entry_mps": 2.0,
+        "rolling_speed_hold_mps": 1.5,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": true
+    },
+    "path_strict": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_strict.ts",
+      "sha256": "912c84bce2d4d6359ab6e1c9ffb6f38567a55b710abef5cfcdaec582422ba876",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": false
+    },
+    "path_yaw_guard": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_yaw_guard.ts",
+      "sha256": "d09551ba6621a55e8adbb5ee4aa14b8f34a7f4478655dacefd7a71bb879757ce",
+      "acceleration_permission": {
+        "heading_rad": 0.14,
+        "bend_rad": 0.14,
+        "body_margin_m": 0.2,
+        "planning_braking_assumption_mps2": 3.0,
+        "planning_delay_assumption_s": 0.3,
+        "entry_confirmation_s": 0.075,
+        "minimum_visible_preview_m": 6.0,
+        "estimated_yaw_rate_entry_radps": 0.15,
+        "estimated_yaw_rate_hold_radps": 0.25,
+        "path_shape": "Every predicted path segment from1.2m to5m agrees with the near tangent; current footprint margin checked",
+        "gate": "max(original_speed_gate,binary_path_permission)",
+        "free_space": "Finite-return LiDAR probes across expanded vehicle width plus all endpoint collision checks; no-return is insufficient evidence",
+        "role": "Positive command slew only; original steering gate, pre-rate speed target and braking retained"
+      },
+      "inactive_bit_exact_passthrough": false
+    }
+  },
+  "recorded_audits": {
+    "path_isolated_recorded_audit": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_isolated.ts",
+      "policy_sha256": "45f5801f00848d2502e0093a153d285f08179c9a75eefbd02d05c993b1e17b02",
+      "frames": 8001,
+      "max_same_input_steering_difference_rad": 0.0,
+      "max_original_state_difference": 0.0,
+      "unchanged_global_rates": {
+        "normal_acceleration": 3.0,
+        "straight_acceleration": 6.0,
+        "deceleration": 6.0
+      },
+      "regions": {
+        "all": {
+          "frames": 8001,
+          "extra_mode_fraction": 0.0011248593925759281,
+          "changed_speed_fraction": 0.0007499062617172854,
+          "mean_speed_command_increase_mps": 4.055163008379141e-05
+        },
+        "lower_x2to6": {
+          "frames": 274,
+          "extra_mode_fraction": 0.0036496350364963502,
+          "changed_speed_fraction": 0.0036496350364963502,
+          "mean_speed_command_increase_mps": 0.0002921532540425767
+        },
+        "upper_straight": {
+          "frames": 1440,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        }
+      },
+      "latency_ms": {
+        "median": 3.6265140006435104,
+        "p95": 13.194077000662219,
+        "p99": 18.122785000741715
+      },
+      "provenance": {
+        "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+        "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+        "samples": 8001,
+        "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+        "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+        "external_ros_speed_limiter": false,
+        "internal_acceleration_mps2": {
+          "normal": 3.0,
+          "aligned_corridor_max": 6.0,
+          "formula": "3+3*speed_gate"
+        },
+        "internal_deceleration_mps2": 6.0,
+        "internal_steering_rate_radps": 3.5,
+        "replay_mean_absolute_error": {
+          "steering_rad": 0.0006637585794737597,
+          "speed_mps": 0.006315518382444573
+        },
+        "replay_p95_absolute_error": {
+          "steering_rad": 0.004553146660327911,
+          "speed_mps": 0.020461082458496094
+        },
+        "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+        "acceleration_limit_observed_range_mps2": [
+          3.0,
+          6.0
+        ],
+        "estimated_straight_blend_fraction": 0.2289713785776778,
+        "slope_definitions": {
+          "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+          "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+          "uses_future_samples": false
+        },
+        "limitations": [
+          "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+          "A model gate describes its own inferred straight corridor, not verified map position.",
+          "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+        ],
+        "slope_validation": {
+          "linear_ramp_correct": true,
+          "future_brake_cannot_change_prior_rate": true
+        }
+      },
+      "scope": "Counterfactual on fixed recorded scans and selected previous commands, NOT closed-loop or physical qualification"
+    },
+    "path_rolling_recorded_audit": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_rolling.ts",
+      "policy_sha256": "4899cf28dfbb8cb1846a2e2f67f84d9253d7183e1f9259b1b8e55aab9cf06629",
+      "frames": 8001,
+      "max_same_input_steering_difference_rad": 0.0,
+      "max_original_state_difference": 0.0,
+      "unchanged_global_rates": {
+        "normal_acceleration": 3.0,
+        "straight_acceleration": 6.0,
+        "deceleration": 6.0
+      },
+      "regions": {
+        "all": {
+          "frames": 8001,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        },
+        "lower_x2to6": {
+          "frames": 274,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        },
+        "upper_straight": {
+          "frames": 1440,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        }
+      },
+      "latency_ms": {
+        "median": 4.5033040005364455,
+        "p95": 10.817622001923155,
+        "p99": 16.648814002110157
+      },
+      "provenance": {
+        "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+        "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+        "samples": 8001,
+        "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+        "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+        "external_ros_speed_limiter": false,
+        "internal_acceleration_mps2": {
+          "normal": 3.0,
+          "aligned_corridor_max": 6.0,
+          "formula": "3+3*speed_gate"
+        },
+        "internal_deceleration_mps2": 6.0,
+        "internal_steering_rate_radps": 3.5,
+        "replay_mean_absolute_error": {
+          "steering_rad": 0.0006637585794737597,
+          "speed_mps": 0.006315518382444573
+        },
+        "replay_p95_absolute_error": {
+          "steering_rad": 0.004553146660327911,
+          "speed_mps": 0.020461082458496094
+        },
+        "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+        "acceleration_limit_observed_range_mps2": [
+          3.0,
+          6.0
+        ],
+        "estimated_straight_blend_fraction": 0.2289713785776778,
+        "slope_definitions": {
+          "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+          "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+          "uses_future_samples": false
+        },
+        "limitations": [
+          "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+          "A model gate describes its own inferred straight corridor, not verified map position.",
+          "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+        ],
+        "slope_validation": {
+          "linear_ramp_correct": true,
+          "future_brake_cannot_change_prior_rate": true
+        }
+      },
+      "scope": "Counterfactual on fixed recorded scans and selected previous commands, NOT closed-loop or physical qualification"
+    },
+    "path_preview5_recorded_audit": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_preview5.ts",
+      "policy_sha256": "4be941d5fed9c6bbdf78eb34107247d57e1cf9583c94e85542e1f0b729b48cb8",
+      "frames": 8001,
+      "max_same_input_steering_difference_rad": 0.0,
+      "max_original_state_difference": 0.0,
+      "unchanged_global_rates": {
+        "normal_acceleration": 3.0,
+        "straight_acceleration": 6.0,
+        "deceleration": 6.0
+      },
+      "regions": {
+        "all": {
+          "frames": 8001,
+          "extra_mode_fraction": 0.00562429696287964,
+          "changed_speed_fraction": 0.004374453193350831,
+          "mean_speed_command_increase_mps": 0.0001974703892814027
+        },
+        "lower_x2to6": {
+          "frames": 274,
+          "extra_mode_fraction": 0.08394160583941605,
+          "changed_speed_fraction": 0.06934306569343066,
+          "mean_speed_command_increase_mps": 0.0027882443727367985
+        },
+        "upper_straight": {
+          "frames": 1440,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        }
+      },
+      "latency_ms": {
+        "median": 3.751019001356326,
+        "p95": 9.340092998172622,
+        "p99": 14.523751000524499
+      },
+      "provenance": {
+        "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+        "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+        "samples": 8001,
+        "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+        "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+        "external_ros_speed_limiter": false,
+        "internal_acceleration_mps2": {
+          "normal": 3.0,
+          "aligned_corridor_max": 6.0,
+          "formula": "3+3*speed_gate"
+        },
+        "internal_deceleration_mps2": 6.0,
+        "internal_steering_rate_radps": 3.5,
+        "replay_mean_absolute_error": {
+          "steering_rad": 0.0006637585794737597,
+          "speed_mps": 0.006315518382444573
+        },
+        "replay_p95_absolute_error": {
+          "steering_rad": 0.004553146660327911,
+          "speed_mps": 0.020461082458496094
+        },
+        "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+        "acceleration_limit_observed_range_mps2": [
+          3.0,
+          6.0
+        ],
+        "estimated_straight_blend_fraction": 0.2289713785776778,
+        "slope_definitions": {
+          "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+          "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+          "uses_future_samples": false
+        },
+        "limitations": [
+          "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+          "A model gate describes its own inferred straight corridor, not verified map position.",
+          "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+        ],
+        "slope_validation": {
+          "linear_ramp_correct": true,
+          "future_brake_cannot_change_prior_rate": true
+        }
+      },
+      "scope": "Counterfactual on fixed recorded scans and selected previous commands, NOT closed-loop or physical qualification"
+    },
+    "path_yaw_guard_recorded_audit": {
+      "policy": "reports/data/model24_path_acceleration_20261208/candidates/path_yaw_guard.ts",
+      "policy_sha256": "d09551ba6621a55e8adbb5ee4aa14b8f34a7f4478655dacefd7a71bb879757ce",
+      "frames": 8001,
+      "max_same_input_steering_difference_rad": 0.0,
+      "max_original_state_difference": 0.0,
+      "unchanged_global_rates": {
+        "normal_acceleration": 3.0,
+        "straight_acceleration": 6.0,
+        "deceleration": 6.0
+      },
+      "regions": {
+        "all": {
+          "frames": 8001,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": -5.959719512599987e-11
+        },
+        "lower_x2to6": {
+          "frames": 274,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": -1.740281599281478e-09
+        },
+        "upper_straight": {
+          "frames": 1440,
+          "extra_mode_fraction": 0.0,
+          "changed_speed_fraction": 0.0,
+          "mean_speed_command_increase_mps": 0.0
+        }
+      },
+      "latency_ms": {
+        "median": 3.55306399796973,
+        "p95": 13.47006400101236,
+        "p99": 18.04298299975926
+      },
+      "provenance": {
+        "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+        "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+        "samples": 8001,
+        "input_method": "Only scans whose integer ROS header stamp matches recorded /agent/prediction; four accepted-frame histories; actual prior selected /drive injected each step. Same frozen policy CPU replay.",
+        "timestamp_limit": "Original inference-start monotonic times were not recorded. Accepted scan header dt is a proxy; CPU/CUDA rounding may also differ. Internal gates and time-varying limits are RECONSTRUCTED estimates, not recorded telemetry.",
+        "external_ros_speed_limiter": false,
+        "internal_acceleration_mps2": {
+          "normal": 3.0,
+          "aligned_corridor_max": 6.0,
+          "formula": "3+3*speed_gate"
+        },
+        "internal_deceleration_mps2": 6.0,
+        "internal_steering_rate_radps": 3.5,
+        "replay_mean_absolute_error": {
+          "steering_rad": 0.0006637585794737597,
+          "speed_mps": 0.006315518382444573
+        },
+        "replay_p95_absolute_error": {
+          "steering_rad": 0.004553146660327911,
+          "speed_mps": 0.020461082458496094
+        },
+        "limiter_formula_max_error_against_serialized_module_mps": 2.502714835372899e-07,
+        "acceleration_limit_observed_range_mps2": [
+          3.0,
+          6.0
+        ],
+        "estimated_straight_blend_fraction": 0.2289713785776778,
+        "slope_definitions": {
+          "command": "Recorded /drive speed local linear slope, trailing0.15s window; can differ from the per-inference dt limiter.",
+          "wheel": "Recorded ERPM/3350 speed local linear slope, trailing0.25s window; NOT an IMU or independently measured ground acceleration.",
+          "uses_future_samples": false
+        },
+        "limitations": [
+          "Replay is diagnostic on fixed recorded scans, not a counterfactual driving test.",
+          "A model gate describes its own inferred straight corridor, not verified map position.",
+          "Original limiter is a target-command slew limit, not a guarantee of physical vehicle acceleration."
+        ],
+        "slope_validation": {
+          "linear_ramp_correct": true,
+          "future_brake_cannot_change_prior_rate": true
+        }
+      },
+      "scope": "Counterfactual on fixed recorded scans and selected previous commands, NOT closed-loop or physical qualification"
+    }
+  },
+  "selected_development_candidate": null,
+  "disabled_branch_control": {
+    "driving_policy_exit_release": {
+      "seed": 408801,
+      "parameters": [
+        0.9385406873123767,
+        -0.028564531592836673,
+        0.06957854936420332,
+        0.09936745627384798,
+        6.121966902394269,
+        0.9472346687968138,
+        -0.09591338688498123,
+        0.2311907692586261,
+        0.045051281571424226,
+        3.2564405277682638,
+        4.75910725093273,
+        0.25079548391678486,
+        0.00011212710846174306
+      ],
+      "initial_pose": [
+        12.14305591583252,
+        0.4673520624637604,
+        0.0,
+        0.0,
+        3.0907142574689126
+      ],
+      "required_laps": 10,
+      "outcome": "complete",
+      "steps": 6226,
+      "elapsed_s": 155.65,
+      "progress_laps": 10.000861620563262,
+      "mean_speed_mps": 3.558319816736342,
+      "max_speed_mps": 6.568474886097737,
+      "minimum_body_clearance_40hz_m": 0.0472651354098236,
+      "steering_variation_radps": 0.6172634626722158,
+      "episode_return": 1111.641853489541,
+      "policy": "/home/jiwon/projects/Autonomous-Driving-2026-team2/src/f1tenth/results/imitation/24_model21_neural_steering_recovery_1080_270_8mps_4frames/sim2real/driving_policy_exit_release.ts",
+      "policy_sha256": "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "command_speed_cap_mps": 8.0,
+      "whole_laps_completed": 10,
+      "lap_times_s": [
+        16.532968764322405,
+        15.470503823466608,
+        15.464113918366479,
+        15.5085793153944,
+        15.44157428233607,
+        15.442022242220816,
+        15.434806868321772,
+        15.42079787458374,
+        15.46822586746265,
+        15.456775404871081
+      ],
+      "first_lap_includes_standing_start": true,
+      "flying_lap_times_s": [
+        15.470503823466608,
+        15.464113918366479,
+        15.5085793153944,
+        15.44157428233607,
+        15.442022242220816,
+        15.434806868321772,
+        15.42079787458374,
+        15.46822586746265,
+        15.456775404871081
+      ],
+      "max_command_speed_mps": 7.521536827087402,
+      "fraction_commands_at_cap": 0.0,
+      "timeout_s": 600.0,
+      "additional_speed_cases": 0,
+      "max_additional_speed_mps": 0.0
+    },
+    "path_disabled": {
+      "seed": 408801,
+      "parameters": [
+        0.9385406873123767,
+        -0.028564531592836673,
+        0.06957854936420332,
+        0.09936745627384798,
+        6.121966902394269,
+        0.9472346687968138,
+        -0.09591338688498123,
+        0.2311907692586261,
+        0.045051281571424226,
+        3.2564405277682638,
+        4.75910725093273,
+        0.25079548391678486,
+        0.00011212710846174306
+      ],
+      "initial_pose": [
+        12.14305591583252,
+        0.4673520624637604,
+        0.0,
+        0.0,
+        3.0907142574689126
+      ],
+      "required_laps": 10,
+      "outcome": "complete",
+      "steps": 6226,
+      "elapsed_s": 155.65,
+      "progress_laps": 10.000861620563262,
+      "mean_speed_mps": 3.558319816736342,
+      "max_speed_mps": 6.568474886097737,
+      "minimum_body_clearance_40hz_m": 0.0472651354098236,
+      "steering_variation_radps": 0.6172634626722158,
+      "episode_return": 1111.641853489541,
+      "policy": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/data/model24_path_acceleration_20261208/candidates/path_disabled.ts",
+      "policy_sha256": "d58706b652ad5a22e317f520515b4d3a3802a0f97afa367981dfe31cb239fb3e",
+      "command_speed_cap_mps": 8.0,
+      "whole_laps_completed": 10,
+      "lap_times_s": [
+        16.532968764322405,
+        15.470503823466608,
+        15.464113918366479,
+        15.5085793153944,
+        15.44157428233607,
+        15.442022242220816,
+        15.434806868321772,
+        15.42079787458374,
+        15.46822586746265,
+        15.456775404871081
+      ],
+      "first_lap_includes_standing_start": true,
+      "flying_lap_times_s": [
+        15.470503823466608,
+        15.464113918366479,
+        15.5085793153944,
+        15.44157428233607,
+        15.442022242220816,
+        15.434806868321772,
+        15.42079787458374,
+        15.46822586746265,
+        15.456775404871081
+      ],
+      "max_command_speed_mps": 7.521536827087402,
+      "fraction_commands_at_cap": 0.0,
+      "timeout_s": 600.0,
+      "additional_speed_cases": 0,
+      "max_additional_speed_mps": 0.0
+    },
+    "path_isolated": {
+      "seed": 408801,
+      "parameters": [
+        0.9385406873123767,
+        -0.028564531592836673,
+        0.06957854936420332,
+        0.09936745627384798,
+        6.121966902394269,
+        0.9472346687968138,
+        -0.09591338688498123,
+        0.2311907692586261,
+        0.045051281571424226,
+        3.2564405277682638,
+        4.75910725093273,
+        0.25079548391678486,
+        0.00011212710846174306
+      ],
+      "initial_pose": [
+        12.14305591583252,
+        0.4673520624637604,
+        0.0,
+        0.0,
+        3.0907142574689126
+      ],
+      "required_laps": 10,
+      "outcome": "collision",
+      "steps": 2878,
+      "elapsed_s": 71.95,
+      "progress_laps": 4.589868632654852,
+      "mean_speed_mps": 3.5457858602180066,
+      "max_speed_mps": 6.586476154266866,
+      "minimum_body_clearance_40hz_m": 0.0446919179299858,
+      "steering_variation_radps": 0.6091422507391981,
+      "episode_return": 461.54302365198123,
+      "policy": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/data/model24_path_acceleration_20261208/candidates/path_isolated.ts",
+      "policy_sha256": "45f5801f00848d2502e0093a153d285f08179c9a75eefbd02d05c993b1e17b02",
+      "command_speed_cap_mps": 8.0,
+      "whole_laps_completed": 4,
+      "lap_times_s": [
+        16.56581861333899,
+        15.442275816290483,
+        15.422728759170653,
+        15.415299782649441
+      ],
+      "first_lap_includes_standing_start": true,
+      "flying_lap_times_s": [
+        15.442275816290483,
+        15.422728759170653,
+        15.415299782649441
+      ],
+      "max_command_speed_mps": 7.539468765258789,
+      "fraction_commands_at_cap": 0.0,
+      "timeout_s": 600.0,
+      "additional_speed_cases": 5,
+      "max_additional_speed_mps": 0.02808237075805664
+    }
+  },
+  "disabled_control_full_10lap_trace_bit_exact": true,
+  "prototype_caution": "path_strict/preview5/preview6/yaw_guard recomputed baseline speed even while inactive. A fixed-record audit found float-ULP differences; those results are retained but do not isolate pure classifier effects. path_isolated variants explicitly preserve inactive outputs, tested bit exactly.",
+  "planning_caution": "b=3m/s\u00b2 and response delay0.30s are gate-design assumptions, not newly measured braking limits. A straight free-space tube is not a full actuator/slip MPC rollout.",
+  "source_sha256": {
+    "tools/model24_path_acceleration.py": "2fe25fc068cc046908f78c7c2daba74c3b349e6c9c407893f697593671ee4d7a",
+    "tools/replay_model24_path_acceleration.py": "8a77be78cd0a1f8734081a427cfc18bb37ba3d365c3a9954b61ffaf72994a7e0",
+    "tools/tests/test_model24_path_acceleration.py": "44c90e3677ccf98b21b023d422c457611515e197760b692c02bc89c84811507d",
+    "tools/model24_exit_experiment.py": "fc34ce2e601d82152d8ce53adb0bd75a5afd0f1c59405dd57ed67b3098ed2a3c",
+    "src/f1tenth/evaluate_clearance_speed_caps.py": "6e2945c01c91276bb1257be587644a3a84102d192238322e55fce616139c9d07",
+    "src/f1tenth/utils/clearance_rl.py": "b621a1abe841861a560bf9e5e8738868730fa9c164f27afc99fc55ba26ec94d8",
+    "reports/model24_exit_response_20261207.json": "7eb477bb1c3bffcb0d6e06c2c725f716b26eb89428a3e2340c296f911a9de4e4"
+  },
+  "physical_vehicle_validated": false,
+  "deployment_replaced": false,
+  "limitations": [
+    "Finite response-family simulation, not an all-track/real-car guarantee.",
+    "Neural path estimates extend only5m; farther tube continuation is geometrically observed free space, not a known route.",
+    "Fixed-record inference is not a counterfactual vehicle trajectory.",
+    "Lap-time comparisons use matched successful trials and exclude standing-start laps; failed trials are separately retained."
+  ],
+  "decision": {
+    "deployment": "Keep existing frozen exit_release policy; no candidate passed all development conditions.",
+    "latest_candidate": "path_rolling",
+    "latest_completed": 7,
+    "reference_completed": 8,
+    "conditions_per_policy": 8,
+    "latest_failure_laps": 8.589725917905136,
+    "lap_time_effect": "No reduction in current-response nominal trials; matched successful aggregate about0.0033s/lap slower.",
+    "verification_tests_passed": 12,
+    "new_policy_physical_tested": false
+  }
+}

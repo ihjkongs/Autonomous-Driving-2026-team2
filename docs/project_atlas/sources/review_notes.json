@@ -1,0 +1,39 @@
+{
+  "scope": "Primary papers selected for LiDAR racing, expert imitation, closed-loop distribution shift, robust sim-to-real control and path optimization.",
+  "exhaustive": false,
+  "primary_pdfs_examined": 12,
+  "reading_scope": "Methods and directly relevant experiments; no claim of reproducing every paper or exhaustively reviewing the field.",
+  "implemented": [
+    "Raw expert targets before explicit command-rate limiting",
+    "Trajectory/motion auxiliary supervision with no privileged runtime inputs",
+    "Full-CNN multiscale1080/270 temporal LiDAR encoding",
+    "DAgger expert queries on learner roll-ins, including audited pre-contact failure prefixes",
+    "Fitted-response domain variation and explicit sensor-noise augmentation",
+    "Exact failure-state restoration including delay and observation history for local training",
+    "Neural speed expectile-style asymmetric squared loss (Model23), distinct from CVaR RL"
+  ],
+  "attempted_but_failed": [
+    "RMA-inspired supervised GRU adaptation (Model15)",
+    "CEM residual policy search alone (Models16,19)",
+    "Cold-start acceleration reduction alone (Model22)"
+  ],
+  "not_claimed": [
+    "EPOpt CVaR policy gradient or Bayesian posterior adaptation",
+    "MEGA-DAgger valid CBF certification or full cosine-label conflict resolution",
+    "FastRLAP on-car online reinforcement learning",
+    "DriveFastLearnFaster asynchronous SAC/HDRA",
+    "TraD-RL identified tyre-limit constraints"
+  ],
+  "additional_findings": [
+    {
+      "source": "https://arxiv.org/abs/1610.01283",
+      "finding": "Mean performance is insufficient for model uncertainty; inspect the lower-performing response cases. Our all-trials completion requirement is an evaluation rule, not an EPOpt implementation."
+    },
+    {
+      "source": "https://arxiv.org/abs/2303.00638",
+      "finding": "Imperfect expert actions and conflicting labels can harm imitation. Here complete teacher laps and learner pre-contact expert queries are explicitly distinguished; filtering by current body gap alone does not certify future recoverability."
+    }
+  ],
+  "simulator_integrity": "Response parameters, native collision OR full-body raster collision, physical dimensions, map and40Hz timing unchanged during policy development.",
+  "physical_vehicle_validated": false
+}

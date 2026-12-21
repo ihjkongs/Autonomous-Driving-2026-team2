@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-05T01:50:28.223551+09:00",
+  "model_number": 24,
+  "policy_sha256": "c4bca85e80249821a9f484ec0df7693b17c1887d576d3b2f9c947ed9faaa1063",
+  "passed": true,
+  "completed_trials": 120,
+  "continuous_laps_each": 12,
+  "total_completed_laps": 1440,
+  "all_report_and_video_policy_hashes_match": true,
+  "all_lap_lists_complete": true,
+  "video_hash_valid": true,
+  "figure_hash_valid": true,
+  "vesc_source_unchanged_from_head": true,
+  "physical_vehicle_validated": false
+}

@@ -1,0 +1,43 @@
+{
+  "source_bag": "/home/jiwon/projects/drive_model24_exit_limit8_20261208_145201",
+  "video_start_bag_s": 7.186970767,
+  "video_end_bag_s": 207.422841402,
+  "source_scan_count": 9145,
+  "localized_frames": 2000,
+  "map_fit_display_accepted_fraction": 0.8625,
+  "speed": "Recorded /sensors/core motor electrical RPM divided by calibrated gain 3350.0; offset=0.0. Wheel-based estimate, not independently measured ground speed. Previous received sample is used; values older than0.20s are hidden.",
+  "position": "OFFLINE estimated LiDAR-to-map poses, initialized by mapping-route descriptor phase. Local pair ICP estimates yaw for rolling-scan correction. Actual new scans are fitted; reference route is not passed off as the new vehicle trajectory.",
+  "limits": [
+    "Map fit may be biased by old wall geometry, repeated corridors and motion distortion. Quality threshold is not a certified metric position bound.",
+    "Between10Hz pose estimates, video interpolates position/heading only for adjacent accepted poses with less than1m displacement.",
+    "One contact was reported near long-straight entry; exact impact time is unknown and no impact annotation is invented."
+  ],
+  "scan_metadata": {
+    "angle_min": -2.356194496154785,
+    "angle_max": 2.356194496154785,
+    "angle_increment": 0.004363323096185923,
+    "time_increment": 1.736111516947858e-05,
+    "scan_time": 0.02500000037252903,
+    "range_min": 0.019999999552965164,
+    "range_max": 30.0
+  },
+  "video": "/home/jiwon/projects/Autonomous-Driving-2026-team2/reports/videos/model24_exit_limit8_20261208_speed.mp4",
+  "width": 1600,
+  "height": 900,
+  "fps": 15,
+  "frames": 3004,
+  "duration_s": 200.26666666666668,
+  "playback_speed": 1.0,
+  "file_bytes": 19610330,
+  "validation": {
+    "decoded_frames": 3004,
+    "fps": 15.0,
+    "sampled_frames": [
+      0,
+      1502,
+      3003
+    ],
+    "full_decode_without_errors": true,
+    "sha256": "ac9676955628a2557f2714659acde33385726b4e5beb08b9b3e0dfaec5010ace"
+  }
+}

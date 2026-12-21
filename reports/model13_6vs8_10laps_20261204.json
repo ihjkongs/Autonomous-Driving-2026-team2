@@ -1,0 +1,292 @@
+{
+  "protocol": {
+    "started_at": "2026-12-04T23:42:12.045963+09:00",
+    "purpose": "Compare speed caps6 and8 with ten continuous laps; frozen weights, no training/selection",
+    "baseline": "Frozen Model8 CNN plus same internal3m/s2 acceleration,4m/s2 deceleration and3.5rad/s steering rates; zero learned correction",
+    "candidate": "Frozen Model13 generation16; same internal command rates",
+    "command_speed_caps_mps": [
+      6.0,
+      8.0
+    ],
+    "required_continuous_laps": 10,
+    "evaluation_seeds": [
+      68000,
+      68001,
+      68002,
+      68003,
+      68004,
+      68005,
+      68006,
+      68007,
+      68008,
+      68009,
+      68010,
+      68011,
+      68012,
+      68013,
+      68014,
+      68015,
+      68016,
+      68017,
+      68018,
+      68019,
+      68020,
+      68021,
+      68022,
+      68023
+    ],
+    "seed_set_previously_used_for_training_or_selection": false,
+    "primary_response": "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+    "stress_response_families": [
+      "reports/data/model9_independent_raw8_erpm_response_20261204/plant.json",
+      "reports/model9_response_identification_20261204.json",
+      "reports/data/model9_independent_raw8_response_20261204/plant.json"
+    ],
+    "stress_strength": 1.25,
+    "paired_initial_poses": true,
+    "timeout_s": 600.0,
+    "full_body_collision_hz": 40.0,
+    "external_response_compensation": false,
+    "physical_vehicle_validated": false,
+    "model_sha256": {
+      "baseline": "75226dd69eb5eea24a98c08b854402a749afddaec2a0e9d5c5f20d8ce8b05194",
+      "model13": "57db84c0bc9e69dbb577cbe502c5283c3cfd7071a7ff2f197f395d0715894bfd"
+    },
+    "source_sha256": {
+      "evaluate_clearance_speed_caps.py": "6e2945c01c91276bb1257be587644a3a84102d192238322e55fce616139c9d07",
+      "utils/clearance_rl.py": "b621a1abe841861a560bf9e5e8738868730fa9c164f27afc99fc55ba26ec94d8",
+      "utils/body_clearance.py": "622819e4bda3c19b32eba23041de477dbd8068f76d1787a418b8598db6661b11",
+      "utils/response_learning.py": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5",
+      "../f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py": "9cb3771b9fb88401533a11079867976f8fc3d60a167518392a8503cf3972f229"
+    },
+    "historical_5lap_training_sources_preserved_in_model_backup": true,
+    "evaluation_source_change": "Only environment timeout made configurable; default remains4800steps. No model weights or physical response changed."
+  },
+  "results": {
+    "primary_erpm/baseline/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 19.86854166666667,
+      "mean_progress_laps": 10.000522603009523,
+      "minimum_body_clearance_40hz_m": 0.010231188061015936,
+      "max_speed_mps": 5.307773870670366,
+      "mean_speed_mps": 2.897253249415076,
+      "required_continuous_laps": 10,
+      "all_trials_complete": true,
+      "total_whole_laps": 240,
+      "completed_trial_flying_lap_mean_s": 19.77634939849554,
+      "completed_trial_flying_lap_fastest_s": 19.7651827544299,
+      "max_command_speed_mps": 5.931734085083008,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "primary_erpm/baseline/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 19.86854166666667,
+      "mean_progress_laps": 10.000522603009523,
+      "minimum_body_clearance_40hz_m": 0.010231188061015936,
+      "max_speed_mps": 5.307773870670366,
+      "mean_speed_mps": 2.897253249415076,
+      "required_continuous_laps": 10,
+      "all_trials_complete": true,
+      "total_whole_laps": 240,
+      "completed_trial_flying_lap_mean_s": 19.77634939849554,
+      "completed_trial_flying_lap_fastest_s": 19.7651827544299,
+      "max_command_speed_mps": 5.931734085083008,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "primary_erpm/model13/cap6": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.754479166666666,
+      "mean_progress_laps": 10.000770227501285,
+      "minimum_body_clearance_40hz_m": 0.07742761440117439,
+      "max_speed_mps": 5.602561736779307,
+      "mean_speed_mps": 2.962161860150861,
+      "required_continuous_laps": 10,
+      "all_trials_complete": true,
+      "total_whole_laps": 240,
+      "completed_trial_flying_lap_mean_s": 18.656869303836338,
+      "completed_trial_flying_lap_fastest_s": 18.616049712827355,
+      "max_command_speed_mps": 6.0,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "primary_erpm/model13/cap8": {
+      "episodes": 24,
+      "completed": 24,
+      "collisions": 0,
+      "mean_lap_s": 18.734375,
+      "mean_progress_laps": 10.00085758923712,
+      "minimum_body_clearance_40hz_m": 0.07744207246187382,
+      "max_speed_mps": 5.852324660389036,
+      "mean_speed_mps": 2.965680225073696,
+      "required_continuous_laps": 10,
+      "all_trials_complete": true,
+      "total_whole_laps": 240,
+      "completed_trial_flying_lap_mean_s": 18.637003956664504,
+      "completed_trial_flying_lap_fastest_s": 18.599782098940892,
+      "max_command_speed_mps": 6.478226661682129,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "response_family_stress/baseline/cap6": {
+      "episodes": 24,
+      "completed": 11,
+      "collisions": 13,
+      "mean_lap_s": 18.96159090909091,
+      "mean_progress_laps": 4.860448976817136,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.082566913056982,
+      "mean_speed_mps": 3.030495980467842,
+      "required_continuous_laps": 10,
+      "all_trials_complete": false,
+      "total_whole_laps": 110,
+      "completed_trial_flying_lap_mean_s": 18.87372334081603,
+      "completed_trial_flying_lap_fastest_s": 17.30179954887018,
+      "max_command_speed_mps": 5.956276893615723,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "response_family_stress/baseline/cap8": {
+      "episodes": 24,
+      "completed": 11,
+      "collisions": 13,
+      "mean_lap_s": 18.96159090909091,
+      "mean_progress_laps": 4.860448976817136,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.082566913056982,
+      "mean_speed_mps": 3.030495980467842,
+      "required_continuous_laps": 10,
+      "all_trials_complete": false,
+      "total_whole_laps": 110,
+      "completed_trial_flying_lap_mean_s": 18.87372334081603,
+      "completed_trial_flying_lap_fastest_s": 17.30179954887018,
+      "max_command_speed_mps": 5.956276893615723,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "response_family_stress/model13/cap6": {
+      "episodes": 24,
+      "completed": 12,
+      "collisions": 12,
+      "mean_lap_s": 18.602708333333336,
+      "mean_progress_laps": 5.2143811573004895,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.2927355015418085,
+      "mean_speed_mps": 2.987740357004343,
+      "required_continuous_laps": 10,
+      "all_trials_complete": false,
+      "total_whole_laps": 120,
+      "completed_trial_flying_lap_mean_s": 18.51777926748611,
+      "completed_trial_flying_lap_fastest_s": 16.427537809892925,
+      "max_command_speed_mps": 6.0,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    },
+    "response_family_stress/model13/cap8": {
+      "episodes": 24,
+      "completed": 12,
+      "collisions": 12,
+      "mean_lap_s": 18.583125,
+      "mean_progress_laps": 5.214473181164894,
+      "minimum_body_clearance_40hz_m": 0.0,
+      "max_speed_mps": 6.528988311472088,
+      "mean_speed_mps": 2.9912433762996784,
+      "required_continuous_laps": 10,
+      "all_trials_complete": false,
+      "total_whole_laps": 120,
+      "completed_trial_flying_lap_mean_s": 18.497483046717562,
+      "completed_trial_flying_lap_fastest_s": 16.41727566647163,
+      "max_command_speed_mps": 6.526302814483643,
+      "other_failures": {
+        "timeout": 0,
+        "progress_jump": 0
+      }
+    }
+  },
+  "paired_completed_comparison": {
+    "primary_erpm/model13_vs_baseline/cap6": {
+      "common_completed_trials": 24,
+      "reference_lap_s": 19.86854166666667,
+      "candidate_lap_s": 18.754479166666666,
+      "reduction_percent": 5.607167947655956
+    },
+    "primary_erpm/model13_vs_baseline/cap8": {
+      "common_completed_trials": 24,
+      "reference_lap_s": 19.86854166666667,
+      "candidate_lap_s": 18.734375,
+      "reduction_percent": 5.7083538676089844
+    },
+    "primary_erpm/baseline/cap8_vs_cap6": {
+      "common_completed_trials": 24,
+      "reference_lap_s": 19.86854166666667,
+      "candidate_lap_s": 19.86854166666667,
+      "reduction_percent": 0.0
+    },
+    "primary_erpm/model13/cap8_vs_cap6": {
+      "common_completed_trials": 24,
+      "reference_lap_s": 18.754479166666666,
+      "candidate_lap_s": 18.734375,
+      "reduction_percent": 0.10719661414217985
+    },
+    "response_family_stress/model13_vs_baseline/cap6": {
+      "common_completed_trials": 10,
+      "reference_lap_s": 19.066000000000003,
+      "candidate_lap_s": 18.309000000000005,
+      "reduction_percent": 3.970418546102994
+    },
+    "response_family_stress/model13_vs_baseline/cap8": {
+      "common_completed_trials": 10,
+      "reference_lap_s": 19.066000000000003,
+      "candidate_lap_s": 18.29275,
+      "reduction_percent": 4.055648798909061
+    },
+    "response_family_stress/baseline/cap8_vs_cap6": {
+      "common_completed_trials": 11,
+      "reference_lap_s": 18.96159090909091,
+      "candidate_lap_s": 18.96159090909091,
+      "reduction_percent": 0.0
+    },
+    "response_family_stress/model13/cap8_vs_cap6": {
+      "common_completed_trials": 12,
+      "reference_lap_s": 18.602708333333336,
+      "candidate_lap_s": 18.583125,
+      "reduction_percent": 0.10527140985296946
+    }
+  },
+  "outcome_criteria": "Ten continuous laps with no reset/contact; any collision/progress jump/timeout fails that trial",
+  "acceptance": "24/24 ten-lap trials per response condition. Compare speed only alongside completion; paired successful trials for lap-time differences.",
+  "all_conditions_passed": false,
+  "physical_vehicle_validated": false,
+  "weights_changed": false,
+  "finished_at": "2026-12-04T23:47:51.612612+09:00",
+  "episode_directory": "src/f1tenth/results/clearance_6vs8_10laps_20261204/episodes",
+  "comparison_figure": "reports/figures/model13_6vs8_10laps_20261204.png",
+  "limitations": [
+    "Previously known response fits, fresh starts; not an unseen physical system.",
+    "No tyre/current/thermal identification;8m/s cap does not establish safe physical top speed.",
+    "Means over different surviving starts are not a matched speed comparison.",
+    "First lap includes acceleration from rest; flying laps also reported.",
+    "Finite40Hz body checks on5cm raster are not continuous collision certification."
+  ]
+}

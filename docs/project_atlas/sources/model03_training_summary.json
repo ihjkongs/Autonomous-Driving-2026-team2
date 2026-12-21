@@ -1,0 +1,35 @@
+{
+  "updates": 5000,
+  "examples": 164733,
+  "equivalent_dataset_passes": 30.352145593171983,
+  "first_100_mean_loss": 0.07387399572879076,
+  "last_100_mean_loss": 0.008267495129257441,
+  "best_update": 5000,
+  "selection": {
+    "episodes": 92,
+    "completed": 32,
+    "completion_rate": 0.34782608695652173,
+    "mean_lap_s": 98.32421875000523,
+    "mean_progress": 0.5873643097649649,
+    "counts": {
+      "complete": 32,
+      "collision": 59,
+      "timeout": 0,
+      "early_checkpoint": 1,
+      "error": 0
+    }
+  },
+  "selection_rule": "Completion rate, then lower completed-lap time, then progress.",
+  "selection_seeds": [
+    17,
+    19
+  ],
+  "selection_modes": [
+    "cl_grid_static",
+    "cl_random_static"
+  ],
+  "input": "LiDAR only: 4 frames, 4320 ranges.",
+  "device": "cuda:0",
+  "elapsed_s": 393.62427527100044,
+  "dataset_signature": "722e8f1c966be6dcecefa35fe77762accd44a30b8cdb2daf39331917a2e58d5e"
+}

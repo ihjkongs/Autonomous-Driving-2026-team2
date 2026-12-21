@@ -1,0 +1,36 @@
+{
+  "student_failed_seeds": [
+    13003,
+    13007,
+    13023
+  ],
+  "teacher": {
+    "episodes": 3,
+    "counts": {
+      "collision": 3
+    },
+    "completed": 0,
+    "mean_lap_s": null,
+    "mean_speed_mps": null,
+    "max_speed_mps": 5.03907054051649,
+    "mean_steering_variation_radps": 0.3023356351331143
+  },
+  "conditions": [
+    {
+      "seed": 13003,
+      "teacher_outcome": "collision",
+      "teacher_progress_laps": 0.9540263700315538
+    },
+    {
+      "seed": 13007,
+      "teacher_outcome": "collision",
+      "teacher_progress_laps": 0.6369908195958358
+    },
+    {
+      "seed": 13023,
+      "teacher_outcome": "collision",
+      "teacher_progress_laps": 0.07293990032173851
+    }
+  ],
+  "scope": "Post-test diagnostic only. No gradient update or checkpoint selection. Teacher failure is not proof that the real car cannot drive this condition."
+}

@@ -1,0 +1,1646 @@
+{
+  "date": "2026-12-11",
+  "comparison_settings": {
+    "policy_sha256": [
+      "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4",
+      "4e389ebf9ce19b8d012f124bb5641d3e07c1a1cf7b15b885ec35486c69ddbde4"
+    ],
+    "git_commit": [
+      "7f5ce8757e62c75683e00c2d1cccc2d36c5be790",
+      "502b628c5d6b568a197d1ac6c36cb30bd1ee0432"
+    ],
+    "calibration": [
+      {
+        "speed_to_erpm_gain": 3350.0,
+        "speed_to_erpm_offset": 0.0,
+        "steering_angle_to_servo_gain": 1.0,
+        "steering_angle_to_servo_offset": 0.512
+      },
+      {
+        "speed_to_erpm_gain": 3350.0,
+        "speed_to_erpm_offset": 0.0,
+        "steering_angle_to_servo_gain": 1.0,
+        "steering_angle_to_servo_offset": 0.512
+      }
+    ],
+    "different_agent_parameters": {
+      "policy_backend": [
+        "torchscript",
+        null
+      ]
+    }
+  },
+  "failed": {
+    "bag": "drive_model24_exit_limit6_20261211_121839",
+    "database_sha256": "d3346cbdff580c60034fcc145b80686fef8459898fd49ccbd2263297eb92538f",
+    "start_kst": "2026-12-11T12:19:02.974735+09:00",
+    "scan_contract": [
+      {
+        "frame": "laser",
+        "values": [
+          -2.356194496154785,
+          2.356194496154785,
+          0.004363323096185923,
+          1.736111516947858e-05,
+          0.02500000037252903,
+          0.019999999552965164,
+          30.0
+        ],
+        "rays": 1081,
+        "count": 1135
+      }
+    ],
+    "first_prediction_bag_s": 4.261549494,
+    "analyzed_before_sustained_proximity_bag_s": 17.26294751,
+    "proximity_is_not_proven_impact_time": true,
+    "front_10deg_p10_below_0p3m_intervals_bag_s": [
+      [
+        14.612388254,
+        14.683645747
+      ],
+      [
+        17.26294751,
+        28.452371479
+      ]
+    ],
+    "front_120deg_p02_below_0p15m_intervals_bag_s": [
+      [
+        14.66233153,
+        14.762367172
+      ],
+      [
+        17.293947351,
+        28.452371479
+      ]
+    ],
+    "input_interval_s": {
+      "n": 1134,
+      "minimum": 0.001656628999999299,
+      "median": 0.02537396300000161,
+      "p95": 0.03141088119999864,
+      "maximum": 0.050349777000000984
+    },
+    "scan_header_interval_s": {
+      "n": 1134,
+      "minimum": 0.016010119,
+      "median": 0.025967266500000002,
+      "p95": 0.03013422395,
+      "maximum": 0.050061454
+    },
+    "scan_receive_minus_header_s": {
+      "n": 1135,
+      "minimum": -0.002387837000000559,
+      "median": -0.001970903000000135,
+      "p95": -0.00014405219999964503,
+      "maximum": 0.01823142699999991
+    },
+    "prediction_interval_s": {
+      "n": 494,
+      "minimum": 0.009973468000001873,
+      "median": 0.02573478349999947,
+      "p95": 0.0334956377999997,
+      "maximum": 0.043543707999999626
+    },
+    "scan_receive_to_command": {
+      "_agent_nominal_command": {
+        "seconds": {
+          "n": 494,
+          "minimum": 0.05806408100000038,
+          "median": 0.13376977350000008,
+          "p95": 0.14768439499999989,
+          "maximum": 0.15925858700000006
+        },
+        "newer_scans_already_recorded": {
+          "n": 494,
+          "minimum": 2.0,
+          "median": 5.0,
+          "p95": 5.0,
+          "maximum": 6.0
+        }
+      },
+      "_agent_prediction": {
+        "seconds": {
+          "n": 495,
+          "minimum": 0.03904650099999962,
+          "median": 0.13580047100000048,
+          "p95": 0.15005708010000063,
+          "maximum": 0.15904572000000083
+        },
+        "newer_scans_already_recorded": {
+          "n": 495,
+          "minimum": 1.0,
+          "median": 5.0,
+          "p95": 5.0,
+          "maximum": 6.0
+        }
+      },
+      "_drive": {
+        "seconds": {
+          "n": 494,
+          "minimum": 0.062428103000000235,
+          "median": 0.13563029249999925,
+          "p95": 0.15058225790000002,
+          "maximum": 0.15800919600000007
+        },
+        "newer_scans_already_recorded": {
+          "n": 494,
+          "minimum": 2.0,
+          "median": 5.0,
+          "p95": 5.0,
+          "maximum": 6.0
+        }
+      },
+      "_ackermann_cmd": {
+        "seconds": {
+          "n": 495,
+          "minimum": 0.04056383200000013,
+          "median": 0.13657814499999965,
+          "p95": 0.15233459600000004,
+          "maximum": 0.15991776300000016
+        },
+        "newer_scans_already_recorded": {
+          "n": 495,
+          "minimum": 1.0,
+          "median": 5.0,
+          "p95": 6.0,
+          "maximum": 6.0
+        }
+      }
+    },
+    "prediction_to_mux_receive_s": {
+      "n": 495,
+      "minimum": -0.0012322719999993126,
+      "median": 0.0011773580000005168,
+      "p95": 0.0029781329999997827,
+      "maximum": 0.018726343999999173
+    },
+    "invalid_beams_before_persistent_proximity": {
+      "all_fraction": {
+        "n": 519,
+        "minimum": 0.0,
+        "median": 0.004625346901017576,
+        "p95": 0.0666049953746531,
+        "maximum": 0.12580943570767808
+      },
+      "front90_fraction": {
+        "n": 519,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.125,
+        "maximum": 0.37777777777777777
+      },
+      "nan_count": 0,
+      "overrange_distinct_values": [
+        65.53299713134766
+      ],
+      "first_to_last_worst_front90_bag_s": 6.872358251
+    },
+    "command_chain_matches": {
+      "candidate_vs_drive": {
+        "samples": 897,
+        "max_abs_steering_rad": 0.0,
+        "max_abs_speed_mps": 0.0
+      },
+      "drive_vs_mux": {
+        "samples": 896,
+        "max_abs_steering_rad": 0.0,
+        "max_abs_speed_mps": 0.0
+      }
+    },
+    "conversion_fits": {
+      "_commands_motor_speed": {
+        "gain": 3349.4501808419095,
+        "offset": 2.161491724381185,
+        "absolute_residual_p95": 1.5945170923250764
+      },
+      "_commands_servo_position": {
+        "gain": 0.9996279930616356,
+        "offset": 0.5120546970304526,
+        "absolute_residual_p95": 0.00022096110373337474
+      }
+    },
+    "faults": {
+      "0": 1301
+    },
+    "command_steering_before_proximity": {
+      "min_rad": -0.47999998927116394,
+      "max_rad": 0.47999998927116394,
+      "sign_reversals_over_0p05": 17
+    },
+    "exploratory_scan_motion_fit": {
+      "lag_s": 0.115,
+      "gain": 0.734960278590648,
+      "rmse_radps": 0.2379895971307018,
+      "samples": 45
+    },
+    "fit_limits": "Uncontrolled closed-loop fit, no measured wheel angle/IMU; lag is relative to recorded command time. Not a calibrated servo delay.",
+    "post_proximity": {
+      "command_mps": {
+        "n": 342,
+        "minimum": 2.6450812816619873,
+        "median": 3.129564642906189,
+        "p95": 3.1658863544464113,
+        "maximum": 3.1989283561706543
+      },
+      "ERPM3350_mps": {
+        "n": 392,
+        "minimum": 1.0134328358208955,
+        "median": 1.106268656716418,
+        "p95": 1.138776119402985,
+        "maximum": 1.1474626865671642
+      },
+      "motor_current_a": {
+        "n": 392,
+        "minimum": 28.81,
+        "median": 30.075,
+        "p95": 30.7945,
+        "maximum": 31.15
+      },
+      "scan_motion_mps": {
+        "n": 85,
+        "minimum": 0.00138742905951363,
+        "median": 0.011908150122015827,
+        "p95": 0.03231976989063547,
+        "maximum": 0.04420396503305159
+      }
+    },
+    "logs": [
+      {
+        "t": 4.216284964,
+        "level": 20,
+        "node": "agent_node",
+        "message": "Autonomous drive enabled by l"
+      },
+      {
+        "t": 4.264533148,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1 rays=1081 frame=laser steer=-0.087 rad speed=0.075 m/s target_speed=0.075 command_speed=0.075 m/s dry_run=False command_steer=-0.087 assist=off"
+      },
+      {
+        "t": 5.272675081,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=30 rays=1081 frame=laser steer=-0.096 rad speed=3.100 m/s target_speed=3.100 command_speed=3.100 m/s dry_run=False command_steer=-0.096 assist=off"
+      },
+      {
+        "t": 6.294534528,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=67 rays=1081 frame=laser steer=0.076 rad speed=2.531 m/s target_speed=2.531 command_speed=2.531 m/s dry_run=False command_steer=0.076 assist=off"
+      },
+      {
+        "t": 7.307733868,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=105 rays=1081 frame=laser steer=0.027 rad speed=2.280 m/s target_speed=2.280 command_speed=2.280 m/s dry_run=False command_steer=0.027 assist=off"
+      },
+      {
+        "t": 8.310772153,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=144 rays=1081 frame=laser steer=-0.160 rad speed=3.473 m/s target_speed=3.473 command_speed=3.473 m/s dry_run=False command_steer=-0.160 assist=off"
+      },
+      {
+        "t": 9.325842202,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=182 rays=1081 frame=laser steer=0.227 rad speed=4.969 m/s target_speed=4.969 command_speed=4.969 m/s dry_run=False command_steer=0.227 assist=off"
+      },
+      {
+        "t": 10.349179619,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=221 rays=1081 frame=laser steer=0.108 rad speed=2.372 m/s target_speed=2.372 command_speed=2.372 m/s dry_run=False command_steer=0.108 assist=off"
+      },
+      {
+        "t": 11.348919717,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=260 rays=1081 frame=laser steer=0.375 rad speed=1.326 m/s target_speed=1.326 command_speed=1.326 m/s dry_run=False command_steer=0.375 assist=off"
+      },
+      {
+        "t": 12.354482608,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=299 rays=1081 frame=laser steer=0.070 rad speed=2.690 m/s target_speed=2.690 command_speed=2.690 m/s dry_run=False command_steer=0.070 assist=off"
+      },
+      {
+        "t": 13.372787513,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=340 rays=1081 frame=laser steer=-0.480 rad speed=0.359 m/s target_speed=0.359 command_speed=0.359 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 14.39346995,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=381 rays=1081 frame=laser steer=-0.139 rad speed=2.587 m/s target_speed=2.587 command_speed=2.587 m/s dry_run=False command_steer=-0.139 assist=off"
+      },
+      {
+        "t": 15.404428619,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=421 rays=1081 frame=laser steer=0.480 rad speed=1.762 m/s target_speed=1.762 command_speed=1.762 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 16.418912131,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=462 rays=1081 frame=laser steer=0.434 rad speed=1.816 m/s target_speed=1.816 command_speed=1.816 m/s dry_run=False command_steer=0.434 assist=off"
+      },
+      {
+        "t": 17.440003725,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=503 rays=1081 frame=laser steer=0.480 rad speed=2.169 m/s target_speed=2.169 command_speed=2.169 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 18.451012665,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=544 rays=1081 frame=laser steer=0.437 rad speed=3.093 m/s target_speed=3.093 command_speed=3.093 m/s dry_run=False command_steer=0.437 assist=off"
+      },
+      {
+        "t": 19.466172728,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=586 rays=1081 frame=laser steer=0.405 rad speed=3.143 m/s target_speed=3.143 command_speed=3.143 m/s dry_run=False command_steer=0.405 assist=off"
+      },
+      {
+        "t": 20.471283482,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=626 rays=1081 frame=laser steer=0.406 rad speed=3.139 m/s target_speed=3.139 command_speed=3.139 m/s dry_run=False command_steer=0.406 assist=off"
+      },
+      {
+        "t": 21.482321349,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=667 rays=1081 frame=laser steer=0.412 rad speed=3.112 m/s target_speed=3.112 command_speed=3.112 m/s dry_run=False command_steer=0.412 assist=off"
+      },
+      {
+        "t": 22.504316984,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=708 rays=1081 frame=laser steer=0.426 rad speed=3.089 m/s target_speed=3.089 command_speed=3.089 m/s dry_run=False command_steer=0.426 assist=off"
+      },
+      {
+        "t": 23.504930626,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=747 rays=1081 frame=laser steer=0.427 rad speed=3.073 m/s target_speed=3.073 command_speed=3.073 m/s dry_run=False command_steer=0.427 assist=off"
+      },
+      {
+        "t": 24.515836106,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=788 rays=1081 frame=laser steer=0.410 rad speed=3.130 m/s target_speed=3.130 command_speed=3.130 m/s dry_run=False command_steer=0.410 assist=off"
+      },
+      {
+        "t": 25.518988306,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=828 rays=1081 frame=laser steer=0.435 rad speed=3.076 m/s target_speed=3.076 command_speed=3.076 m/s dry_run=False command_steer=0.435 assist=off"
+      },
+      {
+        "t": 26.54218245,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=869 rays=1081 frame=laser steer=0.422 rad speed=3.063 m/s target_speed=3.063 command_speed=3.063 m/s dry_run=False command_steer=0.422 assist=off"
+      },
+      {
+        "t": 27.295316441,
+        "level": 20,
+        "node": "agent_node",
+        "message": "Keyboard heartbeat lost; stopped. Press l to restart."
+      }
+    ]
+  },
+  "reference": {
+    "bag": "drive_model24_exit_limit6_20261208_143730",
+    "database_sha256": "e052481e97ca1cad702834cfa70b7ad2d25efd6e9a61ea67f5595d21f3e91c99",
+    "start_kst": "2026-12-08T14:37:50.611557+09:00",
+    "scan_contract": [
+      {
+        "frame": "laser",
+        "values": [
+          -2.356194496154785,
+          2.356194496154785,
+          0.004363323096185923,
+          1.736111516947858e-05,
+          0.02500000037252903,
+          0.019999999552965164,
+          30.0
+        ],
+        "rays": 1081,
+        "count": 14420
+      }
+    ],
+    "first_prediction_bag_s": 149.797241043,
+    "analyzed_before_sustained_proximity_bag_s": 353.88252148,
+    "proximity_is_not_proven_impact_time": true,
+    "front_10deg_p10_below_0p3m_intervals_bag_s": [
+      [
+        353.88252148,
+        354.612607117
+      ],
+      [
+        357.69256037,
+        358.842567599
+      ]
+    ],
+    "front_120deg_p02_below_0p15m_intervals_bag_s": [
+      [
+        353.832783906,
+        354.712577306
+      ],
+      [
+        354.962593116,
+        358.942761278
+      ]
+    ],
+    "input_interval_s": {
+      "n": 14419,
+      "minimum": 0.00034611299999998124,
+      "median": 0.025887925999995787,
+      "p95": 0.03057005400000321,
+      "maximum": 0.3340959940000001
+    },
+    "scan_header_interval_s": {
+      "n": 14419,
+      "minimum": 0.013284236,
+      "median": 0.026330775,
+      "p95": 0.0300973192,
+      "maximum": 0.050119623
+    },
+    "scan_receive_minus_header_s": {
+      "n": 14420,
+      "minimum": -0.0025646759999915503,
+      "median": -0.002072722500017221,
+      "p95": -0.00018062799999825365,
+      "maximum": 0.30214552400000017
+    },
+    "prediction_interval_s": {
+      "n": 6590,
+      "minimum": 0.005653138000013769,
+      "median": 0.02454003399998328,
+      "p95": 0.031442365799989595,
+      "maximum": 0.05290849600001479
+    },
+    "scan_receive_to_command": {
+      "_agent_nominal_command": {
+        "seconds": {
+          "n": 6590,
+          "minimum": 0.0008110420000093654,
+          "median": 0.019632624999999848,
+          "p95": 0.024616789200032938,
+          "maximum": 0.07132487800001286
+        },
+        "newer_scans_already_recorded": {
+          "n": 6590,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 1.0,
+          "maximum": 2.0
+        }
+      },
+      "_agent_prediction": {
+        "seconds": {
+          "n": 6591,
+          "minimum": 0.0024725199999977576,
+          "median": 0.021149798999999803,
+          "p95": 0.02651938449999136,
+          "maximum": 0.07231624099998157
+        },
+        "newer_scans_already_recorded": {
+          "n": 6591,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 1.0,
+          "maximum": 2.0
+        }
+      },
+      "_drive": {
+        "seconds": {
+          "n": 6591,
+          "minimum": 0.002674984999998742,
+          "median": 0.021586631999980455,
+          "p95": 0.027255435000000716,
+          "maximum": 0.07307358799999975
+        },
+        "newer_scans_already_recorded": {
+          "n": 6591,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 1.0,
+          "maximum": 2.0
+        }
+      },
+      "_ackermann_cmd": {
+        "seconds": {
+          "n": 6591,
+          "minimum": 0.0031251300000008086,
+          "median": 0.02224263499999779,
+          "p95": 0.02826873450000278,
+          "maximum": 0.07370843800001126
+        },
+        "newer_scans_already_recorded": {
+          "n": 6591,
+          "minimum": 0.0,
+          "median": 0.0,
+          "p95": 1.0,
+          "maximum": 2.0
+        }
+      }
+    },
+    "prediction_to_mux_receive_s": {
+      "n": 6591,
+      "minimum": 0.00026272099998436715,
+      "median": 0.0009123869999996259,
+      "p95": 0.002216151499993657,
+      "maximum": 0.020495844999970814
+    },
+    "invalid_beams_before_persistent_proximity": {
+      "all_fraction": {
+        "n": 8149,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.04440333024976873,
+        "maximum": 0.11285846438482887
+      },
+      "front90_fraction": {
+        "n": 8149,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.1,
+        "maximum": 0.13055555555555556
+      },
+      "nan_count": 0,
+      "overrange_distinct_values": [
+        65.53299713134766
+      ],
+      "first_to_last_worst_front90_bag_s": 302.662612453
+    },
+    "command_chain_matches": {
+      "candidate_vs_drive": {
+        "samples": 6590,
+        "max_abs_steering_rad": 0.0,
+        "max_abs_speed_mps": 0.0
+      },
+      "drive_vs_mux": {
+        "samples": 6590,
+        "max_abs_steering_rad": 0.0,
+        "max_abs_speed_mps": 0.0
+      }
+    },
+    "conversion_fits": {
+      "_commands_motor_speed": {
+        "gain": 3349.969720229665,
+        "offset": 0.16108838392206035,
+        "absolute_residual_p95": 0.121093114204632
+      },
+      "_commands_servo_position": {
+        "gain": 0.9999752836920053,
+        "offset": 0.5120023628138979,
+        "absolute_residual_p95": 1.395100577476771e-05
+      }
+    },
+    "faults": {
+      "0": 14002
+    },
+    "command_steering_before_proximity": {
+      "min_rad": -0.47999998927116394,
+      "max_rad": 0.47999998927116394,
+      "sign_reversals_over_0p05": 118
+    },
+    "exploratory_scan_motion_fit": {
+      "lag_s": 0.12,
+      "gain": 0.748512667474606,
+      "rmse_radps": 0.22281113849154924,
+      "samples": 499
+    },
+    "fit_limits": "Uncontrolled closed-loop fit, no measured wheel angle/IMU; lag is relative to recorded command time. Not a calibrated servo delay.",
+    "post_proximity": {
+      "command_mps": null,
+      "ERPM3350_mps": null,
+      "motor_current_a": null,
+      "scan_motion_mps": null
+    },
+    "logs": [
+      {
+        "t": 149.765789482,
+        "level": 20,
+        "node": "agent_node",
+        "message": "Autonomous drive enabled by l"
+      },
+      {
+        "t": 149.802002051,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1 rays=1081 frame=laser steer=-0.087 rad speed=0.075 m/s target_speed=0.075 command_speed=0.075 m/s dry_run=False command_steer=-0.087 assist=off"
+      },
+      {
+        "t": 150.821476045,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=42 rays=1081 frame=laser steer=0.032 rad speed=3.148 m/s target_speed=3.148 command_speed=3.148 m/s dry_run=False command_steer=0.032 assist=off"
+      },
+      {
+        "t": 151.837505099,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=83 rays=1081 frame=laser steer=0.009 rad speed=4.330 m/s target_speed=4.330 command_speed=4.330 m/s dry_run=False command_steer=0.009 assist=off"
+      },
+      {
+        "t": 152.837508628,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=123 rays=1081 frame=laser steer=0.368 rad speed=3.035 m/s target_speed=3.035 command_speed=3.035 m/s dry_run=False command_steer=0.368 assist=off"
+      },
+      {
+        "t": 153.840860584,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=163 rays=1081 frame=laser steer=-0.337 rad speed=2.699 m/s target_speed=2.699 command_speed=2.699 m/s dry_run=False command_steer=-0.337 assist=off"
+      },
+      {
+        "t": 154.846554788,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=203 rays=1081 frame=laser steer=-0.207 rad speed=1.901 m/s target_speed=1.901 command_speed=1.901 m/s dry_run=False command_steer=-0.207 assist=off"
+      },
+      {
+        "t": 155.85044841,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=243 rays=1081 frame=laser steer=0.465 rad speed=2.258 m/s target_speed=2.258 command_speed=2.258 m/s dry_run=False command_steer=0.465 assist=off"
+      },
+      {
+        "t": 156.867932733,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=284 rays=1081 frame=laser steer=0.007 rad speed=2.086 m/s target_speed=2.086 command_speed=2.086 m/s dry_run=False command_steer=0.007 assist=off"
+      },
+      {
+        "t": 157.876637411,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=324 rays=1081 frame=laser steer=-0.004 rad speed=2.930 m/s target_speed=2.930 command_speed=2.930 m/s dry_run=False command_steer=-0.004 assist=off"
+      },
+      {
+        "t": 158.88879138,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=364 rays=1081 frame=laser steer=0.025 rad speed=6.172 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.025 assist=off"
+      },
+      {
+        "t": 159.879889088,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=404 rays=1081 frame=laser steer=0.039 rad speed=6.142 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.039 assist=off"
+      },
+      {
+        "t": 160.884524408,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=444 rays=1081 frame=laser steer=0.480 rad speed=2.381 m/s target_speed=2.381 command_speed=2.381 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 161.898356079,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=485 rays=1081 frame=laser steer=-0.094 rad speed=2.896 m/s target_speed=2.896 command_speed=2.896 m/s dry_run=False command_steer=-0.094 assist=off"
+      },
+      {
+        "t": 162.906608467,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=525 rays=1081 frame=laser steer=-0.282 rad speed=2.324 m/s target_speed=2.324 command_speed=2.324 m/s dry_run=False command_steer=-0.282 assist=off"
+      },
+      {
+        "t": 163.907493823,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=565 rays=1081 frame=laser steer=-0.312 rad speed=1.800 m/s target_speed=1.800 command_speed=1.800 m/s dry_run=False command_steer=-0.312 assist=off"
+      },
+      {
+        "t": 164.910435026,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=605 rays=1081 frame=laser steer=0.040 rad speed=3.184 m/s target_speed=3.184 command_speed=3.184 m/s dry_run=False command_steer=0.040 assist=off"
+      },
+      {
+        "t": 165.92937865,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=645 rays=1081 frame=laser steer=0.353 rad speed=2.096 m/s target_speed=2.096 command_speed=2.096 m/s dry_run=False command_steer=0.353 assist=off"
+      },
+      {
+        "t": 166.91828707,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=685 rays=1081 frame=laser steer=0.236 rad speed=2.888 m/s target_speed=2.888 command_speed=2.888 m/s dry_run=False command_steer=0.236 assist=off"
+      },
+      {
+        "t": 167.919526123,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=725 rays=1081 frame=laser steer=0.029 rad speed=5.175 m/s target_speed=5.175 command_speed=5.175 m/s dry_run=False command_steer=0.029 assist=off"
+      },
+      {
+        "t": 168.938582356,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=766 rays=1081 frame=laser steer=-0.060 rad speed=4.256 m/s target_speed=4.256 command_speed=4.256 m/s dry_run=False command_steer=-0.060 assist=off"
+      },
+      {
+        "t": 169.947851067,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=806 rays=1081 frame=laser steer=0.046 rad speed=3.663 m/s target_speed=3.663 command_speed=3.663 m/s dry_run=False command_steer=0.046 assist=off"
+      },
+      {
+        "t": 170.954712795,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=846 rays=1081 frame=laser steer=0.480 rad speed=2.654 m/s target_speed=2.654 command_speed=2.654 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 171.971968958,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=887 rays=1081 frame=laser steer=-0.480 rad speed=2.065 m/s target_speed=2.065 command_speed=2.065 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 172.99929741,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=928 rays=1081 frame=laser steer=-0.137 rad speed=1.875 m/s target_speed=1.875 command_speed=1.875 m/s dry_run=False command_steer=-0.137 assist=off"
+      },
+      {
+        "t": 173.998763721,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=968 rays=1081 frame=laser steer=0.480 rad speed=2.500 m/s target_speed=2.500 command_speed=2.500 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 175.026547439,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1009 rays=1081 frame=laser steer=0.255 rad speed=2.142 m/s target_speed=2.142 command_speed=2.142 m/s dry_run=False command_steer=0.255 assist=off"
+      },
+      {
+        "t": 176.030033635,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1049 rays=1081 frame=laser steer=-0.017 rad speed=3.240 m/s target_speed=3.240 command_speed=3.240 m/s dry_run=False command_steer=-0.017 assist=off"
+      },
+      {
+        "t": 177.031452113,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1089 rays=1081 frame=laser steer=0.025 rad speed=6.168 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.025 assist=off"
+      },
+      {
+        "t": 178.058065267,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1130 rays=1081 frame=laser steer=0.048 rad speed=4.942 m/s target_speed=4.942 command_speed=4.942 m/s dry_run=False command_steer=0.048 assist=off"
+      },
+      {
+        "t": 179.076681882,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1171 rays=1081 frame=laser steer=0.480 rad speed=1.513 m/s target_speed=1.513 command_speed=1.513 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 180.082574166,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1211 rays=1081 frame=laser steer=0.062 rad speed=3.986 m/s target_speed=3.986 command_speed=3.986 m/s dry_run=False command_steer=0.062 assist=off"
+      },
+      {
+        "t": 181.106746192,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1252 rays=1081 frame=laser steer=-0.480 rad speed=1.594 m/s target_speed=1.594 command_speed=1.594 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 182.107946237,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1292 rays=1081 frame=laser steer=-0.075 rad speed=2.507 m/s target_speed=2.507 command_speed=2.507 m/s dry_run=False command_steer=-0.075 assist=off"
+      },
+      {
+        "t": 183.117965063,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1332 rays=1081 frame=laser steer=-0.006 rad speed=3.769 m/s target_speed=3.769 command_speed=3.769 m/s dry_run=False command_steer=-0.006 assist=off"
+      },
+      {
+        "t": 184.118866931,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1372 rays=1081 frame=laser steer=0.480 rad speed=1.277 m/s target_speed=1.277 command_speed=1.277 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 185.137931163,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1413 rays=1081 frame=laser steer=0.106 rad speed=3.380 m/s target_speed=3.380 command_speed=3.380 m/s dry_run=False command_steer=0.106 assist=off"
+      },
+      {
+        "t": 186.138415654,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1453 rays=1081 frame=laser steer=-0.116 rad speed=4.505 m/s target_speed=4.505 command_speed=4.505 m/s dry_run=False command_steer=-0.116 assist=off"
+      },
+      {
+        "t": 187.1386932,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1493 rays=1081 frame=laser steer=0.044 rad speed=5.112 m/s target_speed=5.112 command_speed=5.112 m/s dry_run=False command_steer=0.044 assist=off"
+      },
+      {
+        "t": 188.147763511,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1533 rays=1081 frame=laser steer=0.404 rad speed=2.305 m/s target_speed=2.305 command_speed=2.305 m/s dry_run=False command_steer=0.404 assist=off"
+      },
+      {
+        "t": 189.146324571,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1573 rays=1081 frame=laser steer=0.480 rad speed=2.342 m/s target_speed=2.342 command_speed=2.342 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 190.166440679,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1614 rays=1081 frame=laser steer=-0.480 rad speed=1.887 m/s target_speed=1.887 command_speed=1.887 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 191.178643193,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1654 rays=1081 frame=laser steer=-0.180 rad speed=2.359 m/s target_speed=2.359 command_speed=2.359 m/s dry_run=False command_steer=-0.180 assist=off"
+      },
+      {
+        "t": 192.195986043,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1695 rays=1081 frame=laser steer=0.233 rad speed=1.435 m/s target_speed=1.435 command_speed=1.435 m/s dry_run=False command_steer=0.233 assist=off"
+      },
+      {
+        "t": 193.206838441,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1735 rays=1081 frame=laser steer=0.450 rad speed=2.113 m/s target_speed=2.113 command_speed=2.113 m/s dry_run=False command_steer=0.450 assist=off"
+      },
+      {
+        "t": 194.207681524,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1775 rays=1081 frame=laser steer=-0.016 rad speed=3.938 m/s target_speed=3.938 command_speed=3.938 m/s dry_run=False command_steer=-0.016 assist=off"
+      },
+      {
+        "t": 195.226051291,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1816 rays=1081 frame=laser steer=0.027 rad speed=6.124 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.027 assist=off"
+      },
+      {
+        "t": 196.228439147,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1856 rays=1081 frame=laser steer=0.075 rad speed=4.218 m/s target_speed=4.218 command_speed=4.218 m/s dry_run=False command_steer=0.075 assist=off"
+      },
+      {
+        "t": 197.236422063,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1896 rays=1081 frame=laser steer=0.480 rad speed=1.544 m/s target_speed=1.544 command_speed=1.544 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 198.256172762,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1937 rays=1081 frame=laser steer=0.035 rad speed=4.233 m/s target_speed=4.233 command_speed=4.233 m/s dry_run=False command_steer=0.035 assist=off"
+      },
+      {
+        "t": 199.258099081,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=1977 rays=1081 frame=laser steer=-0.480 rad speed=1.107 m/s target_speed=1.107 command_speed=1.107 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 200.28747298,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2018 rays=1081 frame=laser steer=-0.118 rad speed=2.584 m/s target_speed=2.584 command_speed=2.584 m/s dry_run=False command_steer=-0.118 assist=off"
+      },
+      {
+        "t": 201.317386561,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2059 rays=1081 frame=laser steer=0.012 rad speed=3.777 m/s target_speed=3.777 command_speed=3.777 m/s dry_run=False command_steer=0.012 assist=off"
+      },
+      {
+        "t": 202.315318147,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2099 rays=1081 frame=laser steer=0.480 rad speed=1.289 m/s target_speed=1.289 command_speed=1.289 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 203.316781008,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2139 rays=1081 frame=laser steer=0.134 rad speed=3.519 m/s target_speed=3.519 command_speed=3.519 m/s dry_run=False command_steer=0.134 assist=off"
+      },
+      {
+        "t": 204.349437254,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2180 rays=1081 frame=laser steer=-0.200 rad speed=4.233 m/s target_speed=4.233 command_speed=4.233 m/s dry_run=False command_steer=-0.200 assist=off"
+      },
+      {
+        "t": 205.367740652,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2221 rays=1081 frame=laser steer=-0.023 rad speed=5.071 m/s target_speed=5.071 command_speed=5.071 m/s dry_run=False command_steer=-0.023 assist=off"
+      },
+      {
+        "t": 206.395496242,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2262 rays=1081 frame=laser steer=0.333 rad speed=2.645 m/s target_speed=2.645 command_speed=2.645 m/s dry_run=False command_steer=0.333 assist=off"
+      },
+      {
+        "t": 207.401353134,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2302 rays=1081 frame=laser steer=0.480 rad speed=2.679 m/s target_speed=2.679 command_speed=2.679 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 208.426508459,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2343 rays=1081 frame=laser steer=-0.480 rad speed=1.717 m/s target_speed=1.717 command_speed=1.717 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 209.431939686,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2383 rays=1081 frame=laser steer=0.059 rad speed=2.555 m/s target_speed=2.555 command_speed=2.555 m/s dry_run=False command_steer=0.059 assist=off"
+      },
+      {
+        "t": 210.456471073,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2424 rays=1081 frame=laser steer=0.091 rad speed=1.787 m/s target_speed=1.787 command_speed=1.787 m/s dry_run=False command_steer=0.091 assist=off"
+      },
+      {
+        "t": 211.458693329,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2464 rays=1081 frame=laser steer=0.075 rad speed=2.820 m/s target_speed=2.820 command_speed=2.820 m/s dry_run=False command_steer=0.075 assist=off"
+      },
+      {
+        "t": 212.47663135,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2505 rays=1081 frame=laser steer=0.018 rad speed=6.128 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.018 assist=off"
+      },
+      {
+        "t": 213.479177159,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2545 rays=1081 frame=laser steer=0.041 rad speed=6.133 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.041 assist=off"
+      },
+      {
+        "t": 214.507166958,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2586 rays=1081 frame=laser steer=0.220 rad speed=3.022 m/s target_speed=3.022 command_speed=3.022 m/s dry_run=False command_steer=0.220 assist=off"
+      },
+      {
+        "t": 215.51113962,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2626 rays=1081 frame=laser steer=0.336 rad speed=2.525 m/s target_speed=2.525 command_speed=2.525 m/s dry_run=False command_steer=0.336 assist=off"
+      },
+      {
+        "t": 216.517488578,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2666 rays=1081 frame=laser steer=-0.302 rad speed=3.263 m/s target_speed=3.263 command_speed=3.263 m/s dry_run=False command_steer=-0.302 assist=off"
+      },
+      {
+        "t": 217.537769263,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2707 rays=1081 frame=laser steer=-0.480 rad speed=0.869 m/s target_speed=0.869 command_speed=0.869 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 218.569261889,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2748 rays=1081 frame=laser steer=-0.014 rad speed=3.034 m/s target_speed=3.034 command_speed=3.034 m/s dry_run=False command_steer=-0.014 assist=off"
+      },
+      {
+        "t": 219.567835301,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2788 rays=1081 frame=laser steer=0.480 rad speed=1.911 m/s target_speed=1.911 command_speed=1.911 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 220.597348208,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2829 rays=1081 frame=laser steer=0.465 rad speed=2.222 m/s target_speed=2.222 command_speed=2.222 m/s dry_run=False command_steer=0.465 assist=off"
+      },
+      {
+        "t": 221.617812125,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2870 rays=1081 frame=laser steer=-0.009 rad speed=5.321 m/s target_speed=5.321 command_speed=5.321 m/s dry_run=False command_steer=-0.009 assist=off"
+      },
+      {
+        "t": 222.62552256,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2910 rays=1081 frame=laser steer=0.012 rad speed=4.299 m/s target_speed=4.299 command_speed=4.299 m/s dry_run=False command_steer=0.012 assist=off"
+      },
+      {
+        "t": 223.626933134,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2950 rays=1081 frame=laser steer=0.051 rad speed=4.126 m/s target_speed=4.126 command_speed=4.126 m/s dry_run=False command_steer=0.051 assist=off"
+      },
+      {
+        "t": 224.625846163,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=2990 rays=1081 frame=laser steer=0.377 rad speed=3.197 m/s target_speed=3.197 command_speed=3.197 m/s dry_run=False command_steer=0.377 assist=off"
+      },
+      {
+        "t": 225.628196356,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3030 rays=1081 frame=laser steer=-0.311 rad speed=2.606 m/s target_speed=2.606 command_speed=2.606 m/s dry_run=False command_steer=-0.311 assist=off"
+      },
+      {
+        "t": 226.648221199,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3071 rays=1081 frame=laser steer=-0.270 rad speed=1.658 m/s target_speed=1.658 command_speed=1.658 m/s dry_run=False command_steer=-0.270 assist=off"
+      },
+      {
+        "t": 227.656033906,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3111 rays=1081 frame=laser steer=0.480 rad speed=1.563 m/s target_speed=1.563 command_speed=1.563 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 228.686492705,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3152 rays=1081 frame=laser steer=0.248 rad speed=2.023 m/s target_speed=2.023 command_speed=2.023 m/s dry_run=False command_steer=0.248 assist=off"
+      },
+      {
+        "t": 229.710273657,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3193 rays=1081 frame=laser steer=-0.002 rad speed=2.799 m/s target_speed=2.799 command_speed=2.799 m/s dry_run=False command_steer=-0.002 assist=off"
+      },
+      {
+        "t": 230.709494975,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3233 rays=1081 frame=laser steer=0.024 rad speed=6.140 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.024 assist=off"
+      },
+      {
+        "t": 231.736905988,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3274 rays=1081 frame=laser steer=0.054 rad speed=5.910 m/s target_speed=5.910 command_speed=5.910 m/s dry_run=False command_steer=0.054 assist=off"
+      },
+      {
+        "t": 232.738022576,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3314 rays=1081 frame=laser steer=0.382 rad speed=1.995 m/s target_speed=1.995 command_speed=1.995 m/s dry_run=False command_steer=0.382 assist=off"
+      },
+      {
+        "t": 233.738908732,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3354 rays=1081 frame=laser steer=-0.079 rad speed=2.972 m/s target_speed=2.972 command_speed=2.972 m/s dry_run=False command_steer=-0.079 assist=off"
+      },
+      {
+        "t": 234.742208816,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3394 rays=1081 frame=laser steer=-0.290 rad speed=2.198 m/s target_speed=2.198 command_speed=2.198 m/s dry_run=False command_steer=-0.290 assist=off"
+      },
+      {
+        "t": 235.748177133,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3434 rays=1081 frame=laser steer=-0.292 rad speed=1.828 m/s target_speed=1.828 command_speed=1.828 m/s dry_run=False command_steer=-0.292 assist=off"
+      },
+      {
+        "t": 236.765570416,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3475 rays=1081 frame=laser steer=0.032 rad speed=2.975 m/s target_speed=2.975 command_speed=2.975 m/s dry_run=False command_steer=0.032 assist=off"
+      },
+      {
+        "t": 237.766787037,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3515 rays=1081 frame=laser steer=0.434 rad speed=2.066 m/s target_speed=2.066 command_speed=2.066 m/s dry_run=False command_steer=0.434 assist=off"
+      },
+      {
+        "t": 238.768136074,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3555 rays=1081 frame=laser steer=0.411 rad speed=3.185 m/s target_speed=3.185 command_speed=3.185 m/s dry_run=False command_steer=0.411 assist=off"
+      },
+      {
+        "t": 239.772646946,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3594 rays=1081 frame=laser steer=0.012 rad speed=5.614 m/s target_speed=5.614 command_speed=5.614 m/s dry_run=False command_steer=0.012 assist=off"
+      },
+      {
+        "t": 240.783841329,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3634 rays=1081 frame=laser steer=-0.024 rad speed=4.026 m/s target_speed=4.026 command_speed=4.026 m/s dry_run=False command_steer=-0.024 assist=off"
+      },
+      {
+        "t": 241.79644666,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3675 rays=1081 frame=laser steer=-0.030 rad speed=3.574 m/s target_speed=3.574 command_speed=3.574 m/s dry_run=False command_steer=-0.030 assist=off"
+      },
+      {
+        "t": 242.797430256,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3715 rays=1081 frame=laser steer=0.480 rad speed=2.140 m/s target_speed=2.140 command_speed=2.140 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 243.804695153,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3755 rays=1081 frame=laser steer=-0.480 rad speed=2.721 m/s target_speed=2.721 command_speed=2.721 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 244.806830273,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3795 rays=1081 frame=laser steer=-0.136 rad speed=1.646 m/s target_speed=1.646 command_speed=1.646 m/s dry_run=False command_steer=-0.136 assist=off"
+      },
+      {
+        "t": 245.819743189,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3835 rays=1081 frame=laser steer=0.458 rad speed=2.389 m/s target_speed=2.389 command_speed=2.389 m/s dry_run=False command_steer=0.458 assist=off"
+      },
+      {
+        "t": 246.836932055,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3876 rays=1081 frame=laser steer=-0.198 rad speed=2.152 m/s target_speed=2.152 command_speed=2.152 m/s dry_run=False command_steer=-0.198 assist=off"
+      },
+      {
+        "t": 247.860561743,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3917 rays=1081 frame=laser steer=-0.203 rad speed=3.195 m/s target_speed=3.195 command_speed=3.195 m/s dry_run=False command_steer=-0.203 assist=off"
+      },
+      {
+        "t": 248.867438543,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3957 rays=1081 frame=laser steer=-0.014 rad speed=4.947 m/s target_speed=4.947 command_speed=4.947 m/s dry_run=False command_steer=-0.014 assist=off"
+      },
+      {
+        "t": 249.885410676,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=3998 rays=1081 frame=laser steer=0.023 rad speed=6.112 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.023 assist=off"
+      },
+      {
+        "t": 250.896714754,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4038 rays=1081 frame=laser steer=0.480 rad speed=2.743 m/s target_speed=2.743 command_speed=2.743 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 251.917856882,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4079 rays=1081 frame=laser steer=0.457 rad speed=3.092 m/s target_speed=3.092 command_speed=3.092 m/s dry_run=False command_steer=0.457 assist=off"
+      },
+      {
+        "t": 252.91891459,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4119 rays=1081 frame=laser steer=-0.294 rad speed=3.007 m/s target_speed=3.007 command_speed=3.007 m/s dry_run=False command_steer=-0.294 assist=off"
+      },
+      {
+        "t": 253.945706497,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4160 rays=1081 frame=laser steer=-0.388 rad speed=1.435 m/s target_speed=1.435 command_speed=1.435 m/s dry_run=False command_steer=-0.388 assist=off"
+      },
+      {
+        "t": 254.94644734,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4200 rays=1081 frame=laser steer=0.062 rad speed=3.112 m/s target_speed=3.112 command_speed=3.112 m/s dry_run=False command_steer=0.062 assist=off"
+      },
+      {
+        "t": 255.963237901,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4240 rays=1081 frame=laser steer=0.458 rad speed=1.942 m/s target_speed=1.942 command_speed=1.942 m/s dry_run=False command_steer=0.458 assist=off"
+      },
+      {
+        "t": 256.978441257,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4281 rays=1081 frame=laser steer=0.173 rad speed=3.351 m/s target_speed=3.351 command_speed=3.351 m/s dry_run=False command_steer=0.173 assist=off"
+      },
+      {
+        "t": 257.995801515,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4322 rays=1081 frame=laser steer=-0.032 rad speed=5.414 m/s target_speed=5.414 command_speed=5.414 m/s dry_run=False command_steer=-0.032 assist=off"
+      },
+      {
+        "t": 258.999363264,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4362 rays=1081 frame=laser steer=0.040 rad speed=3.813 m/s target_speed=3.813 command_speed=3.813 m/s dry_run=False command_steer=0.040 assist=off"
+      },
+      {
+        "t": 260.00559555,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4402 rays=1081 frame=laser steer=-0.114 rad speed=3.552 m/s target_speed=3.552 command_speed=3.552 m/s dry_run=False command_steer=-0.114 assist=off"
+      },
+      {
+        "t": 261.010414999,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4442 rays=1081 frame=laser steer=0.480 rad speed=2.466 m/s target_speed=2.466 command_speed=2.466 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 262.016046867,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4482 rays=1081 frame=laser steer=-0.480 rad speed=1.835 m/s target_speed=1.835 command_speed=1.835 m/s dry_run=False command_steer=-0.480 assist=off"
+      },
+      {
+        "t": 263.036379231,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4523 rays=1081 frame=laser steer=-0.083 rad speed=1.659 m/s target_speed=1.659 command_speed=1.659 m/s dry_run=False command_steer=-0.083 assist=off"
+      },
+      {
+        "t": 264.067271759,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4564 rays=1081 frame=laser steer=0.465 rad speed=2.557 m/s target_speed=2.557 command_speed=2.557 m/s dry_run=False command_steer=0.465 assist=off"
+      },
+      {
+        "t": 265.067890554,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4604 rays=1081 frame=laser steer=-0.045 rad speed=1.745 m/s target_speed=1.745 command_speed=1.745 m/s dry_run=False command_steer=-0.045 assist=off"
+      },
+      {
+        "t": 266.085051805,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4645 rays=1081 frame=laser steer=0.007 rad speed=3.264 m/s target_speed=3.264 command_speed=3.264 m/s dry_run=False command_steer=0.007 assist=off"
+      },
+      {
+        "t": 267.094487173,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4685 rays=1081 frame=laser steer=0.023 rad speed=6.155 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.023 assist=off"
+      },
+      {
+        "t": 268.115435348,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4726 rays=1081 frame=laser steer=0.049 rad speed=6.169 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.049 assist=off"
+      },
+      {
+        "t": 269.115560349,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4766 rays=1081 frame=laser steer=0.480 rad speed=2.334 m/s target_speed=2.334 command_speed=2.334 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 270.117767565,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4806 rays=1081 frame=laser steer=0.091 rad speed=3.100 m/s target_speed=3.100 command_speed=3.100 m/s dry_run=False command_steer=0.091 assist=off"
+      },
+      {
+        "t": 271.146191605,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4847 rays=1081 frame=laser steer=-0.282 rad speed=2.124 m/s target_speed=2.124 command_speed=2.124 m/s dry_run=False command_steer=-0.282 assist=off"
+      },
+      {
+        "t": 272.14726909,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4887 rays=1081 frame=laser steer=-0.312 rad speed=1.817 m/s target_speed=1.817 command_speed=1.817 m/s dry_run=False command_steer=-0.312 assist=off"
+      },
+      {
+        "t": 273.166839308,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4928 rays=1081 frame=laser steer=0.035 rad speed=3.070 m/s target_speed=3.070 command_speed=3.070 m/s dry_run=False command_steer=0.035 assist=off"
+      },
+      {
+        "t": 274.176389237,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=4968 rays=1081 frame=laser steer=0.453 rad speed=1.796 m/s target_speed=1.796 command_speed=1.796 m/s dry_run=False command_steer=0.453 assist=off"
+      },
+      {
+        "t": 275.196049887,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5009 rays=1081 frame=laser steer=0.158 rad speed=2.656 m/s target_speed=2.656 command_speed=2.656 m/s dry_run=False command_steer=0.158 assist=off"
+      },
+      {
+        "t": 276.207406478,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5049 rays=1081 frame=laser steer=-0.004 rad speed=5.957 m/s target_speed=5.957 command_speed=5.957 m/s dry_run=False command_steer=-0.004 assist=off"
+      },
+      {
+        "t": 277.226902968,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5090 rays=1081 frame=laser steer=-0.052 rad speed=3.565 m/s target_speed=3.565 command_speed=3.565 m/s dry_run=False command_steer=-0.052 assist=off"
+      },
+      {
+        "t": 278.227330274,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5130 rays=1081 frame=laser steer=0.004 rad speed=4.310 m/s target_speed=4.310 command_speed=4.310 m/s dry_run=False command_steer=0.004 assist=off"
+      },
+      {
+        "t": 279.256320844,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5171 rays=1081 frame=laser steer=0.423 rad speed=3.177 m/s target_speed=3.177 command_speed=3.177 m/s dry_run=False command_steer=0.423 assist=off"
+      },
+      {
+        "t": 280.299217796,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5212 rays=1081 frame=laser steer=-0.386 rad speed=2.048 m/s target_speed=2.048 command_speed=2.048 m/s dry_run=False command_steer=-0.386 assist=off"
+      },
+      {
+        "t": 281.287806215,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5252 rays=1081 frame=laser steer=-0.246 rad speed=1.993 m/s target_speed=1.993 command_speed=1.993 m/s dry_run=False command_steer=-0.246 assist=off"
+      },
+      {
+        "t": 282.307229488,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5293 rays=1081 frame=laser steer=0.135 rad speed=1.992 m/s target_speed=1.992 command_speed=1.992 m/s dry_run=False command_steer=0.135 assist=off"
+      },
+      {
+        "t": 283.316123671,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5333 rays=1081 frame=laser steer=0.480 rad speed=1.209 m/s target_speed=1.209 command_speed=1.209 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 284.336122339,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5374 rays=1081 frame=laser steer=0.243 rad speed=3.336 m/s target_speed=3.336 command_speed=3.336 m/s dry_run=False command_steer=0.243 assist=off"
+      },
+      {
+        "t": 285.337635921,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5414 rays=1081 frame=laser steer=0.001 rad speed=5.694 m/s target_speed=5.694 command_speed=5.694 m/s dry_run=False command_steer=0.001 assist=off"
+      },
+      {
+        "t": 286.366016152,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5455 rays=1081 frame=laser steer=0.042 rad speed=6.175 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.042 assist=off"
+      },
+      {
+        "t": 287.385741475,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5496 rays=1081 frame=laser steer=0.196 rad speed=3.064 m/s target_speed=3.064 command_speed=3.064 m/s dry_run=False command_steer=0.196 assist=off"
+      },
+      {
+        "t": 288.39283338,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5536 rays=1081 frame=laser steer=0.248 rad speed=2.232 m/s target_speed=2.232 command_speed=2.232 m/s dry_run=False command_steer=0.248 assist=off"
+      },
+      {
+        "t": 289.406612954,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5576 rays=1081 frame=laser steer=-0.014 rad speed=3.686 m/s target_speed=3.686 command_speed=3.686 m/s dry_run=False command_steer=-0.014 assist=off"
+      },
+      {
+        "t": 290.39889921,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5616 rays=1081 frame=laser steer=-0.393 rad speed=0.540 m/s target_speed=0.540 command_speed=0.540 m/s dry_run=False command_steer=-0.393 assist=off"
+      },
+      {
+        "t": 291.426385966,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5657 rays=1081 frame=laser steer=-0.110 rad speed=2.456 m/s target_speed=2.456 command_speed=2.456 m/s dry_run=False command_steer=-0.110 assist=off"
+      },
+      {
+        "t": 292.446298778,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5698 rays=1081 frame=laser steer=0.403 rad speed=2.564 m/s target_speed=2.564 command_speed=2.564 m/s dry_run=False command_steer=0.403 assist=off"
+      },
+      {
+        "t": 293.455684834,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5738 rays=1081 frame=laser steer=0.028 rad speed=1.905 m/s target_speed=1.905 command_speed=1.905 m/s dry_run=False command_steer=0.028 assist=off"
+      },
+      {
+        "t": 294.455284201,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5778 rays=1081 frame=laser steer=0.024 rad speed=4.537 m/s target_speed=4.537 command_speed=4.537 m/s dry_run=False command_steer=0.024 assist=off"
+      },
+      {
+        "t": 295.475282709,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5819 rays=1081 frame=laser steer=0.018 rad speed=4.087 m/s target_speed=4.087 command_speed=4.087 m/s dry_run=False command_steer=0.018 assist=off"
+      },
+      {
+        "t": 296.476739715,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5859 rays=1081 frame=laser steer=0.011 rad speed=5.021 m/s target_speed=5.021 command_speed=5.021 m/s dry_run=False command_steer=0.011 assist=off"
+      },
+      {
+        "t": 297.485840906,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5899 rays=1081 frame=laser steer=0.350 rad speed=2.285 m/s target_speed=2.285 command_speed=2.285 m/s dry_run=False command_steer=0.350 assist=off"
+      },
+      {
+        "t": 298.48619442,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5939 rays=1081 frame=laser steer=0.480 rad speed=2.798 m/s target_speed=2.798 command_speed=2.798 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 299.506404481,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=5980 rays=1081 frame=laser steer=-0.442 rad speed=1.102 m/s target_speed=1.102 command_speed=1.102 m/s dry_run=False command_steer=-0.442 assist=off"
+      },
+      {
+        "t": 300.515909033,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6020 rays=1081 frame=laser steer=-0.107 rad speed=1.604 m/s target_speed=1.604 command_speed=1.604 m/s dry_run=False command_steer=-0.107 assist=off"
+      },
+      {
+        "t": 301.51717327,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6060 rays=1081 frame=laser steer=0.389 rad speed=2.254 m/s target_speed=2.254 command_speed=2.254 m/s dry_run=False command_steer=0.389 assist=off"
+      },
+      {
+        "t": 302.520625003,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6100 rays=1081 frame=laser steer=-0.234 rad speed=2.257 m/s target_speed=2.257 command_speed=2.257 m/s dry_run=False command_steer=-0.234 assist=off"
+      },
+      {
+        "t": 303.545868808,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6141 rays=1081 frame=laser steer=-0.101 rad speed=3.387 m/s target_speed=3.387 command_speed=3.387 m/s dry_run=False command_steer=-0.101 assist=off"
+      },
+      {
+        "t": 304.566001972,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6182 rays=1081 frame=laser steer=0.026 rad speed=6.125 m/s target_speed=6.000 command_speed=6.000 m/s dry_run=False command_steer=0.026 assist=off"
+      },
+      {
+        "t": 305.567173505,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6222 rays=1081 frame=laser steer=0.037 rad speed=5.875 m/s target_speed=5.875 command_speed=5.875 m/s dry_run=False command_steer=0.037 assist=off"
+      },
+      {
+        "t": 306.567649611,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6262 rays=1081 frame=laser steer=0.480 rad speed=2.191 m/s target_speed=2.191 command_speed=2.191 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 307.574865132,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6302 rays=1081 frame=laser steer=-0.033 rad speed=2.770 m/s target_speed=2.770 command_speed=2.770 m/s dry_run=False command_steer=-0.033 assist=off"
+      },
+      {
+        "t": 308.596256157,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6343 rays=1081 frame=laser steer=-0.261 rad speed=2.204 m/s target_speed=2.204 command_speed=2.204 m/s dry_run=False command_steer=-0.261 assist=off"
+      },
+      {
+        "t": 309.604945442,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6383 rays=1081 frame=laser steer=-0.322 rad speed=1.818 m/s target_speed=1.818 command_speed=1.818 m/s dry_run=False command_steer=-0.322 assist=off"
+      },
+      {
+        "t": 310.604803051,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6423 rays=1081 frame=laser steer=0.062 rad speed=3.144 m/s target_speed=3.144 command_speed=3.144 m/s dry_run=False command_steer=0.062 assist=off"
+      },
+      {
+        "t": 311.607770366,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6463 rays=1081 frame=laser steer=0.480 rad speed=1.593 m/s target_speed=1.593 command_speed=1.593 m/s dry_run=False command_steer=0.480 assist=off"
+      },
+      {
+        "t": 312.635083714,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6504 rays=1081 frame=laser steer=0.083 rad speed=2.660 m/s target_speed=2.660 command_speed=2.660 m/s dry_run=False command_steer=0.083 assist=off"
+      },
+      {
+        "t": 313.636335919,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6544 rays=1081 frame=laser steer=-0.007 rad speed=5.384 m/s target_speed=5.384 command_speed=5.384 m/s dry_run=False command_steer=-0.007 assist=off"
+      },
+      {
+        "t": 314.666270716,
+        "level": 20,
+        "node": "agent_node",
+        "message": "scan=6585 rays=1081 frame=laser steer=0.007 rad speed=4.468 m/s target_speed=4.468 command_speed=4.468 m/s dry_run=False command_steer=0.007 assist=off"
+      },
+      {
+        "t": 314.813605095,
+        "level": 20,
+        "node": "agent_node",
+        "message": "Autonomous drive stopped by s"
+      }
+    ]
+  },
+  "conclusion": "Large observed perception-to-command delay is the clearest measured difference. LiDAR hardware failure is not established.",
+  "user_observation": "Same qualifying topology, small wall changes. Earlier contact during wobble, then stopped against a corner before the long straight. Mount change unknown, considered unlikely by user.",
+  "limitations": [
+    "Bag receive timestamps do not instrument callback entry, CUDA kernels, servo or physical impact time.",
+    "Other CPU/GPU load, power/clock/temperature and DDS scheduling were not recorded; exact runtime bottleneck remains unresolved.",
+    "Overrange 65.533m samples exist in both recordings and become30m in the deployed preprocessing. More front-sector gaps in this trajectory do not alone prove sensor failure.",
+    "Scan registration rejects missing returns and uses an ERPM prior; coherent retained points cannot validate every beam.",
+    "Post-contact wheel-speed proxy is not actual vehicle ground speed.",
+    "The reference and failed run follow different physical trajectories. No controlled latency intervention has been performed.",
+    "No policy weights, runtime, calibration or deployment settings were changed during this analysis."
+  ],
+  "precontact_latency_distance_example": {
+    "speed_mps": 4.0,
+    "failed_m": 0.5432018840000019,
+    "reference_m": 0.08459919599999921,
+    "note": "Distance traveled in the measured median delay at an illustrative constant4m/s, not measured collision distance."
+  }
+}

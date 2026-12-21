@@ -1,0 +1,391 @@
+{
+  "name": "Qualifying_20261201",
+  "source": "maps/qualifying_20261201",
+  "source_bag": "qualifying_mapping_model5_leftassist_20261201_214851",
+  "base_link_not_laser": true,
+  "loops_aggregated": 13,
+  "loop_time_ranges_s": [
+    [
+      85.014080498,
+      124.083939743
+    ],
+    [
+      124.083939743,
+      162.444755223
+    ],
+    [
+      162.444755223,
+      200.205961748
+    ],
+    [
+      200.205961748,
+      237.576123802
+    ],
+    [
+      237.576123802,
+      274.63491709
+    ],
+    [
+      274.63491709,
+      311.526934811
+    ],
+    [
+      311.526934811,
+      348.197321053
+    ],
+    [
+      348.197321053,
+      384.857506689
+    ],
+    [
+      384.857506689,
+      421.318949933
+    ],
+    [
+      421.318949933,
+      457.788112968
+    ],
+    [
+      457.788112968,
+      494.168680478
+    ],
+    [
+      494.168680478,
+      530.528597917
+    ],
+    [
+      530.528597917,
+      566.888693845
+    ]
+  ],
+  "reference_length_m": 57.813247684276206,
+  "reference_points": 386,
+  "minimum_reference_clearance_m": 0.3395956071297605,
+  "route": "Median chronological successful base_link loops; no topology inferred from nearest branches.",
+  "source_sha256": {
+    "trajectory.csv": "9da89b606be37cf6c46f439a1d07af378be3fa5ab170aab42a529971a018a363",
+    "map_sim.png": "210b2ca67c34fb943730e8e5553fea7805438480c058daea49d5b192f97ceafa",
+    "map_sim.yaml": "192f8b2c5f2b0173e3fe9fb40d563917e45f0dfa9b27413cddc5b8e48367a836"
+  },
+  "static_raceline_optimization": {
+    "method": "Bounded minimum-curvature followed by dense-spline curvature/footprint refinement. Local optimum only.",
+    "optimizer_success": true,
+    "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+    "max_curvature": 1.4194651289047118,
+    "curvature_limit": 1.4184158285645012,
+    "minimum_footprint_clearance_m": 0.09845570140168428,
+    "estimated_lap_s": 18.41284328393855,
+    "center_estimated_lap_s": 20.58944694433174
+  },
+  "baseline_models": {
+    "5": {
+      "episodes": 4,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "mean_episode_s": null,
+      "mean_lap_s": null,
+      "mean_progress": 0.061544289480902487,
+      "counts": {
+        "complete": 0,
+        "collision": 4,
+        "timeout": 0,
+        "early_checkpoint": 0,
+        "error": 0
+      }
+    },
+    "6": {
+      "episodes": 4,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "mean_episode_s": null,
+      "mean_lap_s": null,
+      "mean_progress": 0.04545444324571826,
+      "counts": {
+        "complete": 0,
+        "collision": 4,
+        "timeout": 0,
+        "early_checkpoint": 0,
+        "error": 0
+      }
+    },
+    "7": {
+      "episodes": 4,
+      "completed": 0,
+      "completion_rate": 0.0,
+      "mean_episode_s": null,
+      "mean_lap_s": null,
+      "mean_progress": 0.043743016652845,
+      "counts": {
+        "complete": 0,
+        "collision": 4,
+        "timeout": 0,
+        "early_checkpoint": 0,
+        "error": 0
+      }
+    }
+  },
+  "expert_screen_center": {
+    "elapsed_wall_s": 17.788167904000147,
+    "candidates": [
+      {
+        "candidate": "lat6_look09",
+        "episodes": 16,
+        "counts": {
+          "complete": 16
+        },
+        "completed": 16,
+        "mean_lap_s": 18.463541666665975,
+        "mean_actual_speed_mps": 3.1353986781922925,
+        "max_actual_speed_mps": 5.910998792657643
+      },
+      {
+        "candidate": "lat5p3_look09",
+        "episodes": 16,
+        "counts": {
+          "complete": 16
+        },
+        "completed": 16,
+        "mean_lap_s": 19.08541666666594,
+        "mean_actual_speed_mps": 3.019686825188767,
+        "max_actual_speed_mps": 5.883182419901223
+      },
+      {
+        "candidate": "lat5_look09",
+        "episodes": 16,
+        "counts": {
+          "complete": 16
+        },
+        "completed": 16,
+        "mean_lap_s": 19.385937499999258,
+        "mean_actual_speed_mps": 2.9678570439224994,
+        "max_actual_speed_mps": 5.865795478104849
+      },
+      {
+        "candidate": "lat4p5_look09",
+        "episodes": 16,
+        "counts": {
+          "complete": 16
+        },
+        "completed": 16,
+        "mean_lap_s": 19.931249999999224,
+        "mean_actual_speed_mps": 2.8764418235551474,
+        "max_actual_speed_mps": 5.836418811484936
+      },
+      {
+        "candidate": "lat4_look09",
+        "episodes": 16,
+        "counts": {
+          "complete": 16
+        },
+        "completed": 16,
+        "mean_lap_s": 20.591666666665855,
+        "mean_actual_speed_mps": 2.7752435670143267,
+        "max_actual_speed_mps": 5.803523050557736
+      }
+    ]
+  },
+  "expert_screen_raceline": {
+    "elapsed_wall_s": 7.420126547000109,
+    "candidates": [
+      {
+        "candidate": "lat6.0_look0.65",
+        "episodes": 4,
+        "counts": {
+          "collision": 1,
+          "complete": 3
+        },
+        "completed": 3,
+        "mean_lap_s": 17.26944444444382,
+        "mean_actual_speed_mps": 3.3469009310483306,
+        "max_actual_speed_mps": 5.929813302425759
+      },
+      {
+        "candidate": "lat4.0_look0.65",
+        "episodes": 4,
+        "counts": {
+          "collision": 1,
+          "complete": 3
+        },
+        "completed": 3,
+        "mean_lap_s": 19.419444444443698,
+        "mean_actual_speed_mps": 2.950076147250588,
+        "max_actual_speed_mps": 5.833493827757397
+      },
+      {
+        "candidate": "lat3.0_look0.65",
+        "episodes": 4,
+        "counts": {
+          "complete": 3,
+          "collision": 1
+        },
+        "completed": 3,
+        "mean_lap_s": 21.152777777776933,
+        "mean_actual_speed_mps": 2.6949398254780457,
+        "max_actual_speed_mps": 5.711268749671315
+      },
+      {
+        "candidate": "lat3.0_look0.55",
+        "episodes": 4,
+        "counts": {
+          "collision": 1,
+          "complete": 3
+        },
+        "completed": 3,
+        "mean_lap_s": 21.813888888888144,
+        "mean_actual_speed_mps": 2.6166376133406444,
+        "max_actual_speed_mps": 5.524208790003176
+      },
+      {
+        "candidate": "lat5.0_look0.65",
+        "episodes": 4,
+        "counts": {
+          "collision": 3,
+          "complete": 1
+        },
+        "completed": 1,
+        "mean_lap_s": 18.091666666665997,
+        "mean_actual_speed_mps": 3.180578057643675,
+        "max_actual_speed_mps": 5.8998316868685805
+      },
+      {
+        "candidate": "lat3.0_look0.35",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 4.352628482136838
+      },
+      {
+        "candidate": "lat3.0_look0.45",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.077385703377073
+      },
+      {
+        "candidate": "lat4.0_look0.35",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 4.424720953918391
+      },
+      {
+        "candidate": "lat4.0_look0.45",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 4.808813702134437
+      },
+      {
+        "candidate": "lat4.0_look0.55",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.74551761181778
+      },
+      {
+        "candidate": "lat5.0_look0.35",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 4.481699801328556
+      },
+      {
+        "candidate": "lat5.0_look0.45",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.348183283572784
+      },
+      {
+        "candidate": "lat5.0_look0.55",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.6666657957935405
+      },
+      {
+        "candidate": "lat6.0_look0.35",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 4.533528974470176
+      },
+      {
+        "candidate": "lat6.0_look0.45",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.11625936384248
+      },
+      {
+        "candidate": "lat6.0_look0.55",
+        "episodes": 4,
+        "counts": {
+          "collision": 4
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_actual_speed_mps": null,
+        "max_actual_speed_mps": 5.787056119264118
+      }
+    ]
+  },
+  "selected_teacher_validation": {
+    "elapsed_wall_s": 13.948167463999198,
+    "candidates": [
+      {
+        "candidate": "baseline",
+        "episodes": 64,
+        "counts": {
+          "complete": 64
+        },
+        "completed": 64,
+        "mean_lap_s": 18.47968749999931,
+        "mean_actual_speed_mps": 3.1320474231603512,
+        "max_actual_speed_mps": 5.912002269917553
+      }
+    ]
+  },
+  "selection_reason": "Dense static racing line passes geometry checks but its tested Pure Pursuit rollouts still collide. Use the fastest validated rollout reference (locally recentered successful trajectory), not an unverified estimated lap-time optimum.",
+  "scope": "SLAM-estimated single known map. Baseline cases have no left assist. No surveyed ground truth or electrical faults simulated."
+}

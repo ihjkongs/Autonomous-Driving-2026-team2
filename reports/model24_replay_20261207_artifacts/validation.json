@@ -1,0 +1,21 @@
+{
+  "javascript_errors": [],
+  "play_pause": true,
+  "both_runs": true,
+  "bookmarks": true,
+  "layers": true,
+  "raw_beam_hover": true,
+  "mobile_no_overflow": true,
+  "standalone_file": true,
+  "localization_geometry_tests": "2 passed",
+  "python_compile": true,
+  "artifacts": {
+    "tools/localize_recorded_drive.py": "c8c055f6c2d4c855cd8a5aa8a7980fbada1be5f584773bf998b05873b3e60822",
+    "tools/reconstruct_model24_recording.py": "559324e6745e0ef049e3425d1522500e80c485fd40c1af56ae359b2ee5079299",
+    "tools/report_model24_recorded_drive.py": "557431113b644ef642ca0bdd73a04150d6176719434c69cde967cc1242cc8088",
+    "tools/templates/recorded_drive.html": "ee59901ecde278ceaf201636f86183e41138222f390c3bc8dc324c8d9e84d714",
+    "docs/model24_drive_replay_20261207/index.html": "1984c89cd7cc49432f5e0a2b4d1e99fe9c50bb3f1034785cee56270f20350b57",
+    "reports/model24_straight35_limit8_20261207.json": "2a33251a157291e1894dd711b26a419c8c8cb0c341776f8de01d5687793b230e"
+  },
+  "note": "Browser interactions passed before final explanatory text clarified that red target curves include existing Model24 base multipliers. No driving runtime changed."
+}

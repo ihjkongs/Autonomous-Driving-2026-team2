@@ -1,0 +1,1168 @@
+{
+  "generated_at": "2026-12-04T21:39:30.975997+09:00",
+  "phase1": {
+    "protocol": {
+      "started_at": "2026-12-04T20:56:12.914551+09:00",
+      "physical_vehicle_validated": false,
+      "plant_parameters": [
+        0.9488304978819199,
+        -0.01885636064273357,
+        0.06164872597596295,
+        0.08579121158480785,
+        4.634864364699617,
+        0.9936930582543085,
+        -0.09999999999984494,
+        0.23764167152843318,
+        0.07495455375676913,
+        3.0,
+        3.0,
+        0.30912323777697026,
+        0.008199263666808097
+      ],
+      "plant_sha256": "e57f96c8e8373c78d169e0afda847b0b3faa8b01b506e311e1899f1426b9f11e",
+      "source_sha256": {
+        "search_response_speed.py": "2104ca739a7507093450b0bc3b86dfc77176e499c357530cbb9f40dcd4c793f7",
+        "utils/response_learning.py": "826404f21f86f79b0febcf1627ad032626a2beae363444162f9e25bbab208a53",
+        "utils/response_rollouts.py": "dd806b4f66b29fb94fa4ccc7d0c17b4b17bbfd42a3eb6abfe50f4a01167f3d9c",
+        "utils/rule_based.py": "c450539ae23421357e9bf10f3fe2d450049406cae6206199beb68e582f345a7c",
+        "utils/speed_profile.py": "0c06db06958f8adbdbf085f90f2af15ac49a230760838b3a651e1e2dedc54cfb"
+      },
+      "search_seeds": [
+        24000,
+        24001,
+        24002,
+        24003,
+        24004,
+        24005
+      ],
+      "final_seeds": [
+        25000,
+        25001,
+        25002,
+        25003,
+        25004,
+        25005,
+        25006,
+        25007,
+        25008,
+        25009,
+        25010,
+        25011
+      ],
+      "speed_cap_mps": 8.0,
+      "search_laps": 2,
+      "final_laps": 5,
+      "candidates": {
+        "center_lat4": {
+          "tlad": 0.8,
+          "lateral_acceleration": 4.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true
+        },
+        "center_lat5": {
+          "tlad": 0.8,
+          "lateral_acceleration": 5.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true
+        },
+        "center_lat6": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true
+        },
+        "center_plan_acc3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 4.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0
+        },
+        "center_lat6_plan3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0
+        },
+        "center_lat6_rates3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0,
+          "command_acceleration": 3.0,
+          "command_deceleration": 4.0
+        },
+        "race_lat4": {
+          "tlad": 0.8,
+          "lateral_acceleration": 4.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "raceline_directory": "map_datasets/qualifying_20261201/racelines/base"
+        },
+        "race_lat6": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "raceline_directory": "map_datasets/qualifying_20261201/racelines/base"
+        },
+        "race_lat6_rates3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "raceline_directory": "map_datasets/qualifying_20261201/racelines/base",
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0,
+          "command_acceleration": 3.0,
+          "command_deceleration": 4.0
+        }
+      },
+      "selection": "Require all screening starts to finish, then shortest mean lap. No final scores used for selection.",
+      "note": "Only teacher planning/command/route options vary; physical response coefficients remain identical per seed. No learned policy trained yet."
+    },
+    "screen": {
+      "center_lat4": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 21.618750000000006,
+        "mean_speed_mps": 2.6609579171110376,
+        "max_speed_mps": 5.687691576006441,
+        "mean_steering_variation_radps": 0.35794392753099497
+      },
+      "center_lat5": {
+        "episodes": 6,
+        "counts": {
+          "complete": 5,
+          "collision": 1
+        },
+        "completed": 5,
+        "mean_lap_s": 19.8575,
+        "mean_speed_mps": 2.8831927781941604,
+        "max_speed_mps": 5.764791997392473,
+        "mean_steering_variation_radps": 0.4167983493897422
+      },
+      "center_lat6": {
+        "episodes": 6,
+        "counts": {
+          "complete": 5,
+          "collision": 1
+        },
+        "completed": 5,
+        "mean_lap_s": 18.665,
+        "mean_speed_mps": 3.0565041001191005,
+        "max_speed_mps": 5.834509273205561,
+        "mean_steering_variation_radps": 0.4152632929518582
+      },
+      "center_plan_acc3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 21.458333333333332,
+        "mean_speed_mps": 2.6803911410319117,
+        "max_speed_mps": 5.855430332093891,
+        "mean_steering_variation_radps": 0.3583358293277647
+      },
+      "center_lat6_plan3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 5,
+          "collision": 1
+        },
+        "completed": 5,
+        "mean_lap_s": 17.932499999999997,
+        "mean_speed_mps": 3.17366768382874,
+        "max_speed_mps": 6.512357772200851,
+        "mean_steering_variation_radps": 0.42978578652055616
+      },
+      "center_lat6_rates3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 5,
+          "collision": 1
+        },
+        "completed": 5,
+        "mean_lap_s": 17.5225,
+        "mean_speed_mps": 3.250575450988285,
+        "max_speed_mps": 6.854532911335863,
+        "mean_steering_variation_radps": 0.4488056857740151
+      },
+      "race_lat4": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 19.929166666666667,
+        "mean_speed_mps": 2.883374558788088,
+        "max_speed_mps": 5.7553250086096055,
+        "mean_steering_variation_radps": 0.3267650849482075
+      },
+      "race_lat6": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 19.8,
+        "mean_speed_mps": 2.902452508012954,
+        "max_speed_mps": 5.75933498815068,
+        "mean_steering_variation_radps": 0.3253912880101155
+      },
+      "race_lat6_rates3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 19.637500000000003,
+        "mean_speed_mps": 2.9259696689748362,
+        "max_speed_mps": 5.760214274283725,
+        "mean_steering_variation_radps": 0.3267604670408162
+      }
+    },
+    "frozen": {
+      "selected": "race_lat6_rates3",
+      "teacher": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "raceline_directory": "map_datasets/qualifying_20261201/racelines/base",
+        "planning_acceleration": 3.0,
+        "braking_deceleration": 3.0,
+        "command_acceleration": 3.0,
+        "command_deceleration": 4.0
+      },
+      "summary": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 19.637500000000003,
+        "mean_speed_mps": 2.9259696689748362,
+        "max_speed_mps": 5.760214274283725,
+        "mean_steering_variation_radps": 0.3267604670408162
+      },
+      "selected_at": "2026-12-04T20:59:14.238501+09:00"
+    },
+    "final": {
+      "training/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "collision": 4,
+          "complete": 8
+        },
+        "completed": 8,
+        "mean_lap_s": 21.270000000000003,
+        "mean_speed_mps": 2.7004205544705315,
+        "max_speed_mps": 5.702209372793002,
+        "mean_steering_variation_radps": 0.34003083394152184
+      },
+      "training/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 19.435416666666665,
+        "mean_speed_mps": 2.952156090525119,
+        "max_speed_mps": 5.7788749550647545,
+        "mean_steering_variation_radps": 0.3164561893390832
+      },
+      "raw8_erpm/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 21.19125,
+        "mean_speed_mps": 2.710433926468434,
+        "max_speed_mps": 5.626076728775383,
+        "mean_steering_variation_radps": 0.36063438360092537
+      },
+      "raw8_erpm/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 19.351666666666663,
+        "mean_speed_mps": 2.9628086431033487,
+        "max_speed_mps": 5.702231318879,
+        "mean_steering_variation_radps": 0.31970933846387345
+      },
+      "raw8_lidar/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "collision": 12
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_speed_mps": null,
+        "max_speed_mps": 5.60992389931838,
+        "mean_steering_variation_radps": 0.3130413586392676
+      },
+      "raw8_lidar/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 19.150833333333335,
+        "mean_speed_mps": 2.9766823171704684,
+        "max_speed_mps": 5.67861003317324,
+        "mean_steering_variation_radps": 0.3245209527533528
+      }
+    },
+    "physical_vehicle_validated": false,
+    "learned_model_trained": false,
+    "computation_audit": {
+      "scenarios": 16,
+      "exact_commands": true,
+      "max_command_error": 0.0,
+      "median_original_ms": 8.695164000528166,
+      "median_optimized_ms": 4.124851500819204,
+      "archive_sha256": "826404f21f86f79b0febcf1627ad032626a2beae363444162f9e25bbab208a53",
+      "optimized_sha256": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+    },
+    "full_rollout_equivalence_audit": "src/f1tenth/results/response_speed_search_20261204/projection_full_rollout_audit.json"
+  },
+  "phase2": {
+    "protocol": {
+      "started_at": "2026-12-04T20:59:53.279941+09:00",
+      "source_geometry_sha256": "21aec7b26dcf076cb0a296592bdf8e17a4dd5ec7e42d1d35847abadb578c0502",
+      "plant_parameters": [
+        0.9488304978819199,
+        -0.01885636064273357,
+        0.06164872597596295,
+        0.08579121158480785,
+        4.634864364699617,
+        0.9936930582543085,
+        -0.09999999999984494,
+        0.23764167152843318,
+        0.07495455375676913,
+        3.0,
+        3.0,
+        0.30912323777697026,
+        0.008199263666808097
+      ],
+      "physical_vehicle_validated": false,
+      "search_seeds": [
+        24000,
+        24001,
+        24002,
+        24003,
+        24004,
+        24005
+      ],
+      "final_seeds": [
+        26000,
+        26001,
+        26002,
+        26003,
+        26004,
+        26005,
+        26006,
+        26007,
+        26008,
+        26009,
+        26010,
+        26011
+      ],
+      "candidates": {
+        "race_lat6": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 2.0,
+          "braking_deceleration": 2.0,
+          "command_acceleration": 2.0,
+          "command_deceleration": 3.0,
+          "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6"
+        },
+        "race_lat6_plan3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0,
+          "command_acceleration": 2.0,
+          "command_deceleration": 3.0,
+          "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6_plan3"
+        },
+        "race_lat6_rates3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 6.0,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0,
+          "command_acceleration": 3.0,
+          "command_deceleration": 4.0,
+          "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6_rates3"
+        },
+        "race_lat5p3_rates3": {
+          "tlad": 0.8,
+          "lateral_acceleration": 5.3,
+          "horizon_scale": 1.0,
+          "steering_slew": 3.5,
+          "mpc": true,
+          "planning_acceleration": 3.0,
+          "braking_deceleration": 3.0,
+          "command_acceleration": 3.0,
+          "command_deceleration": 4.0,
+          "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat5p3_rates3"
+        }
+      },
+      "speed_cap_mps": 8.0,
+      "search_laps": 2,
+      "final_laps": 5,
+      "selection": "All six search starts must complete, then minimum mean lap. Freeze before final scores.",
+      "previous_search": "response_speed_search_20261204; retained adverse and baked-profile results"
+    },
+    "screen": {
+      "race_lat6": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 17.481250000000003,
+        "mean_speed_mps": 3.2724413923107534,
+        "max_speed_mps": 5.934689542021257,
+        "mean_steering_variation_radps": 0.37008090549636924
+      },
+      "race_lat6_plan3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 16.722916666666666,
+        "mean_speed_mps": 3.4166875501258946,
+        "max_speed_mps": 6.580028908336192,
+        "mean_steering_variation_radps": 0.37706931081047435
+      },
+      "race_lat6_rates3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 16.327083333333334,
+        "mean_speed_mps": 3.5023275818110324,
+        "max_speed_mps": 6.942185972528352,
+        "mean_steering_variation_radps": 0.39952189682471606
+      },
+      "race_lat5p3_rates3": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 16.947916666666668,
+        "mean_speed_mps": 3.3767126317796374,
+        "max_speed_mps": 6.8886853220283895,
+        "mean_steering_variation_radps": 0.389127598153247
+      }
+    },
+    "frozen": {
+      "selected": "race_lat6_rates3",
+      "teacher": {
+        "tlad": 0.8,
+        "lateral_acceleration": 6.0,
+        "horizon_scale": 1.0,
+        "steering_slew": 3.5,
+        "mpc": true,
+        "planning_acceleration": 3.0,
+        "braking_deceleration": 3.0,
+        "command_acceleration": 3.0,
+        "command_deceleration": 4.0,
+        "raceline_directory": "results/response_speed_routes_20261204/routes/race_lat6_rates3"
+      },
+      "summary": {
+        "episodes": 6,
+        "counts": {
+          "complete": 6
+        },
+        "completed": 6,
+        "mean_lap_s": 16.327083333333334,
+        "mean_speed_mps": 3.5023275818110324,
+        "max_speed_mps": 6.942185972528352,
+        "mean_steering_variation_radps": 0.39952189682471606
+      },
+      "selected_at": "2026-12-04T21:01:02.748835+09:00"
+    },
+    "final": {
+      "training/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "complete": 11,
+          "collision": 1
+        },
+        "completed": 11,
+        "mean_lap_s": 21.311818181818186,
+        "mean_speed_mps": 2.6965479730190323,
+        "max_speed_mps": 5.708209596032529,
+        "mean_steering_variation_radps": 0.34511208573703794
+      },
+      "training/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 16.21041666666667,
+        "mean_speed_mps": 3.5290358016611325,
+        "max_speed_mps": 6.981083897351007,
+        "mean_steering_variation_radps": 0.3867362023900613
+      },
+      "raw8_lidar/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "collision": 12
+        },
+        "completed": 0,
+        "mean_lap_s": null,
+        "mean_speed_mps": null,
+        "max_speed_mps": 5.60797099502693,
+        "mean_steering_variation_radps": 0.31803484834232404
+      },
+      "raw8_lidar/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 16.3275,
+        "mean_speed_mps": 3.5067651132425355,
+        "max_speed_mps": 6.840573487016143,
+        "mean_steering_variation_radps": 0.3895879614462067
+      },
+      "raw8_erpm/center_lat4": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 21.174166666666668,
+        "mean_speed_mps": 2.7123479306091647,
+        "max_speed_mps": 5.626076679513393,
+        "mean_steering_variation_radps": 0.3613152941954396
+      },
+      "raw8_erpm/race_lat6_rates3": {
+        "episodes": 12,
+        "counts": {
+          "complete": 12
+        },
+        "completed": 12,
+        "mean_lap_s": 15.937083333333334,
+        "mean_speed_mps": 3.5790294513938434,
+        "max_speed_mps": 6.858065624024074,
+        "mean_steering_variation_radps": 0.3814287447158282
+      }
+    },
+    "physical_vehicle_validated": false,
+    "learned_model_trained": false,
+    "computation_audit": {
+      "scenarios": 16,
+      "exact_commands": true,
+      "max_command_error": 0.0,
+      "median_original_ms": 8.695164000528166,
+      "median_optimized_ms": 4.124851500819204,
+      "archive_sha256": "826404f21f86f79b0febcf1627ad032626a2beae363444162f9e25bbab208a53",
+      "optimized_sha256": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+    },
+    "full_rollout_equivalence_audit": "src/f1tenth/results/response_speed_search_20261204/projection_full_rollout_audit.json"
+  },
+  "paired_completed_final": {
+    "training": {
+      "common_completed": 11,
+      "baseline_lap_s": 21.311818181818186,
+      "candidate_lap_s": 16.19681818181818,
+      "reduction_percent": 24.000767819818304,
+      "matching_response_and_start": true,
+      "baseline_motion": [
+        {
+          "seed": 26000,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.9983619108696,
+          "fraction_time_below3": 0.6629001883239172,
+          "fraction_time_above5": 0.03954802259887006
+        },
+        {
+          "seed": 26001,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.0319775370172,
+          "fraction_time_below3": 0.6725746268656716,
+          "fraction_time_above5": 0.0457089552238806
+        },
+        {
+          "seed": 26002,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.57932879977574,
+          "fraction_time_below3": 0.6654099905749293,
+          "fraction_time_above5": 0.04241281809613572
+        },
+        {
+          "seed": 26003,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.78631110463346,
+          "fraction_time_below3": 0.6740535549399815,
+          "fraction_time_above5": 0.04247460757156048
+        },
+        {
+          "seed": 26004,
+          "outcome": "collision",
+          "approximate_path_length_m": 49.389579452086764,
+          "fraction_time_below3": 0.6256684491978609,
+          "fraction_time_above5": 0.0427807486631016
+        },
+        {
+          "seed": 26005,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.5026969943991,
+          "fraction_time_below3": 0.6616257088846881,
+          "fraction_time_above5": 0.04725897920604915
+        },
+        {
+          "seed": 26006,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.065334819393,
+          "fraction_time_below3": 0.659433962264151,
+          "fraction_time_above5": 0.04622641509433962
+        },
+        {
+          "seed": 26007,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.582619079752,
+          "fraction_time_below3": 0.6654099905749293,
+          "fraction_time_above5": 0.04429783223374175
+        },
+        {
+          "seed": 26008,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.0046299360189,
+          "fraction_time_below3": 0.6657276995305165,
+          "fraction_time_above5": 0.04131455399061033
+        },
+        {
+          "seed": 26009,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.07646433425623,
+          "fraction_time_below3": 0.6657355679702048,
+          "fraction_time_above5": 0.040968342644320296
+        },
+        {
+          "seed": 26010,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.0803657928527,
+          "fraction_time_below3": 0.664783427495292,
+          "fraction_time_above5": 0.04331450094161959
+        },
+        {
+          "seed": 26011,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.5234376652011,
+          "fraction_time_below3": 0.6663524976437323,
+          "fraction_time_above5": 0.04524033930254477
+        }
+      ],
+      "candidate_motion": [
+        {
+          "seed": 26000,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.36357195019343,
+          "fraction_time_below3": 0.5161290322580645,
+          "fraction_time_above5": 0.19975186104218362
+        },
+        {
+          "seed": 26001,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.2372567782244,
+          "fraction_time_below3": 0.5232843137254902,
+          "fraction_time_above5": 0.18995098039215685
+        },
+        {
+          "seed": 26002,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.25492382420555,
+          "fraction_time_below3": 0.5334957369062119,
+          "fraction_time_above5": 0.19488428745432398
+        },
+        {
+          "seed": 26003,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.4865447172999,
+          "fraction_time_below3": 0.5068664169787765,
+          "fraction_time_above5": 0.1972534332084894
+        },
+        {
+          "seed": 26004,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.26731523759435,
+          "fraction_time_below3": 0.5281173594132029,
+          "fraction_time_above5": 0.19559902200489
+        },
+        {
+          "seed": 26005,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.8275677184746,
+          "fraction_time_below3": 0.5180124223602485,
+          "fraction_time_above5": 0.20124223602484473
+        },
+        {
+          "seed": 26006,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.0048501821226,
+          "fraction_time_below3": 0.519753086419753,
+          "fraction_time_above5": 0.19753086419753085
+        },
+        {
+          "seed": 26007,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.6398861282457,
+          "fraction_time_below3": 0.5074441687344913,
+          "fraction_time_above5": 0.19230769230769232
+        },
+        {
+          "seed": 26008,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.71917174536355,
+          "fraction_time_below3": 0.5301353013530136,
+          "fraction_time_above5": 0.19557195571955718
+        },
+        {
+          "seed": 26009,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.02223747512926,
+          "fraction_time_below3": 0.5220048899755502,
+          "fraction_time_above5": 0.19193154034229828
+        },
+        {
+          "seed": 26010,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.2229738212668,
+          "fraction_time_below3": 0.5161290322580645,
+          "fraction_time_above5": 0.19727047146401985
+        },
+        {
+          "seed": 26011,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.00505710154107,
+          "fraction_time_below3": 0.4993757802746567,
+          "fraction_time_above5": 0.19350811485642946
+        }
+      ]
+    },
+    "raw8_erpm": {
+      "common_completed": 12,
+      "baseline_lap_s": 21.174166666666668,
+      "candidate_lap_s": 15.937083333333334,
+      "reduction_percent": 24.73336219449802,
+      "matching_response_and_start": true,
+      "baseline_motion": [
+        {
+          "seed": 26000,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.8201472664805,
+          "fraction_time_below3": 0.6635160680529301,
+          "fraction_time_above5": 0.0444234404536862
+        },
+        {
+          "seed": 26001,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.8858843485246,
+          "fraction_time_below3": 0.667610953729934,
+          "fraction_time_above5": 0.0453257790368272
+        },
+        {
+          "seed": 26002,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.84467935675514,
+          "fraction_time_below3": 0.6609848484848485,
+          "fraction_time_above5": 0.04450757575757576
+        },
+        {
+          "seed": 26003,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.98874844063573,
+          "fraction_time_below3": 0.6679209783631233,
+          "fraction_time_above5": 0.04609595484477893
+        },
+        {
+          "seed": 26004,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.7415220879627,
+          "fraction_time_below3": 0.6612903225806451,
+          "fraction_time_above5": 0.046489563567362426
+        },
+        {
+          "seed": 26005,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.94307395636065,
+          "fraction_time_below3": 0.6606635071090048,
+          "fraction_time_above5": 0.04739336492890995
+        },
+        {
+          "seed": 26006,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.9460973457302,
+          "fraction_time_below3": 0.6632075471698113,
+          "fraction_time_above5": 0.04339622641509434
+        },
+        {
+          "seed": 26007,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.8681253009652,
+          "fraction_time_below3": 0.6657250470809792,
+          "fraction_time_above5": 0.04331450094161959
+        },
+        {
+          "seed": 26008,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.91137528379204,
+          "fraction_time_below3": 0.6619452313503305,
+          "fraction_time_above5": 0.044381491973559964
+        },
+        {
+          "seed": 26009,
+          "outcome": "complete",
+          "approximate_path_length_m": 287.04216858196475,
+          "fraction_time_below3": 0.6610009442870632,
+          "fraction_time_above5": 0.0453257790368272
+        },
+        {
+          "seed": 26010,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.91813003385954,
+          "fraction_time_below3": 0.6619452313503305,
+          "fraction_time_above5": 0.04343720491029273
+        },
+        {
+          "seed": 26011,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.7083971057472,
+          "fraction_time_below3": 0.6663507109004739,
+          "fraction_time_above5": 0.046445497630331754
+        }
+      ],
+      "candidate_motion": [
+        {
+          "seed": 26000,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.88579345140306,
+          "fraction_time_below3": 0.5056603773584906,
+          "fraction_time_above5": 0.2088050314465409
+        },
+        {
+          "seed": 26001,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.63150062990235,
+          "fraction_time_below3": 0.5025,
+          "fraction_time_above5": 0.19
+        },
+        {
+          "seed": 26002,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.01418178147867,
+          "fraction_time_below3": 0.5006289308176101,
+          "fraction_time_above5": 0.2050314465408805
+        },
+        {
+          "seed": 26003,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.84299026849396,
+          "fraction_time_below3": 0.5056320400500626,
+          "fraction_time_above5": 0.2002503128911139
+        },
+        {
+          "seed": 26004,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.7051237572059,
+          "fraction_time_below3": 0.5006305170239597,
+          "fraction_time_above5": 0.2080706179066835
+        },
+        {
+          "seed": 26005,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.91721897305575,
+          "fraction_time_below3": 0.5012594458438288,
+          "fraction_time_above5": 0.20654911838790932
+        },
+        {
+          "seed": 26006,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.8816389002464,
+          "fraction_time_below3": 0.5006289308176101,
+          "fraction_time_above5": 0.20628930817610064
+        },
+        {
+          "seed": 26007,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.37395862485323,
+          "fraction_time_below3": 0.5025062656641605,
+          "fraction_time_above5": 0.19423558897243107
+        },
+        {
+          "seed": 26008,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.96314885822653,
+          "fraction_time_below3": 0.5050251256281407,
+          "fraction_time_above5": 0.20351758793969849
+        },
+        {
+          "seed": 26009,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.99377561883745,
+          "fraction_time_below3": 0.5025125628140703,
+          "fraction_time_above5": 0.20477386934673367
+        },
+        {
+          "seed": 26010,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.0885177854427,
+          "fraction_time_below3": 0.5081555834378921,
+          "fraction_time_above5": 0.20326223337515684
+        },
+        {
+          "seed": 26011,
+          "outcome": "complete",
+          "approximate_path_length_m": 284.5720446167087,
+          "fraction_time_below3": 0.50625,
+          "fraction_time_above5": 0.19375
+        }
+      ]
+    },
+    "raw8_lidar": {
+      "common_completed": 0,
+      "baseline_lap_s": null,
+      "candidate_lap_s": null,
+      "reduction_percent": null,
+      "matching_response_and_start": true,
+      "baseline_motion": [
+        {
+          "seed": 26000,
+          "outcome": "collision",
+          "approximate_path_length_m": 49.08231529071436,
+          "fraction_time_below3": 0.6446700507614214,
+          "fraction_time_above5": 0.050761421319796954
+        },
+        {
+          "seed": 26001,
+          "outcome": "collision",
+          "approximate_path_length_m": 9.251554835792296,
+          "fraction_time_below3": 0.723404255319149,
+          "fraction_time_above5": 0.0
+        },
+        {
+          "seed": 26002,
+          "outcome": "collision",
+          "approximate_path_length_m": 49.07204001232873,
+          "fraction_time_below3": 0.6479591836734694,
+          "fraction_time_above5": 0.04591836734693878
+        },
+        {
+          "seed": 26003,
+          "outcome": "collision",
+          "approximate_path_length_m": 16.650678969987183,
+          "fraction_time_below3": 0.4857142857142857,
+          "fraction_time_above5": 0.0
+        },
+        {
+          "seed": 26004,
+          "outcome": "collision",
+          "approximate_path_length_m": 49.455441568206574,
+          "fraction_time_below3": 0.6395939086294417,
+          "fraction_time_above5": 0.050761421319796954
+        },
+        {
+          "seed": 26005,
+          "outcome": "collision",
+          "approximate_path_length_m": 57.66280894718595,
+          "fraction_time_below3": 0.6962025316455697,
+          "fraction_time_above5": 0.04219409282700422
+        },
+        {
+          "seed": 26006,
+          "outcome": "collision",
+          "approximate_path_length_m": 48.98438097531736,
+          "fraction_time_below3": 0.6428571428571429,
+          "fraction_time_above5": 0.05102040816326531
+        },
+        {
+          "seed": 26007,
+          "outcome": "collision",
+          "approximate_path_length_m": 39.40628441931352,
+          "fraction_time_below3": 0.7175141242937854,
+          "fraction_time_above5": 0.0
+        },
+        {
+          "seed": 26008,
+          "outcome": "collision",
+          "approximate_path_length_m": 48.90281989276387,
+          "fraction_time_below3": 0.6428571428571429,
+          "fraction_time_above5": 0.05102040816326531
+        },
+        {
+          "seed": 26009,
+          "outcome": "collision",
+          "approximate_path_length_m": 21.688764572517517,
+          "fraction_time_below3": 0.5959595959595959,
+          "fraction_time_above5": 0.0
+        },
+        {
+          "seed": 26010,
+          "outcome": "collision",
+          "approximate_path_length_m": 48.91017336207518,
+          "fraction_time_below3": 0.6428571428571429,
+          "fraction_time_above5": 0.05102040816326531
+        },
+        {
+          "seed": 26011,
+          "outcome": "collision",
+          "approximate_path_length_m": 11.376883090688228,
+          "fraction_time_below3": 0.6481481481481481,
+          "fraction_time_above5": 0.0
+        }
+      ],
+      "candidate_motion": [
+        {
+          "seed": 26000,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.0458763164891,
+          "fraction_time_below3": 0.5190184049079755,
+          "fraction_time_above5": 0.2
+        },
+        {
+          "seed": 26001,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.9485568386446,
+          "fraction_time_below3": 0.5182481751824818,
+          "fraction_time_above5": 0.19099756690997566
+        },
+        {
+          "seed": 26002,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.8131723815417,
+          "fraction_time_below3": 0.5147783251231527,
+          "fraction_time_above5": 0.20073891625615764
+        },
+        {
+          "seed": 26003,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.7427849362492,
+          "fraction_time_below3": 0.5183374083129584,
+          "fraction_time_above5": 0.19559902200489
+        },
+        {
+          "seed": 26004,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.1412338068923,
+          "fraction_time_below3": 0.5141104294478528,
+          "fraction_time_above5": 0.19754601226993865
+        },
+        {
+          "seed": 26005,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.80853465250067,
+          "fraction_time_below3": 0.5110837438423645,
+          "fraction_time_above5": 0.2019704433497537
+        },
+        {
+          "seed": 26006,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.83188999444826,
+          "fraction_time_below3": 0.5129469790382244,
+          "fraction_time_above5": 0.19852034525277434
+        },
+        {
+          "seed": 26007,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.6474726734752,
+          "fraction_time_below3": 0.5206310679611651,
+          "fraction_time_above5": 0.19053398058252427
+        },
+        {
+          "seed": 26008,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.63615179363273,
+          "fraction_time_below3": 0.5184729064039408,
+          "fraction_time_above5": 0.20320197044334976
+        },
+        {
+          "seed": 26009,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.74404273683285,
+          "fraction_time_below3": 0.5153374233128835,
+          "fraction_time_above5": 0.19877300613496932
+        },
+        {
+          "seed": 26010,
+          "outcome": "complete",
+          "approximate_path_length_m": 286.51373925757423,
+          "fraction_time_below3": 0.5219512195121951,
+          "fraction_time_above5": 0.19878048780487806
+        },
+        {
+          "seed": 26011,
+          "outcome": "complete",
+          "approximate_path_length_m": 285.9486584807595,
+          "fraction_time_below3": 0.5091799265605875,
+          "fraction_time_above5": 0.19216646266829865
+        }
+      ]
+    }
+  },
+  "software_checks": {
+    "at": "2026-12-04T21:08:51.333076+09:00",
+    "tests_passed": 38,
+    "duration_s": 3.1,
+    "command": "PYTHONPATH=.:../f1tenth_ros/f1tenth_stack OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest tests/test_response_teacher_planning.py tests/test_response_learning.py tests/test_response_speed_variant.py tests/test_racing_line.py tests/test_expert.py tests/test_independent_response_evaluation.py -q",
+    "source_sha256": "cd59cacbb18dba0786fb402d7d409ccb8230a200e83bcada2099dd31b9e799e5"
+  },
+  "interpretation": [
+    "These are map/state/response-aware expert controllers, not LiDAR-only learned policy results.",
+    "The same per-seed response coefficients and starts were used in each comparison; no motor power, grip or plant acceleration was increased.",
+    "Phase1 racing-line files retained a baked lat4/plan2 profile. Phase2 regenerated speeds on the identical geometry.",
+    "Candidate selection used only the six search starts. Final five-lap starts26000..26011 were frozen before reading scores.",
+    "High-speed tyre saturation, motor current faults, temperature and battery limits are absent. This is not a measurement of the physical car maximum speed.",
+    "No learned model11 or vehicle deployment is produced by this search."
+  ],
+  "physical_vehicle_validated": false,
+  "learned_model_trained": false,
+  "posthoc_clearance_audit": {
+    "report": "reports/fast_expert_clearance_audit_20261204.json",
+    "video_minimum_m": 0.04447302984147134,
+    "final_10hz_observed_minimum_m": 0.020370464020022162,
+    "minimum_clearance_was_not_a_selection_gate": true,
+    "physical_readiness_established": false,
+    "finding": "Every final trial came within10cm of a wall. Collision-free flags alone do not establish adequate clearance."
+  }
+}

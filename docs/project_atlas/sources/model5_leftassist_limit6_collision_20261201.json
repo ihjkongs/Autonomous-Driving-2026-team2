@@ -1,0 +1,264 @@
+{
+  "source_bag": "drive_model5_leftassist_limit6_20261201_221835",
+  "duration_s": 153.230377523,
+  "source_scan_count": 6108,
+  "user_observation": "Approximately three successful laps, collision at the previously problematic passage.",
+  "contact_estimate_bag_s": 141.18,
+  "contact_estimate_kst": "2026-12-01T22:21:12.476451+09:00",
+  "contact_basis": "Front-sector ranges fall to ~0.1m and remain nearly stationary; no contact sensor, exact impact time uncertain.",
+  "assist_status_events": [
+    [
+      26.249424377,
+      "idle"
+    ],
+    [
+      64.373525857,
+      "turning"
+    ],
+    [
+      65.573181278,
+      "cooldown"
+    ],
+    [
+      65.823280178,
+      "idle"
+    ],
+    [
+      89.462748388,
+      "turning"
+    ],
+    [
+      90.743348646,
+      "cooldown"
+    ],
+    [
+      90.993335276,
+      "idle"
+    ],
+    [
+      114.783692052,
+      "turning"
+    ],
+    [
+      115.982897363,
+      "cooldown"
+    ],
+    [
+      116.232786925,
+      "idle"
+    ]
+  ],
+  "passes": [
+    {
+      "window_bag_s": [
+        63,
+        66
+      ],
+      "geometry_frames": 10,
+      "all_trigger_conditions_frames": 5,
+      "max_candidate_streak": 3
+    },
+    {
+      "window_bag_s": [
+        88,
+        91
+      ],
+      "geometry_frames": 12,
+      "all_trigger_conditions_frames": 6,
+      "max_candidate_streak": 3
+    },
+    {
+      "window_bag_s": [
+        113,
+        116
+      ],
+      "geometry_frames": 10,
+      "all_trigger_conditions_frames": 4,
+      "max_candidate_streak": 3
+    },
+    {
+      "window_bag_s": [
+        138,
+        141.3
+      ],
+      "geometry_frames": 5,
+      "all_trigger_conditions_frames": 0,
+      "max_candidate_streak": 0
+    }
+  ],
+  "fault_counts": {
+    "0": 5923
+  },
+  "candidate_geometry_conditions": {
+    "front25_min_m": 1.5,
+    "front75_max_m": 2.6,
+    "left25_min_m": 3.0,
+    "model_steer_max_rad": 0.2,
+    "required_consecutive_frames": 3
+  },
+  "final_geometry_window": {
+    "first_bag_s": 139.523921102,
+    "last_bag_s": 139.623644436,
+    "model_steer_range_rad": [
+      0.24954505264759064,
+      0.31006014347076416
+    ]
+  },
+  "snapshots": [
+    {
+      "bag_time_s": 138.784163702,
+      "front10_m": 2.158627724647522,
+      "front25_m": 2.2157615423202515,
+      "front75_m": 2.4300371408462524,
+      "left25_m": 0.7256357073783875,
+      "model_steer_rad": 0.1378747522830963,
+      "model_speed_mps": 3.164928913116455,
+      "drive_steer_rad": 0.1378747522830963,
+      "drive_speed_mps": 3.1924800872802734,
+      "erpm_div_3350_mps": 3.4692537313432834,
+      "motor_current_a": -5.06
+    },
+    {
+      "bag_time_s": 138.984118337,
+      "front10_m": 1.6950000524520874,
+      "front25_m": 1.6980178654193878,
+      "front75_m": 1.7210226953029633,
+      "left25_m": 0.6888274252414703,
+      "model_steer_rad": 0.13269314169883728,
+      "model_speed_mps": 1.2663356065750122,
+      "drive_steer_rad": 0.13269314169883728,
+      "drive_speed_mps": 2.593569278717041,
+      "erpm_div_3350_mps": 3.195820895522388,
+      "motor_current_a": -4.52
+    },
+    {
+      "bag_time_s": 139.184049325,
+      "front10_m": 1.0772369146347045,
+      "front25_m": 1.0829999446868896,
+      "front75_m": 1.1372060775756836,
+      "left25_m": 2.713135242462158,
+      "model_steer_rad": 0.44941413402557373,
+      "model_speed_mps": 1.1607162952423096,
+      "drive_steer_rad": 0.44941413402557373,
+      "drive_speed_mps": 1.9926087856292725,
+      "erpm_div_3350_mps": 2.7208955223880595,
+      "motor_current_a": -8.54
+    },
+    {
+      "bag_time_s": 139.584300164,
+      "front10_m": 2.315458297729492,
+      "front25_m": 2.350900113582611,
+      "front75_m": 2.4625691771507263,
+      "left25_m": 11.107271432876587,
+      "model_steer_rad": 0.24954505264759064,
+      "model_speed_mps": 1.4245883226394653,
+      "drive_steer_rad": 0.24954505264759064,
+      "drive_speed_mps": 1.3912208080291748,
+      "erpm_div_3350_mps": 1.5656716417910448,
+      "motor_current_a": -2.74
+    },
+    {
+      "bag_time_s": 140.176042481,
+      "front10_m": 1.610321056842804,
+      "front25_m": 1.6290489733219147,
+      "front75_m": 1.7134268283843994,
+      "left25_m": 1.8200795650482178,
+      "model_steer_rad": 0.06167148798704147,
+      "model_speed_mps": 1.4023420810699463,
+      "drive_steer_rad": 0.06167148798704147,
+      "drive_speed_mps": 1.4822003841400146,
+      "erpm_div_3350_mps": 1.515820895522388,
+      "motor_current_a": 4.04
+    },
+    {
+      "bag_time_s": 141.184304863,
+      "front10_m": 0.10807515904307366,
+      "front25_m": 0.11155880615115166,
+      "front75_m": 0.11768447235226631,
+      "left25_m": 0.18990164622664452,
+      "model_steer_rad": 0.44854646921157837,
+      "model_speed_mps": 1.3425343036651611,
+      "drive_steer_rad": 0.44854646921157837,
+      "drive_speed_mps": 1.3354191780090332,
+      "erpm_div_3350_mps": 1.2176119402985075,
+      "motor_current_a": 2.86
+    },
+    {
+      "bag_time_s": 142.444192278,
+      "front10_m": 0.09295492470264435,
+      "front25_m": 0.09537374041974545,
+      "front75_m": 0.10451791808009148,
+      "left25_m": 0.12994086742401123,
+      "model_steer_rad": 0.1569070965051651,
+      "model_speed_mps": 3.1592681407928467,
+      "drive_steer_rad": 0.1569070965051651,
+      "drive_speed_mps": 3.1592681407928467,
+      "erpm_div_3350_mps": 1.0817910447761194,
+      "motor_current_a": 30.13
+    }
+  ],
+  "post_contact_current_max_a": 30.78,
+  "scan_interval_final_approach_max_s": 0.0418364610000026,
+  "offline_threshold_counterfactuals": [
+    {
+      "model_steer_max": 0.3,
+      "final_events": [
+        [
+          139.593300761,
+          "turning"
+        ],
+        [
+          141.024370659,
+          "blocked_front"
+        ]
+      ]
+    },
+    {
+      "model_steer_max": 0.35,
+      "final_events": [
+        [
+          139.573779281,
+          "turning"
+        ],
+        [
+          141.024370659,
+          "blocked_front"
+        ]
+      ]
+    },
+    {
+      "model_steer_max": 0.4,
+      "final_events": [
+        [
+          139.573779281,
+          "turning"
+        ],
+        [
+          141.024370659,
+          "blocked_front"
+        ]
+      ]
+    }
+  ],
+  "conclusions": [
+    "High-confidence observed mechanism: on the final pass the left-assist remained idle. All five geometry-eligible frames failed the model steering <=0.2rad gate; no qualifying 3-frame streak existed.",
+    "The model began turning left but then reduced steering before completing the passage; it did not provide sustained left-turn steering like the assist did on three earlier successful passages.",
+    "Approach speed and finite deceleration are contributing factors: around t139.18 speed target ~1.16, limited command ~1.99 and ERPM/3350 ~2.72m/s. This does not establish speed as the sole root cause.",
+    "No VESC faults were recorded; current reached ~30A after near-contact. Motor limitation is not supported as the initiating event.",
+    "The blocked_front check exists only after assist activation; it did not provide a global frontal-stop protection while the assist stayed idle. Model speed predictions returned to ~3.1m/s after contact until user stop at t145.18."
+  ],
+  "recommendations": [
+    "Revise overly restrictive trigger gating and validate against all recorded successful and failed passes before another vehicle run.",
+    "Keep left-turn steering until geometric turn completion, and test a separate frontal stopping condition that does not depend on assist state.",
+    "Use approach-speed control tied to remaining clearance; merely raising the global speed cap cannot resolve route-selection failure."
+  ],
+  "limitations": [
+    "ERPM/3350 is a calibrated motor-speed-derived estimate, not ground-truth vehicle translation, especially at contact or wheel slip.",
+    "Offline replay reproduced recorded assist state transitions within message publication delays, but changing the policy changes future scans. A relaxed-trigger replay cannot prove collision avoidance.",
+    "No surveyed vehicle pose, steering feedback or contact sensor. Do not infer precise lateral path or exact physical impact time."
+  ],
+  "figures": [
+    "figures/model5_leftassist_limit6_collision_timeline_20261201.png",
+    "figures/model5_leftassist_limit6_collision_scans_20261201.png"
+  ]
+}

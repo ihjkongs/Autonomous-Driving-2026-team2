@@ -1,0 +1,561 @@
+{
+  "created_at": "2026-12-08T19:08:50.874149+09:00",
+  "source_bag": "drive_model24_exit_limit8_20261208_145201",
+  "reference_sha256": "32338edbd3aed99fd8fcad27b133ad6cba30a110e94000c0d3e369fa7a99c074",
+  "reference_unchanged": true,
+  "entry_region_for_offline_labels_only": {
+    "x_min_m": 13.0,
+    "y_m": [
+      -0.5,
+      1.5
+    ],
+    "heading": "westward"
+  },
+  "samples": 8001,
+  "close_entry_samples": 110,
+  "close_entry_acceleration_boost_active_fraction": 0.0,
+  "events": [
+    {
+      "start_s": 13.627701443,
+      "end_s": 15.502074129,
+      "minimum_time_s": 14.200970012,
+      "minimum_body_to_return_proxy_m": 0.0752773435756949,
+      "nearest_return_xy_m": [
+        0.2854942229938639,
+        -0.22027572118183625
+      ],
+      "command_steering_rad": 0.2794327735900879,
+      "command_speed_mps": 2.4267783164978027,
+      "estimated_effective_steering_rad": 0.41051405668258667,
+      "estimated_speed_mps": 1.9441089630126953,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.10069918632507324,
+          "predicted_selected_gap_m": 0.10069918632507324,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.1092519611120224,
+          "predicted_selected_gap_m": 0.1092519611120224,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.1092519611120224,
+          "predicted_selected_gap_m": 0.1092519611120224,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 31.729546039,
+      "end_s": 33.529633198,
+      "minimum_time_s": 32.403893793,
+      "minimum_body_to_return_proxy_m": 0.17969275783133695,
+      "nearest_return_xy_m": [
+        0.24974758981022627,
+        -0.32469275783133694
+      ],
+      "command_steering_rad": 0.2585451900959015,
+      "command_speed_mps": 2.916663408279419,
+      "estimated_effective_steering_rad": 0.13614124059677124,
+      "estimated_speed_mps": 2.117307186126709,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.18982194364070892,
+          "predicted_selected_gap_m": 0.18982194364070892,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.1953548640012741,
+          "predicted_selected_gap_m": 0.1953548640012741,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.1953548640012741,
+          "predicted_selected_gap_m": 0.1953548640012741,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 49.757567445,
+      "end_s": 51.63804332,
+      "minimum_time_s": 50.47954211,
+      "minimum_body_to_return_proxy_m": 0.1708292099968014,
+      "nearest_return_xy_m": [
+        0.3059945686855948,
+        -0.31453420620581884
+      ],
+      "command_steering_rad": 0.47999998927116394,
+      "command_speed_mps": 2.849088191986084,
+      "estimated_effective_steering_rad": 0.15822109580039978,
+      "estimated_speed_mps": 2.067758083343506,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.1858731061220169,
+          "predicted_selected_gap_m": 0.1858731061220169,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.1955990046262741,
+          "predicted_selected_gap_m": 0.1955990046262741,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.1955990046262741,
+          "predicted_selected_gap_m": 0.1955990046262741,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 67.707201678,
+      "end_s": 69.559363954,
+      "minimum_time_s": 68.190730235,
+      "minimum_body_to_return_proxy_m": 0.19859227158449602,
+      "nearest_return_xy_m": [
+        0.30624022880992385,
+        -0.34245314131001386
+      ],
+      "command_steering_rad": 0.12696519494056702,
+      "command_speed_mps": 2.3006513118743896,
+      "estimated_effective_steering_rad": 0.19880884885787964,
+      "estimated_speed_mps": 1.7273669242858887,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.17490260303020477,
+          "predicted_selected_gap_m": 0.17490260303020477,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.17365935444831848,
+          "predicted_selected_gap_m": 0.17365935444831848,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.17365935444831848,
+          "predicted_selected_gap_m": 0.17365935444831848,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 84.937972935,
+      "end_s": 85.210873046,
+      "minimum_time_s": 85.210873046,
+      "minimum_body_to_return_proxy_m": 0.39513929526899005,
+      "nearest_return_xy_m": [
+        0.5352702395923123,
+        -0.45077748419411245
+      ],
+      "command_steering_rad": 0.2079782783985138,
+      "command_speed_mps": 2.235288143157959,
+      "estimated_effective_steering_rad": -0.17065146565437317,
+      "estimated_speed_mps": 1.7813982963562012,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.00469951331615448,
+          "predicted_selected_gap_m": 0.00469951331615448,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.06256741285324097,
+          "predicted_selected_gap_m": -0.06256741285324097,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.06256741285324097,
+          "predicted_selected_gap_m": -0.06256741285324097,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 85.43729761,
+      "end_s": 87.307882892,
+      "minimum_time_s": 85.556921945,
+      "minimum_body_to_return_proxy_m": -0.06504756252993166,
+      "nearest_return_xy_m": [
+        0.21995243747006832,
+        -0.07903757947062279
+      ],
+      "command_steering_rad": 0.47999998927116394,
+      "command_speed_mps": 2.12933611869812,
+      "estimated_effective_steering_rad": 0.4107094705104828,
+      "estimated_speed_mps": 1.792309045791626,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": -0.058637648820877075,
+          "predicted_selected_gap_m": -0.058637648820877075,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.058317579329013824,
+          "predicted_selected_gap_m": -0.058317579329013824,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.058317579329013824,
+          "predicted_selected_gap_m": -0.058317579329013824,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 102.938591946,
+      "end_s": 103.316550871,
+      "minimum_time_s": 103.316550871,
+      "minimum_body_to_return_proxy_m": 0.27357127556550925,
+      "nearest_return_xy_m": [
+        0.5052702694611817,
+        -0.30724133630501876
+      ],
+      "command_steering_rad": 0.47999998927116394,
+      "command_speed_mps": 1.854931116104126,
+      "estimated_effective_steering_rad": 0.03910081833600998,
+      "estimated_speed_mps": 1.6807721853256226,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.0635511502623558,
+          "predicted_selected_gap_m": 0.0635511502623558,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.07563970983028412,
+          "predicted_selected_gap_m": 0.07563970983028412,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.07563970983028412,
+          "predicted_selected_gap_m": 0.07563970983028412,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 103.437945004,
+      "end_s": 104.941253829,
+      "minimum_time_s": 103.617316579,
+      "minimum_body_to_return_proxy_m": -0.02838808907613427,
+      "nearest_return_xy_m": [
+        0.25592097920634793,
+        -0.11661191092386572
+      ],
+      "command_steering_rad": 0.3978441655635834,
+      "command_speed_mps": 2.1769371032714844,
+      "estimated_effective_steering_rad": 0.4121304750442505,
+      "estimated_speed_mps": 1.6765062808990479,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": -0.020782165229320526,
+          "predicted_selected_gap_m": -0.020782165229320526,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.013406947255134583,
+          "predicted_selected_gap_m": -0.013406947255134583,
+          "steering_correction_rad": 0.03999999165534973
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.013406947255134583,
+          "predicted_selected_gap_m": -0.013406947255134583,
+          "steering_correction_rad": 0.03999999165534973
+        }
+      }
+    },
+    {
+      "start_s": 121.567376541,
+      "end_s": 123.44003527,
+      "minimum_time_s": 122.138032941,
+      "minimum_body_to_return_proxy_m": 0.09508909447351489,
+      "nearest_return_xy_m": [
+        0.2973547526687038,
+        -0.23928306302983687
+      ],
+      "command_steering_rad": 0.2665453255176544,
+      "command_speed_mps": 2.063269853591919,
+      "estimated_effective_steering_rad": 0.40773892402648926,
+      "estimated_speed_mps": 1.5900343656539917,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.09475428611040115,
+          "predicted_selected_gap_m": 0.09475428611040115,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.0966176986694336,
+          "predicted_selected_gap_m": 0.0966176986694336,
+          "steering_correction_rad": 0.03999999165534973
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.0966176986694336,
+          "predicted_selected_gap_m": 0.0966176986694336,
+          "steering_correction_rad": 0.03999999165534973
+        }
+      }
+    },
+    {
+      "start_s": 139.419068078,
+      "end_s": 139.685670152,
+      "minimum_time_s": 139.685670152,
+      "minimum_body_to_return_proxy_m": 0.40601941955931464,
+      "nearest_return_xy_m": [
+        0.5724442342741163,
+        -0.43175352001649375
+      ],
+      "command_steering_rad": 0.15120407938957214,
+      "command_speed_mps": 2.1125900745391846,
+      "estimated_effective_steering_rad": -0.21695064008235931,
+      "estimated_speed_mps": 1.743027925491333,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.00923125445842743,
+          "predicted_selected_gap_m": 0.00923125445842743,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.09875090420246124,
+          "predicted_selected_gap_m": -0.09875090420246124,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.09875090420246124,
+          "predicted_selected_gap_m": -0.09875090420246124,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 139.919752597,
+      "end_s": 141.695683067,
+      "minimum_time_s": 140.097604839,
+      "minimum_body_to_return_proxy_m": -0.05250191121965325,
+      "nearest_return_xy_m": [
+        0.23249808878034672,
+        -0.09165551121717297
+      ],
+      "command_steering_rad": 0.47078874707221985,
+      "command_speed_mps": 2.312800645828247,
+      "estimated_effective_steering_rad": 0.41218897700309753,
+      "estimated_speed_mps": 1.8083688020706177,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": -0.047221988439559937,
+          "predicted_selected_gap_m": -0.047221988439559937,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.03964458405971527,
+          "predicted_selected_gap_m": -0.03964458405971527,
+          "steering_correction_rad": 0.00921127200126648
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.03964458405971527,
+          "predicted_selected_gap_m": -0.03964458405971527,
+          "steering_correction_rad": 0.00921127200126648
+        }
+      }
+    },
+    {
+      "start_s": 158.045970843,
+      "end_s": 159.998105101,
+      "minimum_time_s": 158.671127457,
+      "minimum_body_to_return_proxy_m": 0.15149481932077286,
+      "nearest_return_xy_m": [
+        0.3366623473168374,
+        -0.2874137709308621
+      ],
+      "command_steering_rad": 0.26190081238746643,
+      "command_speed_mps": 2.2039499282836914,
+      "estimated_effective_steering_rad": 0.33508867025375366,
+      "estimated_speed_mps": 1.6947925090789795,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.15568846464157104,
+          "predicted_selected_gap_m": 0.15568846464157104,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": 0.1575915664434433,
+          "predicted_selected_gap_m": 0.1575915664434433,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": 0.1575915664434433,
+          "predicted_selected_gap_m": 0.1575915664434433,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 175.977621143,
+      "end_s": 176.228125979,
+      "minimum_time_s": 176.228125979,
+      "minimum_body_to_return_proxy_m": 0.4448714220429247,
+      "nearest_return_xy_m": [
+        0.5729354925301666,
+        -0.4841220050245993
+      ],
+      "command_steering_rad": 0.10510413348674774,
+      "command_speed_mps": 2.120032787322998,
+      "estimated_effective_steering_rad": -0.22677171230316162,
+      "estimated_speed_mps": 1.7698954343795776,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.03422628715634346,
+          "predicted_selected_gap_m": 0.03422628715634346,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.08146815001964569,
+          "predicted_selected_gap_m": -0.08146815001964569,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.08146815001964569,
+          "predicted_selected_gap_m": -0.08146815001964569,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 176.476777657,
+      "end_s": 178.256644876,
+      "minimum_time_s": 176.599625747,
+      "minimum_body_to_return_proxy_m": -0.03722114198804026,
+      "nearest_return_xy_m": [
+        0.2463827882682467,
+        -0.10777885801195973
+      ],
+      "command_steering_rad": 0.47999998927116394,
+      "command_speed_mps": 2.2563636302948,
+      "estimated_effective_steering_rad": 0.4103691577911377,
+      "estimated_speed_mps": 1.8320677280426025,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": -0.03817971050739288,
+          "predicted_selected_gap_m": -0.03817971050739288,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.034532949328422546,
+          "predicted_selected_gap_m": -0.034532949328422546,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.034532949328422546,
+          "predicted_selected_gap_m": -0.034532949328422546,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 194.430626048,
+      "end_s": 194.600163413,
+      "minimum_time_s": 194.600163413,
+      "minimum_body_to_return_proxy_m": 0.43441823041095917,
+      "nearest_return_xy_m": [
+        0.5826720474895654,
+        -0.46140251430220836
+      ],
+      "command_steering_rad": 0.19098296761512756,
+      "command_speed_mps": 2.345550060272217,
+      "estimated_effective_steering_rad": -0.18794655799865723,
+      "estimated_speed_mps": 1.917298436164856,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": 0.009866982698440552,
+          "predicted_selected_gap_m": 0.009866982698440552,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.07939118146896362,
+          "predicted_selected_gap_m": -0.07939118146896362,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.07939118146896362,
+          "predicted_selected_gap_m": -0.07939118146896362,
+          "steering_correction_rad": 0.0
+        }
+      }
+    },
+    {
+      "start_s": 194.825927271,
+      "end_s": 196.676427302,
+      "minimum_time_s": 194.956198937,
+      "minimum_body_to_return_proxy_m": -0.05325316001976542,
+      "nearest_return_xy_m": [
+        0.21845550465858543,
+        -0.09174683998023457
+      ],
+      "command_steering_rad": 0.47999998927116394,
+      "command_speed_mps": 2.250122308731079,
+      "estimated_effective_steering_rad": 0.41103801131248474,
+      "estimated_speed_mps": 1.903511881828308,
+      "reconstructed_acceleration_gate": 0.0,
+      "candidate_diagnostic": {
+        "predictive12_h30": {
+          "predicted_baseline_gap_m": -0.051017776131629944,
+          "predicted_selected_gap_m": -0.051017776131629944,
+          "steering_correction_rad": 0.0
+        },
+        "predictive16_h45": {
+          "predicted_baseline_gap_m": -0.048024557530879974,
+          "predicted_selected_gap_m": -0.048024557530879974,
+          "steering_correction_rad": 0.0
+        },
+        "predictive20_h45": {
+          "predicted_baseline_gap_m": -0.048024557530879974,
+          "predicted_selected_gap_m": -0.048024557530879974,
+          "steering_correction_rad": 0.0
+        }
+      }
+    }
+  ],
+  "fixed_record_replay": {
+    "predictive12_h30": {
+      "changed_steer_fraction": 0.014748156480439945,
+      "changed_steer_fraction_on_entries": 0.006896551724137931,
+      "maximum_steering_correction_rad": 0.1599999964237213,
+      "command_speed_bit_exact": true
+    },
+    "predictive16_h45": {
+      "changed_steer_fraction": 0.07686539182602174,
+      "changed_steer_fraction_on_entries": 0.09425287356321839,
+      "maximum_steering_correction_rad": 0.1599999964237213,
+      "command_speed_bit_exact": true
+    },
+    "predictive20_h45": {
+      "changed_steer_fraction": 0.1052368453943257,
+      "changed_steer_fraction_on_entries": 0.12873563218390804,
+      "maximum_steering_correction_rad": 0.1599999964237213,
+      "command_speed_bit_exact": true
+    }
+  },
+  "evidence": "At the closest recorded entry samples, the reconstructed acceleration boost is off. The turn-exit steering/response must be addressed before attributing proximity to the6m/s2 acceleration mode.",
+  "limits": [
+    "Assumed .57x.29m body and .13m LiDAR offset; negative distance to a return is not a verified impact.",
+    "Map poses/regions are offline estimates; scan/command evidence does not depend on their absolute accuracy.",
+    "The effective steering and acceleration gate are reconstructed, not measured wheel angle or logged gate telemetry.",
+    "Counterfactual commands on frozen scans are not changed vehicle trajectories.",
+    "Response-aware sampled filtering is inspired by predictive safety filtering, but has no recursive feasibility or collision-avoidance certificate."
+  ],
+  "research_reference": "https://arxiv.org/abs/2102.11907",
+  "physical_vehicle_validated": false
+}
