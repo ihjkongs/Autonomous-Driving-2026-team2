@@ -6,9 +6,11 @@
 
 수업 기본 코드 위에 Team2가 2026년 11–12월에 만든 LiDAR 주행 모델과 실차 도구를 담은 저장소다. main에는 수업 기본 코드와 초기 작업이 있고, 이후 작업은 아래 브랜치에 나뉘어 있다.
 
+**공식 결과**: 예선 1위(K9 모델, 설정 847), 본선 4위(R19s 모델, 설정 647·838). 설정 XYZ는 속도 상한 X m/s, 가속 Y, 감속 Z다(예: 847 = 상한 8, 가속 4, 감속 7).
+
 | 브랜치 | 내용 |
 |---|---|
-| [`research/final-k9map-20261215`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/research/final-k9map-20261215/final_k9map) | 본선 지도 학습·배포(최종). 대회 설정은 R19s, 속도 상한 6, 가속 4, 감속 7(`final_k9map/deploy/RACE.md`). 실차 분석은 `final_k9map/review/field_20261216/` |
+| [`research/final-k9map-20261215`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/research/final-k9map-20261215/final_k9map) | 본선 지도 학습·배포(최종). 본선에서는 R19s를 647(상한 6, 가속 4, 감속 7, `final_k9map/deploy/RACE.md`)과 838 설정으로 썼다. 실차 분석은 `final_k9map/review/field_20261216/` |
 | [`research/final-recovery-lab-20261214`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/research/final-recovery-lab-20261214/final_training) | 연구실 학습 기록(`final_training/`) |
 | [`trial/k9-20261213`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/trial/k9-20261213/k9_trial) | 예선 K9 모델 실차 실행 도구(`k9_trial/`) |
 | `trial/k9-smooth-20261213` | K9 smooth 변형 실험(채택 안 함) |
