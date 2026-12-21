@@ -2020,3 +2020,5 @@
 - **2026-12-18 10:36 KST (노트북 Claude, 반복 점검):** 새 연구실 보고 없음(마지막 상태 커밋 12/17 10:40 `5a72caa`), 새 실차 녹화 없음(U19 녹화도 없음). 브리핑 시각만 갱신. 배포 코드·등록부·Jetson 변경 없음.
 
 - **2026-12-18 10:38 KST (노트북 Claude, 사용자 요청):** 사용자: "대회는 끝났어. 반복은 멈춰". 15분 반복 점검(cron d5cb6d11, 세션 전용)을 삭제함. 대회 결과는 듣지 못해 기록 없음. 마지막 확인 상태: 새 연구실 보고 없음(12/17 10:40 `5a72caa` 이후), 마지막 실차 녹화 12/17 12:41. 남은 것: U19-P6 실차 시험 도구 `external_u19/`(`4edee64`), Jetson 적용·검사는 사용자 차례. 배포 코드·등록부·Jetson 변경 없음.
+
+- **2026-12-21 10:57 KST (노트북 Claude, 프로젝트 종료 정리):** 수업 종료로 프로젝트를 닫음. 노트북 `~/projects`의 216개 항목을 삭제 없이 `Autonomous-Driving-2026-team2/` 안으로 옮김(worktree 7개는 `worktrees/`, 녹화·분석·지도·로그·인계는 `archive/`, 둘 다 로컬 exclude). 이 worktree의 새 경로: `~/projects/Autonomous-Driving-2026-team2/worktrees/final-k9map`. GitHub: main README 색인(`6417fb4`), 보관 브랜치 `archive/main-laptop-wip-20261221`(`a843fc5`), external-trial 분석 스크립트(`1265f32`). 대회 결과는 기록 없음. 연구실 WSL·Jetson은 손대지 않음.
