@@ -19,6 +19,7 @@
 | `trial/model5-map-survey-20261214` | model5로 본선 트랙 지도 수집(`survey/`) |
 | `diagnostics/model24-ros-latency-20261211` | 12/11 LiDAR 제어 지연 진단 |
 | `archive/main-laptop-wip-20261221` | main 작업 폴더에만 있던 model5–26 시기 코드·문서·그림 보관 |
+| [`archive/hj-final-20261231`](https://github.com/ihjkongs/Autonomous-Driving-2026-team2/tree/archive/hj-final-20261231/hj_final) | IHJ 최종 정리: 실차에서 배운 것(`LESSONS.md`), 예선 K9 방법, 결선 F 모델 파이프라인(본선 미사용), 대표 실차 bag 64 MB |
 
 주행 녹화(rosbag), 학습 가중치, 대용량 결과 파일은 용량 때문에 저장소에 넣지 않았다.
 
