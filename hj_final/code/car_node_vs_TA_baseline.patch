@@ -1,0 +1,2592 @@
+diff --git a/src/f1tenth_ros/f1tenth_stack/config/agent.yaml b/src/f1tenth_ros/f1tenth_stack/config/agent.yaml
+index fe1d9082..2b58bb0f 100644
+--- a/src/f1tenth_ros/f1tenth_stack/config/agent.yaml
++++ b/src/f1tenth_ros/f1tenth_stack/config/agent.yaml
+@@ -1,6 +1,27 @@
+ agent_node:
+   ros__parameters:
+-    name: 
+-    algo_idx: 
+-    scan_topic: scan
+-    drive_topic: drive
++    name: imitation
++    algo_idx: 2  # resolves 2_bc_mlp_4mps_verified_1080pts_1frame_realtest_20261110 (legacy folder "2" also supported)
++    scan_topic: /scan
++    drive_topic: /drive
++    prediction_topic: /agent/prediction
++    command_preview_topic: /agent/command_preview
++    dry_run: true
++    device: auto
++    laser_yaw_offset: 0.0
++    speed_limit: 4.0
++    max_acceleration: 2.0
++    max_deceleration: 3.0
++    enable_speed_limiter: true
++    keyboard_control: true
++    keyboard_timeout: 0.5
++    control_topic: /agent/control
++    left_turn_assist: false
++    left_assist_steer: 0.45
++    left_assist_speed: 0.8
++    left_assist_front_distance: 2.6
++    left_assist_left_distance: 3.0
++    left_assist_front_min_distance: 1.5
++    # Moderate model steering does not prove that the left turn will complete.
++    left_assist_model_steer_max: 0.35
++    scan_timeout: 0.2
+diff --git a/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml b/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
+index cbaf4668..3148cf89 100755
+--- a/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
++++ b/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
+@@ -2,12 +2,12 @@
+   # general parameters shared by all vesc-related nodes
+   ros__parameters:
+     # erpm (electrical rpm) = speed_to_erpm_gain * speed (meters / second) + speed_to_erpm_offset
+-    speed_to_erpm_gain: 3500.0
+-    speed_to_erpm_offset: -325.0
++    speed_to_erpm_gain: 3350.0    #8.69 2.53 1.92 3.17-> 9.82 3.64 2.88 4.17 
++    speed_to_erpm_offset: 0.0
+ 
+     # servo value (0 to 1) =  steering_angle_to_servo_gain * steering angle (radians) + steering_angle_to_servo_offset
+-    steering_angle_to_servo_gain: -0.845 #-0.82
+-    steering_angle_to_servo_offset: 0.494
++    steering_angle_to_servo_gain: 1.0
++    steering_angle_to_servo_offset: 0.512
+ 
+     port: /dev/sensors/vesc
+     duty_cycle_min: 0.0
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_keyboard.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_keyboard.py
+new file mode 100644
+index 00000000..10a0eff6
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_keyboard.py
+@@ -0,0 +1,83 @@
++"""Single-key autonomous start/stop and heartbeat from a local or SSH TTY."""
++import os
++import select
++import sys
++import termios
++import tty
++
++import rclpy
++from rclpy.node import Node
++from std_msgs.msg import String
++
++
++class AgentKeyboard(Node):
++    def __init__(self):
++        super().__init__('agent_keyboard')
++        self.declare_parameter('control_topic', '/agent/control')
++        self.publisher = self.create_publisher(
++            String, self.get_parameter('control_topic').value, 1)
++        self.requested_running = False
++        self.create_timer(0.1, self.heartbeat)
++
++    def heartbeat(self):
++        # Repeat stop, but never repeat start: delayed reconnection must not arm.
++        self.send('heartbeat' if self.requested_running else 'stop')
++
++    def send(self, command):
++        msg = String()
++        msg.data = command
++        self.publisher.publish(msg)
++
++    def key(self, key):
++        if key.lower() == 'l':
++            if self.publisher.get_subscription_count():
++                self.requested_running = True
++                self.send('start')
++                print('l: 출발 요청 전송. 런치 터미널의 enabled 로그를 확인하세요.', flush=True)
++            else:
++                print('자율주행 노드 연결 대기 중입니다. 로딩 후 l을 다시 누르세요.', flush=True)
++        elif key.lower() == 's':
++            self.requested_running = False
++            self.send('stop')
++            print('s: 정지 요청 전송.', flush=True)
++
++
++def main(args=None):
++    if not sys.stdin.isatty():
++        raise SystemExit('SSH 터미널에서 직접 실행하세요. l=출발, s=정지, Ctrl+C=종료')
++    rclpy.init(args=args)
++    node = None
++    fd = sys.stdin.fileno()
++    saved = termios.tcgetattr(fd)
++    try:
++        node = AgentKeyboard()
++        # cbreak reads single keys without Enter while keeping Ctrl+C functional.
++        tty.setcbreak(fd)
++        print('l=자율주행 출발 | s=정지 | Ctrl+C=정지 후 종료\n'
++              '이 터미널을 열어 두세요. 입력은 이 창에 포커스를 두고 하세요.', flush=True)
++        while rclpy.ok():
++            rclpy.spin_once(node, timeout_sec=0.02)
++            ready, _, _ = select.select([fd], [], [], 0.02)
++            if ready:
++                value = os.read(fd, 32)
++                if not value:
++                    break
++                # Latest explicit key wins if the terminal sends a burst.
++                keys = [chr(k) for k in value if chr(k).lower() in ('l', 's')]
++                if keys:
++                    node.key(keys[-1])
++    except KeyboardInterrupt:
++        pass
++    finally:
++        termios.tcsetattr(fd, termios.TCSADRAIN, saved)
++        if node is not None:
++            if rclpy.ok():
++                node.send('stop')
++                rclpy.spin_once(node, timeout_sec=0.1)
++            node.destroy_node()
++        if rclpy.ok():
++            rclpy.shutdown()
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py
+index 0438b4ed..99893948 100644
+--- a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/agent_node.py
+@@ -1,122 +1,307 @@
+-#!/usr/bin/env python
+-
+-import os
++#!/usr/bin/env python3
++"""LiDAR policy runner. Default mode publishes predictions only, never drive."""
++import pickle
+ import sys
+-sim_path = 'src/f1tenth'
+-sys.path.append(sim_path)
+-from utils.vectorize import RunningMeanStd
++import time
++from pathlib import Path
+ 
++import numpy as np
+ import rclpy
+-import rclpy.duration
+-from rclpy.time import Time
+ from rclpy.node import Node
++from rclpy.qos import qos_profile_sensor_data
+ import torch
+-from easydict import EasyDict
+-from ruamel.yaml import YAML
+-from collections import deque
+-
++import yaml
+ from sensor_msgs.msg import LaserScan
++from std_msgs.msg import String
+ from ackermann_msgs.msg import AckermannDriveStamped
+-import numpy as np
+ 
+-def unnormalize_speed(value, minimum, maximum):
+-    temp_a = (maximum - minimum)/2.0
+-    temp_b = (maximum + minimum)/2.0
+-    temp_a = np.ones_like(value)*temp_a
+-    temp_b = np.ones_like(value)*temp_b
+-    return temp_a*value + temp_b
++from f1tenth_stack.policy_input import (
++    OBS_DIM, scan_to_observation, normalize_observation, decode_action,
++)
++from f1tenth_stack.speed_limiter import SpeedLimiter
++from f1tenth_stack.standalone_policy import StandalonePolicy
++from f1tenth_stack.left_turn_assist import LeftTurnAssist
++
++
++def experiment_run(sim_path, name, index):
++    parent, number = sim_path / 'results' / name, str(index)
++    candidates = ([parent / number] if (parent / number).is_dir() else [])
++    candidates += sorted(p for p in parent.glob(number + '_*') if p.is_dir())
++    if len(candidates) != 1:
++        raise ValueError('Expected one model directory for experiment %s; found %s' % (number, candidates))
++    return candidates[0]
++
+ 
+ class AgentNode(Node):
+-  def __init__(self):
+-    super().__init__('agent_node')
+-    self.declare_parameter('name', 'il?ppo?sac?')
+-    self.declare_parameter('algo_idx', 1)
+-    self.declare_parameter('scan_topic', 'scan')
+-    self.declare_parameter('drive_topic', 'drive')
+-
+-    self.scan_topic = self.get_parameter('scan_topic').value
+-    self.drive_topic = self.get_parameter('drive_topic').value
+-
+-    # fix seed
+-    seed = 123
+-    torch.manual_seed(seed)
+-    torch.cuda.manual_seed(seed)
+-    torch.backends.cudnn.deterministic = True
+-    torch.backends.cudnn.benchmark = False
+-
+-    # device
+-    if torch.cuda.is_available():
+-      self.device = torch.device('cuda:0')
+-      self.get_logger().info('[torch] cuda is used.')
+-    else:
+-      self.device = torch.device('cpu')
+-      self.get_logger().info('[torch] cpu is used.')
+-    
+-    # observation
+-    '''
+-      TODO: pre-define things to process raw scan to observation.
+-    '''
+-    self.obs_dim = 
+-
+-    # load parameters
+-    name = self.get_parameter('name').value
+-    algo_idx = self.get_parameter('algo_idx').value
+-    save_dir = os.path.join(sim_path, f"results/{name}/{algo_idx}/sim2real")
+-    backup_dir = os.path.join(sim_path, f"results/{name}/{algo_idx}/backup")
+-    with open(f'{backup_dir}/f1tenth.yaml', 'r') as f:
+-      self.args = EasyDict(YAML().load(f))
+-
+-    # load algorithm
+-    try:
+-      self.obs_rms = RunningMeanStd('agent_obs', self.obs_dim)
+-      self.obs_rms.load(save_dir)
+-      self.actor = torch.load(f'{save_dir}/actor.pt').to(self.device)
+-      self.get_logger().info('[model] agent load success')
+-    except:
+-      self.get_logger().info('[model] agent load failed. directory does not exist')
+-      raise ValueError
+-
+-    # subscribe
+-    self.laser_sub = self.create_subscription(LaserScan, self.scan_topic, self.scanCallback, 10)
+-    self.scan_queue = deque(maxlen=2)
+-    
+-    # publish
+-    self.drive_pub = self.create_publisher(AckermannDriveStamped, self.drive_topic, 10)
+-    
+-    self.speed = 0.0
+-    self.steering_angle = 0.0
+-
+-  def scanCallback(self, scan_msg: LaserScan):
+-    # make obs
+-    raw_scan = np.array(scan_msg.ranges[:1080])
+-    obs = self.getObs(raw_scan)
+-
+-    # model inference
+-    with torch.no_grad():
+-      state_tensor = torch.tensor(self.obs_rms.normalize(obs), dtype=torch.float32, device=self.device)
+-      action = self.actor(state_tensor).loc.cpu().numpy()
+-    
+-    # transform action
+-    action[0] *= self.args.max_steer
+-    action[1] = unnormalize_speed(action[1], self.args.min_speed, self.args.max_speed)
+-    
+-    # publish drive
+-    msg = AckermannDriveStamped()
+-    msg.header.stamp = scan_msg.header.stamp
+-    msg.drive.steering_angle = float(action[0])
+-    msg.drive.speed = float(action[1])
+-    self.drive_pub.publish(msg)
+-
+-  def getObs(self, raw_scan: np.ndarray):
+-    '''
+-      TODO: make raw scan data to the form of observation you used to train model.
+-    '''
+-    return observation
++    def __init__(self):
++        super().__init__('agent_node')
++        defaults = {
++            'project_root': str(Path.home() / 'Autonomous-Driving-2026-team2'),
++            'name': 'imitation', 'algo_idx': 2, 'scan_topic': '/scan',
++            'drive_topic': '/drive', 'prediction_topic': '/agent/prediction',
++            'command_preview_topic': '/agent/command_preview',
++            'dry_run': True, 'device': 'auto', 'laser_yaw_offset': 0.0,
++            'speed_limit': 1.0, 'scan_timeout': 0.2,
++            'max_acceleration': 2.0, 'max_deceleration': 3.0,
++            'enable_speed_limiter': True,
++            'keyboard_control': True, 'keyboard_timeout': 0.5,
++            'control_topic': '/agent/control',
++            'left_turn_assist': False, 'left_assist_steer': .45,
++            'left_assist_speed': .8, 'left_assist_front_distance': 2.6,
++            'left_assist_left_distance': 3.,
++            'left_assist_front_min_distance': 1.5,
++            'left_assist_model_steer_max': .35,
++            'policy_file': '',
++        }
++        for key, value in defaults.items():
++            self.declare_parameter(key, value)
++        self.params = {key: self.get_parameter(key).value for key in defaults}
++        self.dry_run = self.params['dry_run']
++        if not all(np.isfinite(self.params[k]) and self.params[k] > 0
++                   for k in ('speed_limit', 'scan_timeout', 'keyboard_timeout')):
++            raise ValueError('speed_limit and timeouts must be finite and positive')
++        self.keyboard_enabled = False
++        self.last_keyboard = None
++        topics = [self.params[k] for k in (
++            'drive_topic', 'prediction_topic', 'command_preview_topic')]
++        if len({t.strip('/') for t in topics}) != 3:
++            raise ValueError('Drive and diagnostic topics must be distinct')
++        self.speed_limiter = SpeedLimiter(
++            self.params['max_acceleration'], self.params['max_deceleration'],
++            max_dt=min(0.1, self.params['scan_timeout']))
++        self.left_assist = (LeftTurnAssist(
++            self.params['left_assist_steer'], self.params['left_assist_speed'],
++            self.params['left_assist_front_distance'], self.params['left_assist_left_distance'],
++            self.params['left_assist_front_min_distance'], self.params['left_assist_model_steer_max'])
++            if self.params['left_turn_assist'] else None)
++        self.last_assist_state = None
++        sim_path = Path(self.params['project_root']).expanduser().resolve() / 'src/f1tenth'
++        if not self.params['policy_file'] and not sim_path.is_dir():
++            raise ValueError('Set project_root to the repository containing src/f1tenth')
++        sys.path.insert(0, str(sim_path))
++        run = None
++        if not self.params['policy_file']:
++            run = experiment_run(sim_path, self.params['name'], self.params['algo_idx'])
++            standalone = run / 'sim2real/driving_policy.ts'
++            if standalone.is_file():
++                self.params['policy_file'] = str(standalone)
++        device = self.params['device']
++        if device == 'auto':
++            device = 'cuda:0' if torch.cuda.is_available() else 'cpu'
++        self.device = torch.device(device)
++        self.policy_runtime = None
++        if self.params['policy_file']:
++            self.policy_runtime = StandalonePolicy(self.params['policy_file'], self.device,
++                                                   self.params['scan_timeout'])
++            self.task = self.policy_runtime.metadata
++            self.obs_dim = self.task['obs_dim']
++        else:
++            with (run / 'backup/f1tenth.yaml').open() as stream:
++                self.task = yaml.safe_load(stream)
++            self.obs_dim = self.task['obs_dim']
++            if self.task['obs_dim'] != OBS_DIM or self.task['action_dim'] != 2:
++                raise ValueError('Legacy runner requires 1080 inputs; use policy_file for standalone models')
++            with (run / 'sim2real/agent_obs_scale.pkl').open('rb') as stream:
++                self.mean, self.var, count = pickle.load(stream)
++            normalize_observation(np.zeros(OBS_DIM), self.mean, self.var)
++            if not np.isfinite(count) or count <= 0:
++                raise ValueError('Normalization statistics have no valid samples')
++            self.actor = torch.load(str(run / 'sim2real/actor.pt'), map_location='cpu')
++            self.actor.to(self.device).eval()
++            with torch.no_grad():
++                self.actor(torch.zeros((1, OBS_DIM), device=self.device)).loc
++        # No publisher to the vehicle command topic exists in dry-run mode.
++        self.pred_pub = self.create_publisher(
++            AckermannDriveStamped, self.params['prediction_topic'], 1)
++        self.preview_pub = self.create_publisher(
++            AckermannDriveStamped, self.params['command_preview_topic'], 1)
++        self.assist_status_pub = self.create_publisher(String, '/agent/assist_status', 1)
++        self.drive_pub = None
++        if not self.dry_run:
++            self.drive_pub = self.create_publisher(
++                AckermannDriveStamped, self.params['drive_topic'], 1)
++        self.last_valid_scan = None
++        self.last_log = 0.0
++        self.last_error_log = 0.0
++        self.scan_count = 0
++        self.create_subscription(
++            LaserScan, self.params['scan_topic'], self.scan_callback, qos_profile_sensor_data)
++        self.create_timer(0.05, self.watchdog)
++        self.create_subscription(
++            String, self.params['control_topic'], self.control_callback, 1)
++        self.get_logger().info(
++            'Model loaded on %s; dry_run=%s; waiting for %s. Predictions: %s; '
++            'speed_limit=%.2f m/s, acceleration=%.2f, deceleration=%.2f m/s^2, '
++            'enable_speed_limiter=%s' % (
++                self.device, self.dry_run, self.params['scan_topic'],
++                self.params['prediction_topic'], self.params['speed_limit'],
++                self.params['max_acceleration'], self.params['max_deceleration'],
++                self.params['enable_speed_limiter']))
++        if self.left_assist is not None:
++            self.get_logger().info(
++                'Left-turn assist enabled: steer=%.3f rad, speed cap=%.2f m/s' % (
++                    self.left_assist.steer, self.left_assist.speed))
++        if self.params['keyboard_control']:
++            self.get_logger().info(
++                'Waiting for keyboard: run ros2 run f1tenth_stack agent_keyboard; '
++                'l=start, s=stop. Keyboard heartbeat loss also stops autonomous drive.')
++
++    def control_callback(self, msg):
++        if not self.params['keyboard_control']:
++            return
++        now = time.monotonic()
++        # Expire before accepting a heartbeat, so reconnection cannot rearm drive.
++        self.keyboard_ready(now)
++        if msg.data == 'start':
++            self.last_keyboard = now
++            if not self.keyboard_enabled:
++                self.stop()
++                self.keyboard_enabled = True
++                self.get_logger().info('Autonomous drive enabled by l')
++        elif msg.data == 'stop':
++            was_enabled = self.keyboard_enabled
++            self.keyboard_enabled = False
++            self.last_keyboard = now
++            self.stop()
++            if was_enabled:
++                self.get_logger().info('Autonomous drive stopped by s')
++        elif msg.data == 'heartbeat':
++            self.last_keyboard = now
++
++    def keyboard_ready(self, now):
++        if not self.params['keyboard_control']:
++            return True
++        if (self.keyboard_enabled and
++                (self.last_keyboard is None or
++                 now - self.last_keyboard > self.params['keyboard_timeout'])):
++            self.keyboard_enabled = False
++            self.stop()
++            self.get_logger().info('Keyboard heartbeat lost; stopped. Press l to restart.')
++        return self.keyboard_enabled
++
++    def report_assist_state(self):
++        if self.left_assist is not None and self.left_assist.state != self.last_assist_state:
++            status = String()
++            status.data = self.left_assist.state
++            self.assist_status_pub.publish(status)
++            self.get_logger().info('Left-turn assist: %s' % status.data)
++            self.last_assist_state = status.data
++
++    def stop(self):
++        # Stops bypass ordinary deceleration limiting, including in dry-run.
++        self.speed_limiter.reset()
++        if self.left_assist is not None:
++            self.left_assist.reset()
++            self.report_assist_state()
++        if self.policy_runtime is not None:
++            self.policy_runtime.reset()
++        self.last_valid_scan = None
++        msg = AckermannDriveStamped()
++        msg.header.stamp = self.get_clock().now().to_msg()
++        self.preview_pub.publish(msg)
++        if self.drive_pub is not None:
++            self.drive_pub.publish(msg)
++
++    def watchdog(self):
++        if not self.keyboard_ready(time.monotonic()):
++            self.stop()
++            return
++        if (self.last_valid_scan is None or
++                time.monotonic() - self.last_valid_scan > self.params['scan_timeout']):
++            self.stop()
++
++    def scan_callback(self, scan):
++        if not self.keyboard_ready(time.monotonic()):
++            self.stop()
++            return
++        try:
++            if scan.header.stamp.sec or scan.header.stamp.nanosec:
++                age = (self.get_clock().now().nanoseconds -
++                       (scan.header.stamp.sec * 10**9 + scan.header.stamp.nanosec)) / 1e9
++                if age > self.params['scan_timeout'] or age < -0.05:
++                    raise ValueError('Stale scan or inconsistent ROS clock')
++            obs = self.getObs(scan)
++            started = time.monotonic()
++            if (self.last_valid_scan is not None and
++                    started-self.last_valid_scan > self.params['scan_timeout']):
++                self.stop()
++            if self.policy_runtime is not None:
++                steer, speed = self.policy_runtime.predict(obs, started)
++            else:
++                norm = normalize_observation(obs, self.mean, self.var)
++                with torch.no_grad():
++                    x = torch.as_tensor(norm, device=self.device).unsqueeze(0)
++                    action = self.actor(x).loc.cpu().numpy().reshape(-1)
++                steer, speed = decode_action(
++                    action, self.task['max_steer'], self.task['min_speed'], self.task['max_speed'])
++            if time.monotonic() - started > self.params['scan_timeout']:
++                raise ValueError('Policy inference exceeded scan_timeout')
++            now = time.monotonic()
++            target_speed = min(speed, self.params['speed_limit'])
++            command_steer = steer
++            if self.left_assist is not None:
++                command_steer, target_speed = self.left_assist.update(
++                    obs, steer, target_speed, now)
++                self.report_assist_state()
++            if self.left_assist is not None and self.left_assist.blocked:
++                self.speed_limiter.reset()
++                command_speed = 0.
++            else:
++                command_speed = (self.speed_limiter.update(target_speed, now)
++                                 if self.params['enable_speed_limiter'] else target_speed)
++            self.last_valid_scan = now
++            self.scan_count += 1
++            msg = AckermannDriveStamped()
++            msg.header = scan.header
++            msg.drive.steering_angle = steer
++            msg.drive.speed = speed
++            self.pred_pub.publish(msg)
++            command = AckermannDriveStamped()
++            command.header = scan.header
++            command.drive.steering_angle = command_steer
++            command.drive.speed = command_speed
++            self.preview_pub.publish(command)
++            if self.drive_pub is not None:
++                self.drive_pub.publish(command)
++            if time.monotonic() - self.last_log >= 1.0:
++                self.last_log = time.monotonic()
++                self.get_logger().info(
++                    'scan=%d rays=%d frame=%s steer=%.3f rad speed=%.3f m/s '
++                    'target_speed=%.3f command_speed=%.3f m/s dry_run=%s '
++                    'command_steer=%.3f assist=%s' % (
++                        self.scan_count, len(scan.ranges), scan.header.frame_id,
++                        steer, speed, target_speed, command_speed, self.dry_run,
++                        command_steer, self.left_assist.state if self.left_assist else 'off'))
++        except Exception as exc:
++            self.last_valid_scan = None
++            self.stop()
++            if time.monotonic() - self.last_error_log >= 1.0:
++                self.last_error_log = time.monotonic()
++                self.get_logger().error('Scan rejected: %s' % exc)
++
++    def getObs(self, scan):
++        # Resample one scan; standalone runtime manages the model's history.
++        return scan_to_observation(
++            scan.ranges, scan.angle_min, scan.angle_increment,
++            scan.range_min, scan.range_max, self.params['laser_yaw_offset'])
++
+ 
+ def main(args=None):
+     rclpy.init(args=args)
+-    p = AgentNode()
+-    rclpy.spin(p)
++    node = None
++    try:
++        node = AgentNode()
++        rclpy.spin(node)
++    except KeyboardInterrupt:
++        pass
++    finally:
++        if node is not None:
++            if rclpy.ok():
++                node.stop()
++            node.destroy_node()
++        if rclpy.ok():
++            rclpy.shutdown()
++
+ 
+ if __name__ == '__main__':
+     main()
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/keyboard_to_ackermann_drive.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/keyboard_to_ackermann_drive.py
+index ab85434c..01af82f3 100644
+--- a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/keyboard_to_ackermann_drive.py
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/keyboard_to_ackermann_drive.py
+@@ -36,9 +36,9 @@ class KeyToAck(Node):
+   def _process_key_vel(self, msg):
+     self.speed_queue.append(msg.linear.x)
+     if msg.angular.z >= EPS:
+-      self.steering_queue.append(0.48)
++      self.steering_queue.append(0.6)
+     elif msg.angular.z <= -EPS:
+-      self.steering_queue.append(-0.48)
++      self.steering_queue.append(-0.6)
+     else:
+       self.steering_queue.append(0.0)  
+ 
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/left_turn_assist.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/left_turn_assist.py
+new file mode 100644
+index 00000000..86fb94d0
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/left_turn_assist.py
+@@ -0,0 +1,97 @@
++"""Opt-in local left-turn rule; not a route planner or collision guarantee."""
++import math
++import numpy as np
++
++
++class LeftTurnAssist:
++    def __init__(self, steer=.45, speed=.8, front_distance=2.6, left_distance=3.,
++                 front_min_distance=1.5, model_steer_max=.35):
++        values = (steer, speed, front_distance, left_distance, front_min_distance)
++        if (not all(math.isfinite(x) and x > 0 for x in values) or steer > .48 or
++                front_min_distance >= front_distance):
++            raise ValueError('Left assist requires positive finite settings and steer <= .48')
++        if not math.isfinite(model_steer_max) or not -.48 <= model_steer_max < steer:
++            raise ValueError('Model steering trigger must be finite, >= -.48 and < assist steer')
++        self.steer, self.speed = steer, speed
++        self.front_distance, self.left_distance = front_distance, left_distance
++        self.front_min_distance = front_min_distance
++        self.model_steer_max = model_steer_max
++        angles = np.linspace(-2.35, 2.35, 1080)
++        self.front_mask = np.abs(angles) <= math.radians(10)
++        self.left_mask = (angles >= math.radians(85)) & (angles <= math.radians(95))
++        self.reset()
++
++    def reset(self):
++        self.state = 'idle'
++        self.candidate_frames = 0
++        self.clear_frames = 0
++        self.closed_frames = 0
++        self.started = None
++        self.candidate_started = None
++
++    @property
++    def blocked(self):
++        return self.state.startswith('blocked_')
++
++    def update(self, observation, steer, speed, now):
++        scan = np.asarray(observation)
++        if (scan.shape != (1080,) or not np.isfinite(scan).all() or
++                not all(math.isfinite(x) for x in (steer, speed, now)) or speed < 0):
++            raise ValueError('Invalid left-assist input')
++        front = scan[self.front_mask]
++        front_near, front_clear, front_far = np.quantile(front, [.1, .25, .75])
++        left_clear = float(np.quantile(scan[self.left_mask], .25))
++        if self.blocked:
++            return 0., 0.
++        # Check before idle/cooldown early returns: a missed turn trigger must
++        # never disable this last-resort frontal stop. It stays latched until
++        # reset by the operator; it is not a stopping-distance guarantee.
++        if front_near < .5:
++            self.state = 'blocked_front'
++            return 0., 0.
++        if self.state == 'cooldown':
++            # Re-arm only after leaving this opening, avoiding immediate retrigger.
++            self.closed_frames = self.closed_frames + 1 if left_clear < 2. else 0
++            if self.closed_frames >= 10:
++                self.reset()
++            return steer, speed
++        if self.state == 'approaching':
++            # Remember a real opening briefly while the vehicle advances or
++            # the model increases its steering. Do not require the original
++            # narrow distance/steering window for three consecutive scans.
++            if now - self.candidate_started > .25:
++                self.state = 'idle'
++                self.candidate_frames = 0
++                self.candidate_started = None
++            elif left_clear >= 2.5 and front_far <= self.front_distance + .4:
++                self.candidate_frames += 1
++                self.started = now
++                self.state = 'turning'
++            else:
++                return steer, min(speed, self.speed)
++        if self.state == 'idle':
++            candidate = (front_clear >= self.front_min_distance and
++                         front_far <= self.front_distance and left_clear >= self.left_distance
++                         and steer <= self.model_steer_max)
++            if candidate:
++                self.candidate_frames = 1
++                self.candidate_started = now
++                self.state = 'approaching'
++                return steer, min(speed, self.speed)
++            # Slow before the precise opening appears, independently of a
++            # single 90-degree ray sector. This target still goes through the
++            # existing command acceleration/deceleration limiter.
++            if (front_far <= self.front_distance + 1.4 and
++                    steer <= self.model_steer_max):
++                speed = min(speed, math.sqrt(2. * 1.5 * max(front_near - .5, 0.)))
++            return steer, speed
++        if now - self.started >= 3.:
++            self.state = 'blocked_timeout'
++            return 0., 0.
++        # Keep the turn through transient model reversals, then hand back only
++        # after a broad front sector opens consistently. Thresholds are heuristic.
++        self.clear_frames = self.clear_frames + 1 if front_clear >= 3. else 0
++        if now - self.started >= .4 and self.clear_frames >= 3:
++            self.state = 'cooldown'
++            return steer, min(speed, self.speed)
++        return self.steer, min(speed, self.speed)
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/policy_input.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/policy_input.py
+new file mode 100644
+index 00000000..d014c2e3
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/policy_input.py
+@@ -0,0 +1,55 @@
++"""ROS-independent scan conversion matching the training simulator."""
++import numpy as np
++
++OBS_DIM = 1080
++FOV = 4.7
++MAX_RANGE = 30.0
++
++
++def scan_to_observation(ranges, angle_min, angle_increment, range_min,
++                        range_max, yaw_offset=0.0):
++    """Resample laser-frame rays at vehicle-frame training angles, in metres.
++
++    yaw_offset is the laser's mounting yaw relative to the vehicle (radians).
++    Reject missing angular coverage and unknown/invalid returns rather than
++    manufacturing a valid-looking scan. +inf denotes no return within range.
++    """
++    values = np.asarray(ranges, dtype=np.float64)
++    metadata = [angle_min, angle_increment, range_min, range_max, yaw_offset]
++    if not np.isfinite(metadata).all() or angle_increment == 0 or range_max <= range_min:
++        raise ValueError('Invalid LaserScan metadata')
++    if values.ndim != 1 or len(values) < 2:
++        raise ValueError('LaserScan needs at least two rays')
++    if np.isnan(values).any() or np.isneginf(values).any():
++        raise ValueError('LaserScan contains NaN or negative infinity')
++    if (values < range_min).any():
++        raise ValueError('LaserScan contains a return below range_min')
++    # A shorter sensor range cannot reproduce the training sensor horizon.
++    if range_max < MAX_RANGE:
++        raise ValueError('Sensor range_max is below the training range of 30 m')
++    angles = angle_min + np.arange(len(values)) * angle_increment
++    values = np.clip(values, 0.0, MAX_RANGE)
++    if angle_increment < 0:
++        angles, values = angles[::-1], values[::-1]
++    targets = np.linspace(-FOV / 2, FOV / 2, OBS_DIM) - yaw_offset
++    if targets[0] < angles[0] - 1e-6 or targets[-1] > angles[-1] + 1e-6:
++        raise ValueError('LaserScan does not cover the training angles [-2.35, 2.35]')
++    return np.interp(targets, angles, values).astype(np.float32)
++
++
++def normalize_observation(obs, mean, var):
++    obs, mean, var = (np.asarray(v) for v in (obs, mean, var))
++    if any(v.shape != (OBS_DIM,) for v in (obs, mean, var)):
++        raise ValueError('Observation and normalization must each have 1080 entries')
++    if not all(np.isfinite(v).all() for v in (obs, mean, var)) or (var < 0).any():
++        raise ValueError('Invalid observation or normalization statistics')
++    return ((obs - mean) / np.sqrt(var + 1e-8)).astype(np.float32)
++
++
++def decode_action(action, max_steer, min_speed, max_speed):
++    action = np.asarray(action).reshape(-1)
++    if action.shape != (2,) or not np.isfinite(action).all():
++        raise ValueError('Policy must return two finite actions')
++    steering, speed = np.clip(action, -1.0, 1.0)
++    return (float(steering * max_steer),
++            float((max_speed - min_speed) * speed / 2 + (max_speed + min_speed) / 2))
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/speed_limiter.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/speed_limiter.py
+new file mode 100644
+index 00000000..d6ef63de
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/speed_limiter.py
+@@ -0,0 +1,36 @@
++"""Limit forward speed-command slew; this does not estimate vehicle speed."""
++import math
++
++
++class SpeedLimiter:
++    def __init__(self, max_acceleration, max_deceleration, max_dt=0.1):
++        values = (max_acceleration, max_deceleration, max_dt)
++        if not all(math.isfinite(v) and v > 0 for v in values):
++            raise ValueError('Speed limiter rates and max_dt must be finite and positive')
++        self.max_acceleration = max_acceleration
++        self.max_deceleration = max_deceleration
++        self.max_dt = max_dt
++        self.reset()
++
++    def reset(self):
++        """Forget the old command after an immediate stop or input loss."""
++        self.speed = 0.0
++        self.last_time = None
++
++    def update(self, target, now):
++        if not math.isfinite(target) or target < 0 or not math.isfinite(now):
++            raise ValueError('Target must be finite and nonnegative; time must be finite')
++        if self.last_time is None:
++            self.last_time = now
++            return self.speed
++        dt = now - self.last_time
++        if dt < 0:
++            raise ValueError('Speed limiter requires monotonic time')
++        # A delayed callback must not turn a long gap into a large speed step.
++        dt = min(dt, self.max_dt)
++        change = target - self.speed
++        change = min(self.max_acceleration * dt,
++                     max(-self.max_deceleration * dt, change))
++        self.speed = max(0.0, self.speed + change)
++        self.last_time = now
++        return self.speed
+diff --git a/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py
+new file mode 100644
+index 00000000..1e4fa2a4
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/f1tenth_stack/standalone_policy.py
+@@ -0,0 +1,64 @@
++"""One-file TorchScript policy runner; no map, waypoints or expert required."""
++from collections import deque
++import json
++from pathlib import Path
++import numpy as np
++import torch
++
++
++class StandalonePolicy:
++    def __init__(self, path, device='cpu', scan_timeout=.2):
++        self.device = torch.device(device)
++        extra = {'metadata.json': ''}
++        self.module = torch.jit.load(str(Path(path).expanduser()), map_location=self.device, _extra_files=extra).eval()
++        if not extra['metadata.json']:
++            raise ValueError('Standalone policy has no embedded metadata')
++        self.metadata = json.loads(extra['metadata.json'])
++        self.frames = int(self.metadata['lidar_frames'])
++        if (self.metadata.get('format') != 'f1tenth-physical-lidar-v1' or
++                self.metadata['rays_per_frame'] != 1080 or self.frames < 1 or
++                self.metadata['obs_dim'] != self.frames*1080 or
++                self.metadata['fov_rad'] != 4.7 or self.metadata['max_range_m'] != 30.):
++            raise ValueError('Incompatible standalone policy input contract')
++        limits = [self.metadata[k] for k in ('max_steer', 'min_speed', 'max_speed')]
++        if not np.isfinite(limits).all() or limits[0] <= 0 or limits[1] < 0 or limits[2] < limits[1]:
++            raise ValueError('Invalid standalone policy output limits')
++        self.scan_timeout = float(scan_timeout)
++        if not np.isfinite(self.scan_timeout) or self.scan_timeout <= 0:
++            raise ValueError('Invalid scan timeout')
++        self.history = deque(maxlen=self.frames)
++        self.last_time = None
++        # TorchScript may optimize its execution plan on the second invocation.
++        # Finish that startup work before accepting a time-limited scan callback.
++        for _ in range(3):
++            self._infer(np.zeros(self.frames*1080, dtype=np.float32))
++
++    def reset(self):
++        self.history.clear()
++        self.last_time = None
++
++    def _infer(self, observation):
++        with torch.inference_mode():
++            tensor = torch.as_tensor(observation, device=self.device).unsqueeze(0)
++            action = self.module(tensor).cpu().numpy().reshape(-1)
++        if action.shape != (2,) or not np.isfinite(action).all():
++            raise ValueError('Standalone policy returned invalid actions')
++        if (abs(action[0]) > self.metadata['max_steer']+1e-5 or
++                action[1] < self.metadata['min_speed']-1e-5 or action[1] > self.metadata['max_speed']+1e-5):
++            raise ValueError('Standalone policy action violates embedded limits')
++        return float(action[0]), float(action[1])
++
++    def predict(self, scan, now):
++        scan = np.asarray(scan, dtype=np.float32)
++        if scan.shape != (1080,) or not np.isfinite(scan).all() or not np.isfinite(now):
++            self.reset()
++            raise ValueError('Invalid policy scan or time')
++        if self.last_time is not None and (now <= self.last_time or now-self.last_time > self.scan_timeout):
++            self.reset()
++        if not self.history:
++            for _ in range(self.frames):
++                self.history.append(scan.copy())
++        else:
++            self.history.append(scan.copy())
++        self.last_time = now
++        return self._infer(np.concatenate(list(self.history)))
+diff --git a/src/f1tenth_ros/f1tenth_stack/launch/bringup_launch.py b/src/f1tenth_ros/f1tenth_stack/launch/bringup_launch.py
+index 414e62c2..b6944ab2 100644
+--- a/src/f1tenth_ros/f1tenth_stack/launch/bringup_launch.py
++++ b/src/f1tenth_ros/f1tenth_stack/launch/bringup_launch.py
+@@ -3,7 +3,8 @@ from launch_ros.actions import Node
+ from launch.substitutions import Command
+ from launch.substitutions import LaunchConfiguration
+ from launch.actions import DeclareLaunchArgument
+-from launch.actions import IncludeLaunchDescription
++from launch.actions import IncludeLaunchDescription, OpaqueFunction
++from launch.conditions import IfCondition
+ from launch_xml.launch_description_sources import XMLLaunchDescriptionSource
+ from ament_index_python.packages import get_package_share_directory
+ import os
+@@ -11,6 +12,50 @@ import yaml
+ import argparse
+ import sys
+ 
++def _launch_agent(context):
++    # Merge the named-node YAML and launch overrides before giving ROS one
++    # parameter source. Avoid competing named-node and wildcard YAML entries.
++    config_path = LaunchConfiguration('agent_config').perform(context)
++    with open(config_path) as stream:
++        config = yaml.safe_load(stream)
++    parameters = dict(config['agent_node']['ros__parameters'])
++    dry_run = LaunchConfiguration('dry_run').perform(context).lower()
++    if dry_run not in ('true', 'false'):
++        raise ValueError('dry_run must be true or false')
++    parameters.update({
++        'project_root': LaunchConfiguration('project_root').perform(context),
++        'dry_run': dry_run == 'true',
++    })
++    policy_file = LaunchConfiguration('policy_file').perform(context).strip()
++    if policy_file:
++        parameters['policy_file'] = policy_file
++    limiter = LaunchConfiguration('enable_speed_limiter').perform(context).strip().lower()
++    if limiter:
++        if limiter not in ('true', 'false'):
++            raise ValueError('enable_speed_limiter must be true or false')
++        parameters['enable_speed_limiter'] = limiter == 'true'
++    keyboard = LaunchConfiguration('keyboard_control').perform(context).strip().lower()
++    if keyboard:
++        if keyboard not in ('true', 'false'):
++            raise ValueError('keyboard_control must be true or false')
++        parameters['keyboard_control'] = keyboard == 'true'
++    assist = LaunchConfiguration('left_turn_assist').perform(context).strip().lower()
++    if assist:
++        if assist not in ('true', 'false'):
++            raise ValueError('left_turn_assist must be true or false')
++        parameters['left_turn_assist'] = assist == 'true'
++    for key in ('speed_limit', 'max_acceleration', 'max_deceleration',
++                'left_assist_steer', 'left_assist_speed',
++                'left_assist_front_distance', 'left_assist_left_distance',
++                'left_assist_front_min_distance', 'left_assist_model_steer_max'):
++        override = LaunchConfiguration(key).perform(context).strip()
++        if override:
++            parameters[key] = float(override)
++    return [Node(
++        package='f1tenth_stack', executable='agent_node', name='agent_node',
++        prefix=LaunchConfiguration('agent_python'),
++        output='screen', parameters=[parameters])]
++
+ def generate_launch_description():
+     
+     vesc_config = os.path.join(
+@@ -47,29 +92,52 @@ def generate_launch_description():
+         default_value=mux_config,
+         description='Descriptions for ackermann mux configs')
+     
+-    '''
+-        TODO: uncomment this and add "agent_la" in LaunchDescription if you want to test your autonomous driving agent.
+-    '''
+-    # agent_la = DeclareLaunchArgument(
+-    #     'agent_config',
+-    #     default_value=agent_config,
+-    #     description='Descriptions for reinforcement learning agent configs')
+-    
+-    '''
+-        TODO: replace ld
+-    '''
+-    ld = LaunchDescription([vesc_la, sensors_la, mux_la])
+-    #ld = LaunchDescription([vesc_la, sensors_la, mux_la, agent_la])
++    agent_la = DeclareLaunchArgument(
++        'agent_config', default_value=agent_config,
++        description='Policy model and observation configuration')
++    enable_agent_la = DeclareLaunchArgument(
++        'enable_agent', default_value='true',
++        description='Start the LiDAR policy node')
++    dry_run_la = DeclareLaunchArgument(
++        'dry_run', default_value='true',
++        description='Publish predictions only, without sending drive commands')
++    project_root_la = DeclareLaunchArgument(
++        'project_root',
++        default_value=os.path.expanduser('~/Autonomous-Driving-2026-team2'),
++        description='Repository root containing src/f1tenth')
++    agent_python_la = DeclareLaunchArgument(
++        'agent_python', default_value=sys.executable,
++        description='Python interpreter with ROS 2 and PyTorch available')
++    speed_limit_la = DeclareLaunchArgument(
++        'speed_limit', default_value='', description='Override speed cap in m/s')
++    policy_file_la = DeclareLaunchArgument(
++        'policy_file', default_value='', description='Optional one-file TorchScript LiDAR policy')
++    acceleration_la = DeclareLaunchArgument(
++        'max_acceleration', default_value='', description='Override command acceleration in m/s^2')
++    deceleration_la = DeclareLaunchArgument(
++        'max_deceleration', default_value='', description='Override normal command deceleration in m/s^2')
++    limiter_la = DeclareLaunchArgument(
++        'enable_speed_limiter', default_value='',
++        description='Override command slew limiting: true or false')
++    keyboard_la = DeclareLaunchArgument(
++        'keyboard_control', default_value='',
++        description='Require l/s keyboard start/stop with heartbeat (default true)')
++    assist_la = DeclareLaunchArgument(
++        'left_turn_assist', default_value='',
++        description='Opt-in local left-corridor rule; default false')
++    assist_settings = [DeclareLaunchArgument(key, default_value='') for key in (
++        'left_assist_steer', 'left_assist_speed',
++        'left_assist_front_distance', 'left_assist_left_distance',
++        'left_assist_front_min_distance', 'left_assist_model_steer_max')]
++    ld = LaunchDescription([
++        vesc_la, sensors_la, mux_la, agent_la, enable_agent_la,
++        dry_run_la, project_root_la, agent_python_la,
++        speed_limit_la, acceleration_la, deceleration_la, policy_file_la, limiter_la,
++        keyboard_la, assist_la] + assist_settings)
+ 
+-    '''
+-        TODO: uncomment this if you want to test your autonomous driving agent.
+-    '''
+-    # agent_node = Node(
+-    #     package='f1tenth_stack',
+-    #     executable='agent_node',
+-    #     name='agent_node',
+-    #     parameters=[LaunchConfiguration('agent_config')]
+-    # )
++    agent_node = OpaqueFunction(
++        function=_launch_agent,
++        condition=IfCondition(LaunchConfiguration('enable_agent')))
+     key_to_ackermann_node = Node(
+         package='f1tenth_stack',
+         executable='keyboard_to_ackermann_drive',
+@@ -127,9 +195,6 @@ def generate_launch_description():
+     ld.add_action(urg_node)
+     ld.add_action(ackermann_mux_node)
+     ld.add_action(static_tf_node)
+-    '''
+-        TODO: uncomment this if you want to test your autonomous driving agent.
+-    '''
+-    #ld.add_action(agent_node)
++    ld.add_action(agent_node)
+ 
+     return ld
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/README.md b/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/README.md
+new file mode 100644
+index 00000000..6771014f
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/README.md
+@@ -0,0 +1,47 @@
++# 88e-real (하한 1.1) 실차 시험 묶음 — 2026-12-03
++
++- 파일: `driving_policy_88e_real_c113_f110.ts` (sha256은 `SHA256SUMS`)
++  - 88e 앙상블(LiDAR 전용 4320, main `standalone_policy` 계약) + 속도 보정 c1.13(v ≤ 4 m/s에서 v/1.13) + **속도 하한 1.1 m/s**
++  - 원본: `src/f1tenth/results/hj/261203/91_floor/driving_policy_c113_f110.ts`
++- 확인한 것 [확인]
++  - main `standalone_policy.py`로 로드, 메타데이터 4320/4프레임/0.48 rad/속도 1~6 m/s, 출력 최저 1.1(예외 없음)
++  - 이 PC 1스레드 추론 p50 0.77 ms, p95 1.13 ms
++  - 시뮬 3랩 × 2시드: cap1.5, cap3, sysid_real, lad_s1.13 모두 완주 8/8, 최소 벽 여유 8.2~11.8 cm
++- 확인 안 된 것: 10랩 전체 조건 평가, **실차 주행 전부**
++
++## 안전 (매번)
++- 32000 rpm, `vesc.yaml`, 속도·가감속 제한, 정지 장치는 바꾸지 않는다. 아래 명령은 main의 limiter(가속 2, 감속 3)를 그대로 거친다.
++- 바퀴 띄운 dry_run → 바닥 1.5 → 2.0 → 3.0, 앞 단계 무사고일 때만 올린다.
++- `agent_keyboard` 창을 항상 열어 두고 이상하면 `s`. 배터리 셀 전압 확인.
++
++## 1. Jetson으로 옮기기 (GitHub 브랜치 `hj/deploy-88e`)
++- 이 PC: origin/main에서 만든 worktree에 이 폴더를 `src/f1tenth_ros/f1tenth_stack/models/hj88e_real/`로 넣고 커밋·push.
++- Jetson: main 브랜치는 그대로 두고 `git checkout origin/hj/deploy-88e -- <그 폴더>`로 파일만 꺼낸 뒤 unstage, `sha256sum -c SHA256SUMS`.
++- 정책 파일 경로: `/home/team2/Autonomous-Driving-2026-team2/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/driving_policy_88e_real_c113_f110.ts`
++- 전체 명령은 `COMMANDS.md`.
++
++## 2. 실행 (Jetson, 한 줄)
++dry_run(바퀴 띄움):
++```
++ros2 launch f1tenth_stack bringup_launch.py project_root:=/home/team2/Autonomous-Driving-2026-team2 agent_python:=/home/team2/venv/torch210/bin/python policy_file:=/home/team2/Autonomous-Driving-2026-team2/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/driving_policy_88e_real_c113_f110.ts vesc_config:=/home/team2/Autonomous-Driving-2026-team2/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml speed_limit:=1.5 max_acceleration:=2.0 max_deceleration:=3.0 dry_run:=true
++```
++- 확인: `Scan rejected` 없음, scan 카운트 초당 약 40, `/agent/prediction` 조향 방향.
++- 바닥 주행: 같은 명령에서 `dry_run:=false`. 단계마다 `speed_limit`만 1.5 → 2.0 → 3.0.
++
++키보드(다른 터미널):
++```
++cd ~/Autonomous-Driving-2026-team2 && source install/setup.bash && ros2 run f1tenth_stack agent_keyboard
++```
++`l` 시작, `s` 정지.
++
++bag(주행마다, `l` 누르기 전에 켜고 5초 정지 상태 기록):
++```
++ros2 bag record -o hj88e_lim1.5_$(date +%m%d_%H%M) /scan /odom /sensors/core /ackermann_cmd /drive /agent/prediction /agent/command_preview /agent/control /tf /tf_static
++```
++
++## 3. 볼 곳 (시뮬 호 길이, 출발점 기준)
++- s≈17~18 m 좌회전(모델 5·77/79/85b1이 실패한 곳, 실차 최저속 지점)
++- s≈26 m S자(12/1 상한 6 충돌 위치), 헤어핀 s≈29.5 / 48.5 m
++- 직선에서 1.1 m/s 근처로 떨어질 때 덜그덕거림 여부
++
++bag은 평소처럼 `pull_from_jetson.sh`로 이 PC `rc_backup/bags/`에 옮기면 구간별 속도·지연·위치추정을 바로 분석한다.
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/SHA256SUMS b/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/SHA256SUMS
+new file mode 100644
+index 00000000..da78e798
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj88e_real/SHA256SUMS
+@@ -0,0 +1 @@
++a7bedb67ffa73209b5b68aed11d9a3abea20483c11aaadbd2766a204c6373c36  driving_policy_88e_real_c113_f110.ts
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS.md b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS.md
+new file mode 100644
+index 00000000..036b6257
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS.md
+@@ -0,0 +1,275 @@
++# 12/8 실차 — K0부터 속도 올리기 (터미널별)
++
++이 폴더의 파일은 모두 시뮬만 통과했고 **실차에서는 처음 돌린다**. main 브랜치와 코드는 바꾸지 않는다(파일은 `hj/deploy-88e` 브랜치로만 올린다). 응답 보정은 끈다.
++
++> ⚠️ 바꾸지 않는 것: `vesc.yaml`(32000 rpm 상한, speed_max, 전류, 브레이크), bringup·mux·agent_node 코드, 키보드 `s` 정지.
++> **K0는 예선 맵 전용**이다. 트랙 벽이 12/1 지도와 다르거나 주행 방향이 반대면 바로 박는다. 출발 위치·방향은 12/3과 같게 둔다.
++
++## 진행표 — 단계마다 어느 터미널에 무엇을 붙이나
++| 단계 | T3 launch | T5 bag | T4 키보드 | 통과 기준 |
++|---|---|---|---|---|
++| 1 K0 바퀴 띄움 | T3-1 | (안 켬) | — (T6 확인) | 로그 오류 없음, 약 40 Hz |
++| 2 K0 상한 3, 2랩 | T3-2 | T5-2 | `l` … `s` | 무접촉, 약 20 s. **닿으면 K 전부 중단** |
++| 3 K0 상한 4, 3랩 | T3-3 | T5-3 | `l` … `s` | 무접촉, 17–18 s |
++| 4 K0 상한 5, 3랩 | T3-4 | T5-4 | `l` … `s` | 무접촉, 약 15.3 s |
++| 5 K0 상한 6, 10랩 | T3-5 | T5-5 | `l` … `s` | 10랩 무접촉, 약 15 s → 예선 후보 |
++| 6 ⚠️ K2 바퀴 띄움 | T3-6 | (안 켬) | — | 로그 오류 없음 |
++| 7 ⚠️ K2 상한 5, 2랩 | T3-7 | T5-7 | `l` … `s` | 무접촉 |
++| 8 ⚠️ K2 상한 6, 10랩 | T3-8 | T5-8 | `l` … `s` | 무접촉, 약 14.2 s |
++| 9 ⚠️ K3 바퀴 띄움 | T3-9 | (안 켬) | — | 로그 오류 없음 |
++| 10 ⚠️ K3 상한 6, 3랩 | T3-10 | T5-10 | `l` … `s` | 무접촉 |
++| 11 ⚠️ K3 상한 7, 3랩 | T3-11 | T5-11 | `l` … `s` | 무접촉 |
++| 12 ⚠️ K3 상한 8, 10랩 | T3-12 | T5-12 | `l` … `s` | 무접촉, 약 13.8 s |
++| 13 ⚠️ K9 바퀴 띄움 | T3-13 | (안 켬) | — | 로그 오류 없음 |
++| 14 ⚠️ K9 상한 6, 3랩 | T3-14 | T5-14 | `l` … `s` | 무접촉 |
++| 15 ⚠️ K9 상한 8, 10랩 | T3-15 | T5-15 | `l` … `s` | 무접촉, 약 13.3 s |
++
++한 주행: **T3 붙이기 → T5 붙이고 5초 → T4 `l` → 주행 → T4 `s` → T5 `Ctrl-C`**.
++다음 단계로: **T3 `Ctrl-C` → T2 `ros2 node list`(agent_keyboard만 남아야 함) → 다음 T3 블록**.
++닿으면 그 단계에서 멈추고 직전 통과 단계로 돌아간다.
++
++> ⚠️ **6단계부터는 노드 가속·감속 제한값과 속도 상한을 올린다.** 가속 3·4, 감속 4, 상한 7·8 m/s는 실차에서 한 번도 안 써 본 값이고, 시뮬 차량 모델도 2/3 데이터로만 맞췄다. **할지 말지는 사용자가 직접 결정**한다. `vesc.yaml`(32000 rpm 상한)은 절대 바꾸지 않는다. 6단계는 K0 상한 6이 10랩 통과한 뒤에만 한다.
++
++---
++
++## T1 — PC (한 번)
++**T1-1** (붙여 넣은 뒤 passphrase 입력):
++```
++eval "$(ssh-agent -s)"
++ssh-add ~/.ssh/id_ed25519_ihjkongs
++```
++**T1-2** (첫 줄에 `hj/deploy-88e`가 나와야 한다):
++```
++cd ~/workspace/2026-2-rccar/Autonomous-Driving-2026-team2/.local/hj/worktrees/deploy-88e && git branch --show-current && git status --short
++mkdir -p src/f1tenth_ros/f1tenth_stack/models/hj_1208K && cp ../../261208/deploy_1208K/* src/f1tenth_ros/f1tenth_stack/models/hj_1208K/
++git add src/f1tenth_ros/f1tenth_stack/models/hj_1208K && git commit -m "Add 12/8 qualifying-map K policies (K0, K2, K3, K9)"
++git push
++```
++**T1-3** (끝나고, bag을 노트북 `pull_from_jetson.sh`로 `~/workspace/2026-2-rccar/rc_backup/bags/`에 옮긴 뒤):
++```
++cd ~/workspace/2026-2-rccar/Autonomous-Driving-2026-team2/.local/hj/261204/runkit && python3 analyze_run.py ~/workspace/2026-2-rccar/rc_backup/bags/hj1208K_* --out out_1208K
++```
++
++## T2 — Jetson 준비·확인
++**T2-1** (`git fetch`가 비밀번호를 물을 수 있어서 맨 끝에 둔다):
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++cd ~/Autonomous-Driving-2026-team2 && git branch --show-current && git log -1 --oneline && git status --short
++git fetch origin hj/deploy-88e
++```
++**T2-2**:
++```
++cd ~/Autonomous-Driving-2026-team2
++git checkout origin/hj/deploy-88e -- src/f1tenth_ros/f1tenth_stack/models/hj_1208K && git reset -q -- src/f1tenth_ros/f1tenth_stack/models/hj_1208K
++cd src/f1tenth_ros/f1tenth_stack/models/hj_1208K && sha256sum -c SHA256SUMS && cd ~/Autonomous-Driving-2026-team2
++grep -n -E 'speed_to_erpm_gain|speed_max' src/f1tenth_ros/f1tenth_stack/config/vesc.yaml
++ros2 node list
++```
++- `sha256sum`: 4줄 모두 `OK`.
++- `grep`: `3350.0`, `30000.0`. 다르면 멈춘다(6 m/s는 20,100 ERPM, 8 m/s는 26,800 ERPM으로 30,000 아래).
++- `ros2 node list`: 비어 있어야 한다.
++
++**T2-3** (단계 사이마다, T3를 끈 뒤):
++```
++ros2 node list
++```
++(`agent_keyboard`만 남아 있어야 한다)
++
++**T2-4** (되돌리기, 원할 때만):
++```
++rm -r ~/Autonomous-Driving-2026-team2/src/f1tenth_ros/f1tenth_stack/models/hj_1208K
++```
++
++## T4 — Jetson 키보드 (한 번 켜고 계속 둔다)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 run f1tenth_stack agent_keyboard
++```
++`l` 시작, `s` 정지.
++
++## T6 — Jetson 예측 주기 확인 (바퀴 띄운 단계 1·6·9·13에서만)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 topic hz /agent/prediction
++```
++약 40 Hz면 `Ctrl-C`.
++
++## T3 — Jetson launch (단계마다 `Ctrl-C` 후 다음 블록)
++로그에 `Incompatible`, `violates`, `exceeded scan_timeout`이 나오면 멈춘다.
++
++**T3-1** K0 바퀴 띄움
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_97s_B9_0140m_off.ts; ACC=2.0; DEC=3.0; LIM=3.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-2** K0 상한 3
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_97s_B9_0140m_off.ts; ACC=2.0; DEC=3.0; LIM=3.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-3** K0 상한 4
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_97s_B9_0140m_off.ts; ACC=2.0; DEC=3.0; LIM=4.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-4** K0 상한 5
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_97s_B9_0140m_off.ts; ACC=2.0; DEC=3.0; LIM=5.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-5** K0 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_97s_B9_0140m_off.ts; ACC=2.0; DEC=3.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-6** ⚠️ K2 바퀴 띄움 (가속 3 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K2_S2_0080m_off.ts; ACC=3.0; DEC=4.0; LIM=5.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-7** ⚠️ K2 상한 5
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K2_S2_0080m_off.ts; ACC=3.0; DEC=4.0; LIM=5.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-8** ⚠️ K2 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K2_S2_0080m_off.ts; ACC=3.0; DEC=4.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-9** ⚠️ K3 바퀴 띄움 (가속 3 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K3_sacS1_0040m_off.ts; ACC=3.0; DEC=4.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-10** ⚠️ K3 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K3_sacS1_0040m_off.ts; ACC=3.0; DEC=4.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-11** ⚠️ K3 상한 7
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K3_sacS1_0040m_off.ts; ACC=3.0; DEC=4.0; LIM=7.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-12** ⚠️ K3 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K3_sacS1_0040m_off.ts; ACC=3.0; DEC=4.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-13** ⚠️ K9 바퀴 띄움 (가속 4 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99d_K9_A7_0039m_off.ts; ACC=4.0; DEC=4.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-14** ⚠️ K9 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99d_K9_A7_0039m_off.ts; ACC=4.0; DEC=4.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-15** ⚠️ K9 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99d_K9_A7_0039m_off.ts; ACC=4.0; DEC=4.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++
++## T5 — Jetson bag (주행마다 새 블록, 끝나면 `Ctrl-C`)
++**T5-2** K0 상한 3
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K0_lim3_$(date +%H%M)
++```
++**T5-3** K0 상한 4
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K0_lim4_$(date +%H%M)
++```
++**T5-4** K0 상한 5
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K0_lim5_$(date +%H%M)
++```
++**T5-5** K0 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K0_lim6_$(date +%H%M)
++```
++**T5-7** ⚠️ K2 상한 5
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K2_lim5_$(date +%H%M)
++```
++**T5-8** ⚠️ K2 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K2_lim6_$(date +%H%M)
++```
++**T5-10** ⚠️ K3 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K3_lim6_$(date +%H%M)
++```
++**T5-11** ⚠️ K3 상한 7
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K3_lim7_$(date +%H%M)
++```
++**T5-12** ⚠️ K3 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K3_lim8_$(date +%H%M)
++```
++**T5-14** ⚠️ K9 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K9_lim6_$(date +%H%M)
++```
++**T5-15** ⚠️ K9 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K9_lim8_$(date +%H%M)
++```
++
++---
++
++## 참고: 파일과 시뮬 근거
++| 파일 | 조합 | 가속 / 감속 | 시뮬 랩 (예선 맵) |
++|---|---|---|---|
++| `driving_policy_97s_B9_0140m_off.ts` | K0 | 2 / 3 | 상한 3 → 18.2 s, 3.5 → 16.3, 5 → 14.1, 6 → 13.8 |
++| `driving_policy_98c_K2_S2_0080m_off.ts` | K2 | 3 / 4 | 상한 6 → 13.05 |
++| `driving_policy_98a_K3_sacS1_0040m_off.ts` | K3 | 3 / 4 | 6 → 13.2, 8 → 12.70 |
++| `driving_policy_99d_K9_A7_0039m_off.ts` | K9 | 4 / 4 | 6 → 12.95, 8 → 12.20 |
++
++- 실차 예상 랩은 12/3 88e-real의 실차/시뮬 비율(+9 %)로 어림한 것이다.
++- 처음 보는 지도에서는 K 모델이 26판 중 0–3판만 완주했다. 예선 맵 전용이다.
++- 주행 뒤에는 접촉 여부·위치, 이상한 소리, 직선 흔들림, 헤어핀 진입 속도를 메모한다. bag만으로는 접촉을 확정할 수 없다.
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS_part2.md b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS_part2.md
+new file mode 100644
+index 00000000..d5a82dab
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/COMMANDS_part2.md
+@@ -0,0 +1,301 @@
++# 12/8 실차 — 추가 K 모델 6개 (K1·K5·K10·K12·K6·K4), 터미널별
++
++앞 문서(`COMMANDS.md`)와 같은 폴더(`models/hj_1208K`), 같은 터미널 이름(T1 PC, T2 준비·확인, T3 launch, T4 키보드, T5 bag, T6 주기 확인)을 쓴다. 추가 뒤 폴더 안 파일은 10개다. 지금 돌고 있는 K0 launch는 파일 추가에 영향을 받지 않는다.
++
++> ⚠️ **안전 경고 — 이 문서의 모든 주행은 노드 제한값을 올린다.**
++> - 상한 7·8 m/s, 가속 3·4, 감속 4·5는 **실차에서 한 번도 안 써 본 값**이다. 시뮬 차량 모델도 2/3 데이터로만 맞췄다.
++> - 할지 말지는 **사용자가 직접 결정**한다. K0 상한 6이 10랩을 통과한 뒤에만 한다.
++> - `vesc.yaml`(32000 rpm 상한, speed_max 30000, 전류·브레이크)은 절대 바꾸지 않는다. 8 m/s = 26,800 ERPM.
++>
++> 참고: K0에 `LIM=8.0`을 줘도 K1이 아니다. K0 파일의 출력 상한이 6이라 상한 6과 똑같이 달린다.
++
++## 권장 순서 — 한 번에 한 가지만 바꾼다 (기준: K0 6/2/3)
++| 모델 | 상한 / 가속 / 감속 | K0 대비 바꾸는 것 | 시뮬 랩 (예선 맵) | 실차 예상 (×1.09) |
++|---|---|---|---|---|
++| K1 | 8 / 2 / 3 | 상한만 6 위로 (가속·감속은 K0와 같음) | 13.55 s | 약 14.8 s |
++| K5 | 8 / 2 / 4 | 감속만 +1 | 13.3 s | 약 14.5 s |
++| K10 | 8 / 3 / 3 | 가속만 +1 | 13.23 s | 약 14.4 s |
++| K12 | 8 / 2 / 5 | 감속만 +2 | 13.28 s | 약 14.5 s |
++| K6 | 8 / 3 / 5 | 가속 +1, 감속 +2 | 12.57 s | 약 13.7 s |
++| K4 | 7 / 4 / 5 | 가속 +2, 감속 +2 (파일 출력 상한 7) | 12.35 s | 약 13.5 s |
++
++- 이미 받아 둔 K2(6/3/4), K3(8/3/4), K9(8/4/4)는 앞 문서 6–15단계다.
++
++## 진행표
++한 주행: **T3 붙이기 → T5 붙이고 5초 → T4 `l` → 주행 → T4 `s` → T5 `Ctrl-C`**.
++다음 단계로: **T3 `Ctrl-C` → T2 `ros2 node list`**(agent_keyboard만 남아야 함) **→ 다음 T3 블록**.
++닿으면 그 단계에서 멈추고 직전 통과 단계로 돌아간다. 새 모델은 항상 바퀴 띄움(DRY=true)부터 한다.
++
++| 단계 | T3 launch | T5 bag | 랩 |
++|---|---|---|---|
++| 16 K1 바퀴 띄움 | T3-16 | (안 켬) | — |
++| 17 K1 상한 6 | T3-17 | T5-17 | 3랩 |
++| 18 K1 상한 7 | T3-18 | T5-18 | 3랩 |
++| 19 K1 상한 8 | T3-19 | T5-19 | 10랩 |
++| 20 K5 바퀴 띄움 | T3-20 | (안 켬) | — |
++| 21 K5 상한 6 | T3-21 | T5-21 | 3랩 |
++| 22 K5 상한 8 | T3-22 | T5-22 | 10랩 |
++| 23 K10 바퀴 띄움 | T3-23 | (안 켬) | — |
++| 24 K10 상한 6 | T3-24 | T5-24 | 3랩 |
++| 25 K10 상한 8 | T3-25 | T5-25 | 10랩 |
++| 26 K12 바퀴 띄움 | T3-26 | (안 켬) | — |
++| 27 K12 상한 6 | T3-27 | T5-27 | 3랩 |
++| 28 K12 상한 8 | T3-28 | T5-28 | 10랩 |
++| 29 K6 바퀴 띄움 | T3-29 | (안 켬) | — |
++| 30 K6 상한 6 | T3-30 | T5-30 | 3랩 |
++| 31 K6 상한 8 | T3-31 | T5-31 | 10랩 |
++| 32 K4 바퀴 띄움 | T3-32 | (안 켬) | — |
++| 33 K4 상한 6 | T3-33 | T5-33 | 3랩 |
++| 34 K4 상한 7 | T3-34 | T5-34 | 10랩 |
++
++---
++
++## T1 — PC (추가 파일 올리기)
++**T1-4** (새 터미널이면 먼저. 붙여 넣은 뒤 passphrase 입력):
++```
++eval "$(ssh-agent -s)"
++ssh-add ~/.ssh/id_ed25519_ihjkongs
++```
++**T1-5** (첫 줄에 `hj/deploy-88e`가 나와야 한다):
++```
++cd ~/workspace/2026-2-rccar/Autonomous-Driving-2026-team2/.local/hj/worktrees/deploy-88e && git branch --show-current && git status --short
++cp ../../261208/deploy_1208K/* src/f1tenth_ros/f1tenth_stack/models/hj_1208K/
++git add src/f1tenth_ros/f1tenth_stack/models/hj_1208K && git commit -m "Add remaining qualifying-map K policies (K1, K4, K5, K6, K10, K12)"
++git push
++```
++
++## T2 — Jetson (추가 파일 받기, K0가 도는 중에도 됨)
++**T2-5** (`git fetch`가 비밀번호를 물을 수 있어서 맨 끝에 둔다):
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++cd ~/Autonomous-Driving-2026-team2 && git fetch origin hj/deploy-88e
++```
++**T2-6**:
++```
++cd ~/Autonomous-Driving-2026-team2
++git checkout origin/hj/deploy-88e -- src/f1tenth_ros/f1tenth_stack/models/hj_1208K && git reset -q -- src/f1tenth_ros/f1tenth_stack/models/hj_1208K
++cd src/f1tenth_ros/f1tenth_stack/models/hj_1208K && sha256sum -c SHA256SUMS && ls *.ts | wc -l && cd ~/Autonomous-Driving-2026-team2
++```
++- `OK` 10줄, 마지막 숫자 `10`.
++
++**T2-3** (단계 사이마다, T3를 끈 뒤):
++```
++ros2 node list
++```
++
++## T4 — 키보드 (앞 문서 그대로 켜 둔다)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 run f1tenth_stack agent_keyboard
++```
++
++## T6 — 예측 주기 확인 (바퀴 띄운 단계에서만, 약 40 Hz면 Ctrl-C)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 topic hz /agent/prediction
++```
++
++## T3 — launch (단계마다 `Ctrl-C` 후 다음 블록)
++로그에 `Incompatible`, `violates`, `exceeded scan_timeout`이 나오면 멈춘다. 다시 띄운 뒤 `ros2 node list`에 `/vesc_driver_node`가 있는지 본다.
++
++**T3-16** K1 바퀴 띄움 (가속 2 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K1_sacK1S1_0060m_off.ts; ACC=2.0; DEC=3.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-17** K1 상한 6 (가속 2 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K1_sacK1S1_0060m_off.ts; ACC=2.0; DEC=3.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-18** K1 상한 7 (가속 2 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K1_sacK1S1_0060m_off.ts; ACC=2.0; DEC=3.0; LIM=7.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-19** K1 상한 8 (가속 2 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98a_K1_sacK1S1_0060m_off.ts; ACC=2.0; DEC=3.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-20** K5 바퀴 띄움 (가속 2 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K5_sacK5c_0019m_off.ts; ACC=2.0; DEC=4.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-21** K5 상한 6 (가속 2 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K5_sacK5c_0019m_off.ts; ACC=2.0; DEC=4.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-22** K5 상한 8 (가속 2 / 감속 4)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K5_sacK5c_0019m_off.ts; ACC=2.0; DEC=4.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-23** K10 바퀴 띄움 (가속 3 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K10_S10c_0060m_off.ts; ACC=3.0; DEC=3.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-24** K10 상한 6 (가속 3 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K10_S10c_0060m_off.ts; ACC=3.0; DEC=3.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-25** K10 상한 8 (가속 3 / 감속 3)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K10_S10c_0060m_off.ts; ACC=3.0; DEC=3.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-26** K12 바퀴 띄움 (가속 2 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K12_S12b_0060m_off.ts; ACC=2.0; DEC=5.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-27** K12 상한 6 (가속 2 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K12_S12b_0060m_off.ts; ACC=2.0; DEC=5.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-28** K12 상한 8 (가속 2 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99c_K12_S12b_0060m_off.ts; ACC=2.0; DEC=5.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-29** K6 바퀴 띄움 (가속 3 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K6_sacK6c_0019m_off.ts; ACC=3.0; DEC=5.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-30** K6 상한 6 (가속 3 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K6_sacK6c_0019m_off.ts; ACC=3.0; DEC=5.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-31** K6 상한 8 (가속 3 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_99a_K6_sacK6c_0019m_off.ts; ACC=3.0; DEC=5.0; LIM=8.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-32** K4 바퀴 띄움 (가속 4 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K4_S8_0200m_off.ts; ACC=4.0; DEC=5.0; LIM=6.0; DRY=true
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-33** K4 상한 6 (가속 4 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K4_S8_0200m_off.ts; ACC=4.0; DEC=5.0; LIM=6.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++**T3-34** K4 상한 7 (가속 4 / 감속 5)
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++P=/home/team2/Autonomous-Driving-2026-team2; M=$P/src/f1tenth_ros/f1tenth_stack/models/hj_1208K; V=$P/src/f1tenth_ros/f1tenth_stack/config/vesc.yaml; PY=/home/team2/venv/torch210/bin/python
++POL=driving_policy_98c_K4_S8_0200m_off.ts; ACC=4.0; DEC=5.0; LIM=7.0; DRY=false
++ros2 launch f1tenth_stack bringup_launch.py project_root:=$P agent_python:=$PY vesc_config:=$V policy_file:=$M/$POL speed_limit:=$LIM max_acceleration:=$ACC max_deceleration:=$DEC enable_speed_limiter:=true left_turn_assist:=false keyboard_control:=true dry_run:=$DRY
++```
++
++## T5 — bag (주행마다 새 블록, 끝나면 `Ctrl-C`)
++
++**T5-17** K1 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K1_lim6_$(date +%H%M)
++```
++**T5-18** K1 상한 7
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K1_lim7_$(date +%H%M)
++```
++**T5-19** K1 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K1_lim8_$(date +%H%M)
++```
++**T5-21** K5 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K5_lim6_$(date +%H%M)
++```
++**T5-22** K5 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K5_lim8_$(date +%H%M)
++```
++**T5-24** K10 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K10_lim6_$(date +%H%M)
++```
++**T5-25** K10 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K10_lim8_$(date +%H%M)
++```
++**T5-27** K12 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K12_lim6_$(date +%H%M)
++```
++**T5-28** K12 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K12_lim8_$(date +%H%M)
++```
++**T5-30** K6 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K6_lim6_$(date +%H%M)
++```
++**T5-31** K6 상한 8
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K6_lim8_$(date +%H%M)
++```
++**T5-33** K4 상한 6
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K4_lim6_$(date +%H%M)
++```
++**T5-34** K4 상한 7
++```
++source /opt/ros/foxy/setup.bash && source ~/Autonomous-Driving-2026-team2/install/setup.bash
++ros2 bag record -a -o ~/hj1208K_K4_lim7_$(date +%H%M)
++```
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/SHA256SUMS b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/SHA256SUMS
+new file mode 100644
+index 00000000..d6481b90
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1208K/SHA256SUMS
+@@ -0,0 +1,10 @@
++8df5e8fc061a94e7f17745b77ba2da77eac29a6a6afe6ca42c8b0c4f55cdf5c2  driving_policy_97s_B9_0140m_off.ts
++2563a1439bde04264eff3e6f9c77e5db6fe9572e2b2f19e73d77790621a93d83  driving_policy_98a_K1_sacK1S1_0060m_off.ts
++8262bfa5071c902f625b5cc94f45b9ce8e5f62a9a3bf2126b9f83158e4706128  driving_policy_98a_K3_sacS1_0040m_off.ts
++df61ccb0654afe33f764a497255d5d31e8acc9e3fe21286b7c633521f0a783ec  driving_policy_98c_K2_S2_0080m_off.ts
++fa57844b5ea7b5e803cfd80287460c20fc6e7d580c3ac651df25849652bc7a2a  driving_policy_98c_K4_S8_0200m_off.ts
++2ad0a40fcb0a97636497aeee8e146ac7033304cb4a47d47ada70afcfc6fc58c4  driving_policy_99a_K5_sacK5c_0019m_off.ts
++bbef041eb952a64de4453df69fa390888774c9dd9cc3f0f63c7410bfd2617ea9  driving_policy_99a_K6_sacK6c_0019m_off.ts
++dcc3b65b34814c4bba30c265b7ab7f45b7930cd12f0ae91bbeff6ff0b57e9a17  driving_policy_99c_K10_S10c_0060m_off.ts
++0aaa49519b72c3a299003852533ebe83d91586a02307d48010fba7ef8842299b  driving_policy_99c_K12_S12b_0060m_off.ts
++37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b  driving_policy_99d_K9_A7_0039m_off.ts
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1210K9w/SHA256SUMS b/src/f1tenth_ros/f1tenth_stack/models/hj_1210K9w/SHA256SUMS
+new file mode 100644
+index 00000000..70414f3a
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1210K9w/SHA256SUMS
+@@ -0,0 +1,2 @@
++ebfe87c8d5251f4cc02e02b15e066b33d1d7ce744b0983503b41475a04bc7b6b  driving_policy_K9w_W3_0100m_off.ts
++37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b  driving_policy_99d_K9_A7_0039m_off.ts
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1214/SHA256SUMS b/src/f1tenth_ros/f1tenth_stack/models/hj_1214/SHA256SUMS
+new file mode 100644
+index 00000000..56edc097
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1214/SHA256SUMS
+@@ -0,0 +1,6 @@
++33547ed6e44c015c74bbf3b776077724b647bdd628d3383fcc93dc88f90c65d2  driving_policy_G2_Svc135.ts
++62c55242fd98eb12cd3e78c30b9701beb6229b1ec45f158cddacd02454690a8b  driving_policy_G3_N6.ts
++a7e9cd40a0887528e09d1fa7193158164f82857b408cc76b7c3198e99d6bd7ad  driving_policy_G4_N8.ts
++37fd9e5e820cc35ea534fd0c2b0f8a7aea14a62210f78b2fd6624d1c7872398b  driving_policy_Q1_K9.ts
++4905ac5c50284f720ec2c5d77061ae51a7194d490145a60f4c0a4121173ad7f4  driving_policy_Q3_K9s.ts
++5156765fd63da9f34577a6204ee28f216f874d123d2cbad73c30cb391074ee3a  driving_policy_Q4_Q1slow.ts
+diff --git a/src/f1tenth_ros/f1tenth_stack/models/hj_1216/SHA256SUMS b/src/f1tenth_ros/f1tenth_stack/models/hj_1216/SHA256SUMS
+new file mode 100644
+index 00000000..00404460
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/models/hj_1216/SHA256SUMS
+@@ -0,0 +1,26 @@
++a6f69d12de06f85bb9703d4d278c3c07ab5ec94068cf86f72f2b373c0a7b8329  final_F11_blind_out_844.ts
++19376eaf508f210d20e688890bd0ac36aaa75e2c97da29140396b0ca7b54d3ab  final_F19_blind_short_844.ts
++7ffd640632aaafb7c5ef5b4c9b0ad6e68fdf6e5986f1103b05a81d4a89f331c1  final_F20_fast_out_844.ts
++6a956671384c1ca497b4d1f5bc319fc0670d81a967ed9c59380a04d968c1fae2  final_F21g_switch_F4-F8.ts
++857aaed0bd47ac40fb7c7b5cfb1c399247270affb3f30d877310469065702529  final_F24g_blind_short_844brake.ts
++d54ce565fe384006e8c3f0d7785a505547aa757466e9dce2a022f8018784ed8c  final_F40_blind_out_844.ts
++251cfc138c442b660215a54240cbff5eccf81d27a34750a5c5683df74412baea  final_F44_blind_out_834.ts
++99baa59414fb7827f982ae6c97eaa5698660802d88482e103302e1933d8ece7f  final_F46_safe_out_c10.ts
++0594070eb45895e09521ebed81743509a30cd28953c4a0a5eb6bca6dbf7c3937  final_F4_blind_out_early.ts
++7d8ad42cd799fe1df2bfe363363d4506f8d22a382d64d83cd5ed1b1015150452  test_circle_left.ts
++622e758ca3996597de96396f46b4e06e70636817d1018bc103fb0e124ddb21d2  test_circle_right.ts
++13b3c979ca4725741b4bac34faae222c80cc7b82b4262aef7d698e28392af8d7  final_F54_follow_short_844stop.ts
++6c90d99123c01dd730a9ab68aa0c44cb936bf1864fbeb09e017345de5fb60fdf  final_F55_follow_short_844stop8.ts
++f65f05b766dde0fe8d0cfd89e68e2145e1f1b4139b635670866412e8569a0212  final_F49_blind_short_844.ts
++c8d7ff99421ec64bf358c7f50746d1487399d05ce9727a1eaae0dfdc6cc152fd  final_F56_follow_out_844stop8.ts
++69886ad829602d0776cc4f3a945d43f3c99e5ef776ba3eaa1d330e48eb239ebf  final_F61_follow_short_847stop8.ts
++d4eaf3bcb72719046c26e0af496719a80b40207e7fffd012398910a0e7df1ebb  final_F62_blind_short_847.ts
++8e7ed317f4a6cee1556ec3efe1c408eab91ebf8d07a45ab46317cdb3f22d0315  final_F65_follow_short_847stop8.ts
++9f4f58148f62e36ea0abd846ba2b271a9089a6053c97fc05d59d90ceb5edd8c7  final_F66_follow_short_847stop8w.ts
++0e29f9eb729eaa1ad5f86f34b7cf525a818bf3aa3e71d39cee0b54d87cbd770a  final_F68_follow_short_847stop8w.ts
++9f4c65fc3340e4ca254c46c15f5ba448f50994fa95646cb7354f57a7f651a858  final_F77_follow_short_847stop8w_k102.ts
++0a2633be23368dbcda084af9a1ec91caac5350d41125c3a837b0e143f1b58811  final_F85_follow_short_8969stop8w.ts
++f2d53da3e2f181c07006b3dd793ea0af22344b86d3db9f371eb92ae78aee5bcf  final_F86_follow_short_8969stop8w.ts
++072084d7b8c8641981833e9d613a630d2f36689627325ed4d48f17a6dd3b672f  final_F83_blind_short_8969.ts
++f2eec509817c749e24be0440c5b11772f78944fba66e71acda190d3cb4ae8bcd  final_F87_follow_short_8969stop8w.ts
++63cd80e4e9bf324a0ae710e3936c881df77842494e9eea34068913d1bf4dfe0a  final_F88_follow_short_8969stop8w_h1.ts
+diff --git a/src/f1tenth_ros/f1tenth_stack/package.xml b/src/f1tenth_ros/f1tenth_stack/package.xml
+index bf5a3f49..1465e1e6 100644
+--- a/src/f1tenth_ros/f1tenth_stack/package.xml
++++ b/src/f1tenth_ros/f1tenth_stack/package.xml
+@@ -16,6 +16,10 @@
+   <depend>ackermann_mux</depend>
+   <depend>std_msgs</depend>
+   <depend>message_filters</depend>
++  <exec_depend>rclpy</exec_depend>
++  <exec_depend>sensor_msgs</exec_depend>
++  <exec_depend>python3-numpy</exec_depend>
++  <exec_depend>python3-yaml</exec_depend>
+ 
+   <test_depend>ament_copyright</test_depend>
+   <test_depend>ament_flake8</test_depend>
+diff --git a/src/f1tenth_ros/f1tenth_stack/setup.py b/src/f1tenth_ros/f1tenth_stack/setup.py
+index 77e565d5..29fad201 100644
+--- a/src/f1tenth_ros/f1tenth_stack/setup.py
++++ b/src/f1tenth_ros/f1tenth_stack/setup.py
+@@ -28,7 +28,8 @@ setup(
+             'tf_publisher = f1tenth_stack.tf_publisher:main',
+             'keyboard_to_ackermann_drive = f1tenth_stack.keyboard_to_ackermann_drive:main',
+             'listen_scan = f1tenth_stack.listen_scan:main',
+-            'agent_node = f1tenth_stack.agent_node:main'
++            'agent_node = f1tenth_stack.agent_node:main',
++            'agent_keyboard = f1tenth_stack.agent_keyboard:main',
+         ],
+     },
+ )
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_agent_launch_parameters.py b/src/f1tenth_ros/f1tenth_stack/test/test_agent_launch_parameters.py
+new file mode 100644
+index 00000000..65fc5308
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_agent_launch_parameters.py
+@@ -0,0 +1,60 @@
++"""Exercise launch parameter merging without requiring a local ROS install."""
++import ast
++from pathlib import Path
++
++import pytest
++import yaml
++
++ROOT = Path(__file__).parents[1]
++
++
++@pytest.mark.parametrize('flag, expected', [('false', False), ('true', True)])
++@pytest.mark.parametrize('overrides', [{}, {'speed_limit': '1.0', 'max_acceleration': '1.5',
++                                           'max_deceleration': '2.0',
++                                           'enable_speed_limiter': 'false',
++                                           'keyboard_control': 'false',
++                                           'left_turn_assist': 'true',
++                                           'left_assist_speed': '0.7'},
++                                     {'enable_speed_limiter': 'true',
++                                      'keyboard_control': 'true',
++                                      'left_turn_assist': 'false'}])
++def test_launch_flag_overrides_yaml_default(flag, expected, overrides, tmp_path):
++    source = ast.parse((ROOT / 'launch/bringup_launch.py').read_text())
++    function = next(n for n in source.body
++                    if isinstance(n, ast.FunctionDef) and n.name == '_launch_agent')
++    module = ast.Module(body=[function], type_ignores=[])
++
++    class LaunchConfiguration:
++        def __init__(self, key):
++            self.key = key
++
++        def perform(self, context):
++            return context.get(self.key, '')
++
++    namespace = {'yaml': yaml, 'LaunchConfiguration': LaunchConfiguration,
++                 'Node': lambda **kwargs: kwargs}
++    exec(compile(module, '<launch parameter test>', 'exec'), namespace)
++    # Vehicle-specific YAML settings must survive unspecified launch overrides.
++    config = tmp_path / 'agent.yaml'
++    config.write_text(yaml.safe_dump({'agent_node': {'ros__parameters': {
++        'name': 'imitation', 'algo_idx': 2, 'dry_run': True,
++        'speed_limit': 1.7, 'max_acceleration': 2.0, 'max_deceleration': 3.0,
++        'enable_speed_limiter': True, 'keyboard_control': True,
++        'left_turn_assist': False, 'left_assist_speed': .8}}}))
++    context = {'agent_config': str(config),
++               'dry_run': flag, 'project_root': '/home/team2/project'}
++    context.update(overrides)
++    node = namespace['_launch_agent'](context)[0]
++    assert len(node['parameters']) == 1
++    parameters = node['parameters'][0]
++    assert parameters['dry_run'] is expected
++    assert parameters['project_root'] == context['project_root']
++    assert parameters['name'] == 'imitation'
++    assert parameters['algo_idx'] == 2
++    assert parameters['speed_limit'] == float(overrides.get('speed_limit', 1.7))
++    assert parameters['max_acceleration'] == float(overrides.get('max_acceleration', 2.0))
++    assert parameters['max_deceleration'] == float(overrides.get('max_deceleration', 3.0))
++    assert parameters['enable_speed_limiter'] is (overrides.get('enable_speed_limiter', 'true') == 'true')
++    assert parameters['keyboard_control'] is (overrides.get('keyboard_control', 'true') == 'true')
++    assert parameters['left_turn_assist'] is (overrides.get('left_turn_assist', 'false') == 'true')
++    assert parameters['left_assist_speed'] == float(overrides.get('left_assist_speed', .8))
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_agent_speed_commands.py b/src/f1tenth_ros/f1tenth_stack/test/test_agent_speed_commands.py
+new file mode 100644
+index 00000000..23575af7
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_agent_speed_commands.py
+@@ -0,0 +1,406 @@
++"""Verify command routing and stop bypass using ROS stubs and a fixed actor."""
++import copy
++import importlib.util
++import pickle
++import sys
++import types
++from pathlib import Path
++from types import SimpleNamespace as NS
++
++import numpy as np
++import pytest
++import torch
++import yaml
++
++PACKAGE = Path(__file__).parents[1] / 'f1tenth_stack'
++
++
++@pytest.fixture
++def runner(monkeypatch, tmp_path):
++    clock = [0.0]
++    dry_run = [False]
++    for name in ('rclpy', 'rclpy.node', 'rclpy.qos', 'sensor_msgs',
++                 'sensor_msgs.msg', 'ackermann_msgs', 'ackermann_msgs.msg',
++                 'std_msgs', 'std_msgs.msg'):
++        monkeypatch.setitem(sys.modules, name, types.ModuleType(name))
++
++    class Publisher:
++        def __init__(self):
++            self.messages = []
++
++        def publish(self, msg):
++            self.messages.append(copy.deepcopy(msg))
++
++    class Message:
++        def __init__(self):
++            self.header = NS(stamp=NS(sec=0, nanosec=0), frame_id='laser')
++            self.drive = NS(speed=0., steering_angle=0.)
++
++    class Node:
++        def __init__(self, name):
++            self.parameters, self.publishers = {}, {}
++
++        def declare_parameter(self, key, value):
++            self.parameters[key] = value
++
++        def get_parameter(self, key):
++            value = self.parameters[key]
++            if key == 'project_root':
++                value = str(tmp_path)
++            elif key == 'dry_run':
++                value = dry_run[0]
++            elif key == 'keyboard_control':
++                value = False  # Existing command tests explicitly exercise automatic mode.
++            return NS(value=value)
++
++        def create_publisher(self, kind, topic, depth):
++            publisher = Publisher()
++            self.publishers[topic] = publisher
++            return publisher
++
++        def create_subscription(self, *args):
++            pass
++
++        def create_timer(self, *args):
++            pass
++
++        def get_clock(self):
++            return NS(now=lambda: NS(nanoseconds=int(clock[0]*1e9),
++                                     to_msg=lambda: NS(sec=0, nanosec=0)))
++
++        def get_logger(self):
++            return NS(info=lambda msg: None, error=lambda msg: None)
++
++    class Actor(torch.nn.Module):
++        def forward(self, observation):
++            return NS(loc=torch.tensor([[.5, 1.]], device=observation.device))
++
++    sys.modules['rclpy.node'].Node = Node
++    sys.modules['rclpy.qos'].qos_profile_sensor_data = None
++    sys.modules['sensor_msgs.msg'].LaserScan = object
++    sys.modules['ackermann_msgs.msg'].AckermannDriveStamped = Message
++    sys.modules['std_msgs.msg'].String = lambda: NS(data='')
++    # Install a local package for the relative helper imports, isolated per test.
++    package = types.ModuleType('f1tenth_stack')
++    package.__path__ = [str(PACKAGE)]
++    monkeypatch.setitem(sys.modules, 'f1tenth_stack', package)
++    for name in ('policy_input', 'speed_limiter', 'agent_node'):
++        fullname = 'f1tenth_stack.' + name
++        spec = importlib.util.spec_from_file_location(fullname, PACKAGE/(name+'.py'))
++        module = importlib.util.module_from_spec(spec)
++        monkeypatch.setitem(sys.modules, fullname, module)
++        spec.loader.exec_module(module)
++    module = sys.modules['f1tenth_stack.agent_node']
++    monkeypatch.setattr(module, 'time', NS(monotonic=lambda: clock[0]))
++    monkeypatch.setattr(module.torch, 'load', lambda *args, **kwargs: Actor())
++    monkeypatch.setattr(module.torch.cuda, 'is_available', lambda: False)
++    run = tmp_path/'src/f1tenth/results/imitation/2'
++    (run/'backup').mkdir(parents=True)
++    (run/'sim2real').mkdir()
++    (run/'backup/f1tenth.yaml').write_text(yaml.safe_dump(
++        dict(obs_dim=1080, action_dim=2, max_steer=.48, min_speed=1., max_speed=4.)))
++    with (run/'sim2real/agent_obs_scale.pkl').open('wb') as stream:
++        pickle.dump([np.zeros(1080), np.ones(1080), 100], stream)
++    scan = NS(ranges=[5.]*1080, angle_min=-2.35, angle_increment=4.7/1079,
++              range_min=.02, range_max=30., header=Message().header)
++    return module.AgentNode, clock, dry_run, scan
++
++
++def test_predictions_preserved_commands_limited_and_invalid_scan_stops_immediately(runner):
++    AgentNode, clock, _, scan = runner
++    node = AgentNode()
++    for value in np.arange(0, .6, .025):
++        clock[0] = float(value)
++        node.scan_callback(scan)
++    assert node.pred_pub.messages[-1].drive.speed == 4
++    # Node default cap is 1 m/s; the actor and normalized prediction stay untouched.
++    assert node.drive_pub.messages[-1].drive.speed == pytest.approx(1.)
++    assert node.preview_pub.messages[-1].drive.speed == pytest.approx(1.)
++    assert node.drive_pub.messages[-1].drive.steering_angle == pytest.approx(.24)
++    scan.ranges[0] = float('nan')
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == 0
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    assert node.speed_limiter.speed == 0
++    scan.ranges[0] = 5.
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == 0
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == pytest.approx(.05)
++
++
++def test_watchdog_resets_limiter_and_fresh_scan_after_gap_also_restarts(runner):
++    AgentNode, clock, _, scan = runner
++    node = AgentNode()
++    for value in np.arange(0, .6, .025):
++        clock[0] = float(value)
++        node.scan_callback(scan)
++    clock[0] += .3
++    node.watchdog()
++    assert node.drive_pub.messages[-1].drive.speed == 0
++    assert node.last_valid_scan is None
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == 0
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == pytest.approx(.05)
++    # If a fresh scan callback runs before the watchdog, the stale state is reset too.
++    clock[0] += .3
++    node.scan_callback(scan)
++    assert node.drive_pub.messages[-1].drive.speed == 0
++
++
++def test_dry_run_produces_preview_but_no_vehicle_publisher(runner):
++    AgentNode, clock, dry_run, scan = runner
++    dry_run[0] = True
++    node = AgentNode()
++    assert node.drive_pub is None
++    assert '/drive' not in node.publishers
++    node.scan_callback(scan)
++    clock[0] = .025
++    node.scan_callback(scan)
++    assert node.pred_pub.messages[-1].drive.speed == 4
++    assert node.preview_pub.messages[-1].drive.speed == pytest.approx(.05)
++    node.stop()
++    assert node.preview_pub.messages[-1].drive.speed == 0
++
++
++@pytest.mark.parametrize('dry_run_enabled', [False, True])
++def test_disabled_slew_follows_target_directly_but_preserves_cap_and_stops(
++        runner, monkeypatch, dry_run_enabled):
++    AgentNode, clock, dry_run, scan = runner
++    dry_run[0] = dry_run_enabled
++    base = AgentNode.__bases__[0]
++    original = base.get_parameter
++    monkeypatch.setattr(base, 'get_parameter', lambda self, key:
++                        NS(value=False) if key == 'enable_speed_limiter'
++                        else original(self, key))
++    node = AgentNode()
++    node.params['speed_limit'] = 3.
++    node.scan_callback(scan)
++    assert node.pred_pub.messages[-1].drive.speed == 4.
++    # No startup ramp, but the independent speed cap remains effective.
++    assert node.preview_pub.messages[-1].drive.speed == 3.
++    if dry_run_enabled:
++        assert node.drive_pub is None
++    else:
++        assert node.drive_pub.messages[-1].drive.speed == 3.
++    node.actor = lambda observation: NS(loc=torch.tensor([[.5, -1.]]))
++    clock[0] += .025
++    node.scan_callback(scan)
++    # A sudden target reduction bypasses the normal deceleration limit too.
++    assert node.preview_pub.messages[-1].drive.speed == 1.
++    clock[0] += .3
++    node.watchdog()
++    assert node.preview_pub.messages[-1].drive.speed == 0.
++    if not dry_run_enabled:
++        assert node.drive_pub.messages[-1].drive.speed == 0.
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 1.
++    scan.ranges[0] = float('nan')
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 0.
++
++
++def test_standalone_policy_needs_no_training_directory_and_preserves_physical_units(runner, monkeypatch):
++    AgentNode, clock, _, scan = runner
++    module = sys.modules[AgentNode.__module__]
++    base = AgentNode.__bases__[0]
++    original = base.get_parameter
++    def parameter(self, key):
++        if key == 'policy_file':
++            return NS(value='/model/driving_policy.ts')
++        if key == 'project_root':
++            return NS(value='/nonexistent-training-directory')
++        return original(self, key)
++    monkeypatch.setattr(base, 'get_parameter', parameter)
++    class Runtime:
++        metadata = dict(obs_dim=4320)
++        def __init__(self, *args):
++            self.resets = 0
++        def predict(self, observation, now):
++            assert observation.shape == (1080,)
++            return .25, 5.
++        def reset(self):
++            self.resets += 1
++    monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
++    node = AgentNode()
++    node.scan_callback(scan)
++    clock[0] = .025
++    node.scan_callback(scan)
++    assert node.pred_pub.messages[-1].drive.speed == 5.
++    assert node.pred_pub.messages[-1].drive.steering_angle == .25
++    assert node.drive_pub.messages[-1].drive.speed == pytest.approx(.05)
++    assert node.drive_pub.messages[-1].drive.steering_angle == .25
++    clock[0] += .3
++    node.watchdog()
++    assert node.policy_runtime.resets == 1
++    assert node.drive_pub.messages[-1].drive.speed == 0.
++
++
++def test_number_resolves_renamed_model_directory(runner):
++    AgentNode, _, _, _ = runner
++    # The fixture supplies a numeric directory, as on the existing Jetson.
++    node = AgentNode()
++    parent = Path(node.params['project_root'])/'src/f1tenth/results/imitation'
++    (parent/'2').rename(parent/'2_bc_mlp_4mps_verified_1080pts_1frame_realtest_20261110')
++    renamed = AgentNode()
++    assert renamed.obs_dim == 1080
++
++
++def test_number_automatically_selects_standalone_export(runner, monkeypatch):
++    AgentNode, _, _, _ = runner
++    module = sys.modules[AgentNode.__module__]
++    node = AgentNode()
++    parent = Path(node.params['project_root'])/'src/f1tenth/results/imitation'
++    (parent/'2').rename(parent/'5_bc_cnn_6mps_dagger_avgpool4_270pts')
++    policy = parent/'5_bc_cnn_6mps_dagger_avgpool4_270pts/sim2real/driving_policy.ts'
++    policy.touch()
++    base = AgentNode.__bases__[0]
++    original = base.get_parameter
++    monkeypatch.setattr(base, 'get_parameter', lambda self, key:
++                        NS(value=5) if key == 'algo_idx' else original(self, key))
++    class Runtime:
++        metadata = dict(obs_dim=4320)
++        def __init__(self, path, *args):
++            assert Path(path) == policy
++    monkeypatch.setattr(module, 'StandalonePolicy', Runtime)
++    selected = AgentNode()
++    assert selected.obs_dim == 4320 and selected.policy_runtime is not None
++
++
++@pytest.mark.parametrize('limiter', [True, False])
++@pytest.mark.parametrize('preview_only', [True, False])
++def test_keyboard_wait_start_stop_heartbeat_and_rearming(
++        runner, limiter, preview_only):
++    AgentNode, clock, dry_run, scan = runner
++    dry_run[0] = preview_only
++    node = AgentNode()
++    node.params['keyboard_control'] = True
++    node.params['enable_speed_limiter'] = limiter
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    assert not node.pred_pub.messages
++    # Heartbeat alone never starts a vehicle.
++    node.control_callback(NS(data='heartbeat'))
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    node.control_callback(NS(data='start'))
++    node.scan_callback(scan)
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed > 0
++    node.control_callback(NS(data='stop'))
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    assert node.keyboard_enabled is False
++    node.control_callback(NS(data='start'))
++    node.scan_callback(scan)
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed > 0
++    # Continued scans cannot keep drive enabled after keyboard loss.
++    clock[0] += .6
++    node.watchdog()
++    assert not node.keyboard_enabled
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    node.control_callback(NS(data='heartbeat'))
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    # Expire even if the next heartbeat beats the watchdog callback to the queue.
++    node.control_callback(NS(data='start'))
++    clock[0] += .6
++    node.control_callback(NS(data='heartbeat'))
++    assert not node.keyboard_enabled
++    node.control_callback(NS(data='start'))
++    node.scan_callback(scan)
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.preview_pub.messages[-1].drive.speed > 0
++    if preview_only:
++        assert node.drive_pub is None
++    else:
++        assert node.drive_pub.messages[-1].drive.speed > 0
++
++
++def test_keyboard_client_does_not_queue_start_before_agent_subscribes(runner, monkeypatch):
++    runner  # ROS stubs installed by the fixture.
++    spec = importlib.util.spec_from_file_location('agent_keyboard_test', PACKAGE/'agent_keyboard.py')
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    node = object.__new__(module.AgentKeyboard)
++    node.requested_running = False
++    sent, subscribers = [], [0]
++    node.publisher = NS(get_subscription_count=lambda: subscribers[0],
++                        publish=lambda msg: sent.append(msg.data))
++    node.key('l')
++    assert sent == []
++    subscribers[0] = 1
++    node.key('L')
++    node.heartbeat()
++    node.key('s')
++    node.heartbeat()
++    assert sent == ['start', 'heartbeat', 'stop', 'stop']
++
++
++@pytest.mark.parametrize('preview_only', [True, False])
++def test_left_assist_preserves_raw_predictions_and_bypasses_slew_on_block(runner, preview_only):
++    AgentNode, clock, dry_run, scan = runner
++    dry_run[0] = preview_only
++    node = AgentNode()
++    module = sys.modules[AgentNode.__module__]
++    node.left_assist = module.LeftTurnAssist()
++    node.actor = lambda observation: NS(loc=torch.tensor([[.2, 1.]]))
++    angles = np.linspace(-2.35, 2.35, 1080)
++    values = np.ones(1080)
++    values[np.abs(angles) <= np.deg2rad(10)] = 2.
++    values[(angles >= np.deg2rad(85)) & (angles <= np.deg2rad(95))] = 6.
++    scan.ranges = values.tolist()
++    for t in [0., .025, .05, .075]:
++        clock[0] = t
++        node.scan_callback(scan)
++    assert node.pred_pub.messages[-1].drive.steering_angle == pytest.approx(.096)
++    assert node.pred_pub.messages[-1].drive.speed == 4.
++    assert node.preview_pub.messages[-1].drive.steering_angle == .45
++    assert node.preview_pub.messages[-1].drive.speed > 0
++    values[np.abs(angles) <= np.deg2rad(10)] = .3
++    scan.ranges = values.tolist()
++    clock[0] += .025
++    node.scan_callback(scan)
++    assert node.left_assist.blocked
++    assert node.preview_pub.messages[-1].drive.speed == 0
++    assert node.speed_limiter.speed == 0
++    if preview_only:
++        assert node.drive_pub is None
++    else:
++        assert node.drive_pub.messages[-1].drive.speed == 0
++    node.stop()
++    assert node.left_assist.state == 'idle'
++
++
++@pytest.mark.parametrize('state', ['idle', 'cooldown'])
++def test_front_stop_bypasses_deceleration_even_without_turn_trigger(runner, state):
++    AgentNode, clock, dry_run, scan = runner
++    dry_run[0] = False
++    node = AgentNode()
++    module = sys.modules[AgentNode.__module__]
++    node.left_assist = module.LeftTurnAssist()
++    node.left_assist.state = state
++    node.actor = lambda observation: NS(loc=torch.tensor([[.8, 1.]]))
++    node.speed_limiter.speed = 3.
++    node.speed_limiter.last_time = 0.
++    values = np.ones(1080)
++    values[np.abs(np.linspace(-2.35, 2.35, 1080)) <= np.deg2rad(10)] = .3
++    scan.ranges = values.tolist()
++    clock[0] = .025
++    node.scan_callback(scan)
++    assert node.left_assist.state == 'blocked_front'
++    assert node.pred_pub.messages[-1].drive.speed == 4.
++    assert node.drive_pub.messages[-1].drive.speed == 0.
++    assert node.speed_limiter.speed == 0.
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_left_turn_assist.py b/src/f1tenth_ros/f1tenth_stack/test/test_left_turn_assist.py
+new file mode 100644
+index 00000000..8277b46c
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_left_turn_assist.py
+@@ -0,0 +1,130 @@
++"""Opt-in branch rule: persistence, handover, and stop behavior."""
++import numpy as np
++import pytest
++
++from f1tenth_stack.left_turn_assist import LeftTurnAssist
++
++
++def scene(front=2., left=6.):
++    scan = np.full(1080, 1.)
++    angles = np.linspace(-2.35, 2.35, 1080)
++    scan[np.abs(angles) <= np.deg2rad(10)] = front
++    scan[(angles >= np.deg2rad(85)) & (angles <= np.deg2rad(95))] = left
++    return scan
++
++
++def activate(rule):
++    for i in range(3):
++        result = rule.update(scene(), -.2, 1.5, i*.025)
++    return result
++
++
++@pytest.mark.parametrize('front,left', [(5., 6.), (2., 1.), (5., 1.), (1., 6.)])
++def test_straight_and_no_left_opening_preserve_model(front, left):
++    rule = LeftTurnAssist()
++    for i in range(20):
++        steer, speed = rule.update(scene(front, left), -.2, 1.5, i*.025)
++        assert steer == -.2 and 0. <= speed <= 1.5
++    assert rule.state == 'idle'
++
++
++def test_one_frame_opening_does_not_trigger_and_turn_overrides_model_reversal():
++    rule = LeftTurnAssist()
++    assert rule.update(scene(), -.2, 1.5, 0.) == (-.2, .8)
++    rule.update(scene(left=1.), -.2, 1.5, .025)
++    assert rule.state == 'approaching'
++    rule.update(scene(left=1.), -.2, 1.5, .3)
++    assert rule.candidate_frames == 0
++    rule.reset()
++    assert activate(rule) == (.45, .8)
++    assert rule.update(scene(left=1.), -.4, 1.5, .1) == (.45, .8)
++    assert rule.update(scene(), -.4, .5, .2) == (.45, .5)
++
++
++def test_model_already_turning_strongly_left_does_not_trigger():
++    rule = LeftTurnAssist()
++    for i in range(10):
++        assert rule.update(scene(), .4, 1.5, i*.025) == (.4, 1.5)
++    assert rule.state == 'idle'
++
++
++def test_moderate_left_steering_still_needs_persistent_assistance():
++    rule = LeftTurnAssist()
++    for i, steer in enumerate([.31, .29, .28]):
++        result = rule.update(scene(), steer, 1.4, i*.025)
++    assert result == (.45, .8)
++    assert rule.state == 'turning'
++    assert rule.update(scene(left=1.3), .06, 1.4, .2) == (.45, .8)
++
++
++def test_opening_is_confirmed_after_crossing_old_distance_and_steering_gates():
++    rule = LeftTurnAssist()
++    assert rule.update(scene(front=1.521, left=3.316), .318, 1.12, 0.) == (.318, .8)
++    assert rule.state == 'approaching'
++    assert rule.update(scene(front=1.431, left=3.314), .369, 1.08, .027) == (.45, .8)
++    assert rule.state == 'turning'
++
++
++def test_transient_opening_loss_is_remembered_but_stale_candidate_expires():
++    rule = LeftTurnAssist()
++    rule.update(scene(), .3, 2., 0.)
++    rule.update(scene(left=1.), .3, 2., .025)
++    assert rule.update(scene(front=1.4), .4, 2., .1) == (.45, .8)
++    rule.reset()
++    rule.update(scene(), .3, 2., 0.)
++    rule.update(scene(left=1.), .3, 2., .3)
++    assert rule.state == 'idle'
++    assert rule.update(scene(front=1.4), .4, 2., .325) == (.4, 2.)
++
++
++def test_frontal_approach_slows_before_left_opening_is_visible():
++    rule = LeftTurnAssist()
++    steer, speed = rule.update(scene(front=3., left=1.), .05, 5., 0.)
++    assert steer == .05
++    assert speed == pytest.approx(np.sqrt(3. * (3. - .5)))
++    assert rule.state == 'idle'
++
++
++def test_front_stop_has_more_clearance_than_previous_point_four_metres():
++    rule = LeftTurnAssist()
++    assert rule.update(scene(front=.49, left=1.), .05, 2., 0.) == (0., 0.)
++    assert rule.state == 'blocked_front'
++
++
++@pytest.mark.parametrize('state', ['idle', 'cooldown'])
++def test_front_stop_also_applies_without_an_active_turn(state):
++    rule = LeftTurnAssist()
++    rule.state = state
++    # Even no left opening or a strong model turn must not bypass the stop.
++    assert rule.update(scene(front=.3, left=1.), .4, 3., 0.) == (0., 0.)
++    assert rule.state == 'blocked_front'
++    assert rule.update(scene(front=5.), -.1, 3., .1) == (0., 0.)
++    rule.reset()
++    assert rule.update(scene(front=5.), -.1, 3., .2) == (-.1, 3.)
++
++
++def test_front_handover_requires_hold_and_cooldown_requires_leaving_opening():
++    rule = LeftTurnAssist()
++    activate(rule)
++    for t in [.1, .2, .3]:
++        assert rule.update(scene(front=5.), -.1, 1.5, t) == (.45, .8)
++    assert rule.update(scene(front=5.), -.1, 1.5, .5) == (-.1, .8)
++    assert rule.state == 'cooldown'
++    for i in range(20):
++        assert rule.update(scene(), -.1, 1.5, .6+i*.025) == (-.1, 1.5)
++    assert rule.state == 'cooldown'
++    for i in range(10):
++        rule.update(scene(left=1.), -.1, 1.5, 2+i*.025)
++    assert rule.state == 'idle'
++
++
++@pytest.mark.parametrize('scan,t,state', [(scene(front=.3), .2, 'blocked_front'),
++                                         (scene(), 3.1, 'blocked_timeout')])
++def test_failed_turn_stops_and_stays_stopped_until_reset(scan, t, state):
++    rule = LeftTurnAssist()
++    activate(rule)
++    assert rule.update(scan, -.1, 1.5, t) == (0., 0.)
++    assert rule.state == state and rule.blocked
++    assert rule.update(scene(front=5.), -.1, 1.5, t+.1) == (0., 0.)
++    rule.reset()
++    assert rule.update(scene(front=5.), -.1, 1.5, t+.2) == (-.1, 1.5)
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_policy_input.py b/src/f1tenth_ros/f1tenth_stack/test/test_policy_input.py
+new file mode 100644
+index 00000000..80988568
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_policy_input.py
+@@ -0,0 +1,70 @@
++"""Tests for the simulator-to-real observation and action contract."""
++import importlib.util
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++spec = importlib.util.spec_from_file_location(
++    'policy_input', Path(__file__).parents[1] / 'f1tenth_stack/policy_input.py')
++policy = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(policy)
++
++
++def test_matches_simulator_angle_grid():
++    expected = np.linspace(1, 20, 1080).astype(np.float32)
++    obs = policy.scan_to_observation(expected, -2.35, 4.7 / 1079, .02, 30)
++    np.testing.assert_allclose(obs, expected)
++
++
++def test_resamples_actual_angles_and_reversed_scan():
++    angles = np.linspace(-2.355, 2.355, 1081)
++    values = 5 + angles
++    expected = 5 + np.linspace(-2.35, 2.35, 1080)
++    for rays, start, increment in (
++        (values, angles[0], angles[1] - angles[0]),
++        (values[::-1], angles[-1], angles[-2] - angles[-1]),
++    ):
++        obs = policy.scan_to_observation(rays, start, increment, .02, 30)
++        np.testing.assert_allclose(obs, expected, atol=1e-6)
++
++
++def test_no_return_is_training_maximum():
++    obs = policy.scan_to_observation([np.inf] * 1080, -2.35, 4.7 / 1079, .02, 30)
++    assert np.all(obs == 30)
++
++
++@pytest.mark.parametrize('bad', [np.nan, -np.inf, 0.0])
++def test_invalid_returns_rejected(bad):
++    values = np.full(1080, 5.0)
++    values[200] = bad
++    with pytest.raises(ValueError):
++        policy.scan_to_observation(values, -2.35, 4.7 / 1079, .02, 30)
++
++
++def test_missing_coverage_rejected():
++    with pytest.raises(ValueError):
++        policy.scan_to_observation([5] * 1080, -2, 4 / 1079, .02, 30)
++
++
++def test_short_range_sensor_rejected():
++    with pytest.raises(ValueError):
++        policy.scan_to_observation([5] * 1080, -2.35, 4.7 / 1079, .02, 10)
++
++
++def test_normalization_matches_training_and_rejects_bad_statistics():
++    obs = np.arange(1080, dtype=np.float32)
++    mean, var = np.ones(1080), np.full(1080, 4.0)
++    np.testing.assert_allclose(policy.normalize_observation(obs, mean, var),
++                               (obs - mean) / np.sqrt(var + 1e-8), rtol=1e-6)
++    var[10] = -1
++    with pytest.raises(ValueError):
++        policy.normalize_observation(obs, mean, var)
++
++
++def test_actions_use_training_limits():
++    assert policy.decode_action([-1, -1], .48, 1, 4) == (-.48, 1)
++    assert policy.decode_action([1, 1], .48, 1, 4) == (.48, 4)
++    assert policy.decode_action([0, 0], .48, 1, 4) == (0, 2.5)
++    with pytest.raises(ValueError):
++        policy.decode_action([np.nan, 0], .48, 1, 4)
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_speed_limiter.py b/src/f1tenth_ros/f1tenth_stack/test/test_speed_limiter.py
+new file mode 100644
+index 00000000..61bdc937
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_speed_limiter.py
+@@ -0,0 +1,83 @@
++"""Command slew and restart behavior, independent of ROS and model inference."""
++import importlib.util
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++spec = importlib.util.spec_from_file_location(
++    'speed_limiter', Path(__file__).parents[1] / 'f1tenth_stack/speed_limiter.py')
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++SpeedLimiter = module.SpeedLimiter
++
++
++def test_start_acceleration_and_sudden_braking_request():
++    limiter = SpeedLimiter(2.0, 3.0)
++    times = np.arange(0, 3, .025)
++    speeds = [limiter.update(4.0, float(t)) for t in times]
++    assert speeds[0] == 0
++    assert speeds[-1] == 4
++    np.testing.assert_array_less(np.diff(speeds), np.full(len(speeds)-1, .05+1e-10))
++    assert limiter.update(1.0, 3.0) == pytest.approx(3.925)
++    assert limiter.update(4.0, 3.025) == pytest.approx(3.975)
++
++
++def test_irregular_callback_intervals_and_target_reaching():
++    limiter = SpeedLimiter(2.0, 3.0)
++    limiter.update(4, 0)
++    assert limiter.update(4, .013) == pytest.approx(.026)
++    assert limiter.update(4, .048) == pytest.approx(.096)
++    assert limiter.update(.10, .073) == pytest.approx(.10)
++    assert limiter.update(.09, .098) == pytest.approx(.09)
++
++
++def test_long_gap_does_not_allow_large_jump():
++    limiter = SpeedLimiter(2.0, 3.0, max_dt=.1)
++    limiter.update(4, 0)
++    assert limiter.update(4, 10) == pytest.approx(.2)
++
++
++def test_reset_immediately_discards_old_speed_and_restarts_from_zero():
++    limiter = SpeedLimiter(2.0, 3.0)
++    for t in np.arange(0, 3, .025):
++        limiter.update(4, float(t))
++    assert limiter.speed == 4
++    limiter.reset()
++    assert limiter.speed == 0
++    assert limiter.update(4, 5) == 0
++    assert limiter.update(4, 5.025) == pytest.approx(.05)
++
++
++def test_zero_target_is_normal_deceleration_unless_reset_is_called():
++    limiter = SpeedLimiter(2.0, 3.0)
++    limiter.update(4, 0)
++    limiter.update(4, .1)
++    assert limiter.update(0, .125) == pytest.approx(.125)
++    limiter.reset()
++    assert limiter.speed == 0
++
++
++@pytest.mark.parametrize('target, now', [(np.nan, 1), (np.inf, 1), (-1, 1), (1, np.nan)])
++def test_invalid_inputs_do_not_poison_state(target, now):
++    limiter = SpeedLimiter(2.0, 3.0)
++    limiter.update(4, 0)
++    limiter.update(4, .025)
++    with pytest.raises(ValueError):
++        limiter.update(target, now)
++    assert limiter.speed == pytest.approx(.05)
++    assert limiter.last_time == .025
++
++
++def test_backwards_time_rejected_and_duplicate_timestamp_has_no_step():
++    limiter = SpeedLimiter(2.0, 3.0)
++    limiter.update(4, 1)
++    assert limiter.update(4, 1) == 0
++    with pytest.raises(ValueError):
++        limiter.update(4, .9)
++
++
++@pytest.mark.parametrize('acc, dec', [(0, 3), (2, -1), (np.nan, 3), (2, np.inf)])
++def test_invalid_limits_rejected(acc, dec):
++    with pytest.raises(ValueError):
++        SpeedLimiter(acc, dec)
+diff --git a/src/f1tenth_ros/f1tenth_stack/test/test_standalone_policy.py b/src/f1tenth_ros/f1tenth_stack/test/test_standalone_policy.py
+new file mode 100644
+index 00000000..1a5c878a
+--- /dev/null
++++ b/src/f1tenth_ros/f1tenth_stack/test/test_standalone_policy.py
+@@ -0,0 +1,55 @@
++"""One-file loading, chronological history and stale-scan recovery without ROS."""
++import importlib.util
++import json
++from pathlib import Path
++import numpy as np
++import pytest
++import torch
++
++spec = importlib.util.spec_from_file_location(
++    'standalone_policy', Path(__file__).parents[1]/'f1tenth_stack/standalone_policy.py')
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++
++
++class EchoPhysical(torch.nn.Module):
++    def forward(self, x):
++        return torch.stack([(x[:, -1]-x[:, 0])*.001, 1.+x.mean(-1)*.01], dim=-1)
++
++
++def artifact(path, **overrides):
++    metadata = dict(format='f1tenth-physical-lidar-v1', lidar_frames=4, obs_dim=4320,
++                    rays_per_frame=1080, fov_rad=4.7, max_range_m=30.,
++                    max_steer=.48, min_speed=1., max_speed=6.)
++    metadata.update(overrides)
++    model = torch.jit.trace(EchoPhysical(), torch.zeros(1, 4320))
++    torch.jit.save(model, str(path), _extra_files={'metadata.json': json.dumps(metadata)})
++    return path
++
++
++@pytest.mark.parametrize('device', ['cpu']+(['cuda'] if torch.cuda.is_available() else []))
++def test_raw_scan_history_and_long_gap_reset(tmp_path, device):
++    runner = module.StandalonePolicy(artifact(tmp_path/'policy.ts'), device=device)
++    assert runner.predict(np.full(1080, 5.), 1.) == pytest.approx((0., 1.05), abs=1e-6)
++    assert runner.predict(np.full(1080, 6.), 1.025) == pytest.approx((.001, 1.0525), abs=1e-6)
++    assert runner.predict(np.full(1080, 10.), 2.) == pytest.approx((0., 1.1), abs=1e-6)
++    runner.reset()
++    assert runner.predict(np.full(1080, 15.), 3.) == pytest.approx((0., 1.15), abs=1e-6)
++
++
++def test_invalid_scan_discards_temporal_state(tmp_path):
++    runner = module.StandalonePolicy(artifact(tmp_path/'policy.ts'))
++    runner.predict(np.full(1080, 5.), 1.)
++    with pytest.raises(ValueError):
++        runner.predict(np.full(1080, np.nan), 1.025)
++    assert not runner.history
++    assert runner.predict(np.full(1080, 7.), 1.05)[0] == 0.
++
++
++def test_missing_or_incompatible_contract_is_rejected(tmp_path):
++    plain = torch.jit.trace(EchoPhysical(), torch.zeros(1, 4320))
++    plain.save(str(tmp_path/'missing.ts'))
++    with pytest.raises(ValueError, match='metadata'):
++        module.StandalonePolicy(tmp_path/'missing.ts')
++    with pytest.raises(ValueError, match='contract'):
++        module.StandalonePolicy(artifact(tmp_path/'wrong.ts', obs_dim=1080))

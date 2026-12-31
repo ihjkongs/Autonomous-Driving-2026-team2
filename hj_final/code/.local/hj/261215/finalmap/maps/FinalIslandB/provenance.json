@@ -1,0 +1,52 @@
+{
+ "src": "/home/rtoslab/workspace/2026-2-rccar/final_island_20261215_203419",
+ "src_sha_map_sim": "9bf74304792b8aa7d6c4ddebd7ba3cb375610be615b34318640b25079e180f3a",
+ "note": "계획 전용: 지름길 입구 두 곳을 3픽셀 가상 벽으로 막음",
+ "sections": {
+  "lap_m": 50.49,
+  "direction": "counter-clockwise (직선1 +x)",
+  "start": "직선1 가운데 x=-9.5",
+  "ds_m": 0.1,
+  "boundaries_s_m": {
+   "B_start": 7.2,
+   "straight2_start": 21.0,
+   "hairpin1_start": 33.39,
+   "hairpin2_start": 37.29,
+   "hairpin3_start": 39.59,
+   "straight1_start": 43.79
+  },
+  "order": [
+   "직선1(앞부분, 시작점~분기)",
+   "B(바깥 길) 또는 A(지름길)",
+   "직선2",
+   "헤어핀1",
+   "헤어핀2",
+   "헤어핀3",
+   "직선1(뒷부분)"
+  ],
+  "shortcut_A": {
+   "entry_bottom": [
+    -2.45,
+    1.0
+   ],
+   "exit_top": [
+    -2.55,
+    4.4
+   ],
+   "merge": [
+    -4.5,
+    3.6
+   ],
+   "length_m": 6.4,
+   "replaces_B_m": 14.0,
+   "width_m": [
+    0.6,
+    1.0
+   ]
+  },
+  "width_m": {
+   "min": 1.08,
+   "median": 1.54
+  }
+ }
+}
